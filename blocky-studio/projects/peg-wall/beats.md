@@ -54,7 +54,7 @@
 | 48 | 67.37 | 1.47 | The third one wobbled. | pegWall | DAY_SUN | peg [nervous] | debris | close-up | — |
 | 49 | 68.83 | 2.43 | She landed in the Orchards, grinning. | pegWall | DAY_SUN | nell [bigHappy → laugh] (curl, armsUp) | dustBurst | medium, push-in 19 %, shake | — |
 | 50 | 71.27 | 1.00 | Then Gus, the | pegWall | DAY_SUN | gus [smug] (cheerLoop) | — | medium, push-in 16 % | crowd_cheer |
-| 51 | 72.27 | 1.47 | best kicker in town, | backyard | DAY_SUN | gus [smug] (curl, kickOff); kid1 [bigHappy] (cheerLoop); kid2 [laugh] (armsUp) | dustBurst | wide | — |
+| 51 | 72.27 | 1.47 | best kicker in town, | backyard | DAY_SUN | gus [smug] (curl, kickOff); kid1 [bigHappy] (cheerLoop) | dustBurst | wide | — |
 | 52 | 73.73 | 2.03 | was headed straight for the Castle. | pegWall | DAY_SUN | gus [bigHappy] (curl) | — | wide, pan/whip | whoosh_air |
 | 53 | 75.77 | 1.47 | One peg leaned. | pegWall | DAY_SUN | gusdadpeg [smug] | — | medium | — |
 | 54 | 77.23 | 1.07 | Just a little. | pegWall | DAY_SUN | gusdadpeg [smug]; gus [scream] (curl) | — | wide, push-in 6 % | — |

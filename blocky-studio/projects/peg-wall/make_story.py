@@ -29,7 +29,7 @@ GOLD = {"sky": {"top": "#6a8ad0", "horizon": "#f2c8a0", "gradientHeight": 0.55, 
 DUSK = {"sky": {"top": "#5f4f86", "horizon": "#e8a0a0", "gradientHeight": 0.55, "haze": "#eab0a8", "hazeHeight": 0.06, "cloudLight": "#f6c8c0", "cloudDark": "#8f6488", "cloudCover": 0.5, "cloudScale": 1.2, "cloudSeed": 4},
         "fog": {"color": "#b890a8", "density": 0.0022},
         "lights": {"hemi": {"sky": "#c79ab4", "ground": "#4a2a30", "intensity": 1.1}, "key": {"color": "#ffc4a4", "intensity": 2.4, "from": [0.4, 0.5, 0.8], "shadow": True}}}
-MEMORY_POST = {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.92}, "grade": {"saturation": 0.22, "contrast": 1.02, "lift": [0.06, 0.04, 0.01], "gain": [1.14, 1.0, 0.76], "gamma": 1, "vignette": 0.35}}
+MEMORY_POST = {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.92}, "grade": {"saturation": 0.32, "contrast": 1.02, "lift": [0.07, 0.04, 0.0], "gain": [1.22, 1.02, 0.7], "gamma": 1, "vignette": 0.35}}
 MEMORY = {**DUSK, "post": MEMORY_POST}
 QUARRY_L = {"sky": {"top": "#8a8a90", "horizon": "#b0aaa0", "gradientHeight": 0.5, "haze": "#b0aaa0", "hazeHeight": 0.05, "cloudLight": "#c8c4bc", "cloudDark": "#8a8680", "cloudCover": 0.6, "cloudScale": 1, "cloudSeed": 2},
             "fog": {"color": "#a8a298", "density": 0.0026},
@@ -42,7 +42,7 @@ SCENES = {
     "wallD":   dict(set="pegWall", look="DUSK_MAGENTA", lookOverrides=DUSK),
     "wallM":   dict(set="pegWall", look="DUSK_MAGENTA", lookOverrides=MEMORY),
     "yard":    dict(set="backyard", look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -4], "extent": 30}),
-    "nellyard":dict(set="backyard", setParams={"wall": "#f0c0c8", "roof": "#3a5a7a", "clothesline": False}, look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -4], "extent": 30}),
+    "nellyard":dict(set="backyard", setParams={"wall": "#f0c0c8", "roof": "#3a5a7a", "clothesline": False, "rig": False}, look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -4], "extent": 30}),
     "orchard": dict(set="orchard", look="DAY_SUN", lookOverrides=GOLD, shadow={"focus": [0, 0, -4], "extent": 34}),
     "castleM": dict(set="castle", look="DAY_SUN", lookOverrides={**GOLD, "post": MEMORY_POST}, shadow={"focus": [0, 0, -8], "extent": 44}),
     "yardG":   dict(set="backyard", look="DAY_SUN", lookOverrides=GOLD, shadow={"focus": [6, 0, 2], "extent": 34}),
@@ -201,7 +201,7 @@ S("18_place", 92, "wall", [A("kid3", 24, 4, 0, "hollowShock", y=-1.0, stone=[{"f
 begin(96)  # So we all practice in our backyards.
 RIG = (9.5, 7.51, 5); HAY = (9.5, 1.1, 11.5)
 S("19_yards", 96, "yard", [A("velcro", RIG[0], RIG[2], 20, "bigHappy", y=RIG[1], clips=[("armsUp", 97)]), A("kid1", -6, 3, 40, "happyArcs", clips=[("curl", 97)], air=hop((-6, 0, 3), (-6, 0, 3), LOC(97), N(96), 2.5))],
-  cam([3, 4.5, 4], [-6, 7.5, 27], push=0.1), sfx=[{"type": "transition", "at": 0}])
+  cam([7.5, 6, 5], [-4, 8, 27], push=0.1), sfx=[{"type": "transition", "at": 0}])
 begin(99)  # practice in our backyards.
 k0 = LOC(100)
 S("19b_rig", 99, "yard", [A("velcro", RIG[0], RIG[2], 90, "grittedAngry", faces=[(101, "bigHappy")], clips=[("curl", 99), ("kickOff", 100)],
@@ -242,8 +242,8 @@ S("32_slipped", 144, "wallM", [A("mom", 21.5, 9.6, 170, "worried", faces=[(145, 
                                  rot=spin(LOC(145), LOC(148), 0, -70))],
   cam([22.5, 2.6, 7], [17, 7.5, 21], push=0.1), sfx=[{"type": "transition", "at": 0}, {"type": "whoosh_air", "word": 145}])
 begin(148) # Hole before I could walk.
-S("32b_shaft", 148, "wallM", [A("mom", 24, 4.4, 0, "scream", clips=[HELD("flail")], air=[{"f": 0, "pos": [24, -2, 4.4]}, {"f": N(148), "pos": [24, -24, 4.4]}], rot=spin(0, N(148), -70, -200), pivotY=3)],
-  DOWN([(0, (24.8, 16, 7.4), (24, -10, 4.2)), (N(148), (24.6, 13, 7.0), (24, -14, 4.2))], fov=55), sfx=[{"type": "whoosh_air", "at": 0, "gain": -6}])
+S("32b_shaft", 148, "wallM", [A("mom", 24, 4.4, 0, "scream", clips=[HELD("flail")], air=[{"f": 0, "pos": [24, 1, 4.4]}, {"f": N(148), "pos": [24, -8, 4.4]}], rot=spin(0, N(148), -70, -200), pivotY=3)],
+  DOWN([(0, (24.8, 13, 7.2), (24, -3, 4.2)), (N(148), (24.6, 11, 6.8), (24, -6, 4.2))], fov=55), sfx=[{"type": "whoosh_air", "at": 0, "gain": -6}])
 begin(153) # Dad always says one thing.
 S("33_always", 153, "kitchen", [A("dad", -3, -3, 15, "dotSmile")], med(-3, -3, side=-2, dist=11.5), sfx=[{"type": "pop_soft", "at": 0}])
 begin(158) # "She's been waiting for you."
@@ -290,7 +290,7 @@ begin(226) # the best kicker in town,
 k0 = LOC(227)
 S("45b_kicker", 226, "yardG", [A("gus", RIG[0], RIG[2], 90, "smug", y=RIG[1], clips=[("curl", 226), ("kickOff", 227)],
                                air=[{"f": 0, "pos": list(RIG)}, {"f": k0, "pos": list(RIG)}] + hop(RIG, HAY, k0, k0 + 16, 5)[1:], rot=spin(k0, k0 + 16, 0, 720)),
-                             A("kid1", 2, 9, 60, "bigHappy", clips=[("cheerLoop", 227)]), A("kid2", 3.5, 13, 80, "laugh", clips=[("armsUp", 228)])],
+                             A("kid1", 13, 14.5, -130, "bigHappy", clips=[("cheerLoop", 227)])],
   cam([8, 5, 8.5], [-9, 6.5, 17], push=0.06), vfx=[DUST((9.5, 0.8, 11.8), k0 + 16, 10, 1.6)], sfx=[{"type": "whoosh_air", "at": k0}, {"type": "crowd_cheer", "at": k0 + 12, "gain": -10}])
 begin(230) # was headed straight for the Castle.
 S("46_headed", 230, "wallG", [A("gus", -12, 3, 0, "bigHappy", clips=[HELD("curl")], air=hop((-6, 70, 3), (-14, 52, 3), 0, N(230), 3), rot=spin(0, N(230), 0, 360))],
@@ -380,7 +380,7 @@ S("69_take", 324, "wallD", [P("mompeg", MOM, "smug", lean=[(0, 0), (LOC(330), 0)
                             A("velcro", 0, 0, 0, "scream", clips=[HELD("curl")], air=hop((r1[0] - 3, r1[1] + 8, hz), (r1[0], r1[1], hz), 0, 10, 0.5) + hop((r1[0], r1[1], hz), (x - 1.6, y + 0.5, 3.4), 10, LOC(330) + 8, 3), rot=spin(0, LOC(330) + 8, 0, 360))],
   cam([x - 3, y + 4, 2], [x - 10, y + 7, 26], push=0.1), sfx=[{"type": "pop_b", "at": 10}, {"type": "clock_tick", "word": 325, "gain": -6}])
 begin(333) # And the rule about grabbing?
-S("70_rule", 333, "wallD", [], DOWN([(0, (-6, 150, 28), (-2, 70, 0)), (N(333), (-2, 146, 24), (2, 60, 0))]), sfx=[{"type": "whoosh_short", "at": 0}])
+S("70_rule", 333, "wallD", [], DOWN([(0, (-14, 108, 30), (-8, 48, 0)), (N(333), (-10, 104, 26), (-4, 40, 0))]), sfx=[{"type": "whoosh_short", "at": 0}])
 begin(338) # The pegs made it up.
 cells = [(5, 2), (5, 3), (5, 4), (6, 3)]
 S("71_madeup", 338, "wallD", [P("peg", cc, "smug", faces=[(340, "laugh")]) for cc in cells], cam([0, 74.5, 1.6], [0, 74, 22], push=0.12), sfx=[{"type": "pop_c", "word": 340}])
