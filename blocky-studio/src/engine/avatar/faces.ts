@@ -102,14 +102,17 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
 
   const mx = 0.5, my = 0.85;
   const openD = (w: number, h: number) => {
-    g.fillStyle = INK; g.beginPath(); g.moveTo(P(mx - w / 2), P(my - h / 2));
+    g.fillStyle = "#5a1420"; g.beginPath(); g.moveTo(P(mx - w / 2), P(my - h / 2)); // dark red inside: a black one read as a beard
     g.lineTo(P(mx + w / 2), P(my - h / 2));
     g.quadraticCurveTo(P(mx + w / 2), P(my + h * 0.75), P(mx), P(my + h * 0.62));
     g.quadraticCurveTo(P(mx - w / 2), P(my + h * 0.75), P(mx - w / 2), P(my - h / 2)); g.closePath(); g.fill(); g.stroke();
     g.save(); g.clip();
-    g.fillStyle = "#fff"; g.fillRect(P(mx - w / 2), P(my - h / 2), P(w), P(h * 0.33));
+    g.fillStyle = "#fff"; g.fillRect(P(mx - w / 2), P(my - h / 2), P(w), P(h * 0.26));
     g.fillStyle = "#e88aa0"; g.beginPath(); g.ellipse(P(mx), P(my + h * 0.62), P(w * 0.3), P(h * 0.3), 0, 0, Math.PI * 2); g.fill();
-    g.restore(); g.fillStyle = INK;
+    g.restore(); g.fillStyle = INK; g.lineWidth = 0.022 * S;
+    g.beginPath(); g.moveTo(P(mx - w / 2), P(my - h / 2)); g.lineTo(P(mx + w / 2), P(my - h / 2));
+    g.quadraticCurveTo(P(mx + w / 2), P(my + h * 0.75), P(mx), P(my + h * 0.62)); g.quadraticCurveTo(P(mx - w / 2), P(my + h * 0.75), P(mx - w / 2), P(my - h / 2)); g.stroke();
+    g.lineWidth = 0.03 * S;
   };
   switch (spec.mouth) {
     case "smallD": openD(0.24, 0.14); break;

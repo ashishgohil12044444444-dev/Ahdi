@@ -42,13 +42,14 @@ export class Avatar {
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
-    const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
+    const fine = !def.outline; // the drawn stone peg-people stay plain
+    const side = mat({ map: torsoSide(outfit.torso, fine) }), top = mat({ color: outfit.torso.color });
+    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso, fine) }), side]));
     torso.position.y = 3;
     this.lean.add(torso);
 
-    const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
-    const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    const armM = mat({ map: armSide(outfit, skin, fine) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
+    const legM = mat({ map: legSide(outfit, skin, fine) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
