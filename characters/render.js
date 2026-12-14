@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 (async () => {
-  const dir = __dirname, svgDir = path.join(dir, 'svg'), pngDir = path.join(dir, 'png');
+  const dir = __dirname, sub = process.argv[3] || '', svgDir = path.join(dir, sub || 'svg'), pngDir = path.join(dir, sub || 'png');
   fs.mkdirSync(pngDir, { recursive: true });
   const filter = process.argv[2] || '';
   const browser = await chromium.launch();
