@@ -109,7 +109,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, holder, tilt };
+    return { av, a, at, blob, path, holder, tilt, pivot };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -118,6 +118,14 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
     return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
   });
+  for (const it of actors) if (it.a.attach) {
+    const host = actors[it.a.attach.to];
+    if (!host || host === it) throw new Error(`shot ${spec.id}: attach.to ${it.a.attach.to} is not another actor`);
+    host.tilt.add(it.holder);
+    it.holder.position.set(it.a.attach.offset[0], it.a.attach.offset[1] - host.pivot, it.a.attach.offset[2]);
+    it.holder.rotation.y = THREE.MathUtils.degToRad(it.a.attach.yaw ?? 0);
+    it.blob.visible = false;
+  }
   const crowds = (spec.crowds ?? []).map((c, k) => {
     const built = buildCrowd({ ...c, seed: c.seed ?? seed + k });
     scene.add(built.object);
@@ -128,9 +136,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const [x, z, dist, heading] = at(local);
       let y = a.y ?? 0, px = x, pz = z;
       if (a.air?.length) { const p = lerpKeys(a.air.map((k) => ({ f: k.f, v: k.pos })), local); px = p[0]; y = p[1]; pz = p[2]; }
-      holder.position.set(px, y, pz); holder.rotation.y = heading;
+      if (!a.attach) { holder.position.set(px, y, pz); holder.rotation.y = heading; }
       holder.visible = !a.show || (local >= a.show[0] && local < a.show[1]);
-      blob.position.set(px, 0.02, pz); blob.visible = holder.visible && y < 1.5;
+      blob.position.set(px, 0.02, pz); blob.visible = !a.attach && holder.visible && y < 1.5;
       if (a.rot?.length) { const r = lerpKeys(a.rot.map((k) => ({ f: k.f, v: k.v })), local); tilt.rotation.set(THREE.MathUtils.degToRad(r[0]), 0, THREE.MathUtils.degToRad(r[1])); }
       if (a.stone?.length) { holder.updateMatrixWorld(true); av.setStone(lerpKeys(a.stone.map((k) => ({ f: k.f, v: [k.v] })), local)[0], holder.position.y - 0.05); }
       const pose: Pose = {};

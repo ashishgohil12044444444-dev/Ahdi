@@ -36,7 +36,7 @@ export class Avatar {
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat!: THREE.MeshStandardMaterial;
   private legsMeshes: THREE.Object3D[] = [];
-  private stoneShell: { plane: THREE.Plane; group: THREE.Group } | null = null;
+  private stoneShell: { plane: THREE.Plane; group: THREE.Group; pebbles: { m: THREE.Mesh; s: number }[] } | null = null;
   private expression = "";
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
@@ -159,28 +159,55 @@ export class Avatar {
   setStone(h: number, baseY = 0) {
     if (h <= 0.001 && !this.stoneShell) return;
     if (!this.stoneShell) {
+      // a thin stone skin over every part (clipped at the stone line), and pebbles stuck on the surface that pop up as the line
+      // passes them: the line reads as a rough crust creeping up, never as a box or a flat cut
       const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
-      const stone = new THREE.MeshStandardMaterial({ map: stoneSkin("#bdb4a6", 5), roughness: 0.95, clippingPlanes: [plane] });
-      const line = new THREE.MeshStandardMaterial({ map: stoneSkin("#a39a8c", 6), roughness: 1, clippingPlanes: [plane] }); // a lumpier outer layer
+      const stone = new THREE.MeshStandardMaterial({ map: stoneSkin("#b3a998", 5), roughness: 0.95, clippingPlanes: [plane] });
+      const pebbleMats = ["#a89d8b", "#958b7a", "#beb3a2", "#8a806f"].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, flatShading: true }));
+      const pebbleGeo = new THREE.DodecahedronGeometry(1, 0);
       const group = new THREE.Group();
       const parts: THREE.Mesh[] = [];
       this.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (m.material as THREE.Material).side !== THREE.BackSide) parts.push(m); });
+      const r = rng(97), pebbles: { m: THREE.Mesh; s: number }[] = [];
       for (const p of parts) {
         p.geometry.computeBoundingBox();
         const b = p.geometry.boundingBox!, size = new THREE.Vector3(), c = new THREE.Vector3();
         b.getSize(size); b.getCenter(c);
-        for (const [mat, t] of [[stone, 0.06], [line, 0.16]] as const) {
-          const m = new THREE.Mesh(p.geometry, mat);
-          const sc = (v: number) => (v > 1e-3 ? (v + 2 * t) / v : 1);
-          m.scale.set(sc(size.x), sc(size.y), sc(size.z));
-          m.position.copy(c).multiply(new THREE.Vector3(1 - m.scale.x, 1 - m.scale.y, 1 - m.scale.z));
-          m.castShadow = true;
-          p.add(m);
+        const t = 0.035, m = new THREE.Mesh(p.geometry, stone);
+        const sc = (v: number) => (v > 1e-3 ? (v + 2 * t) / v : 1);
+        m.scale.set(sc(size.x), sc(size.y), sc(size.z));
+        m.position.copy(c).multiply(new THREE.Vector3(1 - m.scale.x, 1 - m.scale.y, 1 - m.scale.z));
+        m.castShadow = true; p.add(m);
+        // pebbles on the part's box faces (not top and bottom), about one per 0.3 square studs
+        const ps = p.getWorldScale(new THREE.Vector3());
+        const area = 2 * (size.x * ps.x + size.z * ps.z) * size.y * ps.y, n = Math.min(60, Math.round(area / 0.3));
+        for (let i = 0; i < n; i++) {
+          const face = Math.floor(r() * 4), u = r() - 0.5, v = r() - 0.5;
+          const q = new THREE.Vector3(
+            face < 2 ? (face ? 0.5 : -0.5) * size.x : u * size.x,
+            v * size.y,
+            face >= 2 ? (face === 3 ? 0.5 : -0.5) * size.z : u * size.z).add(c);
+          const k = new THREE.Mesh(pebbleGeo, pebbleMats[Math.floor(r() * 4)]);
+          const rad = 0.07 + r() * 0.11;
+          k.position.copy(q); k.rotation.set(r() * 6, r() * 6, r() * 6);
+          k.scale.set(rad / ps.x, (rad * (0.6 + r() * 0.4)) / ps.y, rad / ps.z);
+          k.castShadow = true; k.visible = false; p.add(k);
+          pebbles.push({ m: k, s: 1 });
         }
       }
-      this.stoneShell = { plane, group };
+      this.stoneShell = { plane, group, pebbles };
     }
-    this.stoneShell.plane.constant = baseY + h; // keeps points with y <= baseY + h
+    const level = baseY + h;
+    this.stoneShell.plane.constant = level; // keeps points with y <= baseY + h
+    // pebbles grow in over the last 0.35 studs below the line and stay full size under it
+    const w = new THREE.Vector3();
+    this.root.updateMatrixWorld(true);
+    for (const pb of this.stoneShell.pebbles) {
+      pb.m.getWorldPosition(w);
+      const g = Math.min(1, Math.max(0, (level + 0.12 - w.y) / 0.35));
+      pb.m.visible = g > 0.02;
+      if (pb.m.visible) { if (!pb.m.userData.base) pb.m.userData.base = pb.m.scale.clone(); pb.m.scale.copy(pb.m.userData.base).multiplyScalar(g); }
+    }
   }
 
   /** hide everything but the head (used by the expression sheet) */

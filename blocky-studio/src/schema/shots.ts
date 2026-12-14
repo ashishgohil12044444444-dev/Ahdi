@@ -38,6 +38,9 @@ export const actorSpec = z.object({
   /** whole-body rotation keys in degrees [pitch, roll] about a pivot `pivotY` studs up (default 2.6 = the middle) */
   rot: z.array(z.object({ f: z.number(), v: z.tuple([z.number(), z.number()]) }).strict()).optional(),
   pivotY: z.number().optional(),
+  /** ride on another actor of the shot (its index): parented to that actor's tilt, so both turn as one rigid body. offset is from the
+   *  other actor's feet in its own frame; yaw is relative to it. While attached, pos/air/yaw of this actor are ignored (rot still applies). */
+  attach: z.object({ to: z.number().int(), offset: z.tuple([z.number(), z.number(), z.number()]), yaw: z.number().optional() }).strict().optional(),
   /** stone growing over the body: height in studs covered, at local frames (linear) */
   stone: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
   /** false = legs hidden (a peg: the legs are inside the stone) */

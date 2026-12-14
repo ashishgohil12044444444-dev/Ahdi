@@ -78,6 +78,7 @@ clips.add("kickOff", { tracks: { ...both("hipPitch", [{ f: 0, v: 95 }, { f: 2, v
 clips.add("reachBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 85, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: 8, ease: "snap" }]) } });
 // arms wrapped round someone: forward and turned inward
 clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 80, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: -28, ease: "snap" }]) } });
+clips.add("hugWide", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 82, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 21, ease: "snap" }]) } }); // arms round something big: they pass outside its sides
 // grabbing something high: arms up and forward, held
 clips.add("grabHigh", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 140, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: -6, ease: "snap" }]), ...both("hipPitch", [{ f: 0, v: 0 }, { f: 3, v: 20, ease: "snap" }]) } });
 // falling with arms and legs splayed

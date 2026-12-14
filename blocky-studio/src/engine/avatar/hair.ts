@@ -25,13 +25,17 @@ export const buildHair = (style: HairStyle, color: string, color2?: string, acce
   const spike = new THREE.ConeGeometry(0.16, 0.42, 4);
   const box = new THREE.BoxGeometry(1, 1, 1);
   switch (style) {
-    case "sidePart": { // H01: smooth swept cap sitting low on the forehead, lower on one side, short pointed sideburns
-      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.75 });
-      // hairline: high over the forehead (tilted back), lower at the back; tilted sideways so one side sits lower
-      const dome = new THREE.SphereGeometry(0.71, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
-      add(grp, dome, smooth, [0, 0.8, -0.05], [-0.3, 0, -0.14], [1, 0.86, 1.03]);
-      add(grp, new THREE.SphereGeometry(0.3, 10, 6), smooth, [0.22, 1.0, 0.34], [0, 0, -0.3], [1.25, 0.5, 1]); // the swept fringe bulge
-      for (const sx of [-1, 1]) add(grp, spike, smooth, [sx * 0.59, 0.72, 0.1], [Math.PI, 0, 0], [0.3, 0.6, 0.8]);
+    case "sidePart": { // H01: a full short cut with a side part: the hair covers the whole crown and back, a swept fringe rolls over to
+      // one side from the part, neat sideburns over the ears (the old tilted dome left a bald patch on one side)
+      const smooth = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
+      const dark = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.62), roughness: 0.8 });
+      add(grp, cap(R + 0.035, 0.46, 28), smooth, [0, 0.9, -0.02]);
+      add(grp, new THREE.SphereGeometry(0.69, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), smooth, [0, 0.82, -0.1], [-0.35, 0, 0], [1.0, 0.9, 0.98]); // full back
+      add(grp, box, smooth, [0, 0.62, -0.38], [0, 0, 0], [1.3, 0.5, 0.5]);                                   // nape
+      add(grp, new THREE.SphereGeometry(0.36, 14, 8), smooth, [0.16, 1.2, 0.36], [0.2, 0, -0.32], [1.55, 0.52, 0.85]); // the swept fringe roll
+      add(grp, new THREE.SphereGeometry(0.22, 10, 6), smooth, [-0.3, 1.26, 0.3], [0, 0, 0.2], [1.2, 0.45, 0.9]);
+      add(grp, box, dark, [-0.24, 1.33, 0.02], [0.06, 0, 0.12], [0.05, 0.06, 1.0]);                        // the part line
+      for (const sx of [-1, 1]) add(grp, box, smooth, [sx * 0.63, 0.64, 0.14], [0, 0, 0], [0.12, 0.42, 0.34]); // sideburns
       break;
     }
     case "bob": // H02: shoulder-length straight bob with a straight fringe

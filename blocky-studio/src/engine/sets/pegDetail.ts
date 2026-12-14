@@ -179,10 +179,23 @@ export const holeShaft = (scene: THREE.Object3D, x: number, z: number, w: number
     const m = new THREE.Mesh(new THREE.BoxGeometry(sw, depth, sd), wall); m.position.set(px, -depth / 2 + 0.05, pz); m.receiveShadow = true; scene.add(m);
   }
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: "#05070c" })); floor.rotation.x = -Math.PI / 2; floor.position.set(x, -depth + 0.2, z); scene.add(floor);
-  // layered translucent mist planes: blue and getting denser with depth (reads as a bottomless drop)
-  for (let k = 0; k < 6; k++) {
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: k < 3 ? "#203048" : "#0c121c", transparent: true, opacity: 0.32 + k * 0.08, depthWrite: false }));
-    pl.rotation.x = -Math.PI / 2; pl.position.set(x, -3 - k * 4, z); scene.add(pl);
+  // a bed of grey pebbles a stud below the rim: whoever lands in the Hole stands in it while the stone creeps up
+  const bedY = -1.05, r = rng(seed + 9);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(w, 0.6, d), roughRock(seed + 5, "#8a8478", "#3e3a36", 2)); bed.position.set(x, bedY - 0.3, z); bed.receiveShadow = true; scene.add(bed);
+  const N = 420, peb = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, flatShading: true }), N);
+  const q = new THREE.Matrix4(), col = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const s0 = 0.14 + r() * 0.3;
+    q.compose(new THREE.Vector3(x + (r() - 0.5) * w * 0.98, bedY - s0 * 0.45, z + (r() - 0.5) * d * 0.98), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)), new THREE.Vector3(s0, s0 * 0.7, s0));
+    peb.setMatrixAt(i, q); peb.setColorAt(i, col.set(["#9a948a", "#7e786e", "#b0aa9e", "#6a645c"][Math.floor(r() * 4)]));
+  }
+  peb.castShadow = peb.receiveShadow = true; scene.add(peb);
+  // half-buried stone lumps of kids who never got out (only bumps, no faces)
+  for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5 + r() * 0.3, 10, 8), roughRock(seed + 40 + i, "#9a9284", "#4a4640", 1)); m.position.set(x + (r() - 0.5) * (w - 2), bedY, z + (r() - 0.5) * (d - 2)); m.scale.y = 0.6; m.castShadow = true; scene.add(m); }
+  // cold blue mist drifting low over the pebbles
+  for (let k = 0; k < 3; k++) {
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: "#5a78a8", transparent: true, opacity: 0.12, depthWrite: false }));
+    pl.rotation.x = -Math.PI / 2; pl.position.set(x, bedY + 0.15 + k * 0.35, z); scene.add(pl);
   }
 };
 
