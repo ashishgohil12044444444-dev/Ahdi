@@ -67,10 +67,30 @@ export class Avatar {
 
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.7 });
-    this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
-    this.head.add(buildHair(def.hair.style, def.hair.color));
+    const headMesh = new THREE.Mesh(headGeometry(), this.headMat);
+    headMesh.castShadow = true; headMesh.receiveShadow = false; // hats must not throw a dark diagonal across the face (lesson 1)
+    this.head.add(headMesh);
+    this.head.add(buildHair(def.hair.style, def.hair.color, def.hair.color2, def.hair.accent));
     this.lean.add(this.head);
+    if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
+  }
+
+  /** inverted-hull outline: a slightly larger back-face copy of every part, in one flat colour */
+  private addOutline(color: string, t = 0.07) {
+    const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
+    const parts: THREE.Mesh[] = [];
+    this.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) parts.push(o as THREE.Mesh); });
+    for (const p of parts) {
+      p.geometry.computeBoundingBox();
+      const b = p.geometry.boundingBox!, size = new THREE.Vector3(), c = new THREE.Vector3();
+      b.getSize(size); b.getCenter(c);
+      const hull = new THREE.Mesh(p.geometry, m);
+      const s = (v: number) => (v > 1e-3 ? (v + 2 * t) / v : 1);
+      hull.scale.set(s(size.x), s(size.y), s(size.z));
+      hull.position.copy(c).multiply(new THREE.Vector3(1 - hull.scale.x, 1 - hull.scale.y, 1 - hull.scale.z));
+      p.add(hull);
+    }
   }
 
   /** hide everything but the head (used by the expression sheet) */
@@ -83,7 +103,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts);
+    this.headMat.map = headTexture(this.def.skin, name, opts, this.def.ink);
     this.headMat.needsUpdate = true;
   }
 

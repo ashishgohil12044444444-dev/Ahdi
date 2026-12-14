@@ -32,39 +32,42 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   mouthSmall: { eyes: "open", mouth: "o" },
 };
 
-const INK = "#0b0b0b";
+let INK = "#0b0b0b";
+let PUPIL = "#0b0b0b";
 
 /** draw a face on a square canvas of side S (transparent background) */
-export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}) => {
+export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}, ink = "#0b0b0b") => {
+  INK = ink;
+  // on a dark face the lines are light, but pupils inside white eyes stay dark
+  const lum = parseInt(ink.slice(1, 3), 16) + parseInt(ink.slice(3, 5), 16) + parseInt(ink.slice(5, 7), 16);
+  PUPIL = lum > 380 ? "#0b0b0b" : ink;
   const spec: FaceSpec = { ...base };
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
   if (opts.look) spec.look = opts.look;
   const P = (u: number) => u * S;
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
-  for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
-  g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 0.02 * S; g.lineCap = "round"; g.beginPath(); g.moveTo(P(0.47), P(0.645)); g.quadraticCurveTo(P(0.5), P(0.67), P(0.53), P(0.645)); g.stroke();
+  for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.14)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
-  const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
+  const ex = [0.37, 0.63], ey = 0.46, er = 0.09;
   const [lx, ly] = spec.look ?? [0, 0];
   const line = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(P(x), P(y)) : g.moveTo(P(x), P(y)))); g.stroke(); };
 
   ex.forEach((cx, i) => {
     const side = i === 0 ? -1 : 1; // -1 = viewer's left eye
     switch (spec.eyes) {
-      case "open":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.046), 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.016), P(ey + ly - 0.018), P(0.015), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; // highlight
+      case "open": // the user's characters: solid upright oval eyes with a small shine, no white (lesson 1)
+        g.fillStyle = INK; g.beginPath(); g.ellipse(P(cx + lx * 0.6), P(ey + ly * 0.6), P(0.045), P(0.075), 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = INK === PUPIL ? "#fff" : PUPIL; g.beginPath(); g.arc(P(cx + lx * 0.6 - 0.013), P(ey + ly * 0.6 - 0.03), P(0.014), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
       case "hollow":
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
       case "halfLid":
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), -0.05 * Math.PI, 1.05 * Math.PI); g.closePath(); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + 0.04), P(0.042), 0, Math.PI * 2); g.fill();
+        g.fillStyle = INK; g.beginPath(); g.ellipse(P(cx + lx * 0.6), P(ey + 0.02), P(0.05), P(0.045), 0, 0, Math.PI); g.closePath(); g.fill();
+        line([[cx - 0.07, ey + 0.01], [cx + 0.07, ey + 0.01]]);
         break;
       case "closedWavy":
         g.beginPath(); g.moveTo(P(cx - 0.1), P(ey)); g.quadraticCurveTo(P(cx - 0.04), P(ey - 0.05), P(cx), P(ey - 0.015));

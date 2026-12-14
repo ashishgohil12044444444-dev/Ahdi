@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -10,11 +10,18 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
+  z.object({ kind: z.literal("suit"), color: hex, shirt: hex, tie: hex }).strict(),
+  z.object({ kind: z.literal("collarShirt"), color: hex, inner: hex }).strict(),
+  z.object({ kind: z.literal("jacket"), color: hex, strip: hex, collar: hex }).strict(),
 ]);
 
 export const characterDef = z.object({
   skin: hex,
-  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
+  hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, color2: hex.optional(), accent: hex.optional() }).strict(),
+  /** colour of the face drawing (default near-black; use a light colour on a dark face) */
+  ink: hex.optional(),
+  /** a hand-drawn outline around every part (the stone peg-people) */
+  outline: hex.optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
