@@ -22,9 +22,18 @@ const cyl = (parent: THREE.Object3D, mat: THREE.Material, r0: number, r1: number
 const ball = (parent: THREE.Object3D, mat: THREE.Material, r: number, pos: [number, number, number]) => {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 9), mat); m.position.set(...pos); m.castShadow = true; parent.add(m); return m;
 };
-const grass = (seed: number, size = 600, light = "#7fbf4a", dark = "#4f8a2c") => {
+const grass = (seed: number, size = 600, light = "#7fbf4a", dark = "#4f8a2c", cut?: [number, number, number, number]) => {
   const c = noiseCanvas({ size: 1024, seed, dark, light, baseCells: 32, octaves: 5, contrast: 1.4, grain: 0.3 });
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(size, size), groundRelief(c, seed + 3, { repeat: [size / 24, size / 24], strength: 1.6, roughness: 0.95, cells: 64 }));
+  let geo: THREE.BufferGeometry = new THREE.PlaneGeometry(size, size);
+  if (cut) {
+    // a square with a rectangular hole (world x0,z0 to x1,z1); the plane lies with local y = -world z
+    const h = size / 2, sh = new THREE.Shape([new THREE.Vector2(-h, -h), new THREE.Vector2(h, -h), new THREE.Vector2(h, h), new THREE.Vector2(-h, h)]);
+    sh.holes.push(new THREE.Path([new THREE.Vector2(cut[0], -cut[1]), new THREE.Vector2(cut[0], -cut[3]), new THREE.Vector2(cut[2], -cut[3]), new THREE.Vector2(cut[2], -cut[1])]));
+    geo = new THREE.ShapeGeometry(sh);
+    const pos = geo.getAttribute("position"), uv = geo.getAttribute("uv");
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / size + 0.5, pos.getY(i) / size + 0.5);
+  }
+  const g = new THREE.Mesh(geo, groundRelief(c, seed + 3, { repeat: [size / 24, size / 24], strength: 1.6, roughness: 0.95, cells: 64 }));
   g.rotation.x = -Math.PI / 2; g.receiveShadow = true; return g;
 };
 const gravel = (seed: number, size: number, light: string, dark: string) => {
@@ -109,11 +118,11 @@ export const PEG_WALL_DEFAULTS: PegWallParams = { skip: [], people: true, signs:
 export const buildPegWall = (scene: THREE.Scene, p: PegWallParams): Vfx[] => {
   const fx: Vfx[] = [];
   const r = rng(p.seed);
-  scene.add(grass(41, 700, "#8cb860", "#5e8a3c"));
+  scene.add(grass(41, 700, "#8cb860", "#5e8a3c", [PEG.slots.hole - 5, -0.05, PEG.slots.hole + 5, 8.05])); // open over the Hole's shaft
   // the plaza in front of the slots, where the town stands to watch
   const plaza = new THREE.Mesh(new THREE.PlaneGeometry(90, 60), rubbleMaterial({ seed: 5, light: "#c8b8a2", dark: "#9a8a76", mortar: "#5a4c40", repeat: [90 / 20, 60 / 20], strength: 2, cavity: 0.25, roughness: 0.8,
     courses: { rows: 10, width: [1, 2], rowVar: 0.15, joint: 0.07, round: 0.1, wobble: 0.05 } }).material);
-  plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.03, 30); plaza.receiveShadow = true; scene.add(plaza);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.03, 39.6); /* starts at the slots' front (z 9.6): it used to pave over the Hole */ plaza.receiveShadow = true; scene.add(plaza);
 
   // the cliff: layered rock, much wider than the board, with a crown of grass
   const W = 230, H = PEG.top;
@@ -183,7 +192,7 @@ export const buildPegWall = (scene: THREE.Scene, p: PegWallParams): Vfx[] => {
   }
   // a skull-and-bones warning painted on a board on the Hole's fence
   sign(scene, "KEEP OUT", "☠", [S.hole - 3.2, 1.5, 8.9], 4.2, 1.15, "#4a3020");
-  if (p.holeLight > 0) fx.push(vfx.get("steam")({ pos: [S.hole, 0, 4], count: 8, spread: 6, rise: 3, size: 5, color: "#1a1a24", opacity: 0.35 }, 79));
+  if (p.holeLight > 0) fx.push(vfx.get("steam")({ pos: [S.hole, -0.6, 4], count: 6, spread: 5, rise: 1.2, size: 2.2, color: "#7c96c4", opacity: 0.14 }, 79)); // a thin cold breath off the pebbles (a big dark plume read as a moon)
   if (p.signs) slotFacade(scene, [
     { x: S.castle, text: "THE CASTLE", icon: "👑", bg: "#9a1620" }, { x: S.orchards, text: "THE ORCHARDS", icon: "🍎", bg: "#2f6a2a" },
     { x: S.quarry, text: "THE QUARRY", icon: "⚒", bg: "#3c3a3a" }, { x: S.hole, text: "THE HOLE", icon: "●", bg: "#141418", fg: "#e8e8f0" }], 11.2, p.seed + 40);

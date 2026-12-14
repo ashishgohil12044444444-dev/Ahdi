@@ -87,7 +87,7 @@ export const cliffDressing = (scene: THREE.Object3D, w: number, h: number, seed:
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3();
   const put = (o: THREE.InstancedMesh, i: number, p: [number, number, number], sc: [number, number, number], rot: [number, number, number] = [0, 0, 0]) => { e.set(...rot); q.setFromEuler(e); m.compose(v.set(...p), q, s.set(...sc)); o.setMatrixAt(i, m); };
   let n = 0;
-  for (let i = 0; i < 260; i++) { const x = (r() - 0.5) * w, y = 4 + r() * (h - 6); if (avoid(x, y)) continue; const k = 0.6 + r() * 1.8; put(lumps, n++, [x, y, 0.1], [k * (1 + r()), k, k * 0.7], [r() * 3, r() * 3, r() * 3]); }
+  for (let i = 0; i < 260; i++) { const x = (r() - 0.5) * w, y = 18 + r() * (h - 20); if (avoid(x, y)) continue; /* none low down: by the slots they loomed like moons */ const k = 0.6 + r() * 1.8; put(lumps, n++, [x, y, 0.1], [k * (1 + r()), k, k * 0.7], [r() * 3, r() * 3, r() * 3]); }
   lumps.count = n; n = 0;
   for (let i = 0; i < 80; i++) { const cx = (r() - 0.5) * w, cy = 2 + r() * (h - 3); for (let j = 0; j < 4; j++) { const k = 0.25 + r() * 0.5; put(moss, n++, [cx + (r() - 0.5) * 2.5, cy + (r() - 0.5) * 1.6, 0.3], [k * 1.5, k * 0.8, k * 0.8]); } }
   moss.count = n; n = 0;
@@ -194,7 +194,7 @@ export const holeShaft = (scene: THREE.Object3D, x: number, z: number, w: number
   for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5 + r() * 0.3, 10, 8), roughRock(seed + 40 + i, "#9a9284", "#4a4640", 1)); m.position.set(x + (r() - 0.5) * (w - 2), bedY, z + (r() - 0.5) * (d - 2)); m.scale.y = 0.6; m.castShadow = true; scene.add(m); }
   // cold blue mist drifting low over the pebbles
   for (let k = 0; k < 3; k++) {
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: "#5a78a8", transparent: true, opacity: 0.12, depthWrite: false }));
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: "#8aa0c4", transparent: true, opacity: 0.05, depthWrite: false }));
     pl.rotation.x = -Math.PI / 2; pl.position.set(x, bedY + 0.15 + k * 0.35, z); scene.add(pl);
   }
 };
