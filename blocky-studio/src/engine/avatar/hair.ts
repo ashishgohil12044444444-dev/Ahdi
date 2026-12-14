@@ -50,7 +50,10 @@ export const buildHair = (style: HairStyle, color: string, color2?: string, acce
     case "ponytail": // H04
       add(grp, cap(R + 0.02, 0.46), mat, [0, 0.9, 0]);
       add(grp, box, mat, [0, 0.65, -0.3], [0, 0, 0], [1.3, 0.6, 0.7]);
-      add(grp, box, mat, [0.5, -0.1, -0.2], [0, 0, 0.12], [0.36, 1.7, 0.36]);
+      // the tail hangs at the back from a tie (at the side it read as headphones)
+      add(grp, new THREE.TorusGeometry(0.16, 0.06, 6, 12), new THREE.MeshStandardMaterial({ color: accent ?? "#c83a5a", roughness: 0.5 }), [0, 0.72, -0.66], [0.3, 0, 0]);
+      add(grp, box, mat, [0, 0.12, -0.78], [-0.22, 0, 0], [0.42, 1.25, 0.36]);
+      add(grp, box, mat, [0, -0.5, -0.86], [-0.08, 0, 0], [0.3, 0.4, 0.28]);
       break;
     case "tufts": // H05
       add(grp, cap(R, 0.36), mat, [0, 0.92, 0]);
@@ -88,7 +91,7 @@ export const buildHair = (style: HairStyle, color: string, color2?: string, acce
     case "topHat": { // a die for a hat: square crown with white pips, square brim (accent = pip colour)
       mat.flatShading = false;
       const pip = new THREE.MeshStandardMaterial({ color: accent ?? "#f2f2f2", roughness: 0.6 });
-      const W = 1.3, H = 1.35, y0 = 1.12;
+      const W = 1.3, H = 1.35, y0 = 1.04;
       add(grp, new THREE.BoxGeometry(2.0, 0.08, 1.9), mat, [0, y0, 0]);
       add(grp, new THREE.BoxGeometry(W, H, W), mat, [0, y0 + H / 2, 0]);
       const disc = new THREE.CircleGeometry(0.13, 20);

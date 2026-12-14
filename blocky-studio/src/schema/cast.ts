@@ -22,6 +22,8 @@ export const characterDef = z.object({
   ink: hex.optional(),
   /** a hand-drawn outline around every part (the stone peg-people) */
   outline: hex.optional(),
+  /** a carved stone peg-person: rounded sculpted body, round head with a carved face, moss (seed varies the moss) */
+  stone: z.object({ moss: z.number().min(0).max(1).optional(), seed: z.number().optional() }).strict().optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),

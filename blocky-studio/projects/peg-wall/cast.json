@@ -73,22 +73,25 @@
   }
  },
  "peg": {
-  "skin": "#f6f6fa",
-  "ink": "#1730e0",
-  "outline": "#1730e0",
+  "skin": "#ab9f8b",
+  "ink": "#3a3029",
   "hair": {
    "style": "bald",
-   "color": "#f6f6fa"
+   "color": "#ab9f8b"
   },
   "outfit": {
    "torso": {
     "kind": "plain",
-    "color": "#f6f6fa"
+    "color": "#ab9f8b"
    },
    "legs": {
-    "color": "#f6f6fa",
-    "shoes": "#f6f6fa"
+    "color": "#ab9f8b",
+    "shoes": "#ab9f8b"
    }
+  },
+  "stone": {
+   "moss": 0.6,
+   "seed": 2
   }
  },
  "mom": {
@@ -157,42 +160,48 @@
   }
  },
  "mompeg": {
-  "skin": "#f6f6fa",
-  "ink": "#1730e0",
-  "outline": "#1730e0",
+  "skin": "#ab9f8b",
+  "ink": "#3a3029",
   "hair": {
    "style": "ponytail",
-   "color": "#f6f6fa"
+   "color": "#ab9f8b"
   },
   "outfit": {
    "torso": {
     "kind": "plain",
-    "color": "#f6f6fa"
+    "color": "#ab9f8b"
    },
    "legs": {
-    "color": "#f6f6fa",
-    "shoes": "#f6f6fa"
+    "color": "#ab9f8b",
+    "shoes": "#ab9f8b"
    }
+  },
+  "stone": {
+   "moss": 0.35,
+   "seed": 3
   }
  },
  "gusdadpeg": {
-  "skin": "#f6f6fa",
-  "ink": "#1730e0",
-  "outline": "#1730e0",
+  "skin": "#ab9f8b",
+  "ink": "#3a3029",
   "hair": {
    "style": "topHat",
-   "color": "#f6f6fa",
-   "accent": "#1730e0"
+   "color": "#b8b0a2",
+   "accent": "#3a3029"
   },
   "outfit": {
    "torso": {
     "kind": "plain",
-    "color": "#f6f6fa"
+    "color": "#ab9f8b"
    },
    "legs": {
-    "color": "#f6f6fa",
-    "shoes": "#f6f6fa"
+    "color": "#ab9f8b",
+    "shoes": "#ab9f8b"
    }
+  },
+  "stone": {
+   "moss": 0.5,
+   "seed": 4
   }
  },
  "kid1": {

@@ -9,6 +9,7 @@ import { buildTownStreet, FIRE_STREET, WATER_STREET, type TownStreetParams } fro
 import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
+import { kitchenDressing } from "./pegDetail";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
@@ -42,7 +43,9 @@ sets.add("fireStreet", street(FIRE_STREET));
 sets.add("waterStreet", street(WATER_STREET));
 sets.add("kitchen", (scene, p) => {
   const q = p as Partial<KitchenParams>;
-  buildKitchen(scene, { ...KITCHEN_DEFAULTS, ...q, window: { ...KITCHEN_DEFAULTS.window, ...q.window }, table: q.table === null ? null : { ...KITCHEN_DEFAULTS.table!, ...q.table } });
+  const k = { ...KITCHEN_DEFAULTS, ...q, window: { ...KITCHEN_DEFAULTS.window, ...q.window }, table: q.table === null ? null : { ...KITCHEN_DEFAULTS.table!, ...q.table } };
+  buildKitchen(scene, k);
+  if ((p as { homey?: boolean }).homey) kitchenDressing(scene, -k.depth / 2, -k.width / 2);
 });
 sets.add("fireCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...FIRE_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));
 sets.add("waterCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...WATER_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));

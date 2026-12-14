@@ -29,7 +29,7 @@ GOLD = {"sky": {"top": "#6a8ad0", "horizon": "#f2c8a0", "gradientHeight": 0.55, 
 DUSK = {"sky": {"top": "#5f4f86", "horizon": "#e8a0a0", "gradientHeight": 0.55, "haze": "#eab0a8", "hazeHeight": 0.06, "cloudLight": "#f6c8c0", "cloudDark": "#8f6488", "cloudCover": 0.5, "cloudScale": 1.2, "cloudSeed": 4},
         "fog": {"color": "#b890a8", "density": 0.0022},
         "lights": {"hemi": {"sky": "#c79ab4", "ground": "#4a2a30", "intensity": 1.1}, "key": {"color": "#ffc4a4", "intensity": 2.4, "from": [0.4, 0.5, 0.8], "shadow": True}}}
-MEMORY_POST = {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.92}, "grade": {"saturation": 0.55, "contrast": 0.95, "lift": [0.03, 0.02, 0.0], "gain": [1.06, 1.0, 0.9], "gamma": 1, "vignette": 0}}
+MEMORY_POST = {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.7, "threshold": 0.92}, "grade": {"saturation": 0.22, "contrast": 1.02, "lift": [0.06, 0.04, 0.01], "gain": [1.14, 1.0, 0.76], "gamma": 1, "vignette": 0.35}}
 MEMORY = {**DUSK, "post": MEMORY_POST}
 QUARRY_L = {"sky": {"top": "#8a8a90", "horizon": "#b0aaa0", "gradientHeight": 0.5, "haze": "#b0aaa0", "hazeHeight": 0.05, "cloudLight": "#c8c4bc", "cloudDark": "#8a8680", "cloudCover": 0.6, "cloudScale": 1, "cloudSeed": 2},
             "fog": {"color": "#a8a298", "density": 0.0026},
@@ -44,11 +44,13 @@ SCENES = {
     "yard":    dict(set="backyard", look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -4], "extent": 30}),
     "nellyard":dict(set="backyard", setParams={"wall": "#f0c0c8", "roof": "#3a5a7a", "clothesline": False}, look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -4], "extent": 30}),
     "orchard": dict(set="orchard", look="DAY_SUN", lookOverrides=GOLD, shadow={"focus": [0, 0, -4], "extent": 34}),
+    "castleM": dict(set="castle", look="DAY_SUN", lookOverrides={**GOLD, "post": MEMORY_POST}, shadow={"focus": [0, 0, -8], "extent": 44}),
+    "yardG":   dict(set="backyard", look="DAY_SUN", lookOverrides=GOLD, shadow={"focus": [6, 0, 2], "extent": 34}),
     "quarry":  dict(set="quarry", look="DAY_COOL", lookOverrides=QUARRY_L, shadow={"focus": [0, 0, -6], "extent": 34}),
     "quarryM": dict(set="quarry", look="DAY_COOL", lookOverrides={**QUARRY_L, "post": MEMORY_POST}, shadow={"focus": [0, 0, -6], "extent": 34}),
     "castle":  dict(set="castle", look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -8], "extent": 44}),
-    "kitchen": dict(set="kitchen", setParams={"chairs": [], "table": None}, look="INTERIOR_NEUTRAL", lookOverrides=KITCH_L, shadow={"focus": [-4, 3, -3], "extent": 26}),
-    "kitchenM":dict(set="kitchen", setParams={"chairs": [], "table": None}, look="INTERIOR_NEUTRAL", lookOverrides={**KITCH_L, "post": MEMORY_POST}, shadow={"focus": [-4, 3, -3], "extent": 26}),
+    "kitchen": dict(set="kitchen", setParams={"chairs": [], "table": None, "homey": True}, look="INTERIOR_NEUTRAL", lookOverrides=KITCH_L, shadow={"focus": [-4, 3, -3], "extent": 26}),
+    "kitchenM":dict(set="kitchen", setParams={"chairs": [], "table": None, "homey": True}, look="INTERIOR_NEUTRAL", lookOverrides={**KITCH_L, "post": MEMORY_POST}, shadow={"focus": [-4, 3, -3], "extent": 26}),
     "street":  dict(set="fireStreet", setParams={"bowls": None}, look="DAY_SUN", lookOverrides=DAY, shadow={"focus": [0, 0, -8], "extent": 44}),
 }
 
@@ -80,7 +82,7 @@ def cam(target, frm, push=0.18, whip=None, out=None, shake=None, fov=47, rise=0,
     if shake: c["shake"] = shake
     return c
 def med(x, z, side=3.0, dist=11.5, h=4.4, ty=3.9, y=0, **kw): return cam([x, ty + y, z], [x + side, h + y, z + dist], **kw)
-def close(x, z, side=1.6, dist=8.0, h=4.8, ty=4.7, y=0, **kw): return cam([x, ty + y, z], [x + side, h + y, z + dist], **kw)
+def close(x, z, side=1.6, dist=8.6, h=4.8, ty=4.7, y=0, **kw): return cam([x, ty + y, z], [x + side, h + y, z + dist], **kw)
 def wide(x, z, side=7, dist=30, h=8, ty=5, y=0, **kw): return cam([x, ty + y, z], [x + side, h + y, z + dist], **kw)
 def track(keys, fov=47, shake=None):
     """camera keyed on local frames: [(f, pos, target), ...]"""
@@ -89,6 +91,7 @@ def track(keys, fov=47, shake=None):
     return c
 IMPACT = lambda f=0, a=0.5: [{"f0": f, "f1": f + 10, "ampDeg": [a, a], "mode": "alt", "decay": 0.75}]
 RUMBLE = lambda f=0, n=40: [{"f0": f, "f1": f + n, "ampDeg": [0.04, 0.5], "mode": "alt", "bursts": 2}]
+DOWN = lambda keys, fov=50: track(keys, fov)   # the reference's favourite angle: from above the cliff top, looking down its face
 def hop(a, b, f0, f1, apex=4.0, step=2):
     """keys for a hop from a to b (feet positions) between local frames f0 and f1: a parabola with its top `apex` above the line"""
     out = []
@@ -125,11 +128,11 @@ def begin(cue): CUR.clear(); CUR["cue"] = cue
 def length(cue, nxt): return (fr(nxt) if nxt is not None else END) - fr(cue)
 
 # ======================================================================= the story
-CUES = [0, 3, 7, 14, 23, 29, 37, 39, 41, 44, 49, 54, 64, 69, 72, 79, 84, 92, 96, 103, 105, 107, 112,
-        116, 120, 121, 122, 124, 129, 132, 139, 144, 153, 158, 163, 168, 175, 181, 186, 195,
-        201, 205, 213, 217, 223, 230, 236, 239, 242, 247, 253, 261, 263,
+CUES = [0, 3, 7, 14, 19, 23, 29, 33, 37, 39, 41, 44, 49, 54, 59, 64, 69, 72, 79, 84, 92, 96, 99, 103, 105, 107, 112,
+        116, 120, 121, 122, 124, 129, 132, 139, 144, 148, 153, 158, 163, 168, 175, 181, 186, 195,
+        201, 205, 213, 217, 223, 226, 230, 236, 239, 242, 247, 253, 261, 263, 267,
         271, 276, 279, 282, 283, 284, 285, 291, 294, 300, 301, 305, 308, 316, 319, 324, 333, 338,
-        343, 346, 355, 357, 359, 360, 370, 380, 388, 392, 400, 405, 413, 420]
+        343, 346, 350, 355, 357, 359, 360, 365, 370, 380, 388, 392, 400, 405, 413, 420]
 NEXT = {c: (CUES[i + 1] if i + 1 < len(CUES) else None) for i, c in enumerate(CUES)}
 N = lambda c: length(c, NEXT[c])
 
@@ -149,12 +152,17 @@ S("03_ledge", 7, "wall", [A("velcro", x, z, 0, "nervous", look=[0, 0.06], y=y), 
   track([(0, (5, y + 1.5, z + 13), (0, y + 3.6, z)), (N(7), (4, y + 0.5, z + 11), (0, y + 3.8, z))]), sfx=[{"type": "whoosh_air", "at": 0}])
 begin(14)  # You see, it's a cliff covered in stone pegs,
 S("04_pegs", 14, "wall", [], track([(0, (-40, 52, 34), (-4, 58, 0)), (N(14), (-30, 56, 38), (6, 58, 0))]))
+begin(19)  # covered in stone pegs,
+S("04b_down", 19, "wall", [], DOWN([(0, (3, 152, 30), (0, 74, 0)), (N(19), (-1, 144, 26), (0, 62, 0))]))
 begin(23)  # with four slots at the bottom.
 S("05_slots", 23, "wall", [], cam([0, 8, 2], [0, 14, 52], push=0.12), crowds=TOWNFOLK(), sfx=[{"type": "pop_soft_in", "word": 25}])
 begin(29)  # The Castle, where they eat cake every day.
 S("06_castle", 29, "castle", [A("kid2", -3, -4.6, 10, "bigHappy", clips=[("cheerLoop", 33)]), A("kid3", 3.2, -4.6, -10, "laugh")],
   med(0, -6, side=0, dist=13, ty=3.6, h=5), crowds=[CROWD([-14, -16, 14, -10], 26, "water", 0, mood="cheer", cheer=0.4), CROWD([-16, -4, -7, 6], 10, "fire", 60, mood="cheer")],
   sfx=[{"type": "transition", "at": 0}, {"type": "crowd_cheer", "dur": "shot", "gain": -8}])
+begin(33)  # eat cake every day.
+S("06b_cake", 33, "castle", [A("kid3", 0.6, -5.4, 0, "bigHappy", faces=[(35, "laugh")], clips=[("pick", 33)]), A("kid1", -2.6, -6.2, 20, "happyArcs", clips=[("cheerLoop", 34)])],
+  close(0, -5.6, side=1.0, dist=9.2, ty=4.2), sfx=[{"type": "pop_c", "word": 34}])
 begin(37)  # The Orchards.
 S("07_orchards", 37, "orchard", [A("kid1", -2, -2, 10, "happyArcs", clips=[("pick", 37)]), A("dad", 6, -8, -20, "dotSmile", prop="basket")], wide(0, -4, side=4, dist=20, h=6, ty=4), sfx=[{"type": "whoosh_short", "at": 0}])
 begin(39)  # The Quarry.
@@ -167,6 +175,9 @@ begin(49)  # and you become a peg.
 S("11_peg", 49, "wallD", [P("peg", (2, 4), "blank", faces=[(51, "deadpan")])], close(peg(2, 4)[0], 1.6, dist=8.5, y=peg(2, 4)[1] - 2 - 0.2), sfx=[{"type": "bell_pop", "word": 52}])
 begin(54)  # Every peg on that wall used to be a kid.
 S("12_kids", 54, "wall", [], track([(0, (-14, 46, 28), (-12, 45, 0)), (N(54), (14, 44, 28), (14, 44, 0))]))
+begin(59)  # used to be a kid.
+c = (3, 1); x, y, z = peg(*c)
+S("12b_face", 59, "wall", [P("peg", c, "blank", faces=[(61, "worried")])], close(x, z, side=-1.0, dist=8.6, y=y - 2, push=0.12), sfx=[{"type": "loading_soft", "at": 0, "gain": -8}])
 begin(64)  # And every peg can lean,
 c = (3, 3)
 S("13_lean", 64, "wall", [P("peg", c, "smug", lean=[(0, 0), (LOC(67), 0), (LOC(68), 14)], clips=[("armsSide", 67)])], med(peg(*c)[0], 1.6, side=2, dist=12, y=peg(*c)[1] - 2))
@@ -188,8 +199,14 @@ begin(92)  # and takes its place.
 S("18_place", 92, "wall", [A("kid3", 24, 4, 0, "hollowShock", y=-1.0, stone=[{"f": 0, "v": 1.0}, {"f": N(92), "v": 3.5}]), P("peg", (0, 5), "bigHappy", show=[0, 999])],
   cam([24, 2.6, 4], [22.6, 7.8, 13], push=0.05), vfx=[DUST(peg(0, 5)[:2] + (2.5,), LOC(93), 10)], sfx=[{"type": "pop_b", "word": 93}])
 begin(96)  # So we all practice in our backyards.
-S("19_yards", 96, "yard", [A("velcro", 0, -1, 10, "bigHappy", clips=[("curl", 99), ("kickOff", 101)], air=hop((0, 0, -1), (0, 0, -1), LOC(99), LOC(101) + 8, 3)), A("kid1", -7, 2, 25, "happyArcs", clips=[("curl", 100)])],
-  wide(0, -1, side=4, dist=19, h=6, ty=4), sfx=[{"type": "transition", "at": 0}])
+RIG = (9.5, 7.51, 5); HAY = (9.5, 1.1, 11.5)
+S("19_yards", 96, "yard", [A("velcro", RIG[0], RIG[2], 20, "bigHappy", y=RIG[1], clips=[("armsUp", 97)]), A("kid1", -6, 3, 40, "happyArcs", clips=[("curl", 97)], air=hop((-6, 0, 3), (-6, 0, 3), LOC(97), N(96), 2.5))],
+  cam([3, 4.5, 4], [-6, 7.5, 27], push=0.1), sfx=[{"type": "transition", "at": 0}])
+begin(99)  # practice in our backyards.
+k0 = LOC(100)
+S("19b_rig", 99, "yard", [A("velcro", RIG[0], RIG[2], 90, "grittedAngry", faces=[(101, "bigHappy")], clips=[("curl", 99), ("kickOff", 100)],
+                           air=[{"f": 0, "pos": list(RIG)}, {"f": k0, "pos": list(RIG)}] + hop(RIG, HAY, k0, k0 + 14, 3.5)[1:], rot=spin(k0, k0 + 14, 0, 360))],
+  cam([9.5, 4.6, 8.2], [-8, 6, 15], push=0.05, shake=IMPACT(k0 + 14, 0.25)), vfx=[DUST((9.5, 0.8, 11.8), k0 + 14, 10, 1.6)], sfx=[{"type": "whoosh_short", "at": k0}, {"type": "pop_soft", "at": k0 + 14}])
 begin(103) # Curl up.
 S("20_curl", 103, "yard", [A("velcro", 0, -1, 15, "angryTalk", clips=[("curl", 103)], air=hop((0, 0, -1), (0, 1.2, -1), 0, N(103), 1.2))], med(0, -1, side=2, dist=11, h=3.0, ty=4.4), sfx=[{"type": "pop_soft_in", "at": 2}])
 begin(105) # Kick off.
@@ -224,6 +241,9 @@ begin(144) # She slipped into the Hole before I could walk.
 S("32_slipped", 144, "wallM", [A("mom", 21.5, 9.6, 170, "worried", faces=[(145, "scream")], air=hop((21.5, 0, 9.4), (23.8, 0, 6.5), LOC(145), LOC(145) + 6, 2.5) + hop((23.8, 0, 6.5), (24, -12, 4.5), LOC(145) + 6, LOC(148), 0.5),
                                  rot=spin(LOC(145), LOC(148), 0, -70))],
   cam([22.5, 2.6, 7], [17, 7.5, 21], push=0.1), sfx=[{"type": "transition", "at": 0}, {"type": "whoosh_air", "word": 145}])
+begin(148) # Hole before I could walk.
+S("32b_shaft", 148, "wallM", [A("mom", 24, 4.4, 0, "scream", clips=[HELD("flail")], air=[{"f": 0, "pos": [24, -2, 4.4]}, {"f": N(148), "pos": [24, -24, 4.4]}], rot=spin(0, N(148), -70, -200), pivotY=3)],
+  DOWN([(0, (24.8, 16, 7.4), (24, -10, 4.2)), (N(148), (24.6, 13, 7.0), (24, -14, 4.2))], fov=55), sfx=[{"type": "whoosh_air", "at": 0, "gain": -6}])
 begin(153) # Dad always says one thing.
 S("33_always", 153, "kitchen", [A("dad", -3, -3, 15, "dotSmile")], med(-3, -3, side=-2, dist=11.5), sfx=[{"type": "pop_soft", "at": 0}])
 begin(158) # "She's been waiting for you."
@@ -266,6 +286,12 @@ begin(223) # Then Gus, the best kicker in town,
 x, y, z = PLANK
 S("45_gus", 223, "wallG", [A("gus", x, z, 0, "smug", y=y, clips=[("cheerLoop", 226)])], track([(0, (4, y + 4, z + 10), (0, y + 3.6, z)), (N(223), (3, y + 4.2, z + 8.5), (0, y + 3.6, z))]),
   sfx=[{"type": "crowd_cheer", "dur": "shot", "gain": -9}, {"type": "pop_b", "word": 227}])
+begin(226) # the best kicker in town,
+k0 = LOC(227)
+S("45b_kicker", 226, "yardG", [A("gus", RIG[0], RIG[2], 90, "smug", y=RIG[1], clips=[("curl", 226), ("kickOff", 227)],
+                               air=[{"f": 0, "pos": list(RIG)}, {"f": k0, "pos": list(RIG)}] + hop(RIG, HAY, k0, k0 + 16, 5)[1:], rot=spin(k0, k0 + 16, 0, 720)),
+                             A("kid1", 2, 9, 60, "bigHappy", clips=[("cheerLoop", 227)]), A("kid2", 3.5, 13, 80, "laugh", clips=[("armsUp", 228)])],
+  cam([8, 5, 8.5], [-9, 6.5, 17], push=0.06), vfx=[DUST((9.5, 0.8, 11.8), k0 + 16, 10, 1.6)], sfx=[{"type": "whoosh_air", "at": k0}, {"type": "crowd_cheer", "at": k0 + 12, "gain": -10}])
 begin(230) # was headed straight for the Castle.
 S("46_headed", 230, "wallG", [A("gus", -12, 3, 0, "bigHappy", clips=[HELD("curl")], air=hop((-6, 70, 3), (-14, 52, 3), 0, N(230), 3), rot=spin(0, N(230), 0, 360))],
   track([(0, (-4, 73, 26), (-6, 72, 2)), (N(230) // 2, (-8, 66, 26), (-10, 65, 2)), (N(230), (-12, 56, 26), (-14, 55, 2))]), sfx=[{"type": "whoosh_air", "at": 0}])
@@ -290,11 +316,14 @@ S("51_stepped", 253, "wall", [A("gusdadpeg", x, z, 0, "smug", y=y - 2, legs=True
   cam([x, y, z + 2], [x - 6, y + 2, z + 18], push=0.12), vfx=[DUST((x, y, z + 1.5), LOC(257), 14), {"type": "debris", "pos": [x, y - 0.5, z + 1], "start": LOC(257), "count": 10, "size": 0.25}],
   sfx=[{"type": "pop_b", "word": 257}, {"type": "hit", "word": 257}])
 begin(261) # His dad.
-S("52_hisdad", 261, "castle", [A("gusdad", 0, -2, 0, "dotSmile", prop="cane")], close(0, -2, side=-1.2, dist=9, ty=5.0, h=5.2), vfx=[DUST((0, 3, -1.6), 0, 10, 1.8)],
+S("52_hisdad", 261, "castle", [A("gusdad", 0, -2, 0, "dotSmile", prop="cane")], close(0, -2, side=-1.2, dist=9, ty=5.0, h=5.2),
   setParams={"feast": True}, sfx=[{"type": "bell_pop", "at": 0}])
 begin(263) # He walked to the Castle without looking back.
-S("53_walked", 263, "wall", [A("gusdad", 20, 12, None, "dotSmile", prop="cane", clips=[HELD("walk")], to=[-14, 12]), A("gus", 20, 1.6, 0, "worried", legs=False, y=peg(*GUSDAD)[1] - 2, pivotY=2)],
-  track([(0, (25, 6, 30), (19, 4.5, 12)), (N(263), (-9, 6, 30), (-13, 4.5, 12))]), setParams={"skip": ["1,5"]}, sfx=[{"type": "clock_tick", "at": 0, "gain": -6}])
+S("53_walked", 263, "wall", [A("gusdad", 20, 15.5, None, "dotSmile", prop="cane", clips=[HELD("walk")], to=[2, 15.5]), A("gus", 20, 1.6, 0, "worried", legs=False, y=peg(*GUSDAD)[1] - 2, pivotY=2)],
+  track([(0, (27, 9, 36), (19, 7, 15.5)), (N(263), (9, 9, 36), (3, 7, 15.5))]), setParams={"skip": ["1,5"]}, sfx=[{"type": "clock_tick", "at": 0, "gain": -6}])
+begin(267) # the Castle without looking back.
+S("53b_gate", 267, "castle", [A("gusdad", 0, 6, 180, "dotSmile", prop="cane", clips=[HELD("walk")], to=[0, -2])],
+  cam([0, 4.2, 1], [2.4, 3.6, 16], push=0.08), crowds=[CROWD([-14, -16, 14, -10], 22, "water", 0, mood="cheer", cheer=0.3)], sfx=[{"type": "crowd_cheer", "dur": "shot", "gain": -14}])
 
 # --- 4. My turn -----------------------------------------------------------------------------------------------------
 x, y, z = PLANK
@@ -351,7 +380,7 @@ S("69_take", 324, "wallD", [P("mompeg", MOM, "smug", lean=[(0, 0), (LOC(330), 0)
                             A("velcro", 0, 0, 0, "scream", clips=[HELD("curl")], air=hop((r1[0] - 3, r1[1] + 8, hz), (r1[0], r1[1], hz), 0, 10, 0.5) + hop((r1[0], r1[1], hz), (x - 1.6, y + 0.5, 3.4), 10, LOC(330) + 8, 3), rot=spin(0, LOC(330) + 8, 0, 360))],
   cam([x - 3, y + 4, 2], [x - 10, y + 7, 26], push=0.1), sfx=[{"type": "pop_b", "at": 10}, {"type": "clock_tick", "word": 325, "gain": -6}])
 begin(333) # And the rule about grabbing?
-S("70_rule", 333, "wallD", [], track([(0, (-10, 64, 30), (-6, 62, 0)), (N(333), (-6, 62, 26), (-4, 61, 0))]), sfx=[{"type": "whoosh_short", "at": 0}])
+S("70_rule", 333, "wallD", [], DOWN([(0, (-6, 150, 28), (-2, 70, 0)), (N(333), (-2, 146, 24), (2, 60, 0))]), sfx=[{"type": "whoosh_short", "at": 0}])
 begin(338) # The pegs made it up.
 cells = [(5, 2), (5, 3), (5, 4), (6, 3)]
 S("71_madeup", 338, "wallD", [P("peg", cc, "smug", faces=[(340, "laugh")]) for cc in cells], cam([0, 74.5, 1.6], [0, 74, 22], push=0.12), sfx=[{"type": "pop_c", "word": 340}])
@@ -364,6 +393,9 @@ S("72_grabbed", 343, "wallD", [P("mompeg", MOM, "hollowShock"), A("velcro", x, V
 begin(346) # Both arms, around Mom, as tight as I could.
 S("73_tight", 346, "wallD", [P("mompeg", MOM, "worried", faces=[(350, "nervous")]), A("velcro", x, VZ, 180, "grittedAngry", y=VY, clips=[HELD("hug")])],
   cam([x, y + 1.6, 2.4], [x - 5, y + 1.0, 11], push=0.08))
+begin(350) # as tight as I could.
+S("73b_above", 350, "wallD", [P("mompeg", MOM, "nervous"), A("velcro", x, VZ, 180, "grittedAngry", y=VY, clips=[HELD("hug")])],
+  DOWN([(0, (x + 1.2, y + 10.5, 7.2), (x, y - 1.2, 3.4)), (N(350), (x + 1.0, y + 9.2, 6.6), (x, y - 1.2, 3.4))], fov=50))
 begin(355) # She leaned.
 S("74_leaned", 355, "wallD", [P("mompeg", MOM, "angryTalk", lean=[(0, 0), (4, -22)]), A("velcro", x, VZ, 180, "grittedAngry", y=VY, clips=[HELD("hug")], rot=[{"f": 0, "v": [0, 0]}, {"f": 4, "v": [0, 16]}], pivotY=4)],
   GRABCAM(push=0.05, shake=IMPACT(4, 0.3)), sfx=[{"type": "whoosh_quick", "at": 2}])
@@ -377,7 +409,8 @@ S("76_crack", 359, "wallD", [P("mompeg", MOM, "hollowShock", lean=[(0, -16)]), A
   sfx=[{"type": "thunder", "at": 0, "gain": -2}, {"type": "hit", "at": 0}])
 begin(360) # We fell together, Mom, me and a chunk of rock.
 n = N(360)
-fall = hop((x, y - 2, 1.6), (x - 0.5, 13, 3.5), 0, n, 1.5)
+FULL = fr(370) - fr(360)
+fall = hop((x, y - 2, 1.6), (x - 0.5, 13, 3.5), 0, FULL, 1.5)
 ride = lambda keys, dx=0.0: [{"f": k["f"], "pos": [k["pos"][0] + dx, k["pos"][1] - 2.0, k["pos"][2] + 2.0]} for k in keys]
 def at(keys, f):
     for a, b in zip(keys, keys[1:]):
@@ -392,6 +425,13 @@ S("77_fell", 360, "wallD", [A("mompeg", x, 1.6, 0, "scream", air=fall, rot=spin(
 begin(370) # Right above the Hole, I kicked off one last time.
 k0 = LOC(375)
 drop = [{"f": 0, "pos": [24.3, 13, 3.5]}, {"f": k0, "pos": [24.2, 8.5, 3.5]}] + hop((24.2, 8.5, 3.5), (11, 3, 5), k0, N(370), 4)[1:]
+begin(365) # and a chunk of rock.
+d = LOC(365); n = N(365)
+fall2 = [{"f": 0, "pos": at(fall, d)}] + [{"f": k["f"] - d, "pos": k["pos"]} for k in fall if k["f"] > d]
+S("77b_down", 365, "wallD", [A("mompeg", x, 1.6, 0, "scream", air=fall2, rot=spin(0, n, -40, -60), pivotY=3),
+                             A("velcro", x, 3.6, 180, "scream", clips=[HELD("hug")], air=ride(fall2), rot=spin(0, n, -30, -50), pivotY=3)],
+  DOWN([(f, (at(fall2, f)[0] + 1.5, at(fall2, f)[1] + 15, 9), (at(fall2, f)[0], at(fall2, f)[1] - 3, 3)) for f in (0, n)], fov=52),
+  vfx=[{"type": "debris", "pos": [at(fall2, 0)[0] + 0.5, at(fall2, 0)[1] - 1, 4.2], "start": 0, "count": 10, "size": 0.5, "big": True, "velocity": [0.03, -0.05, 0.05], "gravity": 0.03}], setParams={"skip": ["0,5"]})
 S("78_lastkick", 370, "wallD", [A("mompeg", 24, 4, 0, "scream", air=drop, rot=spin(0, N(370), -60, -280), pivotY=3),
                                 A("velcro", 24, 4, 180, "grittedAngry", clips=[HELD("curl"), ("kickOff", 375)], air=ride(drop), rot=spin(0, N(370), -50, -270), pivotY=3)],
   cam([21, 8.5, 4], [29, 12, 30], push=0.06), setParams={"skip": ["0,5"]}, sfx=[{"type": "whoosh_air", "word": 375}])
@@ -405,7 +445,7 @@ begin(388) # The Hole stayed empty.
 S("80_empty", 388, "wallG", [], cam([24, 0.5, 4], [26, 9.5, 17], push=0.15), setParams={"skip": ["0,5"]}, sfx=[{"type": "pop_soft", "word": 391}])
 begin(392) # Mom looked at me for a long time.
 S("81_looked", 392, "orchard", [A("mom", 1.2, -2, -25, "blank", faces=[(396, "worried")], look=[-0.03, 0]), A("velcro", -2, -1, 30, "worried")],
-  med(1.2, -2, side=-3, dist=11, ty=4.0), vfx=[DUST((1.2, 3, -2), 0, 6, 1.2)], sfx=[{"type": "clock_tick", "at": 0, "gain": -8}])
+  med(1.2, -2, side=-3, dist=11, ty=4.0), sfx=[{"type": "clock_tick", "at": 0, "gain": -8}])
 begin(400) # Then she hugged me back.
 S("82_hug", 400, "orchard", [A("mom", 0.4, -2.2, -40, "laugh", clips=[("hug", 401)]), A("velcro", -1.4, -0.7, 140, "happyArcs", clips=[HELD("hug")])],
   close(-0.4, -1.5, side=2.5, dist=9, ty=4.4), sfx=[{"type": "bell_pop", "word": 402}])
@@ -419,11 +459,11 @@ S("84_everykid", 413, "yard", [A("kid1", 14.6, -1, 90, "grittedAngry", clips=[("
                                A("kid3", -3, -3.6, 180, "laugh", clips=[("grabHigh", 418)]), A("gus", 4, 4, 10, "smug", clips=[("reachBoth", 418)])],
   wide(0, 0, side=2, dist=20, h=6, ty=4), sfx=[{"type": "click", "word": 414}, {"type": "click", "word": 416}, {"type": "click", "word": 418}])
 begin(420) # They call it doing a Velcro.
-S("85_velcro", 420, "yard", [A("velcro", 0, -2, 5, "smug", faces=[(424, "bigHappy")], clips=[HELD("hug")])], close(0, -2, side=-1.2, dist=8.5),
-  vfx=[{"type": "cat", "pos": [0.05, 2.25, -0.8], "yaw": 0, "held": True}], sfx=[{"type": "bell_pop", "word": 425}])
+S("85_velcro", 420, "yard", [A("velcro", 0, -2, 5, "smug", faces=[(424, "bigHappy")], clips=[HELD("hug")])], close(0, -2, side=-1.2, dist=9.0, ty=4.4),
+  vfx=[{"type": "cat", "pos": [0.05, 1.95, -0.7], "yaw": 0, "held": True}], sfx=[{"type": "bell_pop", "word": 425}])
 
 assert [s["cue"] for s in shots] == CUES, "shot cues out of step with CUES"
-story = {"audio": "audio/peg-wall.wav", "names": ["Velcro", "Nell", "Gus", "Mom", "Dad", "Castle", "Orchards", "Quarry", "Hole", "Peg", "Wall", "Drop", "Day"], "sfx": ["Crack!"],
+story = {"audio": "audio/peg-wall.wav", "width": 720, "height": 1280, "names": ["Velcro", "Nell", "Gus", "Mom", "Dad", "Castle", "Orchards", "Quarry", "Hole", "Peg", "Wall", "Drop", "Day"], "sfx": ["Crack!"],
          "endHoldFrames": 32, "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w"), indent=1)
 print(f"{len(shots)} shots written")

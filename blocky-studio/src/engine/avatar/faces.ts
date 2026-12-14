@@ -18,7 +18,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   angryTalk: { eyes: "open", brows: "angry", mouth: "smallD" }, // E04
   angryFrown: { eyes: "open", brows: "angry", mouth: "frown" }, // E05
   smug: { eyes: "halfLid", brows: "oneArch", mouth: "smirk" }, // E06
-  hollowShock: { eyes: "hollow", mouth: "grit" }, // E07
+  hollowShock: { eyes: "hollow", brows: "worried", mouth: "o" }, // E07
   deadpan: { eyes: "lines", mouth: "wavy" }, // E08
   blank: { eyes: "open", mouth: "dash" }, // E09
   worried: { eyes: "open", brows: "worried", mouth: "frown", look: [0.03, 0] }, // E10
@@ -61,9 +61,9 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         g.fillStyle = INK; g.beginPath(); g.ellipse(P(cx + lx * 0.6), P(ey + ly * 0.6), P(0.045), P(0.075), 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = INK === PUPIL ? "#fff" : PUPIL; g.beginPath(); g.arc(P(cx + lx * 0.6 - 0.013), P(ey + ly * 0.6 - 0.03), P(0.014), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
-      case "hollow":
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + 0.02), P(ey - 0.02), P(0.025), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
+      case "hollow": // wide-eyed shock: white eyes with a ring and a small pupil (a big black disc read as a bandit mask)
+        g.fillStyle = "#fff"; g.beginPath(); g.ellipse(P(cx), P(ey - 0.01), P(0.072), P(0.095), 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = PUPIL; g.beginPath(); g.arc(P(cx + lx * 0.4), P(ey + ly * 0.4), P(0.026), 0, Math.PI * 2); g.fill(); g.fillStyle = INK;
         break;
       case "halfLid":
         g.fillStyle = INK; g.beginPath(); g.ellipse(P(cx + lx * 0.6), P(ey + 0.02), P(0.05), P(0.045), 0, 0, Math.PI); g.closePath(); g.fill();

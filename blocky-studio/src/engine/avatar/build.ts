@@ -7,7 +7,8 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
-import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
+import { armSide, headTexture, legSide, stoneHeadTexture, stoneSkin, torsoFront, torsoSide } from "./outfits";
+import { rng } from "../core/rng";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -33,7 +34,7 @@ export class Avatar {
   private head = new THREE.Group();
   private shoulder: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
-  private headMat: THREE.MeshStandardMaterial;
+  private headMat!: THREE.MeshStandardMaterial;
   private legsMeshes: THREE.Object3D[] = [];
   private stoneShell: { plane: THREE.Plane; group: THREE.Group } | null = null;
   private expression = "";
@@ -42,6 +43,7 @@ export class Avatar {
     const { skin, outfit } = def;
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
+    if (def.stone) { this.buildStone(def, expression); return; }
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const fine = !def.outline; // the drawn stone peg-people stay plain
@@ -80,6 +82,60 @@ export class Avatar {
     this.setExpression(expression);
   }
 
+  /** the carved stone peg-person: same joints as the blocky body, rounded sculpted parts (after the reference's clay-like pegs) */
+  private buildStone(def: CharacterDef, expression: string) {
+    const seed = def.stone?.seed ?? 1, r = rng(seed * 7 + 3);
+    const body = new THREE.MeshStandardMaterial({ map: stoneSkin(def.skin, seed), roughness: 0.93, metalness: 0 });
+    const moss = new THREE.MeshStandardMaterial({ color: "#5d7a32", roughness: 1 }), moss2 = new THREE.MeshStandardMaterial({ color: "#7a9a3c", roughness: 1 });
+    const sh = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
+    const lump = (parent: THREE.Object3D, rad: number, pos: [number, number, number], sc: [number, number, number], mat: THREE.Material = body, seg = 28) => {
+      const m = sh(new THREE.Mesh(new THREE.SphereGeometry(rad, seg, Math.round(seg * 0.7)), mat)); m.position.set(...pos); m.scale.set(...sc); parent.add(m); return m;
+    };
+    // torso: a rounded chest over a wider belly that melts into the stump
+    lump(this.lean, 1.05, [0, 3.15, 0], [1.08, 0.95, 0.8]);
+    lump(this.lean, 1.15, [0, 2.25, 0.02], [1.12, 0.72, 0.88]);
+    lump(this.lean, 0.42, [0, 4.0, 0], [1.3, 0.5, 1.1]); // shoulders / neck
+    // arms: rounded capsules hanging from the same shoulder pivots (rest pose folds them across the chest, see setPose)
+    const armGeo = new THREE.CapsuleGeometry(0.4, 1.35, 6, 16);
+    for (const s of ["L", "R"] as const) {
+      const sx = s === "L" ? 1 : -1;
+      this.shoulder[s].position.set(sx * 0.95, 3.85, 0);
+      this.shoulder[s].rotation.order = "ZXY";
+      const arm = sh(new THREE.Mesh(armGeo, body)); arm.position.set(sx * 0.3, -0.95, 0); this.shoulder[s].add(arm);
+      const hand = lump(this.shoulder[s], 0.42, [sx * 0.3, -1.75, 0.05], [1, 0.85, 1]);
+      void hand;
+      this.lean.add(this.shoulder[s]);
+      this.hip[s].position.set(sx * 0.5, 2, 0);
+      const leg = sh(new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 1.2, 6, 14), body)); leg.position.y = -1;
+      this.hip[s].add(leg); this.legsMeshes.push(leg); this.lean.add(this.hip[s]);
+    }
+    // head: a ball, planar-mapped from the front so the carved face reads like the drawing
+    const R = 0.78, hg = new THREE.SphereGeometry(R, 40, 28);
+    const pos = hg.getAttribute("position"), uv = hg.getAttribute("uv");
+    for (let i = 0; i < uv.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const u = z > -0.05 ? 0.5 + x / (2 * R) : (x > 0 ? 0.999 : 0.001);
+      uv.setXY(i, u, 0.5 + y / (2 * R));
+    }
+    this.head.position.set(0, 4.0, 0);
+    this.headMat = new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0 });
+    const hm = new THREE.Mesh(hg, this.headMat); hm.position.y = 0.72; hm.scale.set(1, 0.96, 0.94); hm.castShadow = true; hm.receiveShadow = false;
+    this.head.add(hm);
+    const hair = buildHair(def.hair.style, def.hair.color, def.hair.color2, def.hair.accent);
+    if (def.hair.style === "topHat") { hair.scale.setScalar(0.95); hair.position.y = 0.36; } else { hair.scale.setScalar(1.22); hair.position.y = -0.08; }
+    hair.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && def.hair.style !== "topHat") m.material = body; });
+    this.head.add(hair);
+    this.lean.add(this.head);
+    // moss: soft green cushions on the head, shoulders and belly
+    const nm = Math.round((def.stone?.moss ?? 0.5) * 7);
+    const spots: [THREE.Object3D, number, number, number, number][] = [[this.head, 0, 1.45, -0.1, 0.35], [this.head, 0.45, 1.25, -0.2, 0.28], [this.lean, -0.9, 3.9, 0.1, 0.34], [this.lean, 0.95, 3.85, 0.15, 0.3], [this.lean, -0.8, 1.7, 0.6, 0.4], [this.lean, 0.7, 1.75, 0.55, 0.36], [this.lean, 0.1, 1.6, 0.8, 0.3]];
+    for (let k = 0; k < nm; k++) {
+      const [p, x, y, z, s] = spots[Math.floor(r() * spots.length)];
+      lump(p, s, [x + (r() - 0.5) * 0.2, y, z], [1.3, 0.45, 1.1], r() < 0.5 ? moss : moss2, 10);
+    }
+    this.setExpression(expression);
+  }
+
   /** inverted-hull outline: a slightly larger back-face copy of every part, in one flat colour */
   private addOutline(color: string, t = 0.07) {
     const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
@@ -104,8 +160,8 @@ export class Avatar {
     if (h <= 0.001 && !this.stoneShell) return;
     if (!this.stoneShell) {
       const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
-      const stone = new THREE.MeshStandardMaterial({ color: "#e9e9f2", roughness: 0.95, clippingPlanes: [plane] });
-      const line = new THREE.MeshBasicMaterial({ color: "#1730e0", side: THREE.BackSide, clippingPlanes: [plane] });
+      const stone = new THREE.MeshStandardMaterial({ map: stoneSkin("#bdb4a6", 5), roughness: 0.95, clippingPlanes: [plane] });
+      const line = new THREE.MeshStandardMaterial({ map: stoneSkin("#a39a8c", 6), roughness: 1, clippingPlanes: [plane] }); // a lumpier outer layer
       const group = new THREE.Group();
       const parts: THREE.Mesh[] = [];
       this.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (m.material as THREE.Material).side !== THREE.BackSide) parts.push(m); });
@@ -113,12 +169,12 @@ export class Avatar {
         p.geometry.computeBoundingBox();
         const b = p.geometry.boundingBox!, size = new THREE.Vector3(), c = new THREE.Vector3();
         b.getSize(size); b.getCenter(c);
-        for (const [mat, t] of [[stone, 0.05], [line, 0.12]] as const) {
+        for (const [mat, t] of [[stone, 0.06], [line, 0.16]] as const) {
           const m = new THREE.Mesh(p.geometry, mat);
           const sc = (v: number) => (v > 1e-3 ? (v + 2 * t) / v : 1);
           m.scale.set(sc(size.x), sc(size.y), sc(size.z));
           m.position.copy(c).multiply(new THREE.Vector3(1 - m.scale.x, 1 - m.scale.y, 1 - m.scale.z));
-          m.castShadow = mat === stone;
+          m.castShadow = true;
           p.add(m);
         }
       }
@@ -137,7 +193,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts, this.def.ink);
+    this.headMat.map = this.def.stone ? stoneHeadTexture(this.def.skin, name, opts, this.def.ink ?? "#3a332c", this.def.stone.seed ?? 1) : headTexture(this.def.skin, name, opts, this.def.ink);
     this.headMat.needsUpdate = true;
   }
 
@@ -146,7 +202,8 @@ export class Avatar {
     const v = (k: string) => p[k] ?? 0;
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
-      const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
+      const fold = this.def.stone ? 1 : 0; // stone pegs rest with their arms hugging their own chest
+      const pitch = v(`${s}.shoulderPitch`) + fold * 38, roll = v(`${s}.shoulderRoll`) - fold * 34;
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);

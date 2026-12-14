@@ -15,6 +15,14 @@ const fabric = (g: CanvasRenderingContext2D, w: number, h: number, seed: number)
   const r = rng(seed), n = Math.round((w * h) / 90);
   for (let k = 0; k < n; k++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)"; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
 };
+/** carved stone for the peg-people: grain, darker pits, a few hairline cracks and a cool shadow toward the bottom */
+const stoneGrain = (g: CanvasRenderingContext2D, w: number, h: number, seed: number) => {
+  const r = rng(seed), n = Math.round((w * h) / 40);
+  for (let k = 0; k < n; k++) { const d = r(); g.fillStyle = d < 0.45 ? "rgba(255,255,255,0.10)" : d < 0.9 ? "rgba(60,70,100,0.09)" : "rgba(40,45,70,0.22)"; const s = 1 + r() * 3; g.fillRect(r() * w, r() * h, s, s); }
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,255,255,0.06)"); gr.addColorStop(1, "rgba(50,60,100,0.16)"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "rgba(40,45,80,0.32)"; g.lineWidth = Math.max(1, w / 220); g.lineCap = "round";
+  for (let c = 0; c < 2; c++) { let x = r() * w, y = r() * h * 0.6; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * w * 0.12; y += r() * h * 0.08; g.lineTo(x, y); } g.stroke(); }
+};
 /** a dashed stitch line, in a lighter or darker shade of the cloth */
 const stitch = (g: CanvasRenderingContext2D, pts: [number, number][], S: number, color = "rgba(255,255,255,0.32)") => {
   g.save(); g.strokeStyle = color; g.lineWidth = 0.006 * S; g.setLineDash([0.018 * S, 0.012 * S]);
@@ -88,7 +96,7 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
   tex("tf" + JSON.stringify(p) + fine, 512, 512, (g) => {
     const S = 512;
     body(g, S, p);
-    if (fine) fabric(g, S, S, seedOf("tf" + JSON.stringify(p)));
+    if (fine) fabric(g, S, S, seedOf("tf" + JSON.stringify(p))); else stoneGrain(g, S, S, seedOf("tf" + JSON.stringify(p)));
     if (p.kind === "varsity") {
       const trim = p.trim ?? "#f2efec";
       g.fillStyle = p.strip; g.fillRect(0.38 * S, 0, 0.205 * S, S);
@@ -178,6 +186,7 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
 export const torsoSide = (p: TorsoPrint, fine = true) =>
   tex("ts" + JSON.stringify(p) + fine, 256, 256, (g) => {
     body(g, 256, p);
+    if (!fine) stoneGrain(g, 256, 256, seedOf("ts" + JSON.stringify(p)));
     if (fine) { fabric(g, 256, 256, seedOf("ts" + JSON.stringify(p))); stitch(g, [[0.5, 0], [0.5, 1]], 256, "rgba(0,0,0,0.25)"); stitch(g, [[0, 0.955], [1, 0.955]], 256); }
     if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
@@ -191,6 +200,7 @@ export const armSide = (o: Outfit, skin: string, fine = true) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
+    if (!fine) stoneGrain(g, 128, 256, seedOf("as" + JSON.stringify(s)));
     if (fine) {
       g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); fabric(g, 128, 256 * len, seedOf("as" + JSON.stringify(s))); g.restore();
       // sleeve hem: a darker band with stitching; elbow creases on long sleeves
@@ -212,6 +222,7 @@ export const legSide = (o: Outfit, skin: string, fine = true) =>
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
+    if (!fine) stoneGrain(g, 128, 256, seedOf("ls" + JSON.stringify(o.legs)));
     if (fine) {
       g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); fabric(g, 128, 256 * len, seedOf("ls" + JSON.stringify(o.legs))); g.restore();
       g.fillStyle = "rgba(0,0,0,0.35)"; g.fillRect(0, 0, 128, 12); // belt line
@@ -238,10 +249,13 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts, i
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
+    const stone = parseInt(skin.slice(1, 3), 16) + parseInt(skin.slice(3, 5), 16) + parseInt(skin.slice(5, 7), 16) > 700; // a white peg-person
+    const sh = stone ? "40,50,90" : "70,30,22", sh2 = stone ? "40,50,90" : "60,25,18"; // warm skin shadow turned white stone pink
+    if (stone) stoneGrain(g, 1024, 512, seedOf("hd" + expression));
     // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin
-    for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(70,30,22,${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
-    const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, "rgba(60,25,18,0.34)"); top.addColorStop(1, "rgba(60,25,18,0)"); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);
-    const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, "rgba(60,25,18,0)"); chin.addColorStop(1, "rgba(60,25,18,0.36)"); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
+    for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(${sh},${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
+    const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, `rgba(${sh2},0.34)`); top.addColorStop(1, `rgba(${sh2},0)`); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);
+    const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, `rgba(${sh2},0)`); chin.addColorStop(1, `rgba(${sh2},0.36)`); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
     drawFace(face.getContext("2d")!, F, spec, opts, ink);
@@ -252,4 +266,28 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts, i
       const sx = (0.5 + Math.sin(ang) / 2) * F;
       g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
     }
+  });
+
+/** stone for the peg-people: warm grey with grain, pits, faint streaks (used on bodies, limbs and the stone shell) */
+export const stoneSkin = (color: string, seed = 1) =>
+  tex("stone" + color + seed, 512, 512, (g) => {
+    g.fillStyle = color; g.fillRect(0, 0, 512, 512);
+    const r = rng(seed);
+    for (let k = 0; k < 900; k++) { const s = 6 + r() * 40; const a = r() < 0.5 ? "rgba(255,250,240,0.05)" : "rgba(40,34,28,0.06)"; g.fillStyle = a; g.beginPath(); g.ellipse(r() * 512, r() * 512, s, s * (0.4 + r() * 0.6), r() * 3, 0, Math.PI * 2); g.fill(); }
+    stoneGrain(g, 512, 512, seed);
+    g.strokeStyle = "rgba(50,42,34,0.35)"; g.lineWidth = 2;
+    for (let c = 0; c < 4; c++) { let x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 60; y += r() * 40; g.lineTo(x, y); } g.stroke(); }
+  });
+
+/** a carved stone face: the face drawing in the middle of a square stone patch (planar-mapped onto the front of the head) */
+export const stoneHeadTexture = (color: string, expression: string, opts?: FaceOpts, ink = "#3a332c", seed = 1) =>
+  tex("sh" + color + ink + seed + faceKey(expression, opts), 512, 512, (g) => {
+    const spec = EXPRESSIONS[expression];
+    if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
+    g.drawImage(stoneSkin(color, seed).image as HTMLCanvasElement, 0, 0);
+    const F = document.createElement("canvas"); F.width = F.height = 512;
+    drawFace(F.getContext("2d")!, 512, spec, opts, ink);
+    // carved: a light rim under each line, then the line itself slightly soft
+    g.save(); g.globalAlpha = 0.35; g.filter = "brightness(3)"; g.drawImage(F, 26, 36, 460, 460); g.restore();
+    g.save(); g.globalAlpha = 0.9; g.drawImage(F, 26, 28, 460, 460); g.restore();
   });

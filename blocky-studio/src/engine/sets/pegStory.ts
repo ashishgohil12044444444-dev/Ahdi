@@ -7,6 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import { noiseCanvas } from "../tex/textures";
 import { groundRelief, rubbleMaterial } from "../tex/relief";
 import { vfx, type Vfx } from "../vfx";
+import { cliffDressing, crowdPegs, distantPegWall, hayPile, holeShaft, logFrame, mountains, pine, slotFacade, type CrowdPeg } from "./pegDetail";
 
 // ---------------------------------------------------------------------------------------------------- shared bits
 const M = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o });
@@ -76,7 +77,8 @@ const picketFence = (parent: THREE.Object3D, a: [number, number], b: [number, nu
 };
 
 /** a far, huge Peg Wall seen from town: tall rock with rows of pale specks */
-const distantWall = (parent: THREE.Object3D, z: number, seed: number, w = 520, h = 260) => {
+const distantWall = (parent: THREE.Object3D, z: number, seed: number) => distantPegWall(parent, z * 0.62, seed);
+const distantWallOld = (parent: THREE.Object3D, z: number, seed: number, w = 520, h = 260) => {
   const m = box(parent, rockMat(seed, w, h, "#9a8f84", "#6a6058"), [w, h, 40], [0, h / 2, z]);
   m.castShadow = false;
   const pale = new THREE.MeshBasicMaterial({ color: "#e8e8f0" }), r = rng(seed);
@@ -114,10 +116,14 @@ export const buildPegWall = (scene: THREE.Scene, p: PegWallParams): Vfx[] => {
   plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.03, 30); plaza.receiveShadow = true; scene.add(plaza);
 
   // the cliff: layered rock, much wider than the board, with a crown of grass
-  const W = 150, H = PEG.top;
-  box(scene, rockMat(7, W, H), [W, H, 40], [0, H / 2, -20]);
+  const W = 230, H = PEG.top;
+  // natural rock, not masonry: irregular cells with thin dark cracks (the reference's cliff is rough rock, not courses)
+  const cliffRock = (seed: number, w: number, h: number, light: string, dark: string) =>
+    groundRelief(noiseCanvas({ size: 1024, seed, dark, light, baseCells: 14, octaves: 6, contrast: 1.7, grain: 0.5 }), seed + 3, { repeat: [w / 46, h / 46], strength: 4.5, roughness: 0.95, cells: 36, cavity: 0.6 });
+  box(scene, cliffRock(7, W, H, "#b3a28a", "#6c5d4f"), [W, H, 40], [0, H / 2, -20]);
   box(scene, M("#6aa040"), [W, 1.2, 40], [0, H + 0.6, -20]);
-  for (const sx of [-1, 1]) box(scene, rockMat(8, 40, H), [40, H * 0.92, 60], [sx * (W / 2 + 10), H * 0.46, -40]); // shoulders of the cliff
+  for (const sx of [-1, 1]) box(scene, cliffRock(8, 40, H, "#a8987f", "#62554a"), [40, H * 0.92, 60], [sx * (W / 2 + 10), H * 0.46, -40]);
+  mountains(scene, p.seed + 20); // shoulders of the cliff
   // the drop ledge at the top: a timber deck with rails and a plank sticking out over the board
   const wood = M("#8a5a32"), woodDark = M("#5e3c20");
   box(scene, wood, [16, 1, 12], [0, H - 0.5, 4]);
@@ -167,7 +173,7 @@ export const buildPegWall = (scene: THREE.Scene, p: PegWallParams): Vfx[] => {
   box(scene, M("#3a3430"), [14.2, 0.3, 2], [S.hole, 0.15, -1]);
   box(scene, M("#3a3430"), [14.2, 0.3, 2], [S.hole, 0.15, 9]);
   for (const sx of [-1, 1]) box(scene, M("#3a3430"), [2.2, 0.3, 12], [S.hole + sx * 6, 0.15, 4]);
-  const pit = new THREE.Mesh(new THREE.BoxGeometry(10, 30, 8), new THREE.MeshBasicMaterial({ color: "#020203" })); pit.position.set(S.hole, -14.99, 4); scene.add(pit);
+  holeShaft(scene, S.hole, 4, 10, 8, p.seed + 31);
   const fenceWood = M("#5a4030");
   for (const [a, b] of [[[S.hole - 5.4, 8.6], [S.hole + 5.4, 8.6]], [[S.hole - 5.4, -0.4], [S.hole - 5.4, 8.6]], [[S.hole + 5.4, -0.4], [S.hole + 5.4, 8.6]]] as [[number, number], [number, number]][]) {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]), yaw = Math.atan2(b[0] - a[0], b[1] - a[1]);
@@ -178,41 +184,31 @@ export const buildPegWall = (scene: THREE.Scene, p: PegWallParams): Vfx[] => {
   // a skull-and-bones warning painted on a board on the Hole's fence
   sign(scene, "KEEP OUT", "☠", [S.hole - 3.2, 1.5, 8.9], 4.2, 1.15, "#4a3020");
   if (p.holeLight > 0) fx.push(vfx.get("steam")({ pos: [S.hole, 0, 4], count: 8, spread: 6, rise: 3, size: 5, color: "#1a1a24", opacity: 0.35 }, 79));
-  if (p.signs) {
-    sign(scene, "CASTLE", "🎂", [S.castle, sh + 3.2, 0.4]);
-    sign(scene, "ORCHARDS", "🍎", [S.orchards, sh + 3.2, 0.4]);
-    sign(scene, "QUARRY", "⚒", [S.quarry, sh + 3.2, 0.4]);
-    sign(scene, "THE HOLE", "●", [S.hole, sh + 3.2, 0.4], 12, 3.6, "#3a2a22");
-  }
+  if (p.signs) slotFacade(scene, [
+    { x: S.castle, text: "THE CASTLE", icon: "👑", bg: "#9a1620" }, { x: S.orchards, text: "THE ORCHARDS", icon: "🍎", bg: "#2f6a2a" },
+    { x: S.quarry, text: "THE QUARRY", icon: "⚒", bg: "#3c3a3a" }, { x: S.hole, text: "THE HOLE", icon: "●", bg: "#141418", fg: "#e8e8f0" }], 11.2, p.seed + 40);
 
-  // the pegs: a stone stump fused to the cliff for every peg, with a stone person standing in it from the hips down
-  const stump = rockMat(10, 4, 4, "#c8c4c0", "#9a948e");
+  // the pegs: carved stone people in rock sockets. The story's grid (rows 0-9, 10 apart) plus hundreds more across the
+  // whole cliff so wide shots read as a wall covered in pegs. Cells the story stages an actor in are left empty.
+  const list: CrowdPeg[] = [];
   for (let row = 0; row < PEG.rows; row++) {
     const n = pegAt(row, 0).n;
-    for (let col = 0; col < n; col++) {
-      const { x, y, z } = pegAt(row, col);
-      cyl(scene, stump, 1.5, 1.2, 2.6, [x, y - 1.0, z], 10);
-      box(scene, stump, [3, 2.6, 2.2], [x, y - 1.0, z - 1.6]);
-      const bulge = new THREE.Mesh(new THREE.DodecahedronGeometry(1.4, 0), stump); bulge.position.set(x, y - 2.4, z - 0.6); bulge.scale.set(1.1, 0.7, 1); scene.add(bulge);
-      if (!p.people || p.skip.includes(`${row},${col}`)) continue;
-      const def: CharacterDef = { ...STONE_PERSON, hair: { style: STONE_HAIR[Math.floor(r() * STONE_HAIR.length)], color: "#f6f6fa" } };
-      const a = new Avatar(def, STONE_FACES[Math.floor(r() * STONE_FACES.length)]);
-      a.showLegs(false);
-      const holder = new THREE.Group(); holder.position.set(x, y, z);
-      holder.rotation.z = (r() - 0.5) * 0.18; holder.rotation.y = (r() - 0.5) * 0.3;
-      a.root.position.y = -2; holder.add(a.root);
-      if (r() < 0.3) a.setPose({ "L.shoulderRoll": 25, "R.shoulderRoll": 25 });
-      scene.add(holder);
-    }
+    for (let col = 0; col < n; col++) { const { x, y, z } = pegAt(row, col); list.push({ x, y, z, empty: !p.people || p.skip.includes(`${row},${col}`) }); }
+    const { y } = pegAt(row, 0), off = row % 2 === 0 ? 5 : 0; // the same stagger as the grid
+    for (let x = 35 + off; x <= W / 2 - 6; x += 10) for (const sx of [-1, 1]) list.push({ x: sx * x + (r() - 0.5) * 1.2, y: y + (r() - 0.5) * 1.2, z: PEG.z });
+    for (let x = 40 + off; x <= W / 2 - 6; x += 10) for (const sx of [-1, 1]) list.push({ x: sx * x + (r() - 0.5) * 1.5, y: y + 4.5 + (r() - 0.5), z: PEG.z, scale: 0.9 });
   }
+  if (p.people) crowdPegs(scene, list, p.seed + 50);
+  const near = (x: number, y: number) => y < 16 || list.some((q) => Math.abs(q.x - x) < 3 && Math.abs(q.y - y) < 4);
+  cliffDressing(scene, W, H, p.seed + 60, near);
   // far hills either side
   for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) tree(scene, sx * (52 + i * 7), 18 + (i % 2) * 9, 300 + i * 13 + (sx > 0 ? 50 : 0), { h: 7 + (i % 3) });
   return fx;
 };
 
 // ---------------------------------------------------------------------------------------------------- backyard
-export type BackyardParams = { seed: number; wall: string; trim: string; roof: string; cat: [number, number, number] | null; catYaw: number; clothesline: boolean; wallZ: number; neighbours: boolean };
-export const BACKYARD_DEFAULTS: BackyardParams = { seed: 4, wall: "#a8c8e0", trim: "#f4f2ee", roof: "#5a4a6a", cat: null, catYaw: 30, clothesline: true, wallZ: -10, neighbours: true };
+export type BackyardParams = { seed: number; wall: string; trim: string; roof: string; cat: [number, number, number] | null; catYaw: number; clothesline: boolean; wallZ: number; neighbours: boolean; rig: boolean };
+export const BACKYARD_DEFAULTS: BackyardParams = { seed: 4, wall: "#a8c8e0", trim: "#f4f2ee", roof: "#5a4a6a", cat: null, catYaw: 30, clothesline: true, wallZ: -10, neighbours: true, rig: true };
 
 const siding = (wall: string) => {
   const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!;
@@ -257,6 +253,9 @@ export const buildBackyard = (scene: THREE.Scene, p: BackyardParams): Vfx[] => {
   picketFence(scene, [-16, p.wallZ], [-16, 24]); picketFence(scene, [16, p.wallZ], [16, 24]);
   for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1, 0.15, 9), M("#b8b0a4")); s.position.set(3.5 + (i % 2) * 0.6, 0.08, p.wallZ + 7.5 + i * 2.2); s.receiveShadow = true; scene.add(s); }
   tree(scene, -10, p.wallZ + 18, p.seed + 1, { h: 7 });
+  // the practice rig: a log climbing frame over a hay pile, more hay, pines along the back
+  if (p.rig) { logFrame(scene, 9.5, p.wallZ + 15, 6, 5, 7); hayPile(scene, 9.5, p.wallZ + 21.5, 3.6, p.seed + 2); hayPile(scene, -7, p.wallZ + 21, 2.4, p.seed + 5); }
+  for (let i = 0; i < 9; i++) pine(scene, -60 + i * 15 + (i % 2) * 4, p.wallZ - 22 - (i % 3) * 6, 14 + (i % 3) * 4, p.seed + i);
   // flower bed along the porch
   for (let i = 0; i < 14; i++) { const x = -14 + i * 0.9; cyl(scene, M("#3f8f34"), 0.05, 0.05, 0.8, [x, 0.4, p.wallZ + 5.8], 4); ball(scene, M(["#e84a6a", "#f2c230", "#f2f2f2", "#9a4ad8"][i % 4]), 0.25, [x, 0.85, p.wallZ + 5.8]); }
   // a clothesline with shirts drying (sleeves!)
