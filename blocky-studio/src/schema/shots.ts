@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk"]).optional(),
   /** lift off the ground (studs) */
   y: z.number().optional(),
   /** free movement in 3D: positions [x, y, z] at local frames (linear in between); overrides pos, path and y */

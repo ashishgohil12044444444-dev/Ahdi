@@ -3,6 +3,7 @@ out/
 .venv/
 public/audio/
 projects/*/final.json
+projects/*/showcase.json
 projects/*/sheet.json
 projects/*/storyboard.json
 lab/target/target_sheet.jpg

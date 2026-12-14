@@ -429,6 +429,16 @@
   "type": "whoosh_air"
  },
  {
+  "t": 121.66666666666667,
+  "type": "whoosh_quick",
+  "gain": -8
+ },
+ {
+  "t": 122.23333333333333,
+  "type": "whoosh_quick",
+  "gain": -8
+ },
+ {
   "t": 123.05666666666666,
   "type": "riser_burst",
   "gain": -6

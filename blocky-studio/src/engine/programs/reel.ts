@@ -14,7 +14,8 @@ import { applyLook, contactShadow, looks } from "../looks";
 import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
-import { hash01 } from "../core/rng";
+import { hash01, rng } from "../core/rng";
+import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
 
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -57,6 +58,17 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     holder.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(holder);
     if (a.legs === false) av.showLegs(false);
+    if (a.prop === "rockChunk") {
+      // the lump of the wall a peg sits on, broken off: rough rock under the body, so it falls with her ("me and a chunk of rock")
+      const r = rng(31), g = new THREE.Group(), mat = roughRock(62, "#a8977f", "#5e5044", 1);
+      for (const [x, y, z, s] of [[0, 0.9, 0.1, 1.5], [0.9, 0.7, -0.2, 0.9], [-0.95, 0.8, 0.05, 1.0], [0.2, 0.1, -0.1, 1.1]] as const) {
+        const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 1), mat);
+        m.position.set(x, y, z); m.scale.set(s * 1.25, s * 0.75, s * 1.05); m.rotation.set(r() * 3, r() * 3, r() * 3);
+        m.castShadow = m.receiveShadow = true; g.add(m);
+      }
+      g.position.z = -0.55; // toward the wall side, clear of anyone hugging her front
+      av.root.add(g);
+    }
     if (a.prop === "spear") {
       // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
       const hand = av.handAnchor("R"), g = new THREE.Group();

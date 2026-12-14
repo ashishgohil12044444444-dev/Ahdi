@@ -129,7 +129,7 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), sound=None, set
     if sfx: s["sfx"] = list(sfx)
     if sound: s["sound"] = sound
     shots.append(s); CUR.clear()
-BLUR = {"15", "17", "42", "46", "48", "49", "56", "57", "58", "59", "77", "78", "79"}   # fast action: smear these (the rest stay crisp, and render far faster)
+BLUR = {"15", "17", "42", "46", "48", "49", "56", "57", "58", "59", "72", "73", "74", "75", "76", "77", "78", "79"}   # fast action: smear these (the rest stay crisp, and render far faster)
 MOTES = {"wall": "#fff4d6", "wallG": "#ffe2b0", "wallD": "#ffc8d8", "orchard": "#fff0c0", "castle": "#fff4d6", "yard": "#fff4d6", "yardG": "#ffe2b0", "nellyard": "#fff4d6", "street": "#fff4d6"}
 def begin(cue): CUR.clear(); CUR["cue"] = cue
 def length(cue, nxt): return (fr(nxt) if nxt is not None else END) - fr(cue)
@@ -139,7 +139,7 @@ CUES = [0, 3, 7, 14, 19, 23, 29, 33, 37, 39, 41, 44, 49, 54, 59, 64, 69, 72, 79,
         116, 120, 121, 122, 124, 129, 132, 139, 144, 148, 153, 158, 163, 168, 175, 181, 186, 195,
         201, 205, 213, 217, 223, 226, 230, 236, 239, 242, 247, 253, 261, 263, 267,
         271, 276, 279, 282, 283, 284, 285, 291, 294, 300, 301, 305, 308, 316, 319, 324, 333, 338,
-        343, 346, 350, 355, 357, 359, 360, 365, 370, 380, 388, 392, 400, 405, 413, 420]
+        343, 346, 348, 350, 355, 357, 359, 360, 363, 364, 365, 370, 380, 388, 392, 400, 405, 413, 420]
 NEXT = {c: (CUES[i + 1] if i + 1 < len(CUES) else None) for i, c in enumerate(CUES)}
 N = lambda c: length(c, NEXT[c])
 
@@ -396,7 +396,8 @@ S("71_madeup", 338, "wallD", [P("peg", cc, "smug", faces=[(340, "laugh")]) for c
 begin(343) # So I grabbed.
 VY, VZ = y - 4.0, 3.6        # Velcro hangs on the peg: his head at Mom's waist, legs dangling below the stump
 HANG_OFF = [0, -2.0, 2.0]    # ...that is, this far from Mom's feet in her own frame: chest against her front, arms round her sides
-def HANG(face, clips=(HELD("hugWide"),), **kw):
+TURNED = (HELD("hugWide"), HELD("turnL"))   # from "around Mom" on, his cheek is pressed to her: head turned to the side, face to camera-left
+def HANG(face, clips=TURNED, **kw):
     """Velcro riding on actor 0 (Mom) as one rigid body: whatever she does (lean, fall, tumble), he moves with her"""
     return A("velcro", x, VZ, None, face, clips=clips, attach={"to": 0, "offset": HANG_OFF, "yaw": 180}, **kw)
 GRABCAM = lambda **kw: cam([x - 0.3, y + 1.2, 2.4], [x + 5.5, y + 1.4, 12.5], **kw)
@@ -404,8 +405,11 @@ S("72_grabbed", 343, "wallD", [P("mompeg", MOM, "hollowShock"), A("velcro", x, V
                                air=[{"f": 0, "pos": [x - 2.5, y + 4, VZ + 4]}, {"f": LOC(345), "pos": [x, VY, VZ]}])],
   GRABCAM(push=0.12, shake=IMPACT(LOC(345), 0.4)), sfx=[{"type": "hit", "word": 345}, {"type": "pop_b", "word": 345}])
 begin(346) # Both arms, around Mom, as tight as I could.
-S("73_tight", 346, "wallD", [P("mompeg", MOM, "worried", faces=[(350, "nervous")]), HANG("grittedAngry")],
+S("73_tight", 346, "wallD", [P("mompeg", MOM, "worried"), HANG("grittedAngry", clips=(HELD("hugWide"),))],
   cam([x, y + 1.6, 2.4], [x - 5, y + 1.0, 11], push=0.08))
+begin(348) # around Mom,
+S("73c_cheek", 348, "wallD", [P("mompeg", MOM, "nervous"), HANG("grittedAngry", clips=(HELD("hugWide"), ("turnL", 348)))],
+  cam([x - 0.3, y + 0.8, 3.4], [x - 4.8, y + 1.4, 5.8], push=0.06))
 begin(350) # as tight as I could.
 S("73b_above", 350, "wallD", [P("mompeg", MOM, "nervous"), HANG("grittedAngry")],
   DOWN([(0, (x + 1.2, y + 10.5, 7.2), (x, y - 1.2, 3.4)), (N(350), (x + 1.0, y + 9.2, 6.6), (x, y - 1.2, 3.4))], fov=50))
@@ -414,7 +418,7 @@ S("74_leaned", 355, "wallD", [P("mompeg", MOM, "angryTalk", lean=[(0, 0), (4, -2
   GRABCAM(push=0.05, shake=IMPACT(4, 0.3)), sfx=[{"type": "whoosh_quick", "at": 2}])
 begin(357) # I held.
 S("75_held", 357, "wallD", [P("mompeg", MOM, "angryFrown", lean=[(0, -22), (6, -16)]), HANG("grittedAngry")],
-  cam([x, y + 1.4, 2.4], [x - 3.5, y + 0.6, 10], push=0.04), sfx=[{"type": "click", "at": 1}])
+  cam([x - 0.2, y + 1.5, 3.0], [x - 5.4, y + 2.8, 7.8], push=0.04), sfx=[{"type": "click", "at": 1}])
 begin(359) # Crack!
 S("76_crack", 359, "wallD", [P("mompeg", MOM, "hollowShock", lean=[(0, -16)]), HANG("scream")],
   cam([x, y + 0.6, 2.4], [x + 3, y + 1.5, 13], push=0.06, shake=IMPACT(0, 0.9) + RUMBLE(4, 24)),
@@ -424,27 +428,53 @@ S("76_crack", 359, "wallD", [P("mompeg", MOM, "hollowShock", lean=[(0, -16)]), H
 begin(360) # We fell together, Mom, me and a chunk of rock.
 n = N(360)
 FULL = fr(370) - fr(360)
-fall = hop((x, y - 2, 1.6), (x - 0.5, 13, 3.5), 0, FULL, 1.5)
+fall = hop((x, y - 2, 1.6), (x - 0.5, 13, 6.0), 0, FULL, 1.5)
+for k in fall:   # the crack throws them out from the wall at once (her head must never swing back into the rock)
+    u = k["f"] / FULL; k["pos"][2] = round(1.6 + 4.4 * (1 - (1 - min(1, u * 1.6)) ** 3), 3)
 def at(keys, f):
     for a, b in zip(keys, keys[1:]):
         if a["f"] <= f <= b["f"]:
             u = (f - a["f"]) / max(1e-6, b["f"] - a["f"]); return [a["pos"][i] + (b["pos"][i] - a["pos"][i]) * u for i in range(3)]
     return keys[-1]["pos"]
 TUMBLE = lambda f: -70 * f / FULL          # Mom's pitch over the whole fall (continuous across the cut)
-S("77_fell", 360, "wallD", [A("mompeg", x, 1.6, 0, "scream", air=fall, rot=[{"f": 0, "v": [0, -16]}, {"f": n, "v": [TUMBLE(n), -16]}], pivotY=3), HANG("scream")],
-  track([(f, (at(fall, f)[0] + 13, at(fall, f)[1] + 3, 11), (at(fall, f)[0], at(fall, f)[1] + 1.0, 2.6)) for f in (0, n // 2, n)], shake=RUMBLE(0, 20)),
+S("77_fell", 360, "wallD", [A("mompeg", x, 1.6, 0, "scream", prop="rockChunk", air=fall, rot=[{"f": 0, "v": [0, -16]}, {"f": n, "v": [TUMBLE(n), -16]}], pivotY=3), HANG("scream")],
+  track([(f, (at(fall, f)[0] + 12, at(fall, f)[1] + 3, at(fall, f)[2] + 8.5), (at(fall, f)[0], at(fall, f)[1] + 1.0, at(fall, f)[2] + 0.6)) for f in (0, n // 2, n)], shake=RUMBLE(0, 20)),
   vfx=[{"type": "debris", "pos": [x, y - 2.5, 3.6], "start": 0, "count": 8, "size": 0.45, "big": True, "velocity": [0.02, 0.0, 0.06], "gravity": 0.03}], setParams={"skip": ["0,5"]},
   sfx=[{"type": "whoosh_air", "at": 0}, {"type": "riser_burst", "word": 376, "lead": 2.31, "gain": -6}])
+import math as _m
+def tilt_pt(rel, f, roll=-16):
+    """a point given relative to Mom's pivot (her feet + 3) in her own frame -> world, at fall frame f (roll first, then pitch, as three.js XYZ)"""
+    p = at(fall, f); th = _m.radians(TUMBLE(f)); r = _m.radians(roll)
+    x0, y0, z0 = rel
+    x1, y1 = x0 * _m.cos(r) - y0 * _m.sin(r), x0 * _m.sin(r) + y0 * _m.cos(r)
+    y2, z2 = y1 * _m.cos(th) - z0 * _m.sin(th), y1 * _m.sin(th) + z0 * _m.cos(th)
+    return [p[0] + x1, p[1] + 3 + y2, p[2] + z2]
+def shifted(keys, d): return [{"f": 0, "pos": at(keys, d)}] + [{"f": k["f"] - d, "pos": k["pos"]} for k in keys if k["f"] > d]
+for cue, sid, who in ((363, "77c_momface", "mom"), (364, "77d_meface", "me")):
+    begin(cue)
+    d = fr(cue) - fr(360); n = N(cue)
+    acts = [A("mompeg", x, 1.6, 0, "scream", prop="rockChunk", air=shifted(fall, d), rot=[{"f": 0, "v": [TUMBLE(d), -16]}, {"f": n, "v": [TUMBLE(d + n), -16]}], pivotY=3), HANG("scream")]
+    keys = []
+    for f in (0, n):
+        if who == "mom":
+            h = tilt_pt((0, 1.72, 0), d + f); nrm = tilt_pt((0, 1.72, 1), d + f)
+            nv = [nrm[i] - h[i] for i in range(3)]
+            keys.append((f, [h[0] + nv[0] * 4.6 + 0.8, h[1] + nv[1] * 4.6 + 0.4, h[2] + nv[2] * 4.6], [h[0], h[1] - 0.15, h[2]]))
+        else:
+            h = tilt_pt((0, -0.4, 2.0), d + f)
+            keys.append((f, [h[0] - 4.4, h[1] + 2.4, h[2] + 3.6], [h[0] - 0.3, h[1] - 0.1, h[2] + 0.2]))
+    S(sid, cue, "wallD", acts, track(keys, fov=44, shake=RUMBLE(0, n)), setParams={"skip": ["0,5"]},
+      sfx=[{"type": "whoosh_quick", "at": 0, "gain": -8}])
 begin(370) # Right above the Hole, I kicked off one last time.
 k0 = LOC(375)
-drop = [{"f": 0, "pos": [24.3, 13, 3.5]}, {"f": k0, "pos": [24.2, 8.5, 3.5]}] + hop((24.2, 8.5, 3.5), (14, 6, 7), k0, N(370), 4)[1:]
+drop = [{"f": 0, "pos": [24.5, 13, 6.0]}, {"f": k0, "pos": [24.2, 8.5, 6.0]}] + hop((24.2, 8.5, 6.0), (14, 6, 7), k0, N(370), 4)[1:]
 begin(365) # and a chunk of rock.
 d = LOC(365); n = N(365)
 fall2 = [{"f": 0, "pos": at(fall, d)}] + [{"f": k["f"] - d, "pos": k["pos"]} for k in fall if k["f"] > d]
-S("77b_down", 365, "wallD", [A("mompeg", x, 1.6, 0, "scream", air=fall2, rot=[{"f": 0, "v": [TUMBLE(d), -16]}, {"f": n, "v": [TUMBLE(d + n), -16]}], pivotY=3), HANG("scream")],
-  DOWN([(f, (at(fall2, f)[0] + 1.5, at(fall2, f)[1] + 15, 9), (at(fall2, f)[0], at(fall2, f)[1] - 3, 3)) for f in (0, n)], fov=52),
+S("77b_down", 365, "wallD", [A("mompeg", x, 1.6, 0, "scream", prop="rockChunk", air=fall2, rot=[{"f": 0, "v": [TUMBLE(d), -16]}, {"f": n, "v": [TUMBLE(d + n), -16]}], pivotY=3), HANG("scream")],
+  DOWN([(f, (at(fall2, f)[0] + 1.5, at(fall2, f)[1] + 15, at(fall2, f)[2] + 3.5), (at(fall2, f)[0], at(fall2, f)[1] - 3, at(fall2, f)[2] - 1.0)) for f in (0, n)], fov=52),
   vfx=[{"type": "debris", "pos": [at(fall2, 0)[0] + 0.5, at(fall2, 0)[1] - 1, 4.2], "start": 0, "count": 10, "size": 0.5, "big": True, "velocity": [0.03, -0.05, 0.05], "gravity": 0.03}], setParams={"skip": ["0,5"]})
-S("78_lastkick", 370, "wallD", [A("mompeg", 24, 4, 0, "scream", air=drop, rot=[{"f": 0, "v": [-70, -16]}, {"f": k0, "v": [-110, -8]}, {"f": N(370), "v": [-360, 0]}], pivotY=3),
+S("78_lastkick", 370, "wallD", [A("mompeg", 24, 4, 0, "scream", prop="rockChunk", air=drop, rot=[{"f": 0, "v": [-70, -16]}, {"f": k0, "v": [-110, -8]}, {"f": N(370), "v": [-360, 0]}], pivotY=3),
                                 HANG("grittedAngry", clips=(HELD("hugWide"), ("kickOff", 375)))],
   track([(0, (30, 44, 15), (24, 11, 3.5)), (k0, (29.5, 42, 15), (23.5, 9, 3.5)), (N(370), (21, 41, 15), (15, 7.5, 5))], fov=36), setParams={"skip": ["0,5"]}, sfx=[{"type": "whoosh_air", "word": 375}])
 begin(380) # We rolled into the Orchards, next to Nell.
