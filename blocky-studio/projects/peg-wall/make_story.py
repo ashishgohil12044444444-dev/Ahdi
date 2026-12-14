@@ -114,12 +114,13 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sfx=(), sound=None, set
     if setParams: sp.update(setParams)
     if CUR.get("skip"): sp["skip"] = sorted(set(sp.get("skip", []) + CUR["skip"]))
     if sc["set"] == "pegWall" and "shadow" not in sc and "shadow" not in kw: sc["shadow"] = WALL_SH
-    s = {"id": id, "cue": cue, **sc, "setParams": sp, "actors": actors, "camera": camera, **kw}
+    s = {"id": id, "cue": cue, **sc, "setParams": sp, "actors": actors, "camera": camera, "motionBlur": "auto" if id[:2] in BLUR else "off", **kw}
     if vfx: s["vfx"] = list(vfx)
     if crowds: s["crowds"] = list(crowds)
     if sfx: s["sfx"] = list(sfx)
     if sound: s["sound"] = sound
     shots.append(s); CUR.clear()
+BLUR = {"15", "17", "42", "46", "48", "49", "56", "57", "58", "59", "77", "78", "79"}   # fast action: smear these (the rest stay crisp, and render far faster)
 def begin(cue): CUR.clear(); CUR["cue"] = cue
 def length(cue, nxt): return (fr(nxt) if nxt is not None else END) - fr(cue)
 

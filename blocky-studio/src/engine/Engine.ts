@@ -114,7 +114,7 @@ export const dayRig = (scene: THREE.Scene, extent = 14) => {
   const sun = new THREE.DirectionalLight("#fff4e0", 3.0);
   sun.position.set(9, 16, 12);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 80 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;

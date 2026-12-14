@@ -20,7 +20,7 @@ import type { Mouth } from "../avatar/faces";
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
-const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
+const SAMPLES = 5; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
 /** linear interpolation between keyed vectors at local frame f (held before the first and after the last key) */

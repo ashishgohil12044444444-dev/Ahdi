@@ -102,6 +102,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "fire",
@@ -243,6 +244,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "props",
@@ -477,6 +479,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_air",
@@ -565,7 +568,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "05_slots",
@@ -649,6 +653,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "fire",
@@ -803,6 +808,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "water",
@@ -962,6 +968,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_short",
@@ -1073,6 +1080,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_quick",
@@ -1162,6 +1170,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "riser_fear",
@@ -1281,7 +1290,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "11_peg",
@@ -1391,6 +1401,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "bell_pop",
@@ -1479,7 +1490,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "13_lean",
@@ -1613,7 +1625,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "14_little",
@@ -1742,6 +1755,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft",
@@ -2194,6 +2208,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "pop_c",
@@ -2312,6 +2327,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -2523,6 +2539,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "vfx": [
     {
      "type": "dustBurst",
@@ -2680,6 +2697,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -2925,6 +2943,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "transition",
@@ -3141,6 +3160,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -3365,6 +3385,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_short",
@@ -3463,6 +3484,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -3559,6 +3581,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_c",
@@ -3673,6 +3696,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_b",
@@ -3783,6 +3807,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -3907,6 +3932,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft",
@@ -4017,6 +4043,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "cat",
@@ -4183,6 +4210,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "water",
@@ -4300,6 +4328,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -4405,7 +4434,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "31_momwall",
@@ -4511,6 +4541,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "bell_pop",
@@ -4750,6 +4781,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "transition",
@@ -4845,6 +4877,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft",
@@ -4937,6 +4970,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "loading_soft",
@@ -5042,6 +5076,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_short",
@@ -5182,6 +5217,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "fire",
@@ -5291,6 +5327,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -5395,6 +5432,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft",
@@ -5523,6 +5561,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_b",
@@ -5637,6 +5676,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -5730,6 +5770,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "fire",
@@ -6152,6 +6193,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "click",
@@ -6364,6 +6406,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "debris",
@@ -6555,6 +6598,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -6684,6 +6728,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "crowd_cheer",
@@ -7079,6 +7124,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "whoosh_air",
@@ -7213,6 +7259,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_c",
@@ -7515,6 +7562,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "pop_b",
@@ -7715,6 +7763,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "vfx": [
     {
      "type": "dustBurst",
@@ -7852,6 +7901,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "loading_anim",
@@ -8018,6 +8068,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -8153,6 +8204,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -8301,6 +8353,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "clock_tick",
@@ -8411,6 +8464,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "crowds": [
     {
      "palette": "water",
@@ -8552,6 +8606,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft_in",
@@ -8866,6 +8921,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "whoosh_air",
@@ -9146,6 +9202,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "pop_b",
@@ -9462,6 +9519,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "pop_c",
@@ -9794,6 +9852,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "pop",
@@ -10219,6 +10278,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_quick",
@@ -10312,6 +10372,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "riser_fear",
@@ -10423,7 +10484,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "63_mom",
@@ -10533,6 +10595,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "camera_shutter",
@@ -10661,6 +10724,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "riser_fear",
@@ -10791,6 +10855,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "transition",
@@ -11220,6 +11285,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "props",
@@ -11371,6 +11437,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "transition",
@@ -11488,6 +11555,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_c",
@@ -11957,6 +12025,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_b",
@@ -12051,6 +12120,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_short",
@@ -12232,6 +12302,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_c",
@@ -12393,6 +12464,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "hit",
@@ -12532,7 +12604,8 @@
       "ease": "linear"
      }
     ]
-   }
+   },
+   "motionBlur": "off"
   },
   {
    "id": "74_leaned",
@@ -12704,6 +12777,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "whoosh_quick",
@@ -12855,6 +12929,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -13028,6 +13103,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "crack",
@@ -14061,6 +14137,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "vfx": [
     {
      "type": "debris",
@@ -14769,6 +14846,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "sfx": [
     {
      "type": "whoosh_air",
@@ -15079,6 +15157,7 @@
      }
     ]
    },
+   "motionBlur": "auto",
    "vfx": [
     {
      "type": "dustBurst",
@@ -15206,6 +15285,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "pop_soft",
@@ -15332,6 +15412,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "dustBurst",
@@ -15476,6 +15557,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "bell_pop",
@@ -15621,6 +15703,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "transition",
@@ -15795,6 +15878,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "sfx": [
     {
      "type": "click",
@@ -15917,6 +16001,7 @@
      }
     ]
    },
+   "motionBlur": "off",
    "vfx": [
     {
      "type": "cat",
