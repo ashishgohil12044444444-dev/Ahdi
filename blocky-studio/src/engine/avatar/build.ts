@@ -34,6 +34,8 @@ export class Avatar {
   private shoulder: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private hip: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat: THREE.MeshStandardMaterial;
+  private legsMeshes: THREE.Object3D[] = [];
+  private stoneShell: { plane: THREE.Plane; group: THREE.Group } | null = null;
   private expression = "";
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
@@ -63,6 +65,7 @@ export class Avatar {
       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
       leg.position.y = -1;
       this.hip[s].add(leg);
+      this.legsMeshes.push(leg);
       this.lean.add(this.hip[s]);
     }
 
@@ -92,6 +95,36 @@ export class Avatar {
       hull.position.copy(c).multiply(new THREE.Vector3(1 - hull.scale.x, 1 - hull.scale.y, 1 - hull.scale.z));
       p.add(hull);
     }
+  }
+
+  showLegs(v: boolean) { for (const l of this.legsMeshes) l.visible = v; }
+
+  /** stone grows up over the body to `h` studs above the feet (world y of the feet = baseY). 0 hides it. */
+  setStone(h: number, baseY = 0) {
+    if (h <= 0.001 && !this.stoneShell) return;
+    if (!this.stoneShell) {
+      const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+      const stone = new THREE.MeshStandardMaterial({ color: "#e9e9f2", roughness: 0.95, clippingPlanes: [plane] });
+      const line = new THREE.MeshBasicMaterial({ color: "#1730e0", side: THREE.BackSide, clippingPlanes: [plane] });
+      const group = new THREE.Group();
+      const parts: THREE.Mesh[] = [];
+      this.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (m.material as THREE.Material).side !== THREE.BackSide) parts.push(m); });
+      for (const p of parts) {
+        p.geometry.computeBoundingBox();
+        const b = p.geometry.boundingBox!, size = new THREE.Vector3(), c = new THREE.Vector3();
+        b.getSize(size); b.getCenter(c);
+        for (const [mat, t] of [[stone, 0.05], [line, 0.12]] as const) {
+          const m = new THREE.Mesh(p.geometry, mat);
+          const sc = (v: number) => (v > 1e-3 ? (v + 2 * t) / v : 1);
+          m.scale.set(sc(size.x), sc(size.y), sc(size.z));
+          m.position.copy(c).multiply(new THREE.Vector3(1 - m.scale.x, 1 - m.scale.y, 1 - m.scale.z));
+          m.castShadow = mat === stone;
+          p.add(m);
+        }
+      }
+      this.stoneShell = { plane, group };
+    }
+    this.stoneShell.plane.constant = baseY + h; // keeps points with y <= baseY + h
   }
 
   /** hide everything but the head (used by the expression sheet) */

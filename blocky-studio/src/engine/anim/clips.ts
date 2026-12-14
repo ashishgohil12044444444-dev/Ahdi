@@ -66,3 +66,25 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+
+// ---- Peg Wall story gestures ------------------------------------------------------------------------------------
+// curled into a ball for the drop: knees up, arms hugging them, head down
+clips.add("curl", { tracks: { ...both("hipPitch", [{ f: 0, v: 0 }, { f: 3, v: 95, ease: "snap" }]), ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 70, ease: "snap" }]),
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: -8, ease: "snap" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: 25, ease: "snap" }], headPitch: [{ f: 0, v: 0 }, { f: 3, v: 15, ease: "snap" }] } });
+// a hard kick off: both legs snap straight back from the curl, arms fling up
+clips.add("kickOff", { tracks: { ...both("hipPitch", [{ f: 0, v: 95 }, { f: 2, v: -30, ease: "snap" }, { f: 10, v: 0, ease: "settle" }]),
+  ...both("shoulderPitch", [{ f: 0, v: 70 }, { f: 2, v: 150, ease: "snap" }, { f: 14, v: 120, ease: "settle" }]), torsoPitch: [{ f: 0, v: 25 }, { f: 2, v: -10, ease: "snap" }, { f: 10, v: 0 }] } });
+// both arms out in front, as if to grab
+clips.add("reachBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 85, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: 8, ease: "snap" }]) } });
+// arms wrapped round someone: forward and turned inward
+clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 80, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: -28, ease: "snap" }]) } });
+// grabbing something high: arms up and forward, held
+clips.add("grabHigh", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 140, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: -6, ease: "snap" }]), ...both("hipPitch", [{ f: 0, v: 0 }, { f: 3, v: 20, ease: "snap" }]) } });
+// falling with arms and legs splayed
+clips.add("flail", { loop: true, period: 10, tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 140 }, { f: 5, v: 170, ease: "sine" }, { f: 10, v: 140, ease: "sine" }], "R.shoulderPitch": [{ f: 0, v: 170 }, { f: 5, v: 140, ease: "sine" }, { f: 10, v: 170, ease: "sine" }],
+  ...both("shoulderRoll", [{ f: 0, v: 35 }]), "L.hipPitch": [{ f: 0, v: 25 }, { f: 5, v: -15, ease: "sine" }, { f: 10, v: 25, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -15 }, { f: 5, v: 25, ease: "sine" }, { f: 10, v: -15, ease: "sine" }] } });
+// leaning sideways from the waist (pegs): use the actor's `rot` for the lean itself; this sets the arms
+clips.add("armsSide", { tracks: { ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 30, ease: "smooth" }]) } });
+// picking an apple: right arm up into the tree, then down
+clips.add("pick", { loop: true, period: 40, tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 10, v: 150, ease: "smooth" }, { f: 22, v: 150 }, { f: 34, v: 40, ease: "smooth" }, { f: 40, v: 20 }] } });

@@ -30,7 +30,20 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket"]).optional(),
+  /** lift off the ground (studs) */
+  y: z.number().optional(),
+  /** free movement in 3D: positions [x, y, z] at local frames (linear in between); overrides pos, path and y */
+  air: z.array(z.object({ f: z.number(), pos: v3 }).strict()).optional(),
+  /** whole-body rotation keys in degrees [pitch, roll] about a pivot `pivotY` studs up (default 2.6 = the middle) */
+  rot: z.array(z.object({ f: z.number(), v: z.tuple([z.number(), z.number()]) }).strict()).optional(),
+  pivotY: z.number().optional(),
+  /** stone growing over the body: height in studs covered, at local frames (linear) */
+  stone: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
+  /** false = legs hidden (a peg: the legs are inside the stone) */
+  legs: z.boolean().optional(),
+  /** local frame range in which the actor is shown (default: always) */
+  show: z.tuple([z.number(), z.number()]).optional(),
   propColor: z.string().optional(),
 }).strict();
 

@@ -33,6 +33,7 @@ export class Engine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
+    this.renderer.localClippingEnabled = true; // stone growing over a body
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const gl = this.renderer.getContext();
     const ext = gl.getExtension("WEBGL_debug_renderer_info");

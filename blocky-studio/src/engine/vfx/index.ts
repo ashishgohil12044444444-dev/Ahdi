@@ -438,3 +438,97 @@ vfx.add("props", (p) => {
   }
   return { object: g, update: () => {} };
 });
+
+// ---------------------------------------------------------------- Peg Wall story effects
+/** rock chunks breaking off at `start` and falling under gravity (closed form), spinning, stopping on y = floor */
+vfx.add("debris", (p, seed) => {
+  const n = p.count ?? 14, at: [number, number, number] = p.pos ?? [0, 5, 0], start = p.start ?? 0, spread = p.spread ?? 1.2, size = p.size ?? 0.5, g0 = p.gravity ?? 0.045, floor = p.floor ?? 0;
+  const vel: [number, number, number] = p.velocity ?? [0, 0.1, 0.05];
+  const grp = new THREE.Group(), r = rng(seed);
+  const mat = new THREE.MeshStandardMaterial({ color: p.color ?? "#dcdce6", roughness: 0.95, flatShading: true });
+  const line = new THREE.MeshBasicMaterial({ color: p.outline ?? "#1730e0", side: THREE.BackSide });
+  const bits = Array.from({ length: n }, (_, i) => {
+    const s = size * (i === 0 && p.big ? 3 : 0.5 + r()), m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), mat);
+    if (p.outline !== null) { const h = new THREE.Mesh(m.geometry, line); h.scale.setScalar(1.12); m.add(h); }
+    m.castShadow = true; grp.add(m);
+    return { m, off: [(r() - 0.5) * spread, (r() - 0.5) * spread, (r() - 0.5) * spread], v: [vel[0] + (r() - 0.5) * 0.25, vel[1] + r() * 0.15, vel[2] + (r() - 0.5) * 0.25], spin: [(r() - 0.5) * 0.4, (r() - 0.5) * 0.4], s };
+  });
+  return { object: grp, update: (f) => {
+    const t = f - start;
+    for (const b of bits) {
+      b.m.visible = t >= 0;
+      if (t < 0) continue;
+      const y = at[1] + b.off[1] + b.v[1] * t - 0.5 * g0 * t * t;
+      b.m.position.set(at[0] + b.off[0] + b.v[0] * t, Math.max(floor + b.s * 0.6, y), at[2] + b.off[2] + b.v[2] * t);
+      const tt = y > floor ? t : Math.sqrt(Math.max(0, 2 * (at[1] + b.off[1] - floor) / g0));
+      b.m.rotation.set(b.spin[0] * tt, b.spin[1] * tt, 0);
+    }
+  } };
+});
+
+/** a crack spreading over a surface facing +Z: jagged dark lines that grow from `start` over `dur` frames */
+vfx.add("crack", (p, seed) => {
+  const at: [number, number, number] = p.pos ?? [0, 3, 0], start = p.start ?? 0, dur = p.dur ?? 12, reach = p.size ?? 2.2;
+  const grp = new THREE.Group(), r = rng(seed), mat = new THREE.MeshBasicMaterial({ color: p.color ?? "#101030" });
+  const segs: { m: THREE.Mesh; k: number }[] = [];
+  const branches = p.branches ?? 6;
+  for (let b = 0; b < branches; b++) {
+    let x = 0, y = 0, a = (b / branches) * Math.PI * 2 + r() * 0.6;
+    const steps = 5;
+    for (let k = 0; k < steps; k++) {
+      const len = (reach / steps) * (0.7 + r() * 0.6); a += (r() - 0.5) * 1.1;
+      const nx = x + Math.cos(a) * len, ny = y + Math.sin(a) * len;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07 * (1 - k / steps) + 0.03, 0.05), mat);
+      m.position.set((x + nx) / 2, (y + ny) / 2, 0); m.rotation.z = a;
+      grp.add(m); segs.push({ m, k: (k + 1) / steps });
+      x = nx; y = ny;
+    }
+  }
+  grp.position.set(...at);
+  if (p.yaw) grp.rotation.y = THREE.MathUtils.degToRad(p.yaw);
+  return { object: grp, update: (f) => { const u = (f - start) / dur; for (const s of segs) s.m.visible = u >= s.k - 0.2; } };
+});
+
+/** a blocky cat: box body and head, cone ears, a curled tail, a drawn face. `held` lifts it into a pose of being carried */
+vfx.add("cat", (p) => {
+  const grp = new THREE.Group(), fur = new THREE.MeshStandardMaterial({ color: p.color ?? "#e88a2a", roughness: 0.9 });
+  const stripe = new THREE.MeshStandardMaterial({ color: p.stripe ?? "#b45a12", roughness: 0.9 });
+  const add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; grp.add(o); return o; };
+  add(new THREE.BoxGeometry(0.9, 0.8, 1.7), fur, 0, 0.9, 0);
+  for (const z of [-0.4, 0.1, 0.55]) add(new THREE.BoxGeometry(0.92, 0.12, 0.18), stripe, 0, 1.25, z);
+  for (const [x, z] of [[-0.3, -0.6], [0.3, -0.6], [-0.3, 0.6], [0.3, 0.6]]) add(new THREE.BoxGeometry(0.25, 0.55, 0.25), fur, x, 0.3, z);
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!;
+  g.fillStyle = p.color ?? "#e88a2a"; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "#101010"; for (const x of [40, 88]) { g.beginPath(); g.ellipse(x, 56, 8, 13, 0, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = "#e86a8a"; g.beginPath(); g.moveTo(58, 74); g.lineTo(70, 74); g.lineTo(64, 82); g.closePath(); g.fill();
+  g.strokeStyle = "#101010"; g.lineWidth = 3; g.beginPath(); g.moveTo(64, 82); g.quadraticCurveTo(56, 92, 50, 86); g.moveTo(64, 82); g.quadraticCurveTo(72, 92, 78, 86); g.stroke();
+  for (const s of [-1, 1]) for (const dy of [-4, 4]) { g.beginPath(); g.moveTo(64 + s * 22, 80 + dy); g.lineTo(64 + s * 52, 76 + dy * 2); g.stroke(); }
+  const faceTex = new THREE.CanvasTexture(c); faceTex.colorSpace = THREE.SRGBColorSpace;
+  const head = add(new THREE.BoxGeometry(0.85, 0.75, 0.7), [fur, fur, fur, fur, new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.9 }), fur] as unknown as THREE.Material, 0, 1.45, 0.95);
+  for (const x of [-0.25, 0.25]) add(new THREE.ConeGeometry(0.16, 0.35, 4), fur, x, 1.95, 0.95);
+  add(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 8), fur, 0, 1.5, -1.0, -0.6);
+  void head;
+  grp.position.set(...((p.pos ?? [0, 0, 0]) as [number, number, number]));
+  grp.rotation.y = THREE.MathUtils.degToRad(p.yaw ?? 0);
+  if (p.held) grp.rotation.x = -0.5;
+  grp.scale.setScalar(p.scale ?? 1);
+  return { object: grp, update: () => {} };
+});
+
+/** a quick burst of stone dust puffs at `start` (an impact or a crack) */
+vfx.add("dustBurst", (p, seed) => {
+  const at: [number, number, number] = p.pos ?? [0, 0, 0], start = p.start ?? 0, n = p.count ?? 14, life = p.life ?? 24, size = p.size ?? 2.4;
+  const grp = new THREE.Group(), r = rng(seed);
+  const puffs = Array.from({ length: n }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: disc(), color: p.color ?? "#d8d4ce", transparent: true, depthWrite: false, opacity: 0 })); grp.add(s); const a = r() * Math.PI * 2; return { s, dx: Math.cos(a) * (0.6 + r()), dy: r() * 0.8 + 0.2, dz: Math.sin(a) * (0.6 + r()), k: 0.6 + r() * 0.8 }; });
+  return { object: grp, update: (f) => {
+    const u = (f - start) / life;
+    for (const q of puffs) {
+      q.s.visible = u >= 0 && u <= 1;
+      if (!q.s.visible) continue;
+      const e = 1 - Math.pow(1 - u, 3);
+      q.s.position.set(at[0] + q.dx * e * 3, at[1] + q.dy * e * 2.5, at[2] + q.dz * e * 3);
+      q.s.scale.setScalar(size * q.k * (0.4 + e));
+      q.s.material.opacity = (p.opacity ?? 0.6) * (1 - u);
+    }
+  } };
+});

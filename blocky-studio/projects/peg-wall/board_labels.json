@@ -1,0 +1,852 @@
+[
+ {
+  "n": 1,
+  "id": "01_wall",
+  "t": 0,
+  "dur": 1.1,
+  "line": "In this world,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "very wide, pull-back x1.8, rising"
+ },
+ {
+  "n": 2,
+  "id": "02_cake12",
+  "t": 1.1,
+  "dur": 1.2,
+  "line": "when you turn 12,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 3,
+  "id": "03_ledge",
+  "t": 2.3,
+  "dur": 1.9,
+  "line": "they drop you down the Peg Wall.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 4,
+  "id": "04_pegs",
+  "t": 4.2,
+  "dur": 2.87,
+  "line": "You see, it's a cliff covered in stone pegs,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "very wide, pan/whip, rising"
+ },
+ {
+  "n": 5,
+  "id": "05_slots",
+  "t": 7.07,
+  "dur": 1.97,
+  "line": "with four slots at the bottom.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "very wide, push-in 12 %"
+ },
+ {
+  "n": 6,
+  "id": "06_castle",
+  "t": 9.03,
+  "dur": 2.73,
+  "line": "The Castle, where they eat cake every day.",
+  "look": "DAY_SUN",
+  "set": "castle",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 7,
+  "id": "07_orchards",
+  "t": 11.77,
+  "dur": 0.97,
+  "line": "The Orchards.",
+  "look": "DAY_SUN",
+  "set": "orchard",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 8,
+  "id": "08_quarry",
+  "t": 12.73,
+  "dur": 1.03,
+  "line": "The Quarry.",
+  "look": "DAY_COOL",
+  "set": "quarry",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 9,
+  "id": "09_hole",
+  "t": 13.77,
+  "dur": 0.5,
+  "line": "Or the Hole,",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 21 %"
+ },
+ {
+  "n": 10,
+  "id": "10_stone",
+  "t": 14.27,
+  "dur": 1.8,
+  "line": "where stone grows over you",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 11,
+  "id": "11_peg",
+  "t": 16.07,
+  "dur": 1.57,
+  "line": "and you become a peg.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 12,
+  "id": "12_kids",
+  "t": 17.63,
+  "dur": 2.53,
+  "line": "Every peg on that wall used to be a kid.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 13,
+  "id": "13_lean",
+  "t": 20.17,
+  "dur": 1.5,
+  "line": "And every peg can lean,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 14,
+  "id": "14_little",
+  "t": 21.67,
+  "dur": 0.87,
+  "line": "just a little,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "close-up"
+ },
+ {
+  "n": 15,
+  "id": "15_bounce",
+  "t": 22.53,
+  "dur": 2.2,
+  "line": "enough to bounce you left or right.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 16,
+  "id": "16_free",
+  "t": 24.73,
+  "dur": 1.17,
+  "line": "A peg only walks free",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 17,
+  "id": "17_lands",
+  "t": 25.9,
+  "dur": 1.57,
+  "line": "when its own kid lands in the Hole",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_place",
+  "t": 27.47,
+  "dur": 0.97,
+  "line": "and takes its place.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 19,
+  "id": "19_yards",
+  "t": 28.43,
+  "dur": 2.4,
+  "line": "So we all practice in our backyards.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 20,
+  "id": "20_curl",
+  "t": 30.83,
+  "dur": 0.83,
+  "line": "Curl up.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 21,
+  "id": "21_kick",
+  "t": 31.67,
+  "dur": 0.77,
+  "line": "Kick off.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_rule",
+  "t": 32.43,
+  "dur": 1.57,
+  "line": "And there's only one rule.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 23,
+  "id": "23_never",
+  "t": 34,
+  "dur": 1.73,
+  "line": "Never grab a peg.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 24,
+  "id": "24_grabber",
+  "t": 35.73,
+  "dur": 1.4,
+  "line": "Me, I'm a grabber.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 25,
+  "id": "25_railings",
+  "t": 37.13,
+  "dur": 0.9,
+  "line": "Railings.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 26,
+  "id": "26_sleeves",
+  "t": 38.03,
+  "dur": 1,
+  "line": "Sleeves.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 27,
+  "id": "27_cat",
+  "t": 39.03,
+  "dur": 1.23,
+  "line": "The cat.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 28,
+  "id": "28_names",
+  "t": 40.27,
+  "dur": 1.83,
+  "line": "Now everyone calls me Velcro.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 29,
+  "id": "29_dad",
+  "t": 42.1,
+  "dur": 1.3,
+  "line": "Dad doesn't mind.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 30,
+  "id": "30_says",
+  "t": 43.4,
+  "dur": 1.4,
+  "line": "He says I won't need to kick,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 31,
+  "id": "31_momwall",
+  "t": 44.8,
+  "dur": 1.3,
+  "line": "because Mom's on the wall.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 32,
+  "id": "32_slipped",
+  "t": 46.1,
+  "dur": 2.33,
+  "line": "She slipped into the Hole before I could walk.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 33,
+  "id": "33_always",
+  "t": 48.43,
+  "dur": 1.63,
+  "line": "Dad always says one thing.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 34,
+  "id": "34_waiting",
+  "t": 50.07,
+  "dur": 1.43,
+  "line": "\"She's been waiting for you.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 35,
+  "id": "35_weird",
+  "t": 51.5,
+  "dur": 1.6,
+  "line": "But here's the weird part.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 36,
+  "id": "36_quarry",
+  "t": 53.1,
+  "dur": 2.03,
+  "line": "Mom hated her job in the Quarry.",
+  "look": "DAY_COOL",
+  "set": "quarry",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 37,
+  "id": "37_fence",
+  "t": 55.13,
+  "dur": 1.6,
+  "line": "And the Hole has a fence.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 38,
+  "id": "38_nobody",
+  "t": 56.73,
+  "dur": 1.97,
+  "line": "Nobody slips over a fence.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 39,
+  "id": "39_nell",
+  "t": 58.7,
+  "dur": 2.23,
+  "line": "My best friend Nell has nobody on the wall.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 40,
+  "id": "40_posts",
+  "t": 60.93,
+  "dur": 2.53,
+  "line": "So she practices grabbing fence posts.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 41,
+  "id": "41_dropday",
+  "t": 63.47,
+  "dur": 1.57,
+  "line": "Then came Drop Day.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "very wide, push-in 15 %, rising"
+ },
+ {
+  "n": 42,
+  "id": "42_nellfall",
+  "t": 65.03,
+  "dur": 2.33,
+  "line": "Nell grabbed three pegs on the way down.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 43,
+  "id": "43_wobble",
+  "t": 67.37,
+  "dur": 1.47,
+  "line": "The third one wobbled.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 44,
+  "id": "44_landed",
+  "t": 68.83,
+  "dur": 2.43,
+  "line": "She landed in the Orchards, grinning.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 17 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_gus",
+  "t": 71.27,
+  "dur": 2.47,
+  "line": "Then Gus, the best kicker in town,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 46,
+  "id": "46_headed",
+  "t": 73.73,
+  "dur": 2.03,
+  "line": "was headed straight for the Castle.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 47,
+  "id": "47_oneleaned",
+  "t": 75.77,
+  "dur": 1.47,
+  "line": "One peg leaned.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium"
+ },
+ {
+  "n": 48,
+  "id": "48_justalittle",
+  "t": 77.23,
+  "dur": 1.07,
+  "line": "Just a little.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 49,
+  "id": "49_gushole",
+  "t": 78.3,
+  "dur": 1.57,
+  "line": "Gus dropped into the Hole,",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, push-in 16 %, shake"
+ },
+ {
+  "n": 50,
+  "id": "50_crept",
+  "t": 79.87,
+  "dur": 1.5,
+  "line": "and stone crept up his legs.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 51,
+  "id": "51_stepped",
+  "t": 81.37,
+  "dur": 3.03,
+  "line": "Above him, a peg stepped off the wall.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 52,
+  "id": "52_hisdad",
+  "t": 84.4,
+  "dur": 1.17,
+  "line": "His dad.",
+  "look": "DAY_SUN",
+  "set": "castle",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 53,
+  "id": "53_walked",
+  "t": 85.57,
+  "dur": 2.6,
+  "line": "He walked to the Castle without looking back.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 54,
+  "id": "54_myturn",
+  "t": 88.17,
+  "dur": 1.27,
+  "line": "Then it was my turn.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 55,
+  "id": "55_curl",
+  "t": 89.43,
+  "dur": 1.1,
+  "line": "I curled up.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 56,
+  "id": "56_kick",
+  "t": 90.53,
+  "dur": 1.23,
+  "line": "I kicked off.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, pull-back x1.3, pan/whip"
+ },
+ {
+  "n": 57,
+  "id": "57_b1",
+  "t": 91.77,
+  "dur": 0.7,
+  "line": "Bounce.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %, pan/whip, shake"
+ },
+ {
+  "n": 58,
+  "id": "58_b2",
+  "t": 92.47,
+  "dur": 0.93,
+  "line": "Bounce.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %, pan/whip, shake"
+ },
+ {
+  "n": 59,
+  "id": "59_b3",
+  "t": 93.4,
+  "dur": 1.07,
+  "line": "Bounce.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 6 %, pan/whip, shake"
+ },
+ {
+  "n": 60,
+  "id": "60_samedir",
+  "t": 94.47,
+  "dur": 2.2,
+  "line": "Every peg leaned the same way.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 61,
+  "id": "61_toward",
+  "t": 96.67,
+  "dur": 1.13,
+  "line": "Toward the Hole,",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 62,
+  "id": "62_above",
+  "t": 97.8,
+  "dur": 1.93,
+  "line": "and the peg right above it.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 63,
+  "id": "63_mom",
+  "t": 99.73,
+  "dur": 0.93,
+  "line": "Mom.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 64,
+  "id": "64_understood",
+  "t": 100.67,
+  "dur": 1.7,
+  "line": "That's when I understood.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 65,
+  "id": "65_didnt",
+  "t": 102.37,
+  "dur": 1.27,
+  "line": "Mom didn't slip.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 66,
+  "id": "66_jumped",
+  "t": 103.63,
+  "dur": 2.2,
+  "line": "She jumped, to get out of the Quarry.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 67,
+  "id": "67_right",
+  "t": 105.83,
+  "dur": 1.1,
+  "line": "Dad was right.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 68,
+  "id": "68_waitingme",
+  "t": 106.93,
+  "dur": 1.17,
+  "line": "She was waiting for me.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "close-up"
+ },
+ {
+  "n": 69,
+  "id": "69_take",
+  "t": 108.1,
+  "dur": 2.4,
+  "line": "Waiting 12 years for me to take her place.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 9 %"
+ },
+ {
+  "n": 70,
+  "id": "70_rule",
+  "t": 110.5,
+  "dur": 1.87,
+  "line": "And the rule about grabbing?",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 14 %"
+ },
+ {
+  "n": 71,
+  "id": "71_madeup",
+  "t": 112.37,
+  "dur": 1.13,
+  "line": "The pegs made it up.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 72,
+  "id": "72_grabbed",
+  "t": 113.5,
+  "dur": 1.03,
+  "line": "So I grabbed.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 8 %, shake"
+ },
+ {
+  "n": 73,
+  "id": "73_tight",
+  "t": 114.53,
+  "dur": 3.43,
+  "line": "Both arms, around Mom, as tight as I could.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 74,
+  "id": "74_leaned",
+  "t": 117.97,
+  "dur": 0.87,
+  "line": "She leaned.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, shake"
+ },
+ {
+  "n": 75,
+  "id": "75_held",
+  "t": 118.83,
+  "dur": 0.83,
+  "line": "I held.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium"
+ },
+ {
+  "n": 76,
+  "id": "76_crack",
+  "t": 119.67,
+  "dur": 0.87,
+  "line": "Crack!",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "medium, push-in 4 %, shake"
+ },
+ {
+  "n": 77,
+  "id": "77_fell",
+  "t": 120.53,
+  "dur": 3.3,
+  "line": "We fell together, Mom, me and a chunk of rock.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, pan/whip, shake"
+ },
+ {
+  "n": 78,
+  "id": "78_lastkick",
+  "t": 123.83,
+  "dur": 3.27,
+  "line": "Right above the Hole, I kicked off one last time.",
+  "look": "DUSK_MAGENTA",
+  "set": "pegWall",
+  "camera": "wide, push-in 5 %"
+ },
+ {
+  "n": 79,
+  "id": "79_rolled",
+  "t": 127.1,
+  "dur": 2.47,
+  "line": "We rolled into the Orchards, next to Nell.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 19 %, shake"
+ },
+ {
+  "n": 80,
+  "id": "80_empty",
+  "t": 129.57,
+  "dur": 1.67,
+  "line": "The Hole stayed empty.",
+  "look": "DAY_SUN",
+  "set": "pegWall",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 81,
+  "id": "81_looked",
+  "t": 131.23,
+  "dur": 2.03,
+  "line": "Mom looked at me for a long time.",
+  "look": "DAY_SUN",
+  "set": "orchard",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 82,
+  "id": "82_hug",
+  "t": 133.27,
+  "dur": 1.6,
+  "line": "Then she hugged me back.",
+  "look": "DAY_SUN",
+  "set": "orchard",
+  "camera": "medium"
+ },
+ {
+  "n": 83,
+  "id": "83_apples",
+  "t": 134.87,
+  "dur": 2.07,
+  "line": "Now Mom picks apples with me and Nell.",
+  "look": "DAY_SUN",
+  "set": "orchard",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 84,
+  "id": "84_everykid",
+  "t": 136.93,
+  "dur": 1.83,
+  "line": "And every kid in town practices grabbing.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 85,
+  "id": "85_velcro",
+  "t": 138.77,
+  "dur": 2.87,
+  "line": "They call it doing a Velcro.",
+  "look": "DAY_SUN",
+  "set": "backyard",
+  "camera": "medium, push-in 3 %"
+ }
+]

@@ -50,3 +50,20 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+
+// ---- "Don't Grab The Pegs" sets
+import { addFeast, BACKYARD_DEFAULTS, buildBackyard, buildOrchard, buildPegWall, buildQuarry, ORCHARD_DEFAULTS, PEG_WALL_DEFAULTS, QUARRY_DEFAULTS,
+  type BackyardParams, type OrchardParams, type PegWallParams, type QuarryParams } from "./pegStory";
+sets.add("pegWall", (scene, p) => buildPegWall(scene, { ...PEG_WALL_DEFAULTS, ...(p as Partial<PegWallParams>) }));
+sets.add("backyard", (scene, p) => buildBackyard(scene, { ...BACKYARD_DEFAULTS, ...(p as Partial<BackyardParams>) }));
+sets.add("orchard", (scene, p) => buildOrchard(scene, { ...ORCHARD_DEFAULTS, ...(p as Partial<OrchardParams>) }));
+sets.add("quarry", (scene, p) => buildQuarry(scene, { ...QUARRY_DEFAULTS, ...(p as Partial<QuarryParams>) }));
+/** the Castle: a gold-and-cream courtyard with a feast table of cakes */
+export const CASTLE: CourtyardParams = { ...FIRE_COURTYARD, stone: "#e8d8b0", stoneDark: "#bca878", mortar: "#7a6440", floor: "#e8dcc0", floorDark: "#c4b48e",
+  carpet: "#b01c1c", carpetTrim: "#e8b040", banner: "#d4a020", emblem: "#b01c1c", roof: "#2b4fa6", torches: false };
+sets.add("castle", (scene, p, seed) => {
+  const q = p as Partial<CourtyardParams> & { feast?: boolean; feastZ?: number };
+  const fx = buildCourtyard(scene, { ...CASTLE, ...q }, seed);
+  if (q.feast !== false) addFeast(scene, q.feastZ ?? -8);
+  return fx;
+});
