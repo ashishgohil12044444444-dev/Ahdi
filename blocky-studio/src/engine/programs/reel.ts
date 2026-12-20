@@ -19,6 +19,7 @@ import { hash01, rng } from "../core/rng";
 import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
 
+const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
@@ -75,6 +76,67 @@ const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 12), body); base.position.y = -1.1; g.add(base);
     const l = new THREE.PointLight("#ffc870", 18, 14, 2); l.position.y = -0.8; g.add(l);
     return g;
+  },
+  // ---- blades: the grip sits in the fist, the blade runs along local +Z (forward with the arm down, up with the arm held out)
+  rapier: (color) => { // a duelling sword: a needle blade, a swept gold guard, a round pommel
+    const g = new THREE.Group(), steel = PM(color ?? "#e4e8ee", { metalness: 0.85, roughness: 0.18 }), gold = PM("#d8b04a", { metalness: 0.8, roughness: 0.3 });
+    const grip = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.6, 8), PM("#3a2a3a"))); grip.position.z = 0.05; g.add(grip);
+    const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), gold); pommel.position.z = -0.3; g.add(pommel);
+    const cup = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), gold); cup.rotation.x = -Math.PI / 2; cup.position.z = 0.36; cup.scale.set(1, 1, 0.5); g.add(cup);
+    const bow = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 6, 14, Math.PI), gold); bow.rotation.set(0, Math.PI / 2, 0); bow.position.set(0, 0.02, 0.05); g.add(bow);
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.06, 0.06), gold); cross.position.z = 0.4; g.add(cross);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 3.3), steel); blade.position.z = 2.1; g.add(blade);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.3, 4), steel); tip.rotation.x = Math.PI / 2; tip.position.z = 3.9; g.add(tip);
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
+  },
+  broadsword: (color) => { // a heavy bronze sword: wide blade with a fuller, a straight crossguard, leather grip
+    const g = new THREE.Group(), bronze = PM(color ?? "#b8803a", { metalness: 0.75, roughness: 0.32 }), dark = PM("#5a3a1e", { metalness: 0.5, roughness: 0.4 });
+    const grip = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.8, 8), PM("#3a2416"))); g.add(grip);
+    const pommel = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.22), dark); pommel.position.z = -0.48; g.add(pommel);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.2, 0.18), dark); guard.position.z = 0.48; g.add(guard);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 3.2), bronze); blade.position.z = 2.15; g.add(blade);
+    const fuller = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 2.6), dark); fuller.position.z = 1.9; g.add(fuller);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0, 0.255, 0.5, 4), bronze); tip.rotation.set(Math.PI / 2, Math.PI / 4, 0); tip.scale.set(1, 1, 0.3); tip.position.z = 4.0; g.add(tip);
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
+  },
+  erebus: () => { // the shadow blade: a black, notched blade with violet light along its edges and a violet eye in the guard
+    const g = new THREE.Group(), black = PM("#0c0a12", { metalness: 0.6, roughness: 0.25 });
+    const glow = new THREE.MeshStandardMaterial({ color: "#c79bff", emissive: "#9a4dff", emissiveIntensity: 4, roughness: 0.4 });
+    const grip = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.8, 8), PM("#1c1824"))); g.add(grip);
+    const pommel = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), black); pommel.position.z = -0.5; g.add(pommel);
+    const sh = new THREE.Shape(); // blade outline in the XY plane, tip at +Y, then extruded thin and turned to run along +Z
+    sh.moveTo(-0.24, 0); sh.lineTo(-0.3, 0.9); sh.lineTo(-0.2, 1.05); sh.lineTo(-0.3, 1.9); sh.lineTo(-0.18, 2.05); sh.lineTo(-0.26, 2.9); sh.lineTo(0, 3.9);
+    sh.lineTo(0.22, 3.0); sh.lineTo(0.3, 2.2); sh.lineTo(0.2, 2.05); sh.lineTo(0.3, 1.3); sh.lineTo(0.2, 1.15); sh.lineTo(0.28, 0.2); sh.lineTo(0.24, 0); sh.closePath();
+    const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false }); bg.translate(0, 0, -0.035);
+    const blade = new THREE.Mesh(bg, black); blade.rotation.x = Math.PI / 2; blade.position.z = 0.5; g.add(blade);
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, 3.3), glow); edge.position.z = 2.05; g.add(edge); // the light running down its middle
+    for (const sx of [1, -1]) { const p = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 4), black); p.rotation.z = -sx * 1.15; p.position.set(sx * 0.42, 0, 0.62); g.add(p); }
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, 0.2), black); guard.position.z = 0.48; g.add(guard);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), glow); eye.position.set(0, 0.12, 0.48); g.add(eye);
+    const l = new THREE.PointLight("#a060ff", 6, 6, 2); l.position.z = 2; g.add(l);
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = o !== edge; }); return g;
+  },
+  hilt: () => { // a broken sword: grip, guard and a jagged stub of blade
+    const g = new THREE.Group(), steel = PM("#8a8e96", { metalness: 0.7, roughness: 0.45 });
+    const grip = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.7, 8), PM("#3a2a1e"))); g.add(grip);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.16, 0.14), PM("#5a4a3a", { metalness: 0.5 })); guard.position.z = 0.42; g.add(guard);
+    const stub = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.06, 0.5), steel); stub.position.z = 0.75; g.add(stub);
+    const jag = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.3, 3), steel); jag.rotation.x = Math.PI / 2; jag.position.set(0.06, 0, 1.1); g.add(jag);
+    g.position.y = -0.15; return g;
+  },
+  staff: (color) => { // a tall herald's staff standing on the ground, a gold ring at the top
+    const g = new THREE.Group(), gold = PM(color ?? "#d8b04a", { metalness: 0.8, roughness: 0.3 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 6.4, 8), PM("#f0ead8")); pole.position.y = 1.2; g.add(pole);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.07, 8, 20), gold); ring.position.y = 4.8; g.add(ring);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshStandardMaterial({ color: "#fff4c8", emissive: "#ffd060", emissiveIntensity: 2.5 })); orb.position.y = 4.8; g.add(orb);
+    g.position.set(0, 0, 0.55); g.traverse((o) => { o.castShadow = true; }); return g;
+  },
+  crate: (color) => { // a wooden crate carried in front with both arms out
+    const g = new THREE.Group(), wood = PM(color ?? "#8a6a44", { roughness: 0.9 }), slat = PM("#6a4e30", { roughness: 0.9 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.5, 1.4), wood); g.add(b);
+    for (const z of [-0.55, 0.55]) { const s = new THREE.Mesh(new THREE.BoxGeometry(2.46, 1.56, 0.16), slat); s.position.z = z; g.add(s); }
+    const d = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.56, 1.7), slat); d.rotation.y = 0.9; g.add(d);
+    g.position.set(1.5, -0.8, 0.45); g.traverse((o) => { o.castShadow = true; }); return g;
   },
 };
 /** a school bag on the back: body, front pocket, a top handle, straps over the shoulders */
@@ -161,7 +223,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    for (const [kind, side] of [[a.prop, "R"], [a.propL, "L"]] as const) if (kind && HAND_PROPS[kind]) av.handAnchor(side).add(HAND_PROPS[kind](a.propColor));
+    for (const [kind, side, rot] of [[a.prop, "R", a.propRot], [a.propL, "L", a.propRotL]] as const) if (kind && HAND_PROPS[kind]) {
+      const holdG = new THREE.Group(); holdG.add(HAND_PROPS[kind](a.propColor));
+      if (rot) holdG.rotation.set(rot[0] * d2r, rot[1] * d2r, rot[2] * d2r);
+      av.handAnchor(side).add(holdG);
+    }
     if (a.backpack) av.torsoAnchor().add(backpack(a.backpack));
     if (a.scale !== undefined) { const s = typeof a.scale === "number" ? [a.scale, a.scale, a.scale] : a.scale; av.root.scale.set(s[0], s[1], s[2]); }
     if (a.glow) av.setFaceGlow(a.glow);
@@ -234,6 +300,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       av.setPose(pose);
+      av.animate(local / 30, a.wingOpen?.length ? lerpKeys(a.wingOpen.map((q) => ({ f: q.f, v: [q.v] })), local)[0] : 1, a.flap ?? 1);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);

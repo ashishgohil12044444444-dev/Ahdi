@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat", "animeSpiky", "animeSwept", "animeLong", "animeShort"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -17,6 +17,10 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("school"), color: hex, tie: hex, tie2: hex.optional(), badge: hex.optional() }).strict(),
   /** a hoodie: kangaroo pocket, drawstrings, a print on the chest */
   z.object({ kind: z.literal("hoodie"), color: hex, trim: hex, print: z.string().max(8).optional() }).strict(),
+  /** a wrapped robe: crossed collar and edges in `trim`, a sash at the waist */
+  z.object({ kind: z.literal("robe"), color: hex, trim: hex, sash: hex.optional() }).strict(),
+  /** plate armour: a ridged chest plate, banded lames below, rivets, a round crest */
+  z.object({ kind: z.literal("armor"), color: hex, trim: hex, crest: hex.optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -34,6 +38,16 @@ export const characterDef = z.object({
   outline: hex.optional(),
   /** a carved stone peg-person: rounded sculpted body, round head with a carved face, moss (seed varies the moss) */
   stone: z.object({ moss: z.number().min(0).max(1).optional(), seed: z.number().optional() }).strict().optional(),
+  /** iris colour of anime eyes */
+  iris: hex.optional(),
+  /** wings on the back: feathered or metal plates; span 1 = normal */
+  wings: z.object({ kind: z.enum(["feather", "metal"]), color: hex, color2: hex.optional(), span: z.number().min(0.3).max(2).optional(), glow: z.number().min(0).max(2).optional() }).strict().optional(),
+  /** a cloak hanging from the shoulders (colour), with a trim colour */
+  cape: z.object({ color: hex, trim: hex.optional() }).strict().optional(),
+  /** plate armour on the shoulders (colour) */
+  pauldrons: hex.optional(),
+  /** an empty scabbard at the left hip (colour) */
+  scabbard: hex.optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),

@@ -3,7 +3,7 @@
 // Reads   projects/<name>/story.json  (shots with word cues instead of frame counts)
 //         projects/<name>/words.json  (from scripts/align.py)
 //         projects/<name>/cast.json   (the characters; optional)
-// Writes  projects/<name>/final.json  { shots, captions, audio }   -> render input
+// Writes  projects/<name>/final.json  { shots, captions, audio, panels? }   -> render input
 //         projects/<name>/sounds.json [{ t, type }]                 -> for scripts/mix_audio.py --sounds
 //
 // Timing rules measured on the reference:
@@ -110,7 +110,12 @@ const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
-fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
+// System windows: times in seconds (t0, t1, typeEndT) or frames (f0, f1, typeEnd)
+const panels = (story.panels ?? []).map((p: Record<string, unknown>) => {
+  const { t0, t1, typeEndT, ...rest } = p as { t0?: number; t1?: number; typeEndT?: number };
+  return { ...rest, ...(t0 !== undefined ? { f0: Math.round(t0 * FPS) } : {}), ...(t1 !== undefined ? { f1: Math.round(t1 * FPS) } : {}), ...(typeEndT !== undefined ? { typeEnd: Math.round(typeEndT * FPS) } : {}) };
+});
+fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio, ...(panels.length ? { panels } : {}), ...(story.scale ? { scale: story.scale } : {}) }, null, 1));
 sounds.sort((a, b) => a.t - b.t);
 fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds, null, 1));
 const lens = shots.map((s: any) => s.frames / FPS);

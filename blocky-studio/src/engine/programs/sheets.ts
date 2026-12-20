@@ -36,7 +36,7 @@ programs.add("sheet.cast", (e, props) => {
 
 programs.add("sheet.faces", (e, props) => {
   dayRig(e.scene, 30);
-  const cast = castOf(props), def = cast[Object.keys(cast)[0]], names = Object.keys(EXPRESSIONS);
+  const cast = castOf(props), def = cast[Object.keys(cast)[0]], names = (props.faces as string[] | undefined) ?? Object.keys(EXPRESSIONS);
   // heads only, close enough to read every drawing; order matches Object.keys(EXPRESSIONS): left to right, top to bottom
   names.forEach((n, i) => {
     const a = new Avatar(def, n);

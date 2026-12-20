@@ -7,7 +7,8 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { rng } from "../core/rng";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat"
+  | "animeSpiky" | "animeSwept" | "animeLong" | "animeShort";
 
 // ---------------------------------------------------------------- the head profile (r, y), chin to crown, and its offset normal
 const PROF: [number, number][] = [[0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
@@ -141,6 +142,17 @@ const lock = (pts: THREE.Vector3[], r0: number, r1: number, seg = 20, rad = 10) 
   const tip = new THREE.SphereGeometry(r1, rad, 6); const e = curve.getPointAt(1); tip.translate(e.x, e.y, e.z); tip.deleteAttribute("uv");
   return [g, tip];
 };
+/** an anime hair clump: a cone flattened into a blade (its flat side faces `out`), colour from c0 at the root to c1 at the tip,
+ *  bent a little toward `bend` along its length */
+const clump = (base: THREE.Vector3, dir: THREE.Vector3, out: THREE.Vector3, len: number, w: number, c0: THREE.Color, c1: THREE.Color, flat = 0.42, bend = 0) => {
+  const g = new THREE.ConeGeometry(1, len, 6, 5); g.translate(0, len / 2, 0); g.scale(w, 1, w * flat);
+  const p = g.getAttribute("position"), col: number[] = [], k = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const u = Math.min(1, Math.max(0, p.getY(i) / len)); p.setZ(i, p.getZ(i) + bend * u * u * len); k.copy(c0).lerp(c1, sm(0.3, 1, u)); col.push(k.r, k.g, k.b); }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const Y = dir.clone().normalize(), Z = out.clone().addScaledVector(Y, -out.dot(Y)).normalize(), X = new THREE.Vector3().crossVectors(Y, Z);
+  g.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, Z)); g.translate(base.x, base.y, base.z);
+  g.deleteAttribute("uv"); g.computeVertexNormals(); return g;
+};
 const paint = (g: THREE.BufferGeometry, c: THREE.Color) => { const n = g.getAttribute("position").count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; };
 const place = (o: ShellOpt, th: number, t: number, lift: number) => { const s = surfAt(o, th, t); const T = o.thick(s.p, th, t); return { p: s.p.clone().addScaledVector(s.n, T * lift), n: s.n }; };
 
@@ -226,6 +238,61 @@ const styleParts = (style: HairStyle, color: string, color2?: string): Parts => 
       const b = new THREE.SphereGeometry(0.32, 20, 14); b.scale(1, 0.9, 1); b.translate(0, 1.36, -0.42); b.deleteAttribute("uv");
       const band = new THREE.TorusGeometry(0.22, 0.045, 8, 18); band.rotateX(Math.PI / 2 + 0.7); band.translate(0, 1.22, -0.33); band.deleteAttribute("uv");
       return { shell, extras: [paint(b, c0), paint(band, c0.clone().multiplyScalar(0.55))] };
+    }
+    case "animeSpiky": // messy anime hair: big flat clumps flicking out all over, a fringe hanging over the brow, locks at the temples
+    case "animeShort": { // the same idea kept neat and close: a short fringe and a few flicks
+      const neat = style === "animeShort";
+      const shell: ShellOpt = { hairline: (th) => MALE(th) - 0.05 * gauss(wrapA(th), 0.6), thick: (_p, th, t) => (neat ? 0.07 : 0.09) + 0.05 * sm(0, 0.5, t) + ridges(th, t, 20, 0.014) };
+      const extras: THREE.BufferGeometry[] = [], dk = c0.clone().multiplyScalar(0.8);
+      const put = (th: number, t: number, push: THREE.Vector3, len: number, w: number, bend = 0) => { const s = place(shell, th, t, 0.35); extras.push(clump(s.p, s.n.clone().multiplyScalar(0.5).add(push), s.n, len, w, dk, c1, 0.42, bend)); };
+      const nf = neat ? 5 : 7;
+      for (let k = 0; k < nf; k++) { // the fringe: clumps falling forward and down over the forehead, longest in the middle
+        const u = k / (nf - 1) - 0.5, th = u * (neat ? 1.3 : 1.6);
+        put(th, 0.1 + r() * 0.04, new THREE.Vector3(Math.sin(th) * 0.35 + u * 0.3, -1.0, 0.35), (neat ? 0.3 : 0.42) - Math.abs(u) * 0.12 + r() * 0.05, 0.13 + r() * 0.03, 0.15);
+      }
+      const nc = neat ? 6 : 12;
+      for (let k = 0; k < nc; k++) { // the crown: clumps flicking up and back, lying close to the head (sideways ones read as horns)
+        const th = (k / nc) * Math.PI * 2 + r() * 0.4, t = 0.55 + r() * 0.4;
+        const s = place(shell, th, t, 0.35), dir = s.n.clone().multiplyScalar(0.25).add(new THREE.Vector3(Math.sin(th) * 0.18 + (r() - 0.5) * 0.25, 0.7, -0.6 + Math.cos(th) * 0.15));
+        extras.push(clump(s.p, dir, s.n, (neat ? 0.22 : 0.32) + r() * 0.12, 0.16 + r() * 0.04, dk, c1, 0.42, (r() - 0.5) * 0.3));
+      }
+      for (let k = 0; k < (neat ? 4 : 7); k++) { // the back: clumps hanging down the nape
+        const th = Math.PI - 1.2 + k * (2.4 / (neat ? 3 : 6)), s = place(shell, th, 0.3, 0.35);
+        extras.push(clump(s.p, s.n.clone().multiplyScalar(0.35).add(new THREE.Vector3(Math.sin(th) * 0.2, -0.9, Math.cos(th) * 0.3)), s.n, (neat ? 0.25 : 0.38) + r() * 0.1, 0.15, dk, c1));
+      }
+      for (const sd of [-1, 1]) { // locks in front of the ears, hanging straight down along the cheek
+        const s = place(shell, sd * 1.2, 0.08, 0.2);
+        extras.push(clump(s.p, new THREE.Vector3(sd * 0.05, -1, 0.1), s.n, neat ? 0.26 : 0.38, 0.12, dk, c1, 0.4, 0.06));
+      }
+      return { shell, extras, shine: 0.7 };
+    }
+    case "animeSwept": { // a long fringe swept across one eye, layered clumps toward the back
+      const shell: ShellOpt = { hairline: (th) => MALE(th) - 0.06 * gauss(wrapA(th) + 0.3, 0.5), thick: (_p, th, t) => 0.09 + 0.06 * sm(0, 0.5, t) + 0.05 * gauss(wrapA(th) + 0.4, 0.5) * gauss(t - 0.2, 0.2) + ridges(th, t, 22, 0.012) };
+      const extras: THREE.BufferGeometry[] = [], dk = c0.clone().multiplyScalar(0.82);
+      for (let k = 0; k < 6; k++) { // the sweep: from the part on the right, across and down over the left side of the face
+        const th = 0.7 - k * 0.32, s = place(shell, th, 0.12 + k * 0.01, 0.35);
+        extras.push(clump(s.p, new THREE.Vector3(-0.55 - k * 0.05, -0.85, 0.32), s.n, 0.4 + (k > 1 && k < 5 ? 0.12 : 0), 0.15, dk, c1, 0.38, 0.12));
+      }
+      for (let k = 0; k < 10; k++) { // layered clumps sweeping back over the crown
+        const th = -1.6 + (k / 9) * 3.2 + (r() - 0.5) * 0.2, t = 0.4 + r() * 0.4, s = place(shell, th, t, 0.35);
+        extras.push(clump(s.p, s.n.clone().multiplyScalar(0.4).add(new THREE.Vector3(Math.sin(th) * 0.3, 0.2, -0.9)), s.n, 0.38 + r() * 0.12, 0.17, dk, c1, 0.4, -0.2));
+      }
+      for (let k = 0; k < 6; k++) { const th = Math.PI - 1.1 + k * 0.44, s = place(shell, th, 0.3, 0.35); extras.push(clump(s.p, new THREE.Vector3(Math.sin(th) * 0.25, -0.9, Math.cos(th) * 0.35), s.n, 0.4, 0.16, dk, c1)); }
+      return { shell, extras, shine: 0.8 };
+    }
+    case "animeLong": { // long straight hair with blunt bangs and long locks framing the face
+      const shell: ShellOpt = { hairline: GIRL, thick: (p, th, t) => { const a = Math.abs(wrapA(th)); return 0.09 + 0.05 * sm(0, 0.5, t) + 0.06 * (1 - sm(0.15, 0.7, p.y)) * sm(0.9, 1.3, a) + ridges(th, t, 30, 0.01); } };
+      const back = new THREE.CapsuleGeometry(0.36, 1.9, 8, 20); back.scale(2.05, 1, 0.55); back.translate(0, -0.7, -0.72); back.deleteAttribute("uv");
+      const extras: THREE.BufferGeometry[] = [paint(back, c0)], dk = c0.clone().multiplyScalar(0.85);
+      for (let k = 0; k < 9; k++) { // the bangs: wide soft clumps over the forehead, the middle ones longest, the outer ones curving in
+        const u = k / 8 - 0.5, th = u * 1.5, s = place(shell, th, 0.1 + 0.03 * Math.abs(u), 0.3);
+        extras.push(clump(s.p, new THREE.Vector3(-u * 0.25, -1, 0.42), s.n, 0.36 - Math.abs(u) * 0.1 + (k % 2) * 0.04, 0.17, dk, c1, 0.4, 0.14));
+      }
+      for (const sd of [-1, 1]) for (let k = 0; k < 2; k++) { // long locks either side of the face, down past the chin
+        const s = place(shell, sd * (1.05 + k * 0.28), 0.1, 0.3);
+        extras.push(clump(s.p, new THREE.Vector3(sd * 0.06, -1, 0.04), s.n, 1.05 - k * 0.2, 0.13, dk, c1, 0.75, 0.04));
+      }
+      return { shell, extras, shine: 0.9 };
     }
     default: return { shell: null, extras: [] };
   }

@@ -30,9 +30,15 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff"]).optional(),
   /** item in the left hand */
-  propL: z.enum(["phone", "coffee", "paperBall", "tray"]).optional(),
+  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff"]).optional(),
+  /** turn the hand items (degrees [x, y, z] about the fist). Blades point along the arm's forward (+Z when the arm hangs) */
+  propRot: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  propRotL: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  /** wings: how far open at local frames (0 = folded on the back, 1 = spread, up to 1.4 = raised high), and the beat strength (1 = idle) */
+  wingOpen: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
+  flap: z.number().optional(),
   /** a school bag on the back (its colour) */
   backpack: z.string().optional(),
   /** size of the whole body (1 = normal); a number or [x, y, z] */

@@ -4,12 +4,14 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { CanvasHost } from "./CanvasHost";
 import { Captions, type Caption } from "./Captions";
+import { SystemPanels, type Panel } from "./SystemPanel";
 
-export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; audio?: string; scale?: number };
+export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; audio?: string; scale?: number; panels?: Panel[] };
 
-export const Final: React.FC<FinalProps> = ({ shots, captions, audio, scale }) => (
+export const Final: React.FC<FinalProps> = ({ shots, captions, audio, scale, panels }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     <CanvasHost program="reel" props={shots} scale={scale} />
+    <SystemPanels panels={panels} />
     <Captions captions={captions} />
     {audio ? <Audio src={staticFile(audio)} /> : null}
   </AbsoluteFill>

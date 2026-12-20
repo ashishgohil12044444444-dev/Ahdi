@@ -51,7 +51,9 @@ export type TorsoPrint =
   | { kind: "jacket"; color: string; strip: string; collar: string } // open jacket over a tee: dark collar, chest pockets
   | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
   | { kind: "school"; color: string; tie: string; tie2?: string; badge?: string } // uniform shirt: collar, striped tie, pocket badge
-  | { kind: "hoodie"; color: string; trim: string; print?: string }; // hoodie: kangaroo pocket, drawstrings, chest print
+  | { kind: "hoodie"; color: string; trim: string; print?: string } // hoodie: kangaroo pocket, drawstrings, chest print
+  | { kind: "robe"; color: string; trim: string; sash?: string }    // wrap robe: V collar with trim, sash at the waist
+  | { kind: "armor"; color: string; trim: string; crest?: string }; // chest plate: ridge, lames, rivets, round crest
 
 export type Outfit = {
   torso: TorsoPrint;
@@ -108,6 +110,29 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
         g.save(); g.translate(u * S, 0.72 * S); g.rotate((lean * 6 * Math.PI) / 180); g.fillRect(-0.01 * S, -0.15 * S, 0.02 * S, 0.3 * S); g.restore();
       }
       hem(g, S, trim, 0, 0.33); hem(g, S, trim, 0.64, 1);
+    }
+    if (p.kind === "robe") { // a wrap: a deep V of darker under-layer, a wide trim on both edges, a sash at the waist
+      const sash = p.sash ?? p.trim;
+      g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.moveTo(0.28 * S, 0); g.lineTo(0.72 * S, 0); g.lineTo(0.5 * S, 0.56 * S); g.closePath(); g.fill();
+      g.fillStyle = p.trim;
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.3) * S, 0); g.lineTo((0.5 + sx * 0.21) * S, 0); g.lineTo((0.5 - sx * 0.03) * S, 0.62 * S); g.lineTo((0.5 + sx * 0.06) * S, 0.62 * S); g.closePath(); g.fill(); }
+      g.fillStyle = sash; g.fillRect(0, 0.62 * S, S, 0.13 * S);
+      g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, 0.735 * S, S, 0.015 * S);
+      g.fillStyle = p.trim; g.beginPath(); g.moveTo(0.56 * S, 0.66 * S); g.lineTo(0.62 * S, 0.9 * S); g.lineTo(0.66 * S, 0.89 * S); g.lineTo(0.6 * S, 0.66 * S); g.closePath(); g.fill(); // sash tail
+      g.fillStyle = p.trim; g.fillRect(0, 0.95 * S, S, 0.05 * S);
+    }
+    if (p.kind === "armor") { // a chest plate with a centre ridge, banded lames, rivets and a round crest
+      const crest = p.crest ?? p.trim;
+      const gr = g.createLinearGradient(0, 0, S, 0); gr.addColorStop(0, "rgba(0,0,0,0.25)"); gr.addColorStop(0.42, "rgba(255,255,255,0.18)"); gr.addColorStop(0.5, "rgba(255,255,255,0.32)"); gr.addColorStop(0.58, "rgba(255,255,255,0.12)"); gr.addColorStop(1, "rgba(0,0,0,0.3)");
+      g.fillStyle = gr; g.fillRect(0, 0, S, 0.58 * S);
+      g.strokeStyle = p.trim; g.lineWidth = 0.03 * S; g.beginPath(); g.moveTo(0.08 * S, 0.02 * S); g.quadraticCurveTo(0.5 * S, 0.2 * S, 0.92 * S, 0.02 * S); g.stroke();
+      g.beginPath(); g.moveTo(0.05 * S, 0.58 * S); g.quadraticCurveTo(0.5 * S, 0.66 * S, 0.95 * S, 0.58 * S); g.stroke();
+      g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 0.01 * S; g.beginPath(); g.moveTo(0.5 * S, 0.12 * S); g.lineTo(0.5 * S, 0.6 * S); g.stroke();
+      for (let k = 0; k < 3; k++) { const v = 0.66 + k * 0.11; g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, v * S, S, 0.02 * S); g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(0, (v + 0.02) * S, S, 0.02 * S); }
+      g.fillStyle = p.trim; for (const u of [0.1, 0.9]) for (const v of [0.1, 0.5]) { g.beginPath(); g.arc(u * S, v * S, 0.018 * S, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = crest; g.beginPath(); g.arc(0.5 * S, 0.33 * S, 0.1 * S, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.4)"; g.lineWidth = 0.012 * S; g.stroke();
+      g.fillStyle = "rgba(255,255,255,0.5)"; g.beginPath(); g.moveTo(0.5 * S, 0.26 * S); g.lineTo(0.53 * S, 0.33 * S); g.lineTo(0.5 * S, 0.4 * S); g.lineTo(0.47 * S, 0.33 * S); g.closePath(); g.fill();
     }
     if (p.kind === "suit") {
       const dark = "rgba(0,0,0,0.35)", light = "rgba(255,255,255,0.10)";
@@ -208,6 +233,7 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
         g.strokeStyle = "rgba(255,255,255,0.2)"; g.lineWidth = 0.008 * S; g.beginPath(); g.moveTo(0.27 * S, 0.2 * S); g.lineTo(0.31 * S, 0.2 * S); g.stroke();
       }
       if (p.kind === "coat") stitch(g, [[0.5, 0.32], [0.5, 0.58]], S, "rgba(255,255,255,0.25)");
+      if (p.kind === "robe") { stitch(g, [[0.3, 0.0], [0.53, 0.6]], S, "rgba(255,255,255,0.3)"); stitch(g, [[0.7, 0.0], [0.47, 0.6]], S, "rgba(255,255,255,0.3)"); }
     }
   });
 
@@ -221,6 +247,8 @@ export const torsoSide = (p: TorsoPrint, fine = true) =>
     if (p.kind === "jacket") { g.fillStyle = p.collar; g.fillRect(0, 0, 256, 0.08 * 256); }
     if (p.kind === "hoodie") { g.fillStyle = p.trim; g.fillRect(0, 0.92 * 256, 256, 0.08 * 256); g.fillStyle = "rgba(0,0,0,0.14)"; g.beginPath(); g.ellipse(128, 0, 120, 60, 0, 0, Math.PI); g.fill(); }
     if (p.kind === "school") { g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
+    if (p.kind === "robe") { g.fillStyle = p.sash ?? p.trim; g.fillRect(0, 0.62 * 256, 256, 0.13 * 256); g.fillStyle = p.trim; g.fillRect(0, 0.94 * 256, 256, 0.06 * 256); }
+    if (p.kind === "armor") { for (let k = 0; k < 3; k++) { g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, (0.66 + k * 0.11) * 256, 256, 5); } g.fillStyle = p.trim; g.fillRect(0, 0, 256, 10); }
   });
 
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */
@@ -274,8 +302,8 @@ export const legSide = (o: Outfit, skin: string, fine = true) =>
  * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
  * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
  */
-export const headTexture = (skin: string, expression: string, opts?: FaceOpts, ink?: string) =>
-  tex("hd" + skin + (ink ?? "") + faceKey(expression, opts), 1024, 512, (g) => {
+export const headTexture = (skin: string, expression: string, opts?: FaceOpts, ink?: string, iris?: string) =>
+  tex("hd" + skin + (ink ?? "") + (iris ?? "") + faceKey(expression, opts), 1024, 512, (g) => {
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
@@ -288,7 +316,7 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts, i
     const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, `rgba(${sh2},0)`); chin.addColorStop(1, `rgba(${sh2},0.36)`); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
-    drawFace(face.getContext("2d")!, F, spec, opts, ink);
+    drawFace(face.getContext("2d")!, F, spec, opts, ink, iris);
     // columns covering angles -80..80 degrees around the front
     for (let x = 0; x < 1024; x++) {
       const ang = (x / 1024 - 0.5) * Math.PI * 2;
