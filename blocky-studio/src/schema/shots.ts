@@ -88,6 +88,8 @@ export const shotSpec = z.object({
 
 export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(), height: z.number().int(), shots: z.array(shotSpec).min(1),
   /** the characters of this video (same format as cast.json); optional */
-  cast: castFile.optional() }).strict();
+  cast: castFile.optional(),
+  /** frames rendered and averaged for a motion-blurred frame (default 5); fewer renders faster */
+  blurSamples: z.number().int().min(1).max(8).optional() }).strict();
 export type ShotSpec = z.infer<typeof shotSpec>;
 export type ShotsFile = z.infer<typeof shotsFile>;
