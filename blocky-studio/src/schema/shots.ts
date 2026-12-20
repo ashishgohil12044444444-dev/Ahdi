@@ -79,10 +79,12 @@ export const shotSpec = z.object({
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
-    palette: z.enum(["fire", "water", "school", "college"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    palette: z.enum(["fire", "water", "school", "college", "aether", "silt"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
     grid: z.tuple([z.number().int(), z.number().int()]).optional(), sit: z.number().optional(), y: z.number().optional(),
+    wings: z.number().min(0).max(1).optional(), wingColors: z.array(z.string()).optional(),
+    ring: z.object({ c: z.tuple([z.number(), z.number()]), r0: z.number(), r1: z.number(), a0: z.number(), a1: z.number(), tier: z.tuple([z.number(), z.number()]).optional() }).strict().optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),

@@ -108,5 +108,124 @@
   "kind": "oneshot",
   "seconds": 3.0,
   "check": "event stands 48 dB above the quiet parts, at 0.53 s"
+ },
+ "wind_high": {
+  "title": "wind_high",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "wing_burst": {
+  "title": "wing_burst",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sword_shing": {
+  "title": "sword_shing",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "metal_clank": {
+  "title": "metal_clank",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gear_grind": {
+  "title": "gear_grind",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "gate_creak": {
+  "title": "gate_creak",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gate_slam": {
+  "title": "gate_slam",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "boom_low": {
+  "title": "boom_low",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chime_gold": {
+  "title": "chime_gold",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "bell_toll": {
+  "title": "bell_toll",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rune_hum": {
+  "title": "rune_hum",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "sys_open": {
+  "title": "sys_open",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_blip": {
+  "title": "sys_blip",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_error": {
+  "title": "sys_error",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_glitch": {
+  "title": "sys_glitch",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "crowd_murmur": {
+  "title": "crowd_murmur",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "crowd_laugh": {
+  "title": "crowd_laugh",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
  }
 }

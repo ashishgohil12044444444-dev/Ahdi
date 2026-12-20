@@ -226,6 +226,13 @@ const THINGS: Record<string, (color?: string) => THREE.Object3D> = {
     return g;
   },
   dumbbell: () => { const g = new THREE.Group(), m = SM("#2a2a2e", { metalness: 0.5, roughness: 0.4 }); const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.6, 8), SM("#a8a8a8", { metalness: 0.8 })); bar.rotation.z = Math.PI / 2; g.add(bar); for (const x of [-0.6, 0.6]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.3, 14), m); w.rotation.z = Math.PI / 2; w.position.x = x; g.add(w); } g.position.y = 0.4; const o = new THREE.Group(); o.add(g); return o; },
+  crate: () => { // a scrap crate of broken sword hilts, base at y = 0
+    const g = new THREE.Group(), wood = SM("#7a5634", { roughness: 0.9 }), dark = SM("#4a3220", { roughness: 0.9 }), brass = SM("#b08a3a", { metalness: 0.5, roughness: 0.45 }), steel = SM("#8a8e96", { metalness: 0.6, roughness: 0.4 });
+    bx(g, [1.8, 1.1, 1.3], [0, 0.55, 0], wood);
+    for (const y of [0.18, 0.92]) { bx(g, [1.84, 0.12, 1.34], [0, y, 0], dark); }
+    for (let k = 0; k < 6; k++) { const h = new THREE.Group(); bx(h, [0.12, 0.7, 0.12], [0, 0.35, 0], dark); bx(h, [0.42, 0.08, 0.1], [0, 0.7, 0], brass); bx(h, [0.1, 0.28 + (k % 3) * 0.12, 0.05], [0, 0.88 + (k % 3) * 0.06, 0], steel);
+      h.position.set(-0.6 + k * 0.24, 0.8, ((k * 37) % 5) * 0.12 - 0.24); h.rotation.set(((k * 13) % 7 - 3) * 0.12, k * 0.7, ((k * 29) % 7 - 3) * 0.1); g.add(h); }
+    return g; },
   phone: () => { const g = new THREE.Group(); bx(g, [0.46, 0.08, 0.86], [0, 0.04, 0], SM("#18181c", { metalness: 0.4, roughness: 0.3 })); return g; },
 };
 vfx.add("thing", (p) => {

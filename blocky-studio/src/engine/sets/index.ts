@@ -83,3 +83,9 @@ sets.add("bedroom", (scene, p) => buildBedroom(scene, { ...BEDROOM_DEFAULTS, ...
 sets.add("canteen", (scene, p) => buildCanteen(scene, { ...CANTEEN_DEFAULTS, ...(p as Partial<CanteenParams>) }));
 sets.add("washroom", (scene, p) => buildWashroom(scene, { ...WASHROOM_DEFAULTS, ...(p as Partial<WashroomParams>) }));
 sets.add("rooftop", (scene, p) => buildRooftop(scene, { ...ROOFTOP_DEFAULTS, ...(p as Partial<RooftopParams>) }));
+
+// ---- "Aetheris" sets
+import { ARENA_DEFAULTS, buildArena, buildSilt, buildSkyCity, SILT_DEFAULTS, SKY_CITY_DEFAULTS, type ArenaParams, type SiltParams, type SkyCityParams } from "./aetherisSets";
+sets.add("skyCity", (scene, p) => buildSkyCity(scene, { ...SKY_CITY_DEFAULTS, ...(p as Partial<SkyCityParams>) }));
+sets.add("spireArena", (scene, p) => buildArena(scene, { ...ARENA_DEFAULTS, ...(p as Partial<ArenaParams>) }));
+sets.add("underSilt", (scene, p) => buildSilt(scene, { ...SILT_DEFAULTS, ...(p as Partial<SiltParams>) }));

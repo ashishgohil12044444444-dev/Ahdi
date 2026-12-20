@@ -7,6 +7,7 @@ import { crowdHairGeometry } from "./hair";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
@@ -15,6 +16,10 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   school: { shirts: ["#f4f4f0", "#eef2f8", "#f2f0ea", "#dce8f6", "#f4f4f0"], legs: ["#1e2a4a", "#2a3550", "#4a4e58", "#1e2a4a"], flag: "#1e2a4a" },
   /** college: everyday clothes */
   college: { shirts: ["#c83a3a", "#2a6ac8", "#e8e4dc", "#3a3a3e", "#e8a83a", "#4aa86a", "#8a4ac8", "#f2f2f2", "#1e7a8a"], legs: ["#2a3a5a", "#1c1c20", "#6a6a70", "#4a5a7a", "#8a7a5a"], flag: "#2a6ac8" },
+  /** the sky city's citizens: white, ivory, gold, pale blue and silver robes */
+  aether: { shirts: ["#f4efe6", "#e8dcc0", "#d8b04a", "#cfd6e0", "#e6e8f0", "#b8c8e0", "#f2ead8"], legs: ["#e8e2d6", "#c8c0b0", "#8a96a8", "#d8dae2"], flag: "#d8b04a" },
+  /** the Under-Silt: ash-grey, rust and brown work clothes */
+  silt: { shirts: ["#5a5248", "#4a4a52", "#6a5440", "#7a5a3a", "#3e3a36", "#5e544a"], legs: ["#3a342e", "#2e2c30", "#4a4036", "#2a2622"], flag: "#7a5a3a" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
 const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
@@ -32,10 +37,13 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "school" | "college";
+  palette: "fire" | "water" | "school" | "college" | "aether" | "silt";
+  /** fraction that have wings on their backs, and the wing colours to pick from */
+  wings?: number;
+  wingColors?: string[];
   count: number;
-  /** ground rectangle [x0, z0, x1, z1] */
-  area: [number, number, number, number];
+  /** ground rectangle [x0, z0, x1, z1] (not needed with ring) */
+  area?: [number, number, number, number];
   /** degrees; 0 faces +Z */
   facing?: number;
   /** fraction that cheer (arms-up loop), and fraction carrying spears */
@@ -57,6 +65,9 @@ export type CrowdSpec = {
   sit?: number;
   /** lift off the ground */
   y?: number;
+  /** seated around a ring of tiered stands instead of a rectangle: centre, inner and outer radius, angles (degrees, 0 = +Z),
+   *  tier depth and rise. Members face the centre. */
+  ring?: { c: [number, number]; r0: number; r1: number; a0: number; a1: number; tier?: [number, number] };
 };
 
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -74,7 +85,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
   const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
   const hairS = mk(crowdHairGeometry("short")), hairB = mk(crowdHairGeometry("bob")), hair = hairS;
-  const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
+  const [x0, z0, x1, z1] = spec.area ?? [0, 0, 1, 1], W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
   const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
@@ -82,8 +93,14 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
     const gx = spec.grid ? (i % spec.grid[0]) : 0, gz = spec.grid ? Math.floor(i / spec.grid[0]) : 0;
     const px = spec.grid ? x0 + ((gx + 0.5) * W) / spec.grid[0] + (r() - 0.5) * 0.3 : x0 + r() * W, pz = spec.grid ? z0 + ((gz + 0.5) * D) / spec.grid[1] : z0 + r() * D;
+    let rx = px, rz = pz, ry = 0, ryaw = baseYaw + (r() - 0.5) * (spec.grid ? 0.15 : 0.5);
+    if (spec.ring) {
+      const q = spec.ring, [dep, rise] = q.tier ?? [3, 1.6], nt = Math.max(1, Math.floor((q.r1 - q.r0) / dep)), t = Math.floor(r() * nt);
+      const ang = ((q.a0 + r() * (q.a1 - q.a0)) * Math.PI) / 180, rad = q.r0 + (t + 0.5) * dep;
+      rx = q.c[0] + Math.sin(ang) * rad; rz = q.c[1] + Math.cos(ang) * rad; ry = t * rise; ryaw = ang + Math.PI + (r() - 0.5) * 0.3;
+    }
     return {
-      x: px, z: pz, yaw: baseYaw + (r() - 0.5) * (spec.grid ? 0.15 : 0.5), walking, travel: walkYaw + (back ? Math.PI : 0),
+      x: rx, z: rz, ty: ry, yaw: ryaw, walking: walking && !spec.ring, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, bob: hash01(i * 7 + 3, seed) < 0.4,
     };
@@ -120,6 +137,25 @@ export const buildCrowd = (spec: CrowdSpec) => {
     for (const im of [poles, flags, tips]) { im.castShadow = true; im.frustumCulled = false; g.add(im); }
   }
 
+  // wings: one merged pair of feather fans per member, coloured per member (crowds keep them still)
+  const wingWho = who.filter((w) => hash01(w.i * 5 + 2, seed + 9) < (spec.wings ?? 0));
+  let wingIM: THREE.InstancedMesh | null = null;
+  if (wingWho.length) {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.quadraticCurveTo(0.55, 0.12, 0.5, 0.55); sh.quadraticCurveTo(0.45, 0.88, 0, 1); sh.quadraticCurveTo(-0.45, 0.88, -0.5, 0.55); sh.quadraticCurveTo(-0.55, 0.12, 0, 0);
+    const parts: THREE.BufferGeometry[] = [];
+    for (const sx of [1, -1]) for (let k = 0; k < 9; k++) {
+      const u = k / 8, a = ((165 - 120 * u) * Math.PI) / 180, L = 1.4 + 1.2 * Math.sin(u * Math.PI * 0.85);
+      const f = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false, curveSegments: 3 });
+      f.scale(0.5, L, 1); f.rotateZ(-sx * a); f.rotateY(sx * 0.45); f.translate(sx * (0.3 + u * 0.9), 0.1 + u * 0.8, -0.05 * k);
+      f.deleteAttribute("uv"); parts.push(f);
+    }
+    const geo = mergeGeometries(parts); geo.translate(0, 3.55, -0.6);
+    wingIM = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.6, side: THREE.DoubleSide }), wingWho.length);
+    wingIM.castShadow = true; wingIM.frustumCulled = false;
+    const wc = spec.wingColors ?? (spec.palette === "silt" ? ["#8d8a86", "#7d7a76"] : ["#e8c25a", "#cfd6e0", "#f3ecd8", "#cfd6e0", "#8d8a86"]);
+    wingWho.forEach((w, k) => { (w as typeof w & { wk: number }).wk = k; wingIM!.setColorAt(k, c.set(wc[Math.floor(hash01(w.i * 3 + 1, seed) * wc.length)])); });
+    g.add(wingIM);
+  }
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
     local.makeTranslation(x, y, z);
@@ -147,7 +183,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
       const lift = (spec.y ?? 0) + (spec.sit !== undefined ? spec.sit - 1.5 : 0);
       if (spec.sit !== undefined) { swing = Math.PI / 2; bob = 0; if (!w.cheer) up = upR = 0.6; }
-      base.makeRotationY(yaw).setPosition(x, bob + lift, z);
+      base.makeRotationY(yaw).setPosition(x, bob + lift + w.ty, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       if (spec.sit !== undefined) { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, -swing); }
       else { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing); }
@@ -155,8 +191,11 @@ export const buildCrowd = (spec: CrowdSpec) => {
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
+      const wk = (w as typeof w & { wk?: number }).wk;
+      if (wingIM && wk !== undefined) put(wingIM, wk, 0, 0, 0);
     }
     for (const im of [legL, legR, torso, armL, armR, hairS, hairB]) im.instanceMatrix.needsUpdate = true;
+    if (wingIM) wingIM.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;

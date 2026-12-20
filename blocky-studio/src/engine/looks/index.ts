@@ -70,6 +70,27 @@ looks.add("COLLEGE_DAY", { sky: { top: "#4a8ae0", horizon: "#c8e0f4", gradientHe
   lights: { hemi: { sky: "#eef2fa", ground: "#8a8478", intensity: 1.25 }, key: { color: "#fff6e8", intensity: 2.9, from: [0.6, 0.75, 0.5], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.2, radius: 0.6, threshold: 0.93 }, ao: { radius: 1.5, intensity: 0.9 }, grade: { saturation: 1.1, contrast: 1.05, lift: [0, 0, 0], gain: [1, 1, 1], gamma: 1, vignette: 0.1 } } });
 
+/** "Aetheris": the sky city in clear gold-white light */
+looks.add("AETHER_DAY", { sky: { top: "#3a78d0", horizon: "#e8dcc8", gradientHeight: 0.38, haze: "#fff2dc", hazeHeight: 0.05, cloudLight: "#ffffff", cloudDark: "#d8c8c0", cloudCover: 0.3, cloudScale: 1.5, cloudSeed: 12 },
+  fog: { color: "#efe6da", density: 0.0011 },
+  lights: { hemi: { sky: "#f4f0ff", ground: "#a89a88", intensity: 1.2 }, key: { color: "#fff2dc", intensity: 3.1, from: [0.5, 0.8, 0.55], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.3, radius: 0.7, threshold: 0.92 }, ao: { radius: 1.5, intensity: 0.9 }, grade: { saturation: 1.08, contrast: 1.04, lift: [0, 0, 0.01], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.12 } } });
+/** "Aetheris": dawn over the clouds, warm and hazy */
+looks.add("AETHER_DAWN", { sky: { top: "#4a5a9a", horizon: "#ffb880", gradientHeight: 0.5, haze: "#ffd0a0", hazeHeight: 0.08, cloudLight: "#ffe0c0", cloudDark: "#b0789a", cloudCover: 0.4, cloudScale: 1.4, cloudSeed: 4 },
+  fog: { color: "#f0c8a8", density: 0.0012 },
+  lights: { hemi: { sky: "#ffd8c0", ground: "#6a5a6a", intensity: 1.05 }, key: { color: "#ffc080", intensity: 3.0, from: [-0.7, 0.35, -0.6], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.45, radius: 0.8, threshold: 0.84 }, ao: { radius: 1.5, intensity: 1 }, grade: { saturation: 1.12, contrast: 1.05, lift: [0.01, 0, 0.01], gain: [1.06, 0.98, 0.94], gamma: 1, vignette: 0.18 } } });
+/** "Aetheris": the Under-Silt: dim, ash-grey, rust and lantern orange, thick haze */
+looks.add("SILT_GLOOM", { sky: { top: "#1a1816", horizon: "#4a3a30", gradientHeight: 0.4, haze: "#5a4a3e", hazeHeight: 0.1, cloudLight: "#6a5a50", cloudDark: "#2a2420", cloudCover: 0, cloudScale: 1, cloudSeed: 2 },
+  fog: { color: "#3e3630", density: 0.010 },
+  lights: { hemi: { sky: "#8a8a92", ground: "#4a382c", intensity: 0.85 }, key: { color: "#b8bcc8", intensity: 1.1, from: [0.25, 1, 0.2], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.55, radius: 0.8, threshold: 0.8 }, ao: { radius: 1.5, intensity: 1.2 }, grade: { saturation: 0.82, contrast: 1.1, lift: [0.015, 0.01, 0.005], gain: [1.04, 0.98, 0.92], gamma: 1, vignette: 0.32 } } });
+/** "Aetheris": night in the Under-Silt: cold blue dark, lanterns the only warm light */
+looks.add("SILT_NIGHT", { sky: { top: "#0a0c14", horizon: "#1e2230", gradientHeight: 0.4, haze: "#242838", hazeHeight: 0.08, cloudLight: "#30344a", cloudDark: "#10121a", cloudCover: 0, cloudScale: 1, cloudSeed: 2 },
+  fog: { color: "#161a24", density: 0.012 },
+  lights: { hemi: { sky: "#5a6a8a", ground: "#22222a", intensity: 0.7 }, key: { color: "#8a9ac8", intensity: 0.9, from: [-0.3, 1, 0.3], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.65, radius: 0.85, threshold: 0.75 }, ao: { radius: 1.5, intensity: 1.2 }, grade: { saturation: 0.9, contrast: 1.12, lift: [0, 0.005, 0.02], gain: [0.96, 0.98, 1.06], gamma: 1, vignette: 0.36 } } });
+
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));

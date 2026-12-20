@@ -242,7 +242,8 @@ export class Avatar {
       const sx = s === "L" ? 1 : -1, beat = Math.sin((t / 2.2) * Math.PI * 2 + (s === "L" ? 0 : 0.15));
       const fold = 1 - Math.min(1.4, Math.max(0, open));
       this.wing[s].rotation.set(0, sx * (0.42 + fold * 1.05), sx * (0.12 * fold + (0.07 + Math.max(0, open - 1) * 0.3) * 1 + beat * 0.08 * flap) - sx * 0.07);
-      this.wing[s].scale.setScalar(1 - fold * 0.25);
+      const grow = open < 0 ? Math.max(0, 1 + open) : 1;          // below 0 the wings shrink away (-1: gone)
+      this.wing[s].scale.setScalar((1 - fold * 0.25) * grow); this.wing[s].visible = grow > 0.01;
     }
     if (this.cape) this.cape.rotation.x = 0.1 + 0.035 * Math.sin(t * 1.7) + 0.02 * Math.sin(t * 3.1);
   }

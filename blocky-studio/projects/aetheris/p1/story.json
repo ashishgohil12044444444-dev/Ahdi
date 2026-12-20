@@ -1,0 +1,11286 @@
+{
+ "audio": "audio/aetheris_p1.wav",
+ "width": 1920,
+ "height": 1080,
+ "names": [
+  "Kai",
+  "Vance",
+  "Lyra",
+  "Vale",
+  "Aetheris",
+  "Arbiter",
+  "Spire",
+  "Judgment",
+  "Monolith",
+  "Resonance",
+  "Sovereigns",
+  "Wardens",
+  "Vanguard",
+  "Under-Silt",
+  "Foreman",
+  "System",
+  "Appraisal",
+  "Trial",
+  "Rim",
+  "Sector",
+  "Nine",
+  "High",
+  "F",
+  "S",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F-Rank",
+  "A-Rank",
+  "Wingless"
+ ],
+ "sfx": [],
+ "endHoldFrames": 24,
+ "shots": [
+  {
+   "id": "01_sky",
+   "cue": 0,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "setParams": {
+    "platform": false
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       40,
+       200
+      ],
+      "target": [
+       0,
+       60,
+       -400
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       46,
+       140
+      ],
+      "target": [
+       0,
+       74,
+       -400
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "02_wings",
+   "cue": 13,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "sovereign",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsSide",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.15
+      },
+      {
+       "f": 63,
+       "v": 0.2
+      },
+      {
+       "f": 71,
+       "v": 1.3
+      }
+     ],
+     "flap": 0.6
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       1.6,
+       9.6
+      ],
+      "target": [
+       0,
+       5.6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       2.0,
+       7.8
+      ],
+      "target": [
+       0,
+       6.0,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "centre": [
+      0,
+      6,
+      0
+     ],
+     "box": [
+      16,
+      10,
+      10
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wing_burst",
+     "word": 19,
+     "gain": -2
+    }
+   ]
+  },
+  {
+   "id": "03_steel",
+   "cue": 20,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "sovereign",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": 34
+      }
+     ],
+     "prop": "broadsword",
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.3
+      }
+     ],
+     "flap": 0.6
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       3.2,
+       9.6
+      ],
+      "target": [
+       0.0,
+       6.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0,
+       3.0,
+       8.8
+      ],
+      "target": [
+       0.0,
+       7.0,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "impact",
+     "pos": [
+      0.7,
+      10.6,
+      0.4
+     ],
+     "start": 44,
+     "size": 2.6,
+     "color": "#ffffff"
+    },
+    {
+     "type": "embers",
+     "count": 50,
+     "centre": [
+      0,
+      8,
+      -3
+     ],
+     "box": [
+      14,
+      8,
+      6
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sword_shing",
+     "at": 40
+    }
+   ]
+  },
+  {
+   "id": "04_spire",
+   "cue": 26,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "initiateWing",
+     "pos": [
+      0,
+      -12.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       3.0,
+       -4.6
+      ],
+      "target": [
+       0,
+       9,
+       -40
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       2.6,
+       -5.2
+      ],
+      "target": [
+       0,
+       70,
+       -400
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 120,
+     "centre": [
+      0,
+      6,
+      -10
+     ],
+     "box": [
+      20,
+      10,
+      14
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "05_claims",
+   "cue": 40,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "initiateWing",
+     "pos": [
+      0,
+      -12.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsSide",
+       "at": 8
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      },
+      {
+       "f": 6,
+       "v": -1
+      },
+      {
+       "f": 16,
+       "v": 1.35
+      },
+      {
+       "f": 30,
+       "v": 1.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       -5.4
+      ],
+      "target": [
+       0,
+       4.5,
+       -12.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       5.3,
+       -2.6
+      ],
+      "target": [
+       0,
+       5.1,
+       -12.6
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 17,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#fff6dc",
+     "keys": [
+      {
+       "f": 6,
+       "v": 0
+      },
+      {
+       "f": 7,
+       "v": 0.7
+      },
+      {
+       "f": 13,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      0,
+      5.6,
+      -12.2
+     ],
+     "start": 7,
+     "size": 5.0,
+     "color": "#ffe7a0"
+    },
+    {
+     "type": "embers",
+     "count": 220,
+     "centre": [
+      0,
+      5,
+      -12
+     ],
+     "box": [
+      14,
+      10,
+      8
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wing_burst",
+     "at": 5
+    },
+    {
+     "type": "chime_gold",
+     "at": 7,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "06_gold",
+   "cue": 45,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "sovereign",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "heroStand",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.15
+      }
+     ]
+    },
+    {
+     "character": "noble1",
+     "pos": [
+      -5.0,
+      0.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.0
+      }
+     ]
+    },
+    {
+     "character": "sovereign",
+     "pos": [
+      5.0,
+      0.2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       1.5,
+       17
+      ],
+      "target": [
+       0,
+       5.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       2.1,
+       13.4
+      ],
+      "target": [
+       0,
+       6.3,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 140,
+     "centre": [
+      0,
+      7,
+      0
+     ],
+     "box": [
+      24,
+      12,
+      12
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "07_silver",
+   "cue": 56,
+   "set": "spireArena",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "warden",
+     "pos": [
+      -3.8,
+      31.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "prop": "spear"
+    },
+    {
+     "character": "warden",
+     "pos": [
+      3.8,
+      31.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "prop": "spear"
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       2.1,
+       17.5
+      ],
+      "target": [
+       0,
+       5.5,
+       33
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4,
+       2.5,
+       21.5
+      ],
+      "target": [
+       0,
+       5.7,
+       33
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off"
+  },
+  {
+   "id": "08_iron",
+   "cue": 65,
+   "set": "skyCity",
+   "look": "RAIN_OVERCAST",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {
+    "fliers": 0
+   },
+   "actors": [
+    {
+     "character": "vanguard",
+     "pos": [
+      0,
+      -4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "propColor": "#8a8e96",
+     "to": [
+      0,
+      1.5
+     ]
+    },
+    {
+     "character": "vanguard",
+     "pos": [
+      -4.6,
+      -6.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "propColor": "#8a8e96",
+     "to": [
+      -4.6,
+      -1.0
+     ]
+    },
+    {
+     "character": "vanguard",
+     "pos": [
+      4.6,
+      -6.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "propColor": "#8a8e96",
+     "to": [
+      4.6,
+      -1.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       2.2,
+       14
+      ],
+      "target": [
+       0,
+       5.4,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       2.4,
+       12.2
+      ],
+      "target": [
+       0,
+       5.8,
+       -2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 69,
+      "f1": 79,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 2600,
+     "box": [
+      44,
+      30,
+      34
+     ],
+     "centre": [
+      0,
+      13,
+      4
+     ],
+     "opacity": 0.5
+    },
+    {
+     "type": "fade",
+     "color": "#dfe8ff",
+     "keys": [
+      {
+       "f": 68,
+       "v": 0
+      },
+      {
+       "f": 69,
+       "v": 0.8
+      },
+      {
+       "f": 74,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "fade",
+     "color": "#dfe8ff",
+     "keys": [
+      {
+       "f": 77,
+       "v": 0
+      },
+      {
+       "f": 78,
+       "v": 0.45
+      },
+      {
+       "f": 82,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "thunder",
+     "at": 67,
+     "gain": -2
+    }
+   ]
+  },
+  {
+   "id": "09_feather",
+   "cue": 74,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "initiateWing",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.0,
+       4.4,
+       -6.0
+      ],
+      "target": [
+       -1.5,
+       3.8,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.4,
+       4.8,
+       -6.6
+      ],
+      "target": [
+       -1.2,
+       4.0,
+       -0.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off"
+  },
+  {
+   "id": "10_blade",
+   "cue": 79,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "warden",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "rapier",
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       4.0,
+       7.4
+      ],
+      "target": [
+       0.2,
+       5.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9,
+       3.9,
+       6.8
+      ],
+      "target": [
+       0.2,
+       5.2,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "impact",
+     "pos": [
+      0.6,
+      8.6,
+      0.4
+     ],
+     "start": 12,
+     "size": 2.2,
+     "color": "#ffffff"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sword_shing",
+     "at": 10,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "11_bare",
+   "cue": 84,
+   "set": "spireArena",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      22
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      0.2,
+      15.5
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       3.8,
+       34
+      ],
+      "target": [
+       0.2,
+       3.6,
+       16
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0,
+       4.0,
+       27
+      ],
+      "target": [
+       0.2,
+       3.6,
+       10
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off"
+  },
+  {
+   "id": "12_world",
+   "cue": 97,
+   "set": "spireArena",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      15.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       0,
+       52,
+       26
+      ],
+      "target": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "f": 79,
+      "pos": [
+       6,
+       46,
+       24
+      ],
+      "target": [
+       0.2,
+       0,
+       13
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off"
+  },
+  {
+   "id": "13_error",
+   "cue": 104,
+   "set": "spireArena",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      15.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 108,
+       "v": "aShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.4,
+       9.4
+      ],
+      "target": [
+       0.2,
+       4.2,
+       15
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4,
+       4.4,
+       10.0
+      ],
+      "target": [
+       0.2,
+       4.2,
+       15
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 27,
+      "f1": 37,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#ff3040",
+     "keys": [
+      {
+       "f": 26,
+       "v": 0
+      },
+      {
+       "f": 27,
+       "v": 0.5
+      },
+      {
+       "f": 35,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_error",
+     "word": 108
+    }
+   ]
+  },
+  {
+   "id": "14_fall",
+   "cue": 109,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       16,
+       26
+      ],
+      "target": [
+       0,
+       0,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       -26,
+       32
+      ],
+      "target": [
+       0,
+       -64,
+       -30
+      ],
+      "ease": "easeInCubic"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 117
+    },
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "15_kai",
+   "cue": 123,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      12
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.5,
+       17.6
+      ],
+      "target": [
+       0.6,
+       4.3,
+       12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7,
+       4.5,
+       16.4
+      ],
+      "target": [
+       0.6,
+       4.3,
+       12
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "centre": [
+      0,
+      8,
+      12
+     ],
+     "box": [
+      16,
+      12,
+      14
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "16_bleed",
+   "cue": 127,
+   "set": "underSilt",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      6.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       0.3,
+       13.0
+      ],
+      "target": [
+       0.2,
+       4.5,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       0.1,
+       11.4
+      ],
+      "target": [
+       0.2,
+       4.9,
+       6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 110,
+     "centre": [
+      0.2,
+      3,
+      6
+     ],
+     "box": [
+      8,
+      6,
+      6
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.09,
+     "rise": 0.8,
+     "gain": 1.6,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 160,
+     "centre": [
+      0,
+      8,
+      6
+     ],
+     "box": [
+      18,
+      14,
+      16
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "word": 131,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "17_below",
+   "cue": 138,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "worker1",
+     "pos": [
+      -4.2,
+      6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      -3.6,
+      -2
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       62,
+       34
+      ],
+      "target": [
+       0,
+       16,
+       -30
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4,
+       10,
+       26
+      ],
+      "target": [
+       0,
+       5,
+       -18
+      ],
+      "ease": "easeOutCubic"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 320,
+     "centre": [
+      0,
+      30,
+      0
+     ],
+     "box": [
+      30,
+      60,
+      50
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 14,
+     "area": [
+      -7,
+      -44,
+      7,
+      -6
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gear_grind",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "18_gears",
+   "cue": 148,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2,
+       9.0,
+       -4.0
+      ],
+      "target": [
+       -9.2,
+       11.6,
+       -15.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.6,
+       10.2,
+       -5.2
+      ],
+      "target": [
+       -9.2,
+       12.6,
+       -17
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "debris",
+     "pos": [
+      -7.6,
+      15.5,
+      -9.5
+     ],
+     "start": 6,
+     "count": 10,
+     "size": 0.12,
+     "color": "#9ab0c0",
+     "velocity": [
+      0,
+      -0.05,
+      0
+     ],
+     "gravity": 0.02,
+     "outline": null,
+     "spread": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gear_grind",
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "drip",
+     "word": 153,
+     "gain": -4
+    },
+    {
+     "type": "metal_clank",
+     "at": 6,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "19_people",
+   "cue": 155,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "worker1",
+     "pos": [
+      -2.6,
+      12
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "carry",
+       "at": -10
+      }
+     ],
+     "prop": "crate",
+     "to": [
+      -1.4,
+      6
+     ]
+    },
+    {
+     "character": "worker2",
+     "pos": [
+      -7.0,
+      4.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSlump",
+       "at": -10
+      }
+     ],
+     "y": -1.0,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.2
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      6.6,
+      1.6
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.4,
+       3.7,
+       21
+      ],
+      "target": [
+       -1.6,
+       3.1,
+       5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.2,
+       3.7,
+       19.4
+      ],
+      "target": [
+       -1.6,
+       3.1,
+       5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 14,
+     "area": [
+      -7,
+      -44,
+      7,
+      -6
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 4
+    }
+   ]
+  },
+  {
+   "id": "20_stones",
+   "cue": 160,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "worker1",
+     "pos": [
+      -1.8,
+      14
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      -1.4,
+      4
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       0.7,
+       17
+      ],
+      "target": [
+       -0.6,
+       0.4,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       0.8,
+       15.6
+      ],
+      "target": [
+       -0.6,
+       0.6,
+       4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 220,
+     "centre": [
+      0,
+      6,
+      8
+     ],
+     "box": [
+      20,
+      12,
+      20
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 16,
+     "area": [
+      -6,
+      -30,
+      6,
+      12
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 9
+    }
+   ]
+  },
+  {
+   "id": "21_ash",
+   "cue": 167,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       3.2,
+       12
+      ],
+      "target": [
+       0,
+       58,
+       -26
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       3.4,
+       11
+      ],
+      "target": [
+       0,
+       64,
+       -36
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 420,
+     "centre": [
+      0,
+      20,
+      -4
+     ],
+     "box": [
+      24,
+      40,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "22_collar",
+   "cue": 177,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -5.0,
+      1.8
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6,
+       4.6,
+       6.8
+      ],
+      "target": [
+       -5.0,
+       4.2,
+       1.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.7,
+       4.5,
+       6.3
+      ],
+      "target": [
+       -5.0,
+       4.2,
+       1.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 90,
+     "centre": [
+      -5,
+      7,
+      3
+     ],
+     "box": [
+      6,
+      6,
+      6
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 14,
+     "area": [
+      -7,
+      -44,
+      7,
+      -6
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 4
+    }
+   ]
+  },
+  {
+   "id": "23_easy",
+   "cue": 184,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -4.2,
+      11.4
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "word": 190,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "carry",
+       "at": -10
+      }
+     ],
+     "prop": "crate",
+     "to": [
+      1.6,
+      9.0
+     ],
+     "talk": [
+      184,
+      199
+     ]
+    },
+    {
+     "character": "worker2",
+     "pos": [
+      -7.0,
+      4.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSlump",
+       "at": -10
+      }
+     ],
+     "y": -1.0,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       3.9,
+       20
+      ],
+      "target": [
+       -2.8,
+       3.3,
+       10.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       3.9,
+       19.2
+      ],
+      "target": [
+       0.8,
+       3.3,
+       9.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 14,
+     "area": [
+      -7,
+      -44,
+      7,
+      -6
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 4
+    }
+   ]
+  },
+  {
+   "id": "24_notice",
+   "cue": 200,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      },
+      {
+       "word": 205,
+       "v": "aSad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.2,
+       4.6,
+       14.2
+      ],
+      "target": [
+       6.5,
+       4.3,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3,
+       4.6,
+       13.6
+      ],
+      "target": [
+       6.5,
+       4.3,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        0,
+        10.4
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_open",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "25_minus",
+   "cue": 213,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 219,
+       "v": "aShock"
+      },
+      {
+       "word": 223,
+       "v": "aGlare"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 32,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       4.5,
+       13.4
+      ],
+      "target": [
+       3.0,
+       4.3,
+       9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.5,
+       12.8
+      ],
+      "target": [
+       3.0,
+       4.3,
+       9.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 100,
+     "centre": [
+      1,
+      7,
+      9
+     ],
+     "box": [
+      10,
+      8,
+      8
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_blip",
+     "word": 218
+    }
+   ]
+  },
+  {
+   "id": "26_twelve",
+   "cue": 225,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 225
+      },
+      {
+       "clip": "handUpQuick",
+       "word": 228
+      }
+     ],
+     "talk": [
+      225,
+      235
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       3.9,
+       16.4
+      ],
+      "target": [
+       1.6,
+       3.7,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.4,
+       3.9,
+       15.0
+      ],
+      "target": [
+       1.6,
+       3.7,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        0,
+        10.4
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bag_slam",
+     "at": 0,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "27_vance",
+   "cue": 236,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      },
+      {
+       "word": 241,
+       "v": "aAngry"
+      }
+     ]
+    },
+    {
+     "character": "vance",
+     "pos": [
+      -0.6,
+      -6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -0.6,
+        -6
+       ]
+      },
+      {
+       "u": 0.85,
+       "pos": [
+        0.6,
+        5.0
+       ]
+      }
+     ],
+     "talk": [
+      236,
+      241
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.4,
+       4.4,
+       13.6
+      ],
+      "target": [
+       -0.4,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.2,
+       4.4,
+       13.0
+      ],
+      "target": [
+       -0.2,
+       4.0,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        0,
+        10.4
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "metal_clank",
+     "at": 4,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "28_law",
+   "cue": 242,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      },
+      {
+       "word": 250,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wagFinger",
+       "word": 246
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      242,
+      256
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       4.7,
+       10.8
+      ],
+      "target": [
+       0.6,
+       4.6,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       4.7,
+       10.0
+      ],
+      "target": [
+       0.6,
+       4.6,
+       5.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 100,
+     "centre": [
+      0,
+      7,
+      6
+     ],
+     "box": [
+      10,
+      8,
+      8
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "29_rim",
+   "cue": 257,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 266
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      257,
+      270
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       5.0,
+       1.2
+      ],
+      "target": [
+       1.6,
+       4.2,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.4,
+       5.0,
+       1.8
+      ],
+      "target": [
+       1.6,
+       4.2,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        0,
+        10.4
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "30_ido",
+   "cue": 271,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsCrossed",
+       "word": 277
+      }
+     ],
+     "talk": [
+      271,
+      278
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       2.8,
+       4.6
+      ],
+      "target": [
+       1.6,
+       4.4,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3,
+       2.7,
+       5.0
+      ],
+      "target": [
+       1.6,
+       4.5,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 90,
+     "centre": [
+      1,
+      7,
+      8
+     ],
+     "box": [
+      10,
+      8,
+      8
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "31_careful",
+   "cue": 279,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wagFinger",
+       "word": 281
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      279,
+      291
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsCrossed",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.2,
+       4.1,
+       7.4
+      ],
+      "target": [
+       1.1,
+       4.1,
+       7.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.4,
+       4.1,
+       7.2
+      ],
+      "target": [
+       1.1,
+       4.1,
+       7.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    },
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        0,
+        10.4
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "32_hilts",
+   "cue": 292,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "kickR",
+       "at": 161
+      },
+      {
+       "clip": "pointLaugh",
+       "word": 299
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      292,
+      301
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      },
+      {
+       "f": 167,
+       "v": "aShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.6,
+       2.6,
+       8.6
+      ],
+      "target": [
+       1.1,
+       2.0,
+       7.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.2,
+       2.7,
+       8.8
+      ],
+      "target": [
+       1.1,
+       2.2,
+       7.2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 167,
+      "f1": 177,
+      "ampDeg": [
+       0.4,
+       0.4
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "auto",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.9,
+        0,
+        6.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 167,
+       "pos": [
+        0.9,
+        0,
+        6.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 174,
+       "pos": [
+        1.4,
+        0,
+        8.0
+       ],
+       "rot": [
+        0,
+        28,
+        0
+       ],
+       "ease": "out"
+      }
+     ]
+    },
+    {
+     "type": "dustBurst",
+     "pos": [
+      1.4,
+      0.3,
+      8.0
+     ],
+     "start": 173,
+     "count": 10,
+     "size": 1.6
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 167,
+     "gain": -2
+    },
+    {
+     "type": "metal_clank",
+     "at": 168,
+     "gain": -2
+    },
+    {
+     "type": "bag_slam",
+     "at": 173,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "33_wipe",
+   "cue": 302,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handsHips",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      302,
+      308
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       4.7,
+       8.6
+      ],
+      "target": [
+       0.6,
+       4.6,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3,
+       4.7,
+       8.0
+      ],
+      "target": [
+       0.6,
+       4.6,
+       5.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 100,
+     "centre": [
+      0,
+      7,
+      6
+     ],
+     "box": [
+      10,
+      8,
+      8
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "34_tomorrow",
+   "cue": 309,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "vance",
+     "pos": [
+      0.6,
+      5.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ],
+     "flap": 0.3,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.6,
+        5.0
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -0.4,
+        -9
+       ]
+      }
+     ],
+     "talk": [
+      309,
+      323
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      },
+      {
+       "word": 318,
+       "v": "aSad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.8,
+       4.6,
+       14.4
+      ],
+      "target": [
+       -0.2,
+       3.8,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.6,
+       4.6,
+       13.8
+      ],
+      "target": [
+       -0.4,
+       3.8,
+       -5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.4,
+        0,
+        8.0
+       ],
+       "rot": [
+        0,
+        28,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 260,
+     "centre": [
+      0,
+      9,
+      6
+     ],
+     "box": [
+      30,
+      18,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "35_hands",
+   "cue": 324,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 326,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       3.1,
+       5.4
+      ],
+      "target": [
+       1.6,
+       3.5,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       3.5,
+       6.0
+      ],
+      "target": [
+       1.6,
+       4.3,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.4,
+        0,
+        8.0
+       ],
+       "rot": [
+        0,
+        28,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 90,
+     "centre": [
+      1,
+      7,
+      8
+     ],
+     "box": [
+      10,
+      8,
+      8
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "36_up",
+   "cue": 333,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "ceiling": false
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "word": 334
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       3.4,
+       11.6
+      ],
+      "target": [
+       0.8,
+       30,
+       -14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.0,
+       3.6,
+       11.0
+      ],
+      "target": [
+       0.4,
+       52,
+       -28
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "crate",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.4,
+        0,
+        8.0
+       ],
+       "rot": [
+        0,
+        28,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "embers",
+     "count": 360,
+     "centre": [
+      0,
+      20,
+      -2
+     ],
+     "box": [
+      24,
+      40,
+      30
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "37_spire",
+   "cue": 342,
+   "set": "skyCity",
+   "look": "AETHER_DAWN",
+   "setParams": {
+    "platform": false
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       80,
+       -22,
+       -170
+      ],
+      "target": [
+       0,
+       140,
+       -520
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       66,
+       -16,
+       -190
+      ],
+      "target": [
+       0,
+       170,
+       -520
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "chime_gold",
+     "word": 344,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "38_seventeen",
+   "cue": 349,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      1.6,
+      9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.5,
+       5.8
+      ],
+      "target": [
+       1.6,
+       4.9,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3,
+       4.5,
+       6.3
+      ],
+      "target": [
+       1.6,
+       4.9,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 120,
+     "centre": [
+      1,
+      8,
+      8
+     ],
+     "box": [
+      10,
+      10,
+      10
+     ],
+     "hot": "#9a948c",
+     "cool": "#6a6560",
+     "size": 0.06,
+     "rise": -0.6,
+     "gain": 0.5,
+     "wind": [
+      0.4,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "39_stone",
+   "cue": 352,
+   "set": "spireArena",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 30
+   },
+   "setParams": {
+    "glow": 0.22
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5.4,
+       34
+      ],
+      "target": [
+       0,
+       13,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       6.4,
+       22
+      ],
+      "target": [
+       0,
+       14,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "40_morning",
+   "cue": 364,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "setParams": {
+    "platform": false
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -130,
+       14,
+       -250
+      ],
+      "target": [
+       0,
+       110,
+       -520
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -120,
+       18,
+       -262
+      ],
+      "target": [
+       0,
+       120,
+       -520
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "bell_toll",
+     "at": 4,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "41_gates",
+   "cue": 371,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": [
+     {
+      "f": 0,
+      "v": 0
+     },
+     {
+      "f": 3,
+      "v": 0
+     },
+     {
+      "f": 40,
+      "v": 1
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      -4.0,
+      46.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      -3.2,
+      36.0
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -2.0,
+      47.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      -1.6,
+      37.5
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      0.2,
+      46.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      0.16000000000000003,
+      36.0
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      2.2,
+      47.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      1.7600000000000002,
+      37.5
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      4.2,
+      46.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      3.3600000000000003,
+      36.0
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      6.4,
+      48.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      5.4,
+      39.5
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.4,
+       11
+      ],
+      "target": [
+       0,
+       6.4,
+       34
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       4.6,
+       14
+      ],
+      "target": [
+       0,
+       6.2,
+       34
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.4,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.4,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gate_creak",
+     "at": 2
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 18,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "42_monolith",
+   "cue": 375,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.0,
+       2.0,
+       15
+      ],
+      "target": [
+       0,
+       5,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.0,
+       24,
+       17
+      ],
+      "target": [
+       0,
+       27,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "43_runes",
+   "cue": 386,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glow": [
+     {
+      "f": 0,
+      "v": 0.35
+     },
+     {
+      "f": 60,
+      "v": 0.6
+     },
+     {
+      "f": 120,
+      "v": 0.45
+     }
+    ]
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       9.0,
+       4.6
+      ],
+      "target": [
+       0.4,
+       10.0,
+       1.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.8,
+       16.6,
+       4.4
+      ],
+      "target": [
+       0.2,
+       17.2,
+       1.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 70,
+     "centre": [
+      0.6,
+      12,
+      2.6
+     ],
+     "box": [
+      6,
+      12,
+      3
+     ],
+     "hot": "#e0faff",
+     "cool": "#5fd4ff",
+     "size": 0.07,
+     "rise": 0.9,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "44_herald",
+   "cue": 400,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "herald",
+     "pos": [
+      -6.4,
+      8.6
+     ],
+     "yaw": 49.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 400
+      }
+     ],
+     "prop": "staff",
+     "talk": [
+      400,
+      408
+     ]
+    },
+    {
+     "character": "lyra",
+     "pos": [
+      -7.2,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       2.2,
+       11.6
+      ],
+      "target": [
+       -6.4,
+       5.4,
+       8.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2,
+       2.3,
+       11.2
+      ],
+      "target": [
+       -6.4,
+       5.6,
+       8.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "45_line",
+   "cue": 409,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      -7.2,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      6.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.0,
+       4.5,
+       8.6
+      ],
+      "target": [
+       -7.0,
+       4.1,
+       14.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.6,
+       4.5,
+       8.8
+      ],
+      "target": [
+       5.4,
+       4.1,
+       14.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.6,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.6,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 415,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "46_lyra_up",
+   "cueT": 162.3,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glow": [
+     {
+      "f": 0,
+      "v": 0.35
+     },
+     {
+      "f": 66,
+      "v": 0.4
+     },
+     {
+      "f": 80,
+      "v": 0.9
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      -1.4,
+      9.6
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      },
+      {
+       "clip": "reachForward",
+       "at": 64
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        -1.4,
+        0,
+        9.6
+       ]
+      },
+      {
+       "f": 40.9,
+       "pos": [
+        -0.48,
+        0,
+        6.1
+       ]
+      },
+      {
+       "f": 43.9,
+       "pos": [
+        -0.36,
+        0.5,
+        5.6
+       ]
+      },
+      {
+       "f": 62,
+       "pos": [
+        0,
+        0.5,
+        4.3
+       ]
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.8,
+       4.9,
+       13.6
+      ],
+      "target": [
+       0,
+       5.3,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.4,
+       4.9,
+       11.6
+      ],
+      "target": [
+       0,
+       5.7,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "at": 64,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "47_lyra_wings",
+   "cue": 418,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glowColor": "#ffd98a",
+    "glow": [
+     {
+      "f": 0,
+      "v": 0.6
+     },
+     {
+      "f": 8,
+      "v": 0.85
+     },
+     {
+      "f": 40,
+      "v": 0.6
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      },
+      {
+       "f": 8,
+       "v": -1
+      },
+      {
+       "f": 18,
+       "v": 1.3
+      },
+      {
+       "f": 34,
+       "v": 1.05
+      }
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5.2,
+       13.4
+      ],
+      "target": [
+       0,
+       6.2,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       5.4,
+       10.6
+      ],
+      "target": [
+       0,
+       6.6,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 9,
+      "f1": 19,
+      "ampDeg": [
+       0.35,
+       0.35
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#fff6dc",
+     "keys": [
+      {
+       "f": 7,
+       "v": 0
+      },
+      {
+       "f": 8,
+       "v": 0.75
+      },
+      {
+       "f": 14,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      0,
+      5.8,
+      4.8
+     ],
+     "start": 8,
+     "size": 6.0,
+     "color": "#ffe7a0"
+    },
+    {
+     "type": "embers",
+     "count": 240,
+     "centre": [
+      0,
+      6,
+      4
+     ],
+     "box": [
+      14,
+      10,
+      8
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.5,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.5,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wing_burst",
+     "at": 6
+    },
+    {
+     "type": "chime_gold",
+     "at": 8,
+     "gain": -2
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 14,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "48_rapier",
+   "cue": 426,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glowColor": "#ffd98a",
+    "glow": 0.6
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 10,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": 6
+      }
+     ],
+     "prop": "rapier",
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "y": 0.5,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       3.6,
+       10.6
+      ],
+      "target": [
+       0,
+       6.6,
+       4.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.4,
+       3.5,
+       10.0
+      ],
+      "target": [
+       0,
+       7.0,
+       4.3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "impact",
+     "pos": [
+      0.6,
+      6.0,
+      5.6
+     ],
+     "start": 3,
+     "size": 1.5,
+     "color": "#ffffff"
+    },
+    {
+     "type": "impact",
+     "pos": [
+      0.6,
+      10.6,
+      4.6
+     ],
+     "start": 12,
+     "size": 1.8,
+     "color": "#fff2c0"
+    },
+    {
+     "type": "embers",
+     "count": 80,
+     "centre": [
+      0,
+      7,
+      2
+     ],
+     "box": [
+      12,
+      10,
+      6
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.5,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.5,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sword_shing",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "id": "49_a_rank",
+   "cue": 430,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glowColor": "#ffd98a",
+    "glow": 0.6
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "rapier",
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "y": 0.5,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.5
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      6.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "herald",
+     "pos": [
+      -6.4,
+      8.6
+     ],
+     "yaw": 49.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "prop": "staff"
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       24,
+       22,
+       31
+      ],
+      "target": [
+       0,
+       4,
+       3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       22,
+       21,
+       29
+      ],
+      "target": [
+       0,
+       5,
+       3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.9,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.9,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "50_rank_s",
+   "cue": 433,
+   "set": "skyCity",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 22
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "sovereign",
+     "pos": [
+      3.2,
+      -2.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "guard",
+       "at": -10
+      },
+      {
+       "clip": "throwOver",
+       "at": 82
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.25
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2,
+       2.9,
+       9.4
+      ],
+      "target": [
+       3.0,
+       5.1,
+       -2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.8,
+       2.7,
+       8.6
+      ],
+      "target": [
+       3.2,
+       5.3,
+       -2.8
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 90,
+      "f1": 100,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "auto",
+   "vfx": [
+    {
+     "type": "speedLines",
+     "opacity": 0.5,
+     "keys": [
+      {
+       "f": 85,
+       "v": 0
+      },
+      {
+       "f": 86,
+       "v": 1
+      },
+      {
+       "f": 96,
+       "v": 1
+      },
+      {
+       "f": 100,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "fade",
+     "color": "#ffffff",
+     "keys": [
+      {
+       "f": 90,
+       "v": 0
+      },
+      {
+       "f": 91,
+       "v": 0.4
+      },
+      {
+       "f": 97,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      6,
+      12,
+      -60
+     ],
+     "start": 91,
+     "size": 12,
+     "color": "#fff4c8"
+    },
+    {
+     "type": "embers",
+     "count": 120,
+     "centre": [
+      2,
+      6,
+      -2
+     ],
+     "box": [
+      14,
+      10,
+      10
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "swing",
+     "at": 87
+    },
+    {
+     "type": "sword_shing",
+     "at": 90
+    },
+    {
+     "type": "riser_burst",
+     "at": 91,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "51_rank_a",
+   "cue": 446,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glowColor": "#ffd98a",
+    "glow": 0.55
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "rapier",
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "y": 0.5,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.2,
+       5.0,
+       11.4
+      ],
+      "target": [
+       1.2,
+       5.6,
+       4.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.8,
+       5.1,
+       10.6
+      ],
+      "target": [
+       1.2,
+       5.8,
+       4.3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 50,
+     "centre": [
+      4,
+      7,
+      2
+     ],
+     "box": [
+      8,
+      8,
+      6
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.08,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.6,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "cheer",
+     "cheer": 0.6,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "52_rank_bc",
+   "cue": 456,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "guard",
+     "pos": [
+      8,
+      25
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "spear",
+     "to": [
+      2,
+      25
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      11,
+      25
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "spear",
+     "to": [
+      5,
+      25
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      14,
+      25
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "spear",
+     "to": [
+      8,
+      25
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      17,
+      25
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "spear",
+     "to": [
+      11,
+      25
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       4.0,
+       14.6
+      ],
+      "target": [
+       9.0,
+       4.8,
+       25
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4,
+       4.0,
+       15.6
+      ],
+      "target": [
+       6.0,
+       4.8,
+       25
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "53_rank_de",
+   "cue": 472,
+   "set": "underSilt",
+   "look": "SILT_GLOOM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     6
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "worker2",
+     "pos": [
+      -2.2,
+      13.4
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "carry",
+       "at": -10
+      }
+     ],
+     "prop": "crate",
+     "to": [
+      -1.2,
+      7.4
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.5
+      }
+     ]
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      1.6,
+      10.6
+     ],
+     "yaw": -70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pick",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.6
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      -3.0,
+      8.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      -2.4,
+      14.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       3.8,
+       21.0
+      ],
+      "target": [
+       -0.6,
+       3.2,
+       9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3,
+       3.8,
+       19.8
+      ],
+      "target": [
+       -0.6,
+       3.2,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "silt",
+     "count": 14,
+     "area": [
+      -7,
+      -44,
+      7,
+      -6
+     ],
+     "walk": 0.55,
+     "bothWays": true,
+     "walkDir": 0,
+     "wings": 0.3,
+     "mood": "bored",
+     "seed": 4
+    }
+   ]
+  },
+  {
+   "id": "54_beneath",
+   "cue": 488,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "lyra",
+     "pos": [
+      -7.2,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "prop": "rapier"
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      6.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.0,
+       32,
+       26
+      ],
+      "target": [
+       6.0,
+       2,
+       14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.6,
+       7.6,
+       21.4
+      ],
+      "target": [
+       6.0,
+       5.0,
+       14.0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "55_F",
+   "cue": 496,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      6.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 499,
+       "v": "aGlare"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.4,
+       11.6
+      ],
+      "target": [
+       6.4,
+       4.3,
+       14.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       11.8
+      ],
+      "target": [
+       6.4,
+       4.3,
+       14.4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "lookOverrides": {
+    "post": {
+     "toneMapping": "none",
+     "exposure": 1,
+     "bloom": {
+      "strength": 0.3,
+      "radius": 0.6,
+      "threshold": 0.85
+     },
+     "ao": {
+      "radius": 1.4,
+      "intensity": 1
+     },
+     "grade": {
+      "saturation": 0.7,
+      "contrast": 1.1,
+      "lift": [
+       0.03,
+       0,
+       0
+      ],
+      "gain": [
+       1.08,
+       0.9,
+       0.9
+      ],
+      "gamma": 1,
+      "vignette": 0.55
+     }
+    }
+   },
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#ff3040",
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 0,
+       "v": 0.55
+      },
+      {
+       "f": 10,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_error",
+     "at": 0
+    },
+    {
+     "type": "boom_low",
+     "at": 0,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "56_next",
+   "cue": 502,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "herald",
+     "pos": [
+      -6.4,
+      8.6
+     ],
+     "yaw": 49.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "prop": "staff",
+     "talk": [
+      502,
+      506
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.8,
+       4.9,
+       12.4
+      ],
+      "target": [
+       -6.4,
+       4.7,
+       8.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.1,
+       4.9,
+       11.8
+      ],
+      "target": [
+       -6.4,
+       4.7,
+       8.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "calm",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "57_step",
+   "cueT": 204.0,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      6.0,
+      14.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "to": [
+      1.2,
+      8.6
+     ]
+    },
+    {
+     "character": "initiate",
+     "pos": [
+      -4.8,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate2",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiate3",
+     "pos": [
+      0.0,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "initiateWing",
+     "pos": [
+      2.4,
+      14.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       4.5,
+       1.8
+      ],
+      "target": [
+       4.6,
+       4.1,
+       12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2,
+       4.5,
+       2.4
+      ],
+      "target": [
+       1.6,
+       4.1,
+       9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "worried",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "worried",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "58_scabbard",
+   "cue": 507,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "noble1",
+     "pos": [
+      25.33,
+      27.65
+     ],
+     "yaw": -137.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointLaugh",
+       "word": 508
+      }
+     ],
+     "y": 1.6,
+     "talk": [
+      507,
+      513
+     ]
+    },
+    {
+     "character": "noble2",
+     "pos": [
+      28.09,
+      24.85
+     ],
+     "yaw": -131.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": -10
+      }
+     ],
+     "y": 1.6
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       22.3,
+       6.6,
+       23.5
+      ],
+      "target": [
+       25.81,
+       6.1,
+       27.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       22.73,
+       6.6,
+       23.79
+      ],
+      "target": [
+       25.81,
+       6.1,
+       27.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "crowd_laugh",
+     "word": 513,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "59_broom",
+   "cue": 514,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "noble1",
+     "pos": [
+      25.33,
+      27.65
+     ],
+     "yaw": -137.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": -10
+      }
+     ],
+     "y": 1.6
+    },
+    {
+     "character": "noble2",
+     "pos": [
+      28.09,
+      24.85
+     ],
+     "yaw": -131.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wagFinger",
+       "word": 517
+      }
+     ],
+     "y": 1.6,
+     "talk": [
+      514,
+      521
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       25.56,
+       6.8,
+       19.26
+      ],
+      "target": [
+       27.43,
+       6.0,
+       25.57
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       25.78,
+       6.8,
+       19.78
+      ],
+      "target": [
+       27.43,
+       6.0,
+       25.57
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "word": 519,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "60_hand",
+   "cue": 522,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.8,
+      8.0
+     ],
+     "yaw": 185,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      },
+      {
+       "clip": "reachForward",
+       "at": 55
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        0,
+        8.0
+       ]
+      },
+      {
+       "f": 27.2,
+       "pos": [
+        0.39,
+        0,
+        6.1
+       ]
+      },
+      {
+       "f": 30.2,
+       "pos": [
+        0.33,
+        0.5,
+        5.6
+       ]
+      },
+      {
+       "f": 53,
+       "pos": [
+        0.0,
+        0.5,
+        4.3
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.0,
+       5.1,
+       6.6
+      ],
+      "target": [
+       0.2,
+       4.5,
+       3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.4,
+       4.9,
+       5.8
+      ],
+      "target": [
+       0.2,
+       4.7,
+       3.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "worried",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "worried",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "rune_hum",
+     "at": 57,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "61_closed",
+   "cue": 532,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "word": 533,
+       "v": "aClosed"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6,
+       5.0,
+       3.0
+      ],
+      "target": [
+       0,
+       4.8,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.4,
+       5.0,
+       3.2
+      ],
+      "target": [
+       0,
+       4.8,
+       4.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "62_pray",
+   "cue": 536,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -8,
+       7.9,
+       12.4
+      ],
+      "target": [
+       0,
+       4.9,
+       3.6
+      ]
+     },
+     {
+      "f": 152,
+      "pos": [
+       8,
+       7.9,
+       12.4
+      ],
+      "target": [
+       0,
+       4.9,
+       3.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "63_something",
+   "cue": 549,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "gatesOpen": 1,
+    "glow": [
+     {
+      "f": 0,
+      "v": 0.35
+     },
+     {
+      "f": 24,
+      "v": 0.3
+     },
+     {
+      "f": 30,
+      "v": 0.08
+     },
+     {
+      "f": 34,
+      "v": 0.6
+     },
+     {
+      "f": 40,
+      "v": 0.1
+     },
+     {
+      "f": 70,
+      "v": 0.45
+     },
+     {
+      "f": 76,
+      "v": 0.04
+     },
+     {
+      "f": 84,
+      "v": 0.5
+     },
+     {
+      "f": 110,
+      "v": 0.2
+     },
+     {
+      "f": 116,
+      "v": 0.7
+     },
+     {
+      "f": 122,
+      "v": 0.05
+     },
+     {
+      "f": 150,
+      "v": 0.3
+     },
+     {
+      "f": 156,
+      "v": 0.02
+     },
+     {
+      "f": 170,
+      "v": 0.6
+     },
+     {
+      "f": 176,
+      "v": 0.03
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.6,
+       5.4,
+       8.4
+      ],
+      "target": [
+       0.2,
+       4.4,
+       3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.3,
+       5.4,
+       8.1
+      ],
+      "target": [
+       0.2,
+       4.4,
+       3.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rune_hum",
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "sys_glitch",
+     "at": 30,
+     "gain": -10
+    },
+    {
+     "type": "sys_glitch",
+     "at": 76,
+     "gain": -8
+    },
+    {
+     "type": "sys_glitch",
+     "at": 122,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "64_error",
+   "cue": 563,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.6,
+       2.6,
+       17
+      ],
+      "target": [
+       0,
+       12,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.2,
+       2.8,
+       15.4
+      ],
+      "target": [
+       0,
+       13,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 24,
+      "ampDeg": [
+       0.05,
+       0.5
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#ff3040",
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 0,
+       "v": 0.7
+      },
+      {
+       "f": 10,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "shocked",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "shocked",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_error",
+     "at": 0
+    },
+    {
+     "type": "boom_low",
+     "at": 0
+    },
+    {
+     "type": "crowd_panic",
+     "at": 6,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "65_void",
+   "cue": 570,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       5.0,
+       3.2
+      ],
+      "target": [
+       0,
+       4.8,
+       4.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.2,
+       5.0,
+       3.4
+      ],
+      "target": [
+       0,
+       4.8,
+       4.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 30,
+     "centre": [
+      0.2,
+      4.2,
+      2.8
+     ],
+     "box": [
+      2.0,
+      1.6,
+      1.2
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.09,
+     "rise": 0.8,
+     "gain": 1.6,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "shocked",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "shocked",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_glitch",
+     "word": 571,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "66_laugh",
+   "cue": 576,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "noble1",
+     "pos": [
+      25.33,
+      27.65
+     ],
+     "yaw": -137.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": -10
+      }
+     ],
+     "y": 1.6
+    },
+    {
+     "character": "noble2",
+     "pos": [
+      28.09,
+      24.85
+     ],
+     "yaw": -131.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointLaugh",
+       "at": -10
+      }
+     ],
+     "y": 1.6
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       5.2,
+       -0.6
+      ],
+      "target": [
+       26.75,
+       6.0,
+       26.28
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.4,
+       5.2,
+       0.4
+      ],
+      "target": [
+       26.75,
+       6.0,
+       26.28
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "word": 577,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "67_tell",
+   "cue": 580,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": -56.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 581
+      }
+     ],
+     "y": 0.5,
+     "talk": [
+      580,
+      584
+     ]
+    },
+    {
+     "character": "herald",
+     "pos": [
+      -6.4,
+      8.6
+     ],
+     "yaw": 123.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "prop": "staff"
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8.6,
+       5.5,
+       11.2
+      ],
+      "target": [
+       0,
+       4.9,
+       4.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.2,
+       5.5,
+       10.6
+      ],
+      "target": [
+       0,
+       4.9,
+       4.3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "68_move",
+   "cue": 585,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "guard",
+     "pos": [
+      2.6,
+      5.4
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shove",
+       "at": 4
+      }
+     ],
+     "talk": [
+      585,
+      586
+     ],
+     "y": 0.5
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.0,
+      4.3
+     ],
+     "yaw": -56.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      },
+      {
+       "f": 8,
+       "v": "aPain"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "stumble",
+       "at": 8
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.0,
+        0.5,
+        4.3
+       ]
+      },
+      {
+       "f": 8,
+       "pos": [
+        0.0,
+        0.5,
+        4.3
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        -0.6,
+        0.5,
+        5.6
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -1.0,
+        0,
+        7.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.6,
+       5.0,
+       12.4
+      ],
+      "target": [
+       0.4,
+       4.6,
+       5.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.039999999999999,
+       4.972,
+       11.91
+      ],
+      "target": [
+       0.4,
+       4.6,
+       5.4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 8,
+      "f1": 18,
+      "ampDeg": [
+       0.5,
+       0.5
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "auto",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 4
+    },
+    {
+     "type": "body_fall",
+     "at": 20,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "69_said",
+   "cue": 587,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -1.0,
+      7.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsSide",
+       "at": -10
+      }
+     ],
+     "talk": [
+      587,
+      591
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      -2.9,
+      7.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      0.8999999999999999,
+      7.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.6,
+       2.7,
+       15.0
+      ],
+      "target": [
+       -1.0,
+       4.5,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7,
+       2.6,
+       14.0
+      ],
+      "target": [
+       -1.0,
+       4.5,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 20,
+      "ampDeg": [
+       0.05,
+       0.25
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "70_heard",
+   "cue": 592,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -1.0,
+      7.6
+     ],
+     "yaw": 42,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsSide",
+       "at": -10
+      }
+     ],
+     "talk": [
+      592,
+      598
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      -2.9,
+      7.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      0.8999999999999999,
+      7.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       6.0,
+       11.4
+      ],
+      "target": [
+       -1.0,
+       4.8,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9,
+       6.0,
+       10.8
+      ],
+      "target": [
+       -1.0,
+       4.8,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "word": 596,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "71_arbiter",
+   "cue": 599,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -37.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "y": 11,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.15
+      }
+     ],
+     "flap": 0.4,
+     "talk": [
+      599,
+      604
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.0,
+       -17.5
+      ],
+      "target": [
+       0,
+       14.8,
+       -37.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8,
+       4.4,
+       -19.0
+      ],
+      "target": [
+       0,
+       15.0,
+       -37.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "72_light",
+   "cue": 605,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -37.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      },
+      {
+       "word": 609,
+       "v": "aMock"
+      },
+      {
+       "word": 611,
+       "v": "aCold"
+      }
+     ],
+     "y": 11,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.15
+      }
+     ],
+     "flap": 0.4,
+     "talk": [
+      605,
+      614
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       16.2,
+       -30.6
+      ],
+      "target": [
+       0,
+       15.6,
+       -37.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3,
+       16.2,
+       -31.4
+      ],
+      "target": [
+       0,
+       15.6,
+       -37.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "73_kai_up",
+   "cueT": 251.4,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -1.0,
+      7.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      },
+      {
+       "f": 40,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      -2.9,
+      7.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      0.8999999999999999,
+      7.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.4,
+       3.6,
+       4.2
+      ],
+      "target": [
+       -1.0,
+       5.0,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.3,
+       3.5,
+       4.5
+      ],
+      "target": [
+       -1.0,
+       5.2,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "74_take",
+   "cue": 615,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -37.4
+     ],
+     "yaw": 12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "y": 11,
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.15
+      }
+     ],
+     "flap": 0.4,
+     "talk": [
+      615,
+      621
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.4,
+       14.6,
+       -26.4
+      ],
+      "target": [
+       0,
+       15.4,
+       -37.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.0,
+       14.8,
+       -27.2
+      ],
+      "target": [
+       0,
+       15.4,
+       -37.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "stunned",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "75_drag",
+   "cue": 622,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": 1
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -1.0,
+      7.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.0,
+        7.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -0.6,
+        13.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      -2.9,
+      7.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.9,
+        7.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -2.5,
+        13.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      0.8999999999999999,
+      7.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.8999999999999999,
+        7.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        1.2999999999999998,
+        13.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       5.2,
+       3.0
+      ],
+      "target": [
+       -1.0,
+       4.4,
+       8.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7,
+       5.2,
+       8.0
+      ],
+      "target": [
+       -0.6,
+       4.4,
+       13.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "at": 6,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "76_barred",
+   "cue": 629,
+   "set": "spireArena",
+   "look": "AETHER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     10
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "glowColor": "#ff3040",
+    "glow": 1.0,
+    "gatesOpen": [
+     {
+      "f": 0,
+      "v": 1
+     },
+     {
+      "f": 83,
+      "v": 1
+     },
+     {
+      "f": 120,
+      "v": 0
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -0.6,
+      15
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -0.6,
+        15
+       ]
+      },
+      {
+       "u": 0.45,
+       "pos": [
+        0,
+        41
+       ]
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      -2.5,
+      15
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.5,
+        15
+       ]
+      },
+      {
+       "u": 0.45,
+       "pos": [
+        -1.9,
+        41
+       ]
+      }
+     ]
+    },
+    {
+     "character": "guard",
+     "pos": [
+      1.2999999999999998,
+      15
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        1.2999999999999998,
+        15
+       ]
+      },
+      {
+       "u": 0.45,
+       "pos": [
+        1.9,
+        41
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -16,
+       15,
+       18
+      ],
+      "target": [
+       0,
+       3,
+       33
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -15,
+       15.5,
+       20
+      ],
+      "target": [
+       0,
+       3,
+       35
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 141,
+       "v": 0
+      },
+      {
+       "f": 165,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 14,
+      "a1": 166,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 7
+    },
+    {
+     "palette": "aether",
+     "count": 620,
+     "ring": {
+      "c": [
+       0,
+       0
+      ],
+      "r0": 36,
+      "r1": 60,
+      "a0": 194,
+      "a1": 346,
+      "tier": [
+       3,
+       1.6
+      ]
+     },
+     "y": 1.6,
+     "wings": 0.7,
+     "mood": "mock",
+     "cheer": 0.0,
+     "seed": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "gate_slam",
+     "at": 116
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "t0": 40.13,
+   "t1": 41.0,
+   "tone": "red",
+   "title": "SYSTEM",
+   "big": "ERROR",
+   "glitch": true,
+   "pos": "center",
+   "width": 0.62
+  },
+  {
+   "t0": 48.5,
+   "t1": 50.55,
+   "tone": "gold",
+   "title": "AETHERIS",
+   "lines": [
+    "Episode One: The Wingless"
+   ],
+   "typeEndT": 49.7,
+   "pos": "center",
+   "width": 0.5
+  },
+  {
+   "t0": 76.79,
+   "t1": 89.5,
+   "tone": "blue",
+   "title": "SYSTEM NOTICE",
+   "lines": [
+    "Notice: Physical exertion threshold reached",
+    "Rank: F",
+    "Wing span: Zero",
+    "Blade affinity: Null",
+    "Daily labor credit: -12%",
+    "Reason: Low-output classification"
+   ],
+   "typeEndT": 88.72,
+   "pos": "right",
+   "width": 0.44
+  },
+  {
+   "t0": 164.83,
+   "t1": 174.4,
+   "tone": "gold",
+   "title": "APPRAISAL",
+   "lines": [
+    "Initiate: Lyra Vale",
+    "Wing classification: Ivory-crested, Tier 2",
+    "Blade form: Sun-piercer rapier",
+    "Rank assigned: A"
+   ],
+   "typeEndT": 174.22,
+   "pos": "right",
+   "width": 0.42
+  },
+  {
+   "t0": 174.12,
+   "t1": 179.57,
+   "tone": "gold",
+   "title": "RANK",
+   "big": "S",
+   "lines": [
+    "Mythic blades"
+   ],
+   "typeEndT": 176.28,
+   "pos": "left",
+   "width": 0.3
+  },
+  {
+   "t0": 179.62,
+   "t1": 183.83,
+   "tone": "gold",
+   "title": "RANK",
+   "big": "A",
+   "lines": [
+    "The radiant"
+   ],
+   "typeEndT": 181.32,
+   "pos": "left",
+   "width": 0.3
+  },
+  {
+   "t0": 183.88,
+   "t1": 190.56,
+   "tone": "blue",
+   "title": "RANK",
+   "big": "B\u00b7C",
+   "lines": [
+    "Soldiers \u00b7 Enforcers"
+   ],
+   "typeEndT": 187.26,
+   "pos": "left",
+   "width": 0.32
+  },
+  {
+   "t0": 190.61,
+   "t1": 196.4,
+   "tone": "blue",
+   "title": "RANK",
+   "big": "D\u00b7E",
+   "lines": [
+    "Laborers \u00b7 Gray feathers"
+   ],
+   "typeEndT": 193.0,
+   "pos": "left",
+   "width": 0.32
+  },
+  {
+   "t0": 199.43,
+   "t1": 201.9,
+   "tone": "red",
+   "title": "RANK",
+   "big": "F",
+   "glitch": true,
+   "pos": "left",
+   "width": 0.3
+  },
+  {
+   "t0": 228.09,
+   "t1": 238.7,
+   "tone": "red",
+   "title": "ERROR",
+   "lines": [
+    "Wing signature: None",
+    "Blade resonance: Null",
+    "Warning: Anomalous void detected",
+    "Defaulting classification",
+    "Rank: F",
+    "Designation: UNWORTHY"
+   ],
+   "typeEndT": 237.74,
+   "glitch": true,
+   "pos": "right",
+   "width": 0.42
+  },
+  {
+   "t0": 258.42,
+   "t1": 263.2,
+   "tone": "red",
+   "title": "SYSTEM",
+   "lines": [
+    "Kai, Sector Nine",
+    "Upper rings: BARRED",
+    "Duration: Permanent"
+   ],
+   "typeEndT": 260.32,
+   "pos": "right",
+   "width": 0.36
+  }
+ ],
+ "noCaptions": [
+  [
+   200,
+   224
+  ],
+  [
+   418,
+   432
+  ],
+  [
+   563,
+   579
+  ]
+ ]
+}
