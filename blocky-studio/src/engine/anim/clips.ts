@@ -90,3 +90,81 @@ clips.add("flail", { loop: true, period: 10, tracks: {
 clips.add("armsSide", { tracks: { ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 30, ease: "smooth" }]) } });
 // picking an apple: right arm up into the tree, then down
 clips.add("pick", { loop: true, period: 40, tracks: { "R.shoulderPitch": [{ f: 0, v: 20 }, { f: 10, v: 150, ease: "smooth" }, { f: 22, v: 150 }, { f: 34, v: 40, ease: "smooth" }, { f: 40, v: 20 }] } });
+
+// ---- "Rocky": school bullying, training, fights -------------------------------------------------------------------
+const K = (pairs: [number, number, string?][]) => pairs.map(([f, v, e]) => ({ f, v, ...(e ? { ease: e } : {}) }));
+// fists up, ready to fight
+clips.add("guard", { tracks: { ...both("shoulderPitch", K([[0, 0], [3, 75, "snap"]])), ...both("shoulderRoll", K([[0, 0], [3, -18, "snap"]])), "L.hipPitch": K([[0, 0], [3, 14, "snap"]]), "R.hipPitch": K([[0, 0], [3, -10, "snap"]]), headPitch: K([[0, 0], [3, 6, "snap"]]) } });
+// a straight right punch from the guard: wind back, snap out, hold, return
+clips.add("punchR", { tracks: { ...both("shoulderRoll", K([[0, -18]])), "L.shoulderPitch": K([[0, 75]]), "R.shoulderPitch": K([[0, 75], [3, 25, "smooth"], [5, 98, "snap"], [11, 96], [17, 75, "smooth"]]), "R.shoulderRoll": K([[0, -18], [5, 4, "snap"], [17, -18, "smooth"]]),
+  torsoPitch: K([[0, 0], [3, -6, "smooth"], [5, 12, "snap"], [17, 0, "smooth"]]), headYaw: K([[0, 0], [5, -10, "snap"], [17, 0]]), "L.hipPitch": K([[0, 14]]), "R.hipPitch": K([[0, -10]]) } });
+clips.add("punchL", { tracks: { ...both("shoulderRoll", K([[0, -18]])), "R.shoulderPitch": K([[0, 75]]), "L.shoulderPitch": K([[0, 75], [3, 25, "smooth"], [5, 98, "snap"], [11, 96], [17, 75, "smooth"]]), "L.shoulderRoll": K([[0, -18], [5, 4, "snap"], [17, -18, "smooth"]]),
+  torsoPitch: K([[0, 0], [3, -6, "smooth"], [5, 12, "snap"], [17, 0, "smooth"]]), headYaw: K([[0, 0], [5, 10, "snap"], [17, 0]]), "L.hipPitch": K([[0, 14]]), "R.hipPitch": K([[0, -10]]) } });
+// an uppercut: from low to high, body rising
+clips.add("uppercut", { tracks: { "L.shoulderPitch": K([[0, 75]]), "L.shoulderRoll": K([[0, -18]]), "R.shoulderPitch": K([[0, 40], [3, 10, "smooth"], [6, 165, "snap"], [14, 160], [20, 75, "smooth"]]), "R.shoulderRoll": K([[0, -10]]),
+  torsoPitch: K([[0, 10], [3, 20, "smooth"], [6, -12, "snap"], [20, 0, "smooth"]]), rootY: K([[0, 0], [6, 0.35, "snap"], [14, 0.1], [20, 0]]) } });
+// a front kick with the right leg, leaning back for balance
+clips.add("kickR", { tracks: { "R.hipPitch": K([[0, 0], [2, 30, "smooth"], [5, 100, "snap"], [10, 98], [16, 0, "smooth"]]), "L.hipPitch": K([[0, 0], [5, -8]]), torsoPitch: K([[0, 0], [5, -18, "snap"], [16, 0, "smooth"]]),
+  ...both("shoulderRoll", K([[0, 0], [4, 40, "snap"], [16, 10, "smooth"]])), ...both("shoulderPitch", K([[0, 0], [4, 50, "snap"], [16, 40]])) } });
+// a side step and lean back out of the way of a punch
+clips.add("dodgeBack", { tracks: { torsoPitch: K([[0, 0], [3, -32, "snap"], [10, -30], [16, 0, "smooth"]]), headPitch: K([[0, 0], [3, -12, "snap"], [16, 0]]), ...both("shoulderPitch", K([[0, 70], [3, 55, "snap"], [16, 75]])), ...both("shoulderRoll", K([[0, -18]])), "L.hipPitch": K([[0, 14], [3, 30, "snap"], [16, 14]]), "R.hipPitch": K([[0, -10], [3, -25, "snap"], [16, -10]]) } });
+// ducking under a swing
+clips.add("duck", { tracks: { torsoPitch: K([[0, 0], [3, 45, "snap"], [12, 42], [18, 0, "smooth"]]), rootY: K([[0, 0], [3, -0.9, "snap"], [12, -0.85], [18, 0, "smooth"]]), ...both("hipPitch", K([[0, 0], [3, 55, "snap"], [12, 50], [18, 0, "smooth"]])), ...both("shoulderPitch", K([[0, 70], [3, 90]])), ...both("shoulderRoll", K([[0, -18]])) } });
+// thrown back by a hit: arms fly out, head snaps back (pair with the actor's rot keys for the fall)
+clips.add("hitBack", { tracks: { torsoPitch: K([[0, 0], [2, -30, "snap"], [12, -20]]), headPitch: K([[0, 0], [2, -30, "snap"], [12, -15]]), ...both("shoulderPitch", K([[0, 20], [2, 120, "snap"], [12, 150]])), ...both("shoulderRoll", K([[0, 0], [2, 55, "snap"], [12, 60]])), "L.hipPitch": K([[0, 0], [3, 30, "snap"]]), "R.hipPitch": K([[0, 0], [3, 10, "snap"]]) } });
+// lying flat after a knockout (use rot -90 on the actor): arms out, legs apart
+clips.add("sprawl", { tracks: { ...both("shoulderPitch", K([[0, 150]])), ...both("shoulderRoll", K([[0, 50]])), "L.hipPitch": K([[0, 12]]), "R.hipPitch": K([[0, -8]]), headPitch: K([[0, -10]]) } });
+// both arms snap forward: a shove
+clips.add("shove", { tracks: { ...both("shoulderPitch", K([[0, 20], [2, 50, "smooth"], [4, 95, "snap"], [12, 90], [18, 20, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [4, 10]])), torsoPitch: K([[0, 0], [4, 15, "snap"], [18, 0, "smooth"]]) } });
+// grab the bag off someone's back, lift it high, slam it down
+clips.add("snatchSlam", { tracks: { "R.shoulderPitch": K([[0, 0], [3, 90, "snap"], [8, 60, "smooth"], [12, 170, "snap"], [16, 40, "snap"], [24, 20, "smooth"]]), "L.shoulderPitch": K([[0, 0], [12, 150, "snap"], [16, 30, "snap"], [24, 15]]), torsoPitch: K([[0, 0], [12, -10, "snap"], [16, 25, "snap"], [24, 5, "smooth"]]) } });
+// an overhand throw (paper balls)
+clips.add("throwOver", { loop: true, period: 22, tracks: { "R.shoulderPitch": K([[0, 30], [6, 175, "smooth"], [10, 185], [13, 80, "snap"], [22, 30, "smooth"]]), "R.shoulderRoll": K([[0, 10], [6, 25]]), torsoPitch: K([[0, 0], [6, -10, "smooth"], [13, 15, "snap"], [22, 0, "smooth"]]) } });
+// pointing at someone and laughing (the body shakes)
+clips.add("pointLaugh", { loop: true, period: 10, tracks: { "R.shoulderPitch": K([[0, 92]]), "R.shoulderRoll": K([[0, -6]]), "L.shoulderPitch": K([[0, 35]]), "L.shoulderRoll": K([[0, -30]]), torsoPitch: K([[0, -6], [5, 4, "sine"], [10, -6, "sine"]]), headPitch: K([[0, -10], [5, -2, "sine"], [10, -10, "sine"]]) } });
+// holding the belly, laughing hard
+clips.add("laughHard", { loop: true, period: 10, tracks: { ...both("shoulderPitch", K([[0, 38]])), ...both("shoulderRoll", K([[0, -32]])), torsoPitch: K([[0, 18], [5, 6, "sine"], [10, 18, "sine"]]), headPitch: K([[0, -14], [5, -4, "sine"], [10, -14, "sine"]]) } });
+clips.add("armsCrossed", { tracks: { ...both("shoulderPitch", K([[0, 0], [4, 78, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [4, -58, "smooth"]])), headPitch: K([[0, 0], [4, -6]]) } });
+clips.add("handsHips", { tracks: { ...both("shoulderPitch", K([[0, 0], [4, -12, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [4, 38, "smooth"]])) } });
+clips.add("headDown", { tracks: { headPitch: K([[0, 0], [8, 28, "smooth"]]) } });
+clips.add("headUp", { tracks: { headPitch: K([[0, 0], [8, -14, "smooth"]]) } });
+// sitting on a chair or bench (legs straight forward, as blocky people sit); y of the actor = seat height - 1.5
+clips.add("sit", { tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 18]])) } });
+clips.add("sitDesk", { tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 0], [6, 62, "smooth"]])), ...both("shoulderRoll", K([[0, -10]])), torsoPitch: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [8, 30, "smooth"]]) } });
+clips.add("sitSlump", { tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 10]])), torsoPitch: K([[0, 0], [10, 14, "smooth"]]), headPitch: K([[0, 0], [10, 34, "smooth"]]) } });
+// sitting on the floor hugging the knees
+clips.add("hugKnees", { tracks: { ...both("hipPitch", K([[0, 125]])), ...both("shoulderPitch", K([[0, 95]])), ...both("shoulderRoll", K([[0, -22]])), torsoPitch: K([[0, 24]]), headPitch: K([[0, 20]]) } });
+// hands over the face (crying)
+clips.add("faceHands", { tracks: { ...both("shoulderPitch", K([[0, 0], [5, 158, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [5, -38, "smooth"]])), headPitch: K([[0, 0], [5, 22, "smooth"]]), torsoPitch: K([[0, 0], [5, 10]]) } });
+// eating with the right hand (sitting)
+clips.add("eat", { loop: true, period: 30, tracks: { ...both("hipPitch", K([[0, 90]])), "L.shoulderPitch": K([[0, 55]]), "R.shoulderPitch": K([[0, 60], [10, 125, "smooth"], [18, 125], [28, 60, "smooth"], [30, 60]]), "R.shoulderRoll": K([[0, -15]]), headPitch: K([[0, 12], [12, 0, "smooth"], [28, 12, "smooth"]]) } });
+// carrying something in front with both hands (a tray)
+clips.add("carry", { tracks: { ...both("shoulderPitch", K([[0, 0], [3, 80, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [3, -6]])) } });
+// a phone held up in front (taking a picture)
+clips.add("phoneUp", { tracks: { "R.shoulderPitch": K([[0, 0], [4, 112, "smooth"]]), "R.shoulderRoll": K([[0, 0], [4, -22, "smooth"]]), headPitch: K([[0, 0], [4, -4]]) } });
+// a threatening finger wag
+clips.add("wagFinger", { loop: true, period: 12, tracks: { "R.shoulderPitch": K([[0, 128]]), "R.shoulderRoll": K([[0, 8], [3, 22, "sine"], [6, 8, "sine"], [9, 22, "sine"], [12, 8, "sine"]]), torsoPitch: K([[0, 8]]) } });
+// training: hitting a bag with both fists in turn
+clips.add("bagWork", { loop: true, period: 12, tracks: { "R.shoulderPitch": K([[0, 70], [3, 98, "snap"], [6, 70, "smooth"], [12, 70]]), "L.shoulderPitch": K([[0, 70], [6, 70], [9, 98, "snap"], [12, 70, "smooth"]]), ...both("shoulderRoll", K([[0, -14]])),
+  torsoPitch: K([[0, 8], [3, 14, "snap"], [6, 8], [9, 14, "snap"], [12, 8]]), headYaw: K([[0, 0], [3, -8, "snap"], [6, 0], [9, 8, "snap"], [12, 0]]), "L.hipPitch": K([[0, 14]]), "R.hipPitch": K([[0, -10]]) } });
+clips.add("kickLoop", { loop: true, period: 18, tracks: { "R.hipPitch": K([[0, 0], [5, 100, "snap"], [10, 95], [16, 0, "smooth"], [18, 0]]), torsoPitch: K([[0, 0], [5, -18, "snap"], [16, 0, "smooth"]]), ...both("shoulderRoll", K([[0, 30]])), ...both("shoulderPitch", K([[0, 50]])) } });
+// skipping rope: little hops, wrists circling
+clips.add("skip", { loop: true, period: 10, tracks: { rootY: K([[0, 0], [5, 0.55, "sine"], [10, 0, "sine"]]), ...both("shoulderRoll", K([[0, 28]])), ...both("shoulderPitch", K([[0, 20], [5, 40, "sine"], [10, 20, "sine"]])), ...both("hipPitch", K([[0, 0], [5, 8, "sine"], [10, 0, "sine"]])) } });
+// push-ups: put the body flat with the actor's rot (pitch 80) and pivotY 0; arms push the body up and down
+clips.add("pushup", { loop: true, period: 24, tracks: { ...both("shoulderPitch", K([[0, 75], [12, 100, "sine"], [24, 75, "sine"]])), ...both("shoulderRoll", K([[0, 16]])), rootY: K([[0, 0], [12, -0.6, "sine"], [24, 0, "sine"]])} });
+// lifting two people high with both hands (attach them to the hands with `attach`)
+clips.add("liftBoth", { tracks: { ...both("shoulderPitch", K([[0, 60], [5, 175, "snap"]])), ...both("shoulderRoll", K([[0, 20], [5, 34, "snap"]])), torsoPitch: K([[0, 10], [5, -8, "snap"]]), headPitch: K([[0, 0], [5, -18]]) } });
+// both arms flung forward and down: throwing what they held
+clips.add("throwBoth", { tracks: { ...both("shoulderPitch", K([[0, 175], [5, 70, "snap"], [14, 40, "smooth"]])), ...both("shoulderRoll", K([[0, 34], [5, 45, "snap"], [14, 20]])), torsoPitch: K([[0, -8], [5, 18, "snap"], [14, 5, "smooth"]]) } });
+// standing tall, chin up, fists at the sides (the hero entrance)
+clips.add("heroStand", { tracks: { ...both("shoulderRoll", K([[0, 0], [5, 12, "smooth"]])), headPitch: K([[0, 0], [5, -8, "smooth"]]), "L.hipPitch": K([[0, 0], [5, 6]]), "R.hipPitch": K([[0, 0], [5, -6]]) } });
+// a hand cupped to the mouth / whispering to a neighbour
+clips.add("whisper", { tracks: { "R.shoulderPitch": K([[0, 0], [5, 150, "smooth"]]), "R.shoulderRoll": K([[0, 0], [5, -40, "smooth"]]), headYaw: K([[0, 0], [5, 25, "smooth"]]), torsoPitch: K([[0, 0], [5, 8]]) } });
+// scared: arms up in front, leaning away
+clips.add("cower", { tracks: { ...both("shoulderPitch", K([[0, 0], [3, 120, "snap"]])), ...both("shoulderRoll", K([[0, 0], [3, -28, "snap"]])), torsoPitch: K([[0, 0], [3, -12, "snap"]]), headPitch: K([[0, 0], [3, 12]]) } });
+// stumbling forward after a push
+clips.add("stumble", { tracks: { torsoPitch: K([[0, 0], [3, 38, "snap"], [14, 20, "smooth"]]), ...both("shoulderPitch", K([[0, 0], [3, 100, "snap"], [14, 80]])), ...both("shoulderRoll", K([[0, 0], [3, 30, "snap"]])), "L.hipPitch": K([[0, 0], [4, 40, "snap"], [14, 10]]), "R.hipPitch": K([[0, 0], [4, -20, "snap"], [14, 0]]) } });
+// writing on a desk with the right hand
+clips.add("scribble", { loop: true, period: 14, tracks: { "R.shoulderPitch": K([[0, 55], [4, 62, "sine"], [7, 55, "sine"], [10, 62, "sine"], [14, 55, "sine"]]), "R.shoulderRoll": K([[0, -10], [7, -2, "sine"], [14, -10, "sine"]]), torsoPitch: K([[0, 18]]), headPitch: K([[0, 25]]) } });
+// a beckoning "come here"
+clips.add("beckon", { loop: true, period: 16, tracks: { "R.shoulderPitch": K([[0, 70], [8, 105, "sine"], [16, 70, "sine"]]), "R.shoulderRoll": K([[0, -15]]) } });

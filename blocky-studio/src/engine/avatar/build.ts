@@ -77,6 +77,11 @@ export class Avatar {
     headMesh.castShadow = true; headMesh.receiveShadow = false; // hats must not throw a dark diagonal across the face (lesson 1)
     this.head.add(headMesh);
     this.head.add(buildHair(def.hair.style, def.hair.color, def.hair.color2, def.hair.accent));
+    if (def.glasses) this.addGlasses(def.glasses);
+    if (def.mustache) {
+      const mm = mat({ color: def.mustache, roughness: 0.9 });
+      for (const sx of [1, -1]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.17, 4, 8), mm); m.rotation.z = Math.PI / 2 + sx * 0.32; m.position.set(sx * 0.1, 0.35, 0.585); this.head.add(m); }
+    }
     this.lean.add(this.head);
     if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
@@ -155,6 +160,27 @@ export class Avatar {
 
   showLegs(v: boolean) { for (const l of this.legsMeshes) l.visible = v; }
 
+  /** spectacles: two rectangular rims over the drawn eyes, a bridge, temples back to the ears, faint lenses */
+  private addGlasses(color: string) {
+    const fm = mat({ color, roughness: 0.4, metalness: 0.3 }), g = new THREE.Group();
+    const lens = new THREE.MeshStandardMaterial({ color: "#cfe6ff", transparent: true, opacity: 0.18, roughness: 0.05, depthWrite: false });
+    for (const sx of [1, -1]) {
+      const cx = sx * 0.165, w = 0.25, h = 0.19, t = 0.03;
+      for (const [bw, bh, x, y] of [[w + t, t, cx, h / 2], [w + t, t, cx, -h / 2], [t, h, cx - w / 2, 0], [t, h, cx + w / 2, 0]] as const) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.03), fm); b.position.set(x, y, 0); g.add(b);
+      }
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lens); l.position.set(cx, 0, -0.005); g.add(l);
+      const temple = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.62), fm); temple.position.set(sx * 0.315 + sx * 0.11, 0.02, -0.28); temple.rotation.y = sx * -0.38; g.add(temple);
+    }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.03), fm); bridge.position.set(0, 0.04, 0); g.add(bridge);
+    g.position.set(0, 0.645, 0.6); this.head.add(g);
+  }
+
+  /** attach something to the torso (it leans and bobs with it): a school bag on the back */
+  torsoAnchor() { const a = new THREE.Object3D(); this.lean.add(a); return a; }
+  /** attach something to the head (it turns with it) */
+  headAnchor() { const a = new THREE.Object3D(); this.head.add(a); return a; }
+
   /** stone grows up over the body to `h` studs above the feet (world y of the feet = baseY). 0 hides it. */
   setStone(h: number, baseY = 0) {
     if (h <= 0.001 && !this.stoneShell) return;
@@ -221,7 +247,14 @@ export class Avatar {
     if (key === this.expression) return;
     this.expression = key;
     this.headMat.map = this.def.stone ? stoneHeadTexture(this.def.skin, name, opts, this.def.ink ?? "#3a332c", this.def.stone.seed ?? 1) : headTexture(this.def.skin, name, opts, this.def.ink);
+    if (this.faceGlow > 0) this.headMat.emissiveMap = this.headMat.map;
     this.headMat.needsUpdate = true;
+  }
+  private faceGlow = 0;
+  /** the face drawing lights itself (glowing eyes on a dark face) */
+  setFaceGlow(k: number) {
+    this.faceGlow = k;
+    this.headMat.emissive = new THREE.Color(k > 0 ? "#ffffff" : "#000000"); this.headMat.emissiveIntensity = k; this.headMat.emissiveMap = k > 0 ? this.headMat.map : null; this.headMat.needsUpdate = true;
   }
 
   /** apply a pose (degrees). Missing channels are 0 = rest. */

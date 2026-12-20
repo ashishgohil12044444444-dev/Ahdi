@@ -1,10 +1,10 @@
 // Flat hand-drawn face decals. Coordinates are (u, v) in the head's front bounding square (0..1, origin top-left),
 // measured on the reference: eye centres (0.33, 0.44) / (0.67, 0.44), eye radius 0.115, mouth centre (0.5, 0.85),
 // line width 0.022. A face is a combination of eyes + brows + mouth; expressions are named combinations.
-export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines";
+export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines" | "x" | "empty" | "squeeze";
 export type Brows = "none" | "angry" | "worried" | "oneArch";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy";
-export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
+export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
@@ -30,6 +30,20 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", mouth: "o" },
+  // ---- "Rocky" and "The Last Train"
+  cry: { eyes: "open", brows: "worried", mouth: "frown", tears: true, look: [0, 0.03] },
+  sob: { eyes: "squeeze", brows: "worried", mouth: "wavy", tears: true },
+  sadDown: { eyes: "open", brows: "worried", mouth: "frown", look: [0, 0.045] },
+  furious: { eyes: "open", brows: "angry", mouth: "grit" },
+  determined: { eyes: "open", brows: "angry", mouth: "dash" },
+  ko: { eyes: "x", mouth: "o", bruise: true },
+  pain: { eyes: "squeeze", brows: "worried", mouth: "grit", bruise: true },
+  evilGrin: { eyes: "halfLid", brows: "angry", mouth: "bigD" },
+  mockLaugh: { eyes: "closedWavy", brows: "angry", mouth: "bigD" },
+  coolSmirk: { eyes: "halfLid", mouth: "smirk" },
+  shocked: { eyes: "hollow", mouth: "o" },
+  lifeless: { eyes: "empty", mouth: "dash" },
+  creepyGrin: { eyes: "open", brows: "angry", mouth: "teethGrid" },
 };
 
 let INK = "#0b0b0b";
@@ -83,6 +97,15 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         g.strokeStyle = "#3a1f14";
         line([[cx - side * 0.08, ey - 0.07], [cx + side * 0.09, ey], [cx - side * 0.08, ey + 0.07]]);
         g.strokeStyle = INK;
+        break;
+      case "x": // knocked out
+        line([[cx - 0.06, ey - 0.06], [cx + 0.06, ey + 0.06]]); line([[cx - 0.06, ey + 0.06], [cx + 0.06, ey - 0.06]]);
+        break;
+      case "squeeze": // eyes screwed shut: > <
+        line([[cx - side * 0.07, ey - 0.05], [cx + side * 0.05, ey], [cx - side * 0.07, ey + 0.05]]);
+        break;
+      case "empty": // no life in them: pale, no pupil, a dark ring
+        g.fillStyle = "#e8eef0"; g.beginPath(); g.ellipse(P(cx), P(ey), P(0.06), P(0.08), 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = INK;
         break;
       case "dots":
         g.beginPath(); g.ellipse(P(cx), P(ey), P(0.034), P(0.052), 0, 0, Math.PI * 2); g.fill();
@@ -148,6 +171,16 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       g.fillStyle = INK; break;
     }
   }
+  if (spec.tears) { // two wet streaks with drops
+    for (const cx of [0.37, 0.63]) {
+      const gr = g.createLinearGradient(0, P(0.52), 0, P(0.95)); gr.addColorStop(0, "rgba(120,190,255,0.95)"); gr.addColorStop(1, "rgba(120,190,255,0.25)");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(P(cx - 0.018), P(0.53)); g.quadraticCurveTo(P(cx - 0.03), P(0.75), P(cx - 0.012), P(0.93)); g.lineTo(P(cx + 0.012), P(0.93)); g.quadraticCurveTo(P(cx + 0.03), P(0.75), P(cx + 0.018), P(0.53)); g.closePath(); g.fill();
+      g.fillStyle = "rgba(150,210,255,0.95)"; g.beginPath(); g.ellipse(P(cx), P(0.66), P(0.022), P(0.03), 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx - 0.007), P(0.655), P(0.007), 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = INK;
+  }
+  if (spec.bruise) { const b = g.createRadialGradient(P(0.25), P(0.62), 0, P(0.25), P(0.62), P(0.1)); b.addColorStop(0, "rgba(120,60,140,0.55)"); b.addColorStop(1, "rgba(120,60,140,0)"); g.fillStyle = b; g.fillRect(P(0.12), P(0.5), P(0.26), P(0.26)); g.fillStyle = INK; }
   if (spec.cheeks) {
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();
     g.beginPath(); g.arc(P(0.7), P(0.8), P(0.035), -Math.PI * 0.4, Math.PI * 0.4); g.stroke();

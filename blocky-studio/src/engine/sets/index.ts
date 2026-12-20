@@ -70,3 +70,16 @@ sets.add("castle", (scene, p, seed) => {
   if (q.feast !== false) addFeast(scene, q.feastZ ?? -8);
   return fx;
 });
+
+// ---- "Rocky" sets
+import { buildClassroom, buildCorridor, CLASSROOM_DEFAULTS, CORRIDOR_DEFAULTS, type ClassroomParams, type CorridorParams } from "./school";
+sets.add("classroom", (scene, p) => buildClassroom(scene, { ...CLASSROOM_DEFAULTS, ...(p as Partial<ClassroomParams>) }));
+sets.add("corridor", (scene, p) => buildCorridor(scene, { ...CORRIDOR_DEFAULTS, ...(p as Partial<CorridorParams>) }));
+import { BEDROOM_DEFAULTS, buildBedroom, buildCanteen, buildGate, buildRooftop, buildWashroom, CANTEEN_DEFAULTS, GATE_DEFAULTS, ROOFTOP_DEFAULTS, WASHROOM_DEFAULTS,
+  type BedroomParams, type CanteenParams, type GateParams, type RooftopParams, type WashroomParams } from "./rockySets";
+sets.add("schoolGate", (scene, p) => buildGate(scene, { ...GATE_DEFAULTS, ...(p as Partial<GateParams>) }));
+sets.add("collegeGate", (scene, p) => buildGate(scene, { ...GATE_DEFAULTS, college: true, name: "CITY COLLEGE", motto: "KNOWLEDGE  •  COURAGE  •  CHARACTER", bus: true, ...(p as Partial<GateParams>) }));
+sets.add("bedroom", (scene, p) => buildBedroom(scene, { ...BEDROOM_DEFAULTS, ...(p as Partial<BedroomParams>) }));
+sets.add("canteen", (scene, p) => buildCanteen(scene, { ...CANTEEN_DEFAULTS, ...(p as Partial<CanteenParams>) }));
+sets.add("washroom", (scene, p) => buildWashroom(scene, { ...WASHROOM_DEFAULTS, ...(p as Partial<WashroomParams>) }));
+sets.add("rooftop", (scene, p) => buildRooftop(scene, { ...ROOFTOP_DEFAULTS, ...(p as Partial<RooftopParams>) }));

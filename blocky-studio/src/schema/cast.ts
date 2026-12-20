@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -13,6 +13,10 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("suit"), color: hex, shirt: hex, tie: hex }).strict(),
   z.object({ kind: z.literal("collarShirt"), color: hex, inner: hex }).strict(),
   z.object({ kind: z.literal("jacket"), color: hex, strip: hex, collar: hex }).strict(),
+  /** a school uniform shirt: collar, striped tie, pocket badge, buttons, tucked in */
+  z.object({ kind: z.literal("school"), color: hex, tie: hex, tie2: hex.optional(), badge: hex.optional() }).strict(),
+  /** a hoodie: kangaroo pocket, drawstrings, a print on the chest */
+  z.object({ kind: z.literal("hoodie"), color: hex, trim: hex, print: z.string().max(8).optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -20,6 +24,12 @@ export const characterDef = z.object({
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, color2: hex.optional(), accent: hex.optional() }).strict(),
   /** colour of the face drawing (default near-black; use a light colour on a dark face) */
   ink: hex.optional(),
+  /** spectacles (frame colour) */
+  glasses: hex.optional(),
+  /** a moustache (colour) */
+  mustache: hex.optional(),
+  /** ripped, dirty clothes */
+  torn: z.boolean().optional(),
   /** a hand-drawn outline around every part (the stone peg-people) */
   outline: hex.optional(),
   /** a carved stone peg-person: rounded sculpted body, round head with a carved face, moss (seed varies the moss) */

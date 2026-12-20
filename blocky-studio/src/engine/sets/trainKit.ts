@@ -146,7 +146,7 @@ export const carriage = (o: CarOpts) => {
     box(g, [L, top - (floor + CAR.top), 0.4], [0, (floor + CAR.top + top) / 2, z], body);
     const posts: [number, number][] = [];
     let x = -L / 2;
-    const holes: [number, number][] = [...CAR.bays.map((c) => [c - 3.6, c + 3.6] as [number, number]), [-CAR.door[1], -CAR.door[0]], [CAR.door[0], CAR.door[1]]].sort((a, b) => a[0] - b[0]);
+    const holes = [...CAR.bays.map((c) => [c - 3.6, c + 3.6] as [number, number]), [-CAR.door[1], -CAR.door[0]], [CAR.door[0], CAR.door[1]]].sort((a, b) => a[0] - b[0]);
     for (const [a, b] of holes) { if (a > x) posts.push([x, a]); x = b; }
     posts.push([x, L / 2]);
     for (const [a, b] of posts) box(g, [b - a, CAR.top - CAR.sill, 0.4], [(a + b) / 2, floor + (CAR.sill + CAR.top) / 2, z], body);

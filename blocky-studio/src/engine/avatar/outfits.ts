@@ -49,7 +49,9 @@ export type TorsoPrint =
   | { kind: "suit"; color: string; shirt: string; tie: string } // jacket with lapels over a shirt and a tie
   | { kind: "collarShirt"; color: string; inner: string } // shirt with a pointed collar and a dark neck, front seam
   | { kind: "jacket"; color: string; strip: string; collar: string } // open jacket over a tee: dark collar, chest pockets
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "school"; color: string; tie: string; tie2?: string; badge?: string } // uniform shirt: collar, striped tie, pocket badge
+  | { kind: "hoodie"; color: string; trim: string; print?: string }; // hoodie: kangaroo pocket, drawstrings, chest print
 
 export type Outfit = {
   torso: TorsoPrint;
@@ -136,6 +138,32 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
       g.strokeStyle = "rgba(0,0,0,0.6)"; g.lineWidth = 0.014 * S; for (const [u, sx] of [[0.2, 1], [0.8, -1]] as const) { g.beginPath(); g.moveTo((u - sx * 0.06) * S, 0.66 * S); g.quadraticCurveTo(u * S, 0.76 * S, (u + sx * 0.06) * S, 0.72 * S); g.stroke(); } // slash pockets
       g.strokeStyle = "rgba(0,0,0,0.14)"; g.lineWidth = 0.02 * S; for (const [u, v] of [[0.18, 0.55], [0.82, 0.55], [0.2, 0.86], [0.8, 0.86]]) { g.beginPath(); g.moveTo((u - 0.07) * S, v * S); g.lineTo((u - 0.02) * S, (v - 0.06) * S); g.lineTo((u + 0.02) * S, (v + 0.01) * S); g.lineTo((u + 0.07) * S, (v - 0.05) * S); g.stroke(); }
     }
+    if (p.kind === "school") {
+      const dark = "rgba(0,0,0,0.3)";
+      g.strokeStyle = "rgba(0,0,0,0.45)"; g.lineWidth = 0.008 * S; g.beginPath(); g.moveTo(0.5 * S, 0.16 * S); g.lineTo(0.5 * S, 0.93 * S); g.stroke(); // placket
+      for (const v of [0.3, 0.45, 0.6, 0.75, 0.88]) button(g, 0.53, v, S, "rgba(0,0,0,0.35)");
+      g.fillStyle = "rgba(0,0,0,0.12)"; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.03) * S, 0.17 * S); g.lineTo((0.5 + sx * 0.32) * S, 0.03 * S); g.lineTo((0.5 + sx * 0.3) * S, 0.18 * S); g.closePath(); g.fill(); }
+      g.fillStyle = p.color; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.02) * S, 0.14 * S); g.lineTo((0.5 + sx * 0.3) * S, 0); g.lineTo((0.5 + sx * 0.28) * S, 0.15 * S); g.closePath(); g.fill(); }
+      g.strokeStyle = dark; g.lineWidth = 0.01 * S; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.02) * S, 0.14 * S); g.lineTo((0.5 + sx * 0.3) * S, 0); g.lineTo((0.5 + sx * 0.28) * S, 0.15 * S); g.closePath(); g.stroke(); } // collar points
+      // the tie: knot, blade with diagonal stripes
+      g.save(); g.beginPath(); g.moveTo(0.46 * S, 0.06 * S); g.lineTo(0.54 * S, 0.06 * S); g.lineTo(0.525 * S, 0.14 * S); g.lineTo(0.57 * S, 0.6 * S); g.lineTo(0.5 * S, 0.68 * S); g.lineTo(0.43 * S, 0.6 * S); g.lineTo(0.475 * S, 0.14 * S); g.closePath();
+      g.fillStyle = p.tie; g.fill(); g.clip();
+      g.strokeStyle = p.tie2 ?? "#d8c040"; g.lineWidth = 0.018 * S; for (let v = 0.0; v < 0.9; v += 0.07) { g.beginPath(); g.moveTo(0.4 * S, v * S); g.lineTo(0.6 * S, (v + 0.08) * S); g.stroke(); }
+      g.restore(); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 0.006 * S; g.strokeRect(0.465 * S, 0.06 * S, 0.07 * S, 0.075 * S);
+      // pocket with the school badge
+      g.strokeStyle = dark; g.lineWidth = 0.008 * S; g.strokeRect(0.66 * S, 0.3 * S, 0.19 * S, 0.19 * S);
+      g.fillStyle = p.badge ?? "#1a3a8a"; g.beginPath(); g.moveTo(0.705 * S, 0.33 * S); g.lineTo(0.805 * S, 0.33 * S); g.lineTo(0.805 * S, 0.41 * S); g.lineTo(0.755 * S, 0.46 * S); g.lineTo(0.705 * S, 0.41 * S); g.closePath(); g.fill();
+      g.fillStyle = "#f0d060"; g.beginPath(); g.arc(0.755 * S, 0.385 * S, 0.022 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0.9 * S, S, 0.1 * S); fold(g, [[0.15, 0.88], [0.3, 0.92], [0.45, 0.89]], S, 0.12); fold(g, [[0.6, 0.9], [0.75, 0.93], [0.88, 0.89]], S, 0.12); // tucked in
+    }
+    if (p.kind === "hoodie") {
+      g.fillStyle = "rgba(0,0,0,0.16)"; g.beginPath(); g.moveTo(0.18 * S, 0.62 * S); g.lineTo(0.82 * S, 0.62 * S); g.lineTo(0.9 * S, 0.9 * S); g.lineTo(0.1 * S, 0.9 * S); g.closePath(); g.fill(); // pocket
+      g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 0.01 * S; g.stroke();
+      g.fillStyle = p.trim; g.fillRect(0, 0.92 * S, S, 0.08 * S); // ribbed hem
+      g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 0.035 * S; g.beginPath(); g.arc(0.5 * S, -0.04 * S, 0.2 * S, 0.12 * Math.PI, 0.88 * Math.PI); g.stroke(); // hood edge
+      g.strokeStyle = p.trim; g.lineWidth = 0.014 * S; for (const u of [0.43, 0.57]) { g.beginPath(); g.moveTo(u * S, 0.14 * S); g.lineTo((u + (u < 0.5 ? -0.01 : 0.01)) * S, 0.38 * S); g.stroke(); g.fillStyle = "#ddd"; g.fillRect((u - 0.012) * S, 0.38 * S, 0.024 * S, 0.04 * S); }
+      if (p.print) { g.fillStyle = p.trim; g.font = `900 ${Math.round(S * 0.13)}px Poppins, Arial Black, Arial`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p.print, 0.5 * S, 0.5 * S); }
+    }
     if (p.kind === "coat") {
       const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
       g.fillStyle = light; g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.2 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();        // collar, two lapels
@@ -191,6 +219,8 @@ export const torsoSide = (p: TorsoPrint, fine = true) =>
     if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
     if (p.kind === "jacket") { g.fillStyle = p.collar; g.fillRect(0, 0, 256, 0.08 * 256); }
+    if (p.kind === "hoodie") { g.fillStyle = p.trim; g.fillRect(0, 0.92 * 256, 256, 0.08 * 256); g.fillStyle = "rgba(0,0,0,0.14)"; g.beginPath(); g.ellipse(128, 0, 120, 60, 0, 0, Math.PI); g.fill(); }
+    if (p.kind === "school") { g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
   });
 
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */

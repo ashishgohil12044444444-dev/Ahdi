@@ -14,6 +14,7 @@ import { applyLook, contactShadow, looks } from "../looks";
 import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
+import "../vfx/rocky";
 import { hash01, rng } from "../core/rng";
 import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
@@ -33,6 +34,62 @@ const lerpKeys = (keys: { f: number; v: number[] }[], f: number) => {
     return p.v.map((v, j) => v + (q.v[j] - v) * u);
   }
   return ks[ks.length - 1].v;
+};
+
+// ---- things held in a hand. The hand anchor is the end of the arm; with the arm held forward, local +Z is up and -Y is forward.
+const PM = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
+const upright = (m: THREE.Mesh) => { m.rotation.x = Math.PI / 2; return m; }; // a cylinder standing on the tray / in the hand (axis along local Z)
+const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
+  tray: (color) => { // a canteen tray: steel plate of rice and dal, a roti, a glass of water
+    const g = new THREE.Group(), steel = PM("#c4c8cc", { metalness: 0.5, roughness: 0.35 });
+    const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.1), PM(color ?? "#d8dce0", { metalness: 0.4, roughness: 0.4 })); g.add(t);
+    for (const [w, h, x, y] of [[2.4, 0.06, 0, 0.8], [2.4, 0.06, 0, -0.8], [0.06, 1.6, 1.2, 0], [0.06, 1.6, -1.2, 0]] as const) { const e = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.22), steel); e.position.set(x, y, 0.08); g.add(e); }
+    const plate = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.5, 0.08, 20), steel)); plate.position.set(-0.45, 0, 0.1); g.add(plate);
+    const rice = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), PM("#f4f0e4", { roughness: 0.95 })); rice.rotation.x = Math.PI / 2; rice.position.set(-0.55, 0.08, 0.14); rice.scale.set(1, 1, 0.7); g.add(rice);
+    const bowl = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.22, 16), steel)); bowl.position.set(0.45, 0.32, 0.18); g.add(bowl);
+    const dal = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.04, 16), PM("#e0a830", { roughness: 0.5 }))); dal.position.set(0.45, 0.32, 0.27); g.add(dal);
+    const roti = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 18), PM("#d8a868"))); roti.position.set(0.5, -0.32, 0.1); g.add(roti);
+    const glass = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.45, 12), new THREE.MeshStandardMaterial({ color: "#bfe0f0", transparent: true, opacity: 0.6, roughness: 0.05 }))); glass.position.set(-0.95, 0.5, 0.28); g.add(glass);
+    g.position.set(1.4, -0.25, 0.55); g.traverse((o) => { o.castShadow = true; });
+    return g;
+  },
+  phone: (color) => {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.86), PM(color ?? "#18181c", { roughness: 0.3, metalness: 0.4 })));
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.78), new THREE.MeshStandardMaterial({ color: "#9ac8ff", emissive: "#6aa8ff", emissiveIntensity: 1.2 })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.045; g.add(scr);
+    g.position.set(0, -0.25, 0.25); return g;
+  },
+  coffee: () => {
+    const g = new THREE.Group();
+    g.add(upright(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.62, 16), PM("#f4f0e8"))));
+    const lid = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 16), PM("#3a2a22"))); lid.position.z = 0.33; g.add(lid);
+    const band = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.225, 0.2, 16), PM("#a0623a"))); g.add(band);
+    g.position.set(0, -0.15, 0.45); return g;
+  },
+  paperBall: () => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), PM("#f2f0ea", { flatShading: true, roughness: 0.95 })); m.position.set(0, -0.25, 0.1); return m; },
+  lantern: () => { // a railway hand lamp hanging from the fist
+    const g = new THREE.Group(), body = PM("#2a2c30", { metalness: 0.5, roughness: 0.4 });
+    const h = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.04, 6, 12, Math.PI), body); h.position.y = -0.1; g.add(h);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.32, 0.2, 12), body); top.position.y = -0.4; g.add(top);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.55, 12), new THREE.MeshStandardMaterial({ color: "#fff2c8", emissive: "#ffcf70", emissiveIntensity: 3 })); glass.position.y = -0.78; g.add(glass);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 12), body); base.position.y = -1.1; g.add(base);
+    const l = new THREE.PointLight("#ffc870", 18, 14, 2); l.position.y = -0.8; g.add(l);
+    return g;
+  },
+};
+/** a school bag on the back: body, front pocket, a top handle, straps over the shoulders */
+const backpack = (color: string) => {
+  const g = new THREE.Group(), m = PM(color, { roughness: 0.8 }), dark = PM("#1c1c20");
+  const b = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.0, 0.85), m); b.position.set(0, 3.0, -0.95); g.add(b);
+  const pk = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.9, 0.3), m); pk.position.set(0, 2.55, -1.5); g.add(pk);
+  const zip = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 0.05), dark); zip.position.set(0, 3.0, -1.66); g.add(zip);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 6, 10, Math.PI), dark); handle.position.set(0, 4.0, -0.95); g.add(handle);
+  for (const sx of [1, -1]) {
+    const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.7, 0.06), dark); s1.position.set(sx * 0.55, 3.2, 0.53); g.add(s1);
+    const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 1.1), dark); s2.position.set(sx * 0.55, 4.03, 0); g.add(s2);
+  }
+  g.traverse((o) => { o.castShadow = true; });
+  return g;
 };
 
 type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
@@ -104,6 +161,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
+    for (const [kind, side] of [[a.prop, "R"], [a.propL, "L"]] as const) if (kind && HAND_PROPS[kind]) av.handAnchor(side).add(HAND_PROPS[kind](a.propColor));
+    if (a.backpack) av.torsoAnchor().add(backpack(a.backpack));
+    if (a.scale !== undefined) { const s = typeof a.scale === "number" ? [a.scale, a.scale, a.scale] : a.scale; av.root.scale.set(s[0], s[1], s[2]); }
+    if (a.glow) av.setFaceGlow(a.glow);
+    const fadeMats: THREE.Material[] = [];
+    if (a.fade?.length) av.root.traverse((o) => { const m = (o as THREE.Mesh).material; for (const mm of (Array.isArray(m) ? m : m ? [m] : []) as THREE.Material[]) if (!fadeMats.includes(mm)) { mm.transparent = true; fadeMats.push(mm); } });
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -121,7 +184,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, holder, tilt, pivot };
+    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -144,12 +207,17 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, holder, tilt }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats }, ai) => {
       const [x, z, dist, heading] = at(local);
       let y = a.y ?? 0, px = x, pz = z;
       if (a.air?.length) { const p = lerpKeys(a.air.map((k) => ({ f: k.f, v: k.pos })), local); px = p[0]; y = p[1]; pz = p[2]; }
       if (!a.attach) { holder.position.set(px, y, pz); holder.rotation.y = heading; }
       holder.visible = !a.show || (local >= a.show[0] && local < a.show[1]);
+      if (a.fade?.length) {
+        const op = Math.max(0, Math.min(1, lerpKeys(a.fade.map((k) => ({ f: k.f, v: [k.v] })), local)[0]));
+        for (const m of fadeMats) { m.opacity = op; m.depthWrite = op > 0.97; }
+        if (op < 0.01) holder.visible = false;
+      }
       blob.position.set(px, 0.02, pz); blob.visible = !a.attach && holder.visible && y < 1.5;
       if (a.rot?.length) { const r = lerpKeys(a.rot.map((k) => ({ f: k.f, v: k.v })), local); tilt.rotation.set(THREE.MathUtils.degToRad(r[0]), 0, THREE.MathUtils.degToRad(r[1])); }
       if (a.stone?.length) { holder.updateMatrixWorld(true); av.setStone(lerpKeys(a.stone.map((k) => ({ f: k.f, v: [k.v] })), local)[0], holder.position.y - 0.05); }

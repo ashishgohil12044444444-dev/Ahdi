@@ -30,7 +30,17 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall"]).optional(),
+  /** item in the left hand */
+  propL: z.enum(["phone", "coffee", "paperBall", "tray"]).optional(),
+  /** a school bag on the back (its colour) */
+  backpack: z.string().optional(),
+  /** size of the whole body (1 = normal); a number or [x, y, z] */
+  scale: z.union([z.number(), z.tuple([z.number(), z.number(), z.number()])]).optional(),
+  /** see-through: opacity keyed on local frames (a ghost, a reflection, something fading in) */
+  fade: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
+  /** the face drawing glows (light ink on a dark face reads as glowing eyes) */
+  glow: z.number().optional(),
   /** lift off the ground (studs) */
   y: z.number().optional(),
   /** free movement in 3D: positions [x, y, z] at local frames (linear in between); overrides pos, path and y */
@@ -63,9 +73,10 @@ export const shotSpec = z.object({
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
-    palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    palette: z.enum(["fire", "water", "school", "college"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
+    grid: z.tuple([z.number().int(), z.number().int()]).optional(), sit: z.number().optional(), y: z.number().optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),

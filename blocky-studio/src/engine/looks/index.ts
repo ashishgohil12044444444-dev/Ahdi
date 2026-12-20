@@ -38,6 +38,38 @@ looks.add("PEACH_HIGHKEY", {"sky": {"top": "#f4c2a2", "horizon": "#fdeedd", "gra
 looks.add("DUSK_MAGENTA", {"sky": {"top": "#b784a3", "horizon": "#cd91aa", "gradientHeight": 0.5, "haze": "#cd91aa", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#cd91aa", "cloudCover": 0.15, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#b88aa2", "density": 0.003}, "lights": {"hemi": {"sky": "#b98aa8", "ground": "#3a1c22", "intensity": 0.8}, "key": {"color": "#ffb49a", "intensity": 1.2, "from": [0.6, 0.21, 0.6], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.1, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 0.95, 0.98], "gamma": 1, "vignette": 0}}});
 looks.add("INTERIOR_NEUTRAL", {"sky": {"top": "#cfd9e6", "horizon": "#e6ecf2", "gradientHeight": 0.5, "haze": "#e6ecf2", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#e6ecf2", "cloudCover": 0.0, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#d8d0c8", "density": 0.0005}, "lights": {"hemi": {"sky": "#cfc6bc", "ground": "#6b5a4c", "intensity": 0.9}, "key": {"color": "#fff0dc", "intensity": 2.5, "from": [-0.8, 0.64, 0.25], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.25, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.2, "intensity": 1.2}, "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.05, 1.0, 0.92], "gamma": 1, "vignette": 0}}});
 
+/** "Rocky": a school day indoors: warm sun through the windows (from -X), bright sky fill */
+looks.add("SCHOOL_DAY", { sky: { top: "#8fb8e8", horizon: "#d8e6f4", gradientHeight: 0.35, haze: "#e8eef4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c8d4e4", cloudCover: 0.3, cloudScale: 1.2, cloudSeed: 4 },
+  fog: { color: "#dce4ec", density: 0.0018 },
+  lights: { hemi: { sky: "#f4f2ec", ground: "#a89c8a", intensity: 1.55 }, key: { color: "#ffe6c4", intensity: 2.6, from: [-1, 0.55, 0.25], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.22, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.4, intensity: 0.9 }, grade: { saturation: 1.05, contrast: 1.02, lift: [0, 0, 0], gain: [1.02, 1, 0.97], gamma: 1, vignette: 0.15 } } });
+/** "Rocky": a sunny morning outside the school */
+looks.add("SCHOOL_MORNING", { sky: { top: "#6fa4e0", horizon: "#cfe2f2", gradientHeight: 0.3, haze: "#e6eef4", hazeHeight: 0.035, cloudLight: "#ffffff", cloudDark: "#b8c8dc", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 7 },
+  fog: { color: "#d4e0ec", density: 0.0012 },
+  lights: { hemi: { sky: "#e8eefa", ground: "#9a8e78", intensity: 1.2 }, key: { color: "#fff0d8", intensity: 2.8, from: [-0.7, 0.6, 0.6], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.2, radius: 0.6, threshold: 0.93 }, ao: { radius: 1.5, intensity: 0.9 }, grade: { saturation: 1.08, contrast: 1.03, lift: [0, 0, 0], gain: [1.02, 1, 0.96], gamma: 1, vignette: 0.12 } } });
+
+/** "Rocky": a bedroom at night: deep blue fill, a weak moonlight key; the lamp and the hall light do the rest */
+looks.add("NIGHT_ROOM", { sky: { top: "#050a1a", horizon: "#16224a", gradientHeight: 0.4, haze: "#16224a", hazeHeight: 0.03, cloudLight: "#2a3a6a", cloudDark: "#0a1020", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#0a1024", density: 0.002 },
+  lights: { hemi: { sky: "#5a6ab0", ground: "#22223a", intensity: 0.95 }, key: { color: "#8aa4e8", intensity: 0.35, from: [0.2, 0.8, -0.6], shadow: false } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.5, radius: 0.8, threshold: 0.82 }, ao: { radius: 1.4, intensity: 1 }, grade: { saturation: 0.95, contrast: 1.05, lift: [0.01, 0.012, 0.03], gain: [0.95, 0.98, 1.08], gamma: 1, vignette: 0.3 } } });
+/** "Rocky": dawn on the rooftop: a low golden sun, warm haze */
+looks.add("DAWN_GOLD", { sky: { top: "#5a7ab8", horizon: "#f4b070", gradientHeight: 0.45, haze: "#f8c890", hazeHeight: 0.06, cloudLight: "#ffd8a8", cloudDark: "#b87a6a", cloudCover: 0.35, cloudScale: 1.4, cloudSeed: 5 },
+  fog: { color: "#e8b890", density: 0.0035 },
+  lights: { hemi: { sky: "#f0c8a8", ground: "#6a4a3a", intensity: 1.0 }, key: { color: "#ffb870", intensity: 3.0, from: [-0.8, 0.28, -0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.4, radius: 0.8, threshold: 0.85 }, ao: { radius: 1.5, intensity: 1 }, grade: { saturation: 1.12, contrast: 1.04, lift: [0.01, 0, 0], gain: [1.06, 0.98, 0.9], gamma: 1, vignette: 0.18 } } });
+/** "Rocky": the washroom: cold, greenish, hard light */
+looks.add("WASHROOM_COLD", { sky: { top: "#9ab0b8", horizon: "#c8d4d8", gradientHeight: 0.4, haze: "#c8d4d8", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c8d4d8", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#a8b8bc", density: 0.002 },
+  lights: { hemi: { sky: "#dcecf0", ground: "#6a7a78", intensity: 0.85 }, key: { color: "#e0f0f4", intensity: 0.8, from: [0.3, 1, -0.4], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.3, radius: 0.7, threshold: 0.88 }, ao: { radius: 1.4, intensity: 1.1 }, grade: { saturation: 0.82, contrast: 1.08, lift: [0, 0.01, 0.01], gain: [0.94, 1.0, 1.0], gamma: 1, vignette: 0.28 } } });
+/** "Rocky": the college at mid-morning: crisp and bright */
+looks.add("COLLEGE_DAY", { sky: { top: "#4a8ae0", horizon: "#c8e0f4", gradientHeight: 0.3, haze: "#e0ecf4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#b8c8dc", cloudCover: 0.4, cloudScale: 1.3, cloudSeed: 9 },
+  fog: { color: "#d0dcea", density: 0.001 },
+  lights: { hemi: { sky: "#eef2fa", ground: "#8a8478", intensity: 1.25 }, key: { color: "#fff6e8", intensity: 2.9, from: [0.6, 0.75, 0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.2, radius: 0.6, threshold: 0.93 }, ao: { radius: 1.5, intensity: 0.9 }, grade: { saturation: 1.1, contrast: 1.05, lift: [0, 0, 0], gain: [1, 1, 1], gamma: 1, vignette: 0.1 } } });
+
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));
