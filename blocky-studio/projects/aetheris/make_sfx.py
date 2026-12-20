@@ -175,12 +175,73 @@ def crowd_laugh():
         i = int(st * SR); x[i:i + len(v)] += v[: len(x) - i]
     return reverb(band(x, 150, 5000), 1.5, 0.35)
 
+# ---------- the shadow (Part 2)
+def void_drone():
+    """a layer: a sub drone that beats slowly, dark air over it"""
+    d = 8.0; t = T(d)
+    x = sum(tone(t, f * (1 + 0.002 * np.sin(2 * np.pi * 0.13 * t + k))) * g for k, (f, g) in enumerate(((36.7, 1.0), (55.0, 0.6), (73.4, 0.35), (36.9, 0.8))))
+    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.21 * t)
+    x += band(noise(d), 60, 500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.09 * t)) * 0.5
+    return loopable(x)
+def shadow_rise():
+    """a swell that sucks in and lands: reversed hiss, a falling-then-rising sub, a low thump at the end"""
+    d = 3.2; t = T(d); u = t / d
+    hiss = band(noise(d), 300, 7000) * u ** 2.2
+    sub = tone(t, 28 + 50 * u ** 2) * u ** 1.5 * 0.9
+    choir = sum(tone(t, f * (1 + 0.004 * np.sin(2 * np.pi * 4.5 * t))) for f in (110, 130.8, 164.8)) * u ** 3 * 0.12
+    x = hiss + sub + choir
+    n = int(2.6 * SR); tt = t[n:] - t[n]
+    x[n:] += tone(tt, 45 + 40 * np.exp(-tt / 0.06)) * env_ad(tt, 0.004, 0.25) * 1.4
+    return reverb(x, 2.0, 0.35, 3000)
+def mist_hiss():
+    """a layer: cold breath, low and slow"""
+    d = 6.0; t = T(d)
+    x = band(noise(d), 200, 2200) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.23 * t) * np.sin(2 * np.pi * 0.07 * t + 1))
+    return loopable(x)
+def glass_shatter():
+    d = 2.4; t = T(d); x = band(noise(d), 1800, 14000) * env_ad(t, 0.002, 0.08) * 1.4
+    x += band(noise(d), 400, 3000) * env_ad(t, 0.003, 0.05)
+    for k in range(40):   # tinkling shards
+        st = rng.uniform(0.02, 1.4); f = rng.uniform(2500, 7500); i = int(st * SR); tt = t[: len(t) - i]
+        x[i:] += tone(tt, f) * env_ad(tt, 0.001, rng.uniform(0.02, 0.09)) * rng.uniform(0.1, 0.35)
+    return reverb(x, 1.6, 0.3, 9000)
+def lantern_out():
+    d = 0.7; t = T(d)
+    x = band(noise(d), 800, 6000) * env_ad(t, 0.004, 0.12) * 0.6 + tone(t, 90 * np.exp(-t / 0.2) + 40) * env_ad(t, 0.002, 0.08) * 0.5
+    return reverb(x, 0.8, 0.25)
+def alarm_pulse():
+    """a layer: a muffled two-note alarm far away"""
+    d = 4.0; t = T(d); x = np.zeros_like(t)
+    for k in range(4):
+        i = int(k * SR); tt = t[: int(0.8 * SR)]; f = 622 if k % 2 == 0 else 523
+        x[i:i + len(tt)] += (tone(tt, f) + 0.4 * tone(tt, f * 2)) * env_ad(tt, 0.03, 0.4)
+    return loopable(reverb(band(x, 200, 1800), 1.8, 0.45, 2500)[: int(4.6 * SR)], 0.6)
+def blade_hum():
+    """a layer: the shadow blade humming: a low tone with a slow shimmer of upper partials"""
+    d = 6.0; t = T(d)
+    x = tone(t, 98) * 0.7 + tone(t, 196 * (1 + 0.003 * np.sin(2 * np.pi * 0.7 * t))) * 0.35 + tone(t, 293.7) * 0.15 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.4 * t))
+    x += band(noise(d), 2000, 6000) * 0.06 * (0.5 + 0.5 * np.sin(2 * np.pi * 1.3 * t))
+    return loopable(x * (0.85 + 0.15 * np.sin(2 * np.pi * 0.5 * t)))
+def devour():
+    """metal being swallowed: a falling grind, a gulp, a dark tail"""
+    d = 2.6; t = T(d)
+    grind = band(noise(d), 300, 4000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * (40 - 30 * t / d) * t))) * env_ad(t, 0.3, 0.6)
+    fall = tone(t, 400 * np.exp(-t / 0.5) + 40) * env_ad(t, 0.05, 0.7) * 0.6
+    gulp = tone(t, 60 + 30 * np.exp(-np.maximum(0, t - 1.2) / 0.05)) * env_ad(np.maximum(0, t - 1.2), 0.01, 0.3) * (t > 1.2) * 1.2
+    return reverb(grind + fall + gulp, 2.2, 0.4, 2500)
+PART2 = {"void_drone": void_drone, "shadow_rise": shadow_rise, "mist_hiss": mist_hiss, "glass_shatter": glass_shatter, "lantern_out": lantern_out,
+         "alarm_pulse": alarm_pulse, "blade_hum": blade_hum, "devour": devour}
+LAYERS = ("wind_high", "gear_grind", "rune_hum", "crowd_murmur", "void_drone", "mist_hiss", "alarm_pulse", "blade_hum")
+
 if __name__ == "__main__":
+    import sys
     os.makedirs(OUT, exist_ok=True)
     made = {"wind_high": wind_high, "wing_burst": wing_burst, "sword_shing": sword_shing, "metal_clank": metal_clank, "gear_grind": gear_grind,
             "gate_creak": gate_creak, "gate_slam": gate_slam, "boom_low": boom_low, "chime_gold": chime_gold, "bell_toll": bell_toll, "rune_hum": rune_hum,
-            "sys_open": sys_open, "sys_blip": sys_blip, "sys_error": sys_error, "sys_glitch": sys_glitch, "crowd_murmur": crowd_murmur, "crowd_laugh": crowd_laugh}
-    for name, fn in made.items(): save(name, fade(fn()))
+            "sys_open": sys_open, "sys_blip": sys_blip, "sys_error": sys_error, "sys_glitch": sys_glitch, "crowd_murmur": crowd_murmur, "crowd_laugh": crowd_laugh, **PART2}
+    only = sys.argv[1:] or ["part1"]   # "part1" (the first set, as first made), "part2", or names
+    pick = list(made)[:17] if only == ["part1"] else list(PART2) if only == ["part2"] else only
+    for name in pick: save(name, fade(made[name]()))
     cred = json.load(open(os.path.join(OUT, "credits.json"), encoding="utf-8"))
-    for name in made: cred[name] = {"title": name, "creator": "synthesised (projects/aetheris/make_sfx.py)", "licence": "original", "source": "synth", "kind": "layer" if name in ("wind_high", "gear_grind", "rune_hum", "crowd_murmur") else "oneshot"}
+    for name in pick: cred[name] = {"title": name, "creator": "synthesised (projects/aetheris/make_sfx.py)", "licence": "original", "source": "synth", "kind": "layer" if name in LAYERS else "oneshot"}
     json.dump(cred, open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8"), indent=1)

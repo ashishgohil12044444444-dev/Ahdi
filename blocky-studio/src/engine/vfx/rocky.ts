@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { vfx } from "./index";
 import { hash01, rng } from "../core/rng";
+import { HAND_PROPS } from "../programs/reel";   // read only when a shot is built, so the import cycle is harmless
 
 const d2r = Math.PI / 180;
 const canvas = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return { c, g: c.getContext("2d")! }; };
@@ -236,8 +237,8 @@ const THINGS: Record<string, (color?: string) => THREE.Object3D> = {
   phone: () => { const g = new THREE.Group(); bx(g, [0.46, 0.08, 0.86], [0, 0.04, 0], SM("#18181c", { metalness: 0.4, roughness: 0.3 })); return g; },
 };
 vfx.add("thing", (p) => {
-  const make = THINGS[p.kind];
-  if (!make) throw new Error(`thing: unknown kind "${p.kind}". Known: ${Object.keys(THINGS).join(", ")}`);
+  const make = THINGS[p.kind] ?? HAND_PROPS[p.kind];   // any hand prop can also stand alone (a sword rising out of the ground)
+  if (!make) throw new Error(`thing: unknown kind "${p.kind}". Known: ${Object.keys(THINGS).join(", ")}, ${Object.keys(HAND_PROPS).join(", ")}`);
   const obj = make(p.color), keys = (p.keys ?? [{ f: 0, pos: p.pos ?? [0, 0, 0], rot: p.rot ?? [0, 0, 0] }]) as { f: number; pos: number[]; rot?: number[]; ease?: string }[];
   obj.traverse((o) => { o.castShadow = true; });
   const ez = (e: string | undefined, u: number) => (e === "out" ? 1 - (1 - u) ** 3 : e === "in" ? u * u * u : e === "smooth" ? u * u * (3 - 2 * u) : u);
@@ -252,5 +253,6 @@ vfx.add("thing", (p) => {
   return { object: obj, update: (f) => {
     const s = at(f); obj.position.set(s.pos[0], s.pos[1], s.pos[2]); obj.rotation.set(s.rot[0] * d2r, s.rot[1] * d2r, s.rot[2] * d2r);
     obj.visible = !p.show || (f >= p.show[0] && f < p.show[1]);
+    if (p.scale) obj.scale.setScalar(p.scale);
   } };
 });

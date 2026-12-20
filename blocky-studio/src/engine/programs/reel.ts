@@ -15,6 +15,7 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import "../vfx/rocky";
+import "../vfx/shadow";
 import { hash01, rng } from "../core/rng";
 import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
@@ -40,7 +41,7 @@ const lerpKeys = (keys: { f: number; v: number[] }[], f: number) => {
 // ---- things held in a hand. The hand anchor is the end of the arm; with the arm held forward, local +Z is up and -Y is forward.
 const PM = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const upright = (m: THREE.Mesh) => { m.rotation.x = Math.PI / 2; return m; }; // a cylinder standing on the tray / in the hand (axis along local Z)
-const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
+export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
   tray: (color) => { // a canteen tray: steel plate of rice and dal, a roti, a glass of water
     const g = new THREE.Group(), steel = PM("#c4c8cc", { metalness: 0.5, roughness: 0.35 });
     const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.1), PM(color ?? "#d8dce0", { metalness: 0.4, roughness: 0.4 })); g.add(t);
@@ -100,7 +101,7 @@ const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
   },
   erebus: () => { // the shadow blade: a black, notched blade with violet light along its edges and a violet eye in the guard
-    const g = new THREE.Group(), black = PM("#0c0a12", { metalness: 0.6, roughness: 0.25 });
+    const g = new THREE.Group(), black = PM("#0c0a12", { metalness: 0.6, roughness: 0.25, emissive: "#4a1a80", emissiveIntensity: 1.0 });
     const glow = new THREE.MeshStandardMaterial({ color: "#c79bff", emissive: "#9a4dff", emissiveIntensity: 4, roughness: 0.4 });
     const grip = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.8, 8), PM("#1c1824"))); g.add(grip);
     const pommel = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), black); pommel.position.z = -0.5; g.add(pommel);
@@ -223,10 +224,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
+    let holdR: THREE.Group | null = null;
     for (const [kind, side, rot] of [[a.prop, "R", a.propRot], [a.propL, "L", a.propRotL]] as const) if (kind && HAND_PROPS[kind]) {
       const holdG = new THREE.Group(); holdG.add(HAND_PROPS[kind](a.propColor));
       if (rot) holdG.rotation.set(rot[0] * d2r, rot[1] * d2r, rot[2] * d2r);
       av.handAnchor(side).add(holdG);
+      if (side === "R") holdR = holdG;
     }
     if (a.backpack) av.torsoAnchor().add(backpack(a.backpack));
     if (a.scale !== undefined) { const s = typeof a.scale === "number" ? [a.scale, a.scale, a.scale] : a.scale; av.root.scale.set(s[0], s[1], s[2]); }
@@ -250,7 +253,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats };
+    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats, holdR };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -273,7 +276,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats, holdR }, ai) => {
       const [x, z, dist, heading] = at(local);
       let y = a.y ?? 0, px = x, pz = z;
       if (a.air?.length) { const p = lerpKeys(a.air.map((k) => ({ f: k.f, v: k.pos })), local); px = p[0]; y = p[1]; pz = p[2]; }
@@ -300,6 +303,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       av.setPose(pose);
+      if (holdR && a.propLen?.length) {   // the right-hand prop shortens along its length (0: gone), as if eaten from the tip
+        const v = Math.max(0, lerpKeys(a.propLen.map((q) => ({ f: q.f, v: [q.v] })), local)[0]);
+        holdR.scale.set(1, 1, Math.max(1e-3, v)); holdR.visible = v > 0.02;
+      }
       av.animate(local / 30, a.wingOpen?.length ? lerpKeys(a.wingOpen.map((q) => ({ f: q.f, v: [q.v] })), local)[0] : 1, a.flap ?? 1);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });

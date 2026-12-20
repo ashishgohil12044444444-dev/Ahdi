@@ -4,7 +4,7 @@
 export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines" | "x" | "empty" | "squeeze" | "anime" | "animeWide" | "animeNarrow";
 export type Brows = "none" | "angry" | "worried" | "oneArch" | "flat";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy" | "tiny" | "tinyOpen";
-export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean };
+export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean; cut?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
@@ -61,6 +61,11 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   aMock: { eyes: "animeNarrow", brows: "angry", mouth: "bigD" },
   aLaugh: { eyes: "closedWavy", brows: "flat", mouth: "bigD" },
   aClosed: { eyes: "lines", brows: "flat", mouth: "tiny" },
+  // after a beating: a bruise on one cheek and a thin cut by the brow
+  aHurt: { eyes: "anime", brows: "angry", mouth: "grit", bruise: true, cut: true },
+  aHurtPain: { eyes: "squeeze", brows: "worried", mouth: "grit", bruise: true, cut: true },
+  aHurtShock: { eyes: "animeWide", brows: "worried", mouth: "tinyOpen", bruise: true, cut: true },
+  aHurtCold: { eyes: "animeNarrow", brows: "flat", mouth: "tiny", bruise: true, cut: true },
 };
 
 let INK = "#0b0b0b";
@@ -234,6 +239,13 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     g.fillStyle = INK;
   }
   if (spec.bruise) { const b = g.createRadialGradient(P(0.25), P(0.62), 0, P(0.25), P(0.62), P(0.1)); b.addColorStop(0, "rgba(120,60,140,0.55)"); b.addColorStop(1, "rgba(120,60,140,0)"); g.fillStyle = b; g.fillRect(P(0.12), P(0.5), P(0.26), P(0.26)); g.fillStyle = INK; }
+  if (spec.cut) { // a short red nick above the right brow with one thin trickle, and a scratch on the left cheek
+    g.strokeStyle = "#b8222c"; g.lineCap = "round"; g.lineWidth = P(0.014);
+    g.beginPath(); g.moveTo(P(0.64), P(0.2)); g.lineTo(P(0.75), P(0.25)); g.stroke();
+    g.lineWidth = P(0.008); g.beginPath(); g.moveTo(P(0.7), P(0.23)); g.quadraticCurveTo(P(0.72), P(0.3), P(0.71), P(0.36)); g.stroke();
+    g.lineWidth = P(0.01); g.beginPath(); g.moveTo(P(0.2), P(0.66)); g.lineTo(P(0.29), P(0.7)); g.stroke();
+    g.strokeStyle = INK; g.lineCap = "butt";
+  }
   if (spec.cheeks) {
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();
     g.beginPath(); g.arc(P(0.7), P(0.8), P(0.035), -Math.PI * 0.4, Math.PI * 0.4); g.stroke();

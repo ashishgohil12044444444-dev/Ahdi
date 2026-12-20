@@ -91,6 +91,17 @@ looks.add("SILT_NIGHT", { sky: { top: "#0a0c14", horizon: "#1e2230", gradientHei
   lights: { hemi: { sky: "#5a6a8a", ground: "#22222a", intensity: 0.7 }, key: { color: "#8a9ac8", intensity: 0.9, from: [-0.3, 1, 0.3], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.65, radius: 0.85, threshold: 0.75 }, ao: { radius: 1.5, intensity: 1.2 }, grade: { saturation: 0.9, contrast: 1.12, lift: [0, 0.005, 0.02], gain: [0.96, 0.98, 1.06], gamma: 1, vignette: 0.36 } } });
 
+/** "Aetheris": the High Arbiter's hall at night: warm gold lamplight on marble, cold blue from the windows */
+looks.add("ARBITER_HALL", { sky: { top: "#0a0c18", horizon: "#1a2038", gradientHeight: 0.4, haze: "#202840", hazeHeight: 0.08, cloudLight: "#30344a", cloudDark: "#10121a", cloudCover: 0, cloudScale: 1, cloudSeed: 2 },
+  fog: { color: "#20180e", density: 0.004 },
+  lights: { hemi: { sky: "#ffe4c0", ground: "#5a4632", intensity: 0.9 }, key: { color: "#a8b8e8", intensity: 1.0, from: [-0.6, 0.8, 0.4], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.5, radius: 0.8, threshold: 0.82 }, ao: { radius: 1.5, intensity: 1.1 }, grade: { saturation: 1.05, contrast: 1.08, lift: [0.01, 0.005, 0], gain: [1.05, 1.0, 0.94], gamma: 1, vignette: 0.3 } } });
+/** "Aetheris": night on the edge of Sector Nine: rain, a deep blue sky, the gold rings of the city far overhead */
+looks.add("EDGE_NIGHT", { sky: { top: "#05070f", horizon: "#1a2034", gradientHeight: 0.45, haze: "#262c44", hazeHeight: 0.1, cloudLight: "#30344a", cloudDark: "#0c0e16", cloudCover: 0.25, cloudScale: 1.2, cloudSeed: 6 },
+  fog: { color: "#121624", density: 0.0016 },
+  lights: { hemi: { sky: "#5a6a9a", ground: "#1a1a22", intensity: 0.75 }, key: { color: "#9aaad8", intensity: 0.9, from: [-0.2, 0.9, -0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.7, radius: 0.85, threshold: 0.72 }, ao: { radius: 1.5, intensity: 1.1 }, grade: { saturation: 0.95, contrast: 1.12, lift: [0, 0.005, 0.02], gain: [0.95, 0.98, 1.08], gamma: 1, vignette: 0.38 } } });
+
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));

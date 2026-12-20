@@ -28,6 +28,10 @@ clips.add("pointUp", {
 });
 // a blade (or a staff) raised to the sky and held there
 clips.add("swordUp", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 6, v: 158, ease: "smooth" }, { f: 9, v: 152 }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: 10, ease: "smooth" }] } });
+// the blade in the right hand lifted a little and held (a quiet threat)
+clips.add("liftSlight", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 12, v: 24, ease: "smooth" }] } });
+// the blade held out level toward someone, the arm shaking
+clips.add("bladeOut", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 5, v: 78, ease: "smooth" }, { f: 7, v: 74 }, { f: 9, v: 79 }, { f: 11, v: 75 }, { f: 13, v: 78 }, { f: 15, v: 74 }, { f: 17, v: 78 }, { f: 19, v: 75 }, { f: 21, v: 78 }, { f: 23, v: 74 }, { f: 25, v: 78 }, { f: 27, v: 75 }, { f: 29, v: 78 }] } });
 clips.add("armsUp", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 2, v: 160, ease: "backOut" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: 20, ease: "snap" }]) } });
 clips.add("castForward", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 7, v: 95, ease: "snap" }, { f: 9, v: 90 }], torsoPitch: [{ f: 0, v: 0 }, { f: 9, v: 0 }, { f: 11, v: -10, ease: "snap" }] } });
 clips.add("castUpBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 150, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 25, ease: "snap" }]) } });

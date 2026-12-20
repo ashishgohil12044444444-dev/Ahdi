@@ -89,3 +89,7 @@ import { ARENA_DEFAULTS, buildArena, buildSilt, buildSkyCity, SILT_DEFAULTS, SKY
 sets.add("skyCity", (scene, p) => buildSkyCity(scene, { ...SKY_CITY_DEFAULTS, ...(p as Partial<SkyCityParams>) }));
 sets.add("spireArena", (scene, p) => buildArena(scene, { ...ARENA_DEFAULTS, ...(p as Partial<ArenaParams>) }));
 sets.add("underSilt", (scene, p) => buildSilt(scene, { ...SILT_DEFAULTS, ...(p as Partial<SiltParams>) }));
+import { ALLEY_DEFAULTS, buildAlley, buildArbiterHall, buildEdge, EDGE_DEFAULTS, HALL_DEFAULTS, type AlleyParams, type EdgeParams, type HallParams } from "./aetherisSets2";
+sets.add("siltAlley", (scene, p) => buildAlley(scene, { ...ALLEY_DEFAULTS, ...(p as Partial<AlleyParams>) }));
+sets.add("arbiterHall", (scene, p) => buildArbiterHall(scene, { ...HALL_DEFAULTS, ...(p as Partial<HallParams>) }));
+sets.add("sectorEdge", (scene, p) => buildEdge(scene, { ...EDGE_DEFAULTS, ...(p as Partial<EdgeParams>) }));

@@ -12,7 +12,7 @@ type Key = { f: number; v: number; ease?: string };
 
 // ---------------------------------------------------------------- shared pieces
 /** a column of made-up glyphs: stems, arcs, rings, bars and dots in a cell grid (white on transparent) */
-const glyphs = (g: CanvasRenderingContext2D, x: number, y: number, cell: number, n: number, seed: number, color = "#fff", lw = 0.09) => {
+export const glyphs = (g: CanvasRenderingContext2D, x: number, y: number, cell: number, n: number, seed: number, color = "#fff", lw = 0.09) => {
   const r = rng(seed);
   g.strokeStyle = color; g.fillStyle = color; g.lineWidth = cell * lw; g.lineCap = "round";
   for (let k = 0; k < n; k++) {
@@ -31,7 +31,7 @@ const glyphs = (g: CanvasRenderingContext2D, x: number, y: number, cell: number,
 };
 
 /** the city's emblem: a sun disc with a fan of feathers either side (drawn, for banners and crests) */
-const emblem = (g: CanvasRenderingContext2D, cx: number, cy: number, s: number, color: string) => {
+export const emblem = (g: CanvasRenderingContext2D, cx: number, cy: number, s: number, color: string) => {
   g.fillStyle = color; g.strokeStyle = color; g.lineWidth = s * 0.05;
   g.beginPath(); g.arc(cx, cy, s * 0.22, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.arc(cx, cy, s * 0.32, 0, Math.PI * 2); g.stroke();
@@ -42,7 +42,7 @@ const emblem = (g: CanvasRenderingContext2D, cx: number, cy: number, s: number, 
   }
 };
 
-const marbleTex = (seed: number, base = "#f2efe8", vein = "rgba(120,120,135,0.35)") => canvasTex(512, 512, (g, w, h) => {
+export const marbleTex = (seed: number, base = "#f2efe8", vein = "rgba(120,120,135,0.35)") => canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h);
   const r = rng(seed);
   for (let k = 0; k < 14; k++) {
@@ -55,9 +55,9 @@ const marbleTex = (seed: number, base = "#f2efe8", vein = "rgba(120,120,135,0.35
 });
 
 let PUFF: THREE.Texture | null = null;
-const puff = () => (PUFF ??= softDiscTexture(128, 0.0));
+export const puff = () => (PUFF ??= softDiscTexture(128, 0.0));
 /** a soft cloud made of a few overlapping discs */
-const cloud = (parent: THREE.Object3D, pos: [number, number, number], size: number, seed: number, color = "#e8e0dc", opacity = 0.7) => {
+export const cloud = (parent: THREE.Object3D, pos: [number, number, number], size: number, seed: number, color = "#e8e0dc", opacity = 0.7) => {
   const r = rng(seed), g = new THREE.Group();
   for (let k = 0; k < 7; k++) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff(), color, transparent: true, opacity: opacity * (0.6 + r() * 0.4), depthWrite: false, fog: true }));
@@ -68,7 +68,7 @@ const cloud = (parent: THREE.Object3D, pos: [number, number, number], size: numb
 };
 
 /** a floating island: an upside-down cone of rock under a flat top, white towers with gold roofs on it */
-const island = (parent: THREE.Object3D, pos: [number, number, number], rad: number, seed: number, towers = 4) => {
+export const island = (parent: THREE.Object3D, pos: [number, number, number], rad: number, seed: number, towers = 4) => {
   const r = rng(seed), g = new THREE.Group();
   const rock = new THREE.ConeGeometry(rad, rad * 1.6, 12, 6); rock.rotateX(Math.PI); rock.translate(0, -rad * 0.8, 0);
   const p = rock.getAttribute("position"), col: number[] = [];
@@ -94,7 +94,7 @@ const island = (parent: THREE.Object3D, pos: [number, number, number], rad: numb
 };
 
 /** the Spire of Judgment: a white needle with gold bands, glowing rings around it, its tip lost in a ring of cloud */
-const spire = (parent: THREE.Object3D, pos: [number, number, number], h: number, rad: number) => {
+export const spire = (parent: THREE.Object3D, pos: [number, number, number], h: number, rad: number) => {
   const g = new THREE.Group(), white = new THREE.MeshStandardMaterial({ map: marbleTex(77), roughness: 0.45 });
   const gold = M("#e0b850", { metalness: 0.6, roughness: 0.3, emissive: "#8a6a20", emissiveIntensity: 0.4 });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.25, rad, h, 8), white); body.position.y = h / 2; g.add(body);
@@ -107,7 +107,7 @@ const spire = (parent: THREE.Object3D, pos: [number, number, number], h: number,
 };
 
 /** High Aetheris seen from afar: islands all round, the Spire, gold rings in the sky and puffs of cloud */
-const skyline = (parent: THREE.Object3D, seed: number, dist: number, spirePos: [number, number, number], scale = 1) => {
+export const skyline = (parent: THREE.Object3D, seed: number, dist: number, spirePos: [number, number, number], scale = 1) => {
   const r = rng(seed);
   for (let k = 0; k < 16; k++) {
     const a = r() * Math.PI * 2, d = dist * (0.8 + r() * 0.7), y = (40 + r() * 140) * scale;
@@ -120,7 +120,7 @@ const skyline = (parent: THREE.Object3D, seed: number, dist: number, spirePos: [
 };
 
 /** winged figures gliding in circles far off, wings beating */
-const fliers = (n: number, centre: [number, number, number], rad: number, seed: number, size = 1, colors = ["#e8c25a", "#cfd6e0", "#f3ecd8"]): Vfx => {
+export const fliers = (n: number, centre: [number, number, number], rad: number, seed: number, size = 1, colors = ["#e8c25a", "#cfd6e0", "#f3ecd8"]): Vfx => {
   const r = rng(seed), g = new THREE.Group();
   const birds = Array.from({ length: n }, () => {
     const b = new THREE.Group(), m = M(colors[Math.floor(r() * colors.length)], { roughness: 0.6, side: THREE.DoubleSide });
@@ -305,7 +305,7 @@ export const buildArena = (scene: THREE.Scene, p: ArenaParams): Vfx[] => {
 // lanterns, crates, ash falling; overhead, the underside of the floating districts shuts out the sky.
 export type SiltParams = { seed: number; ash: number; lanterns: number; pit: boolean; ceiling: boolean; crates: boolean };
 export const SILT_DEFAULTS: SiltParams = { seed: 21, ash: 1, lanterns: 1, pit: true, ceiling: true, crates: true };
-const cobbles = (seed: number) => canvasTex(512, 512, (g, w, h) => {
+export const cobbles = (seed: number) => canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = "#2a2624"; g.fillRect(0, 0, w, h);
   const r = rng(seed), s = 42;
   for (let y = 0; y < h + s; y += s * 0.82) for (let x = (Math.round(y / (s * 0.82)) % 2) * s * 0.5 - s; x < w + s; x += s) {
@@ -315,7 +315,7 @@ const cobbles = (seed: number) => canvasTex(512, 512, (g, w, h) => {
   }
   for (let k = 0; k < 160; k++) { const x = r() * w, y = r() * h, rad = 6 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, "rgba(150,145,140,0.35)"); gr.addColorStop(1, "rgba(150,145,140,0)"); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); } // ash dust
 }, [1, 1]);
-const rustWall = (seed: number, lit: number) => canvasTex(512, 1024, (g, w, h) => {
+export const rustWall = (seed: number, lit: number) => canvasTex(512, 1024, (g, w, h) => {
   const r = rng(seed);
   // brick lower third, corrugated rusted sheet above, a few small windows
   g.fillStyle = "#3e2e26"; g.fillRect(0, h * 0.66, w, h * 0.34);
@@ -325,7 +325,7 @@ const rustWall = (seed: number, lit: number) => canvasTex(512, 1024, (g, w, h) =
   for (let k = 0; k < 4; k++) { const x = 40 + r() * (w - 120), y = 80 + r() * (h * 0.5); g.fillStyle = "#16120f"; g.fillRect(x - 6, y - 6, 72, 64); g.fillStyle = r() < lit ? "#f0a050" : "#2a2420"; g.fillRect(x, y, 60, 52); g.fillStyle = "#16120f"; g.fillRect(x + 28, y, 4, 52); g.fillRect(x, y + 24, 60, 4); }
   grime(g, w, h, seed, 1.6);
 });
-const crateTex = (seed: number) => canvasTex(256, 256, (g, w, h) => {
+export const crateTex = (seed: number) => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = "#7a5c3a"; g.fillRect(0, 0, w, h); const r = rng(seed);
   for (let y = 0; y < h; y += 32) { g.fillStyle = `rgba(0,0,0,${0.1 + r() * 0.15})`; g.fillRect(0, y, w, 3); }
   g.strokeStyle = "#4a3420"; g.lineWidth = 18; g.strokeRect(9, 9, w - 18, h - 18); g.beginPath(); g.moveTo(18, 18); g.lineTo(w - 18, h - 18); g.stroke();

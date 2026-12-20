@@ -227,5 +227,61 @@
   "licence": "original",
   "source": "synth",
   "kind": "oneshot"
+ },
+ "void_drone": {
+  "title": "void_drone",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "shadow_rise": {
+  "title": "shadow_rise",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "mist_hiss": {
+  "title": "mist_hiss",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "glass_shatter": {
+  "title": "glass_shatter",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "lantern_out": {
+  "title": "lantern_out",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "alarm_pulse": {
+  "title": "alarm_pulse",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "blade_hum": {
+  "title": "blade_hum",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "devour": {
+  "title": "devour",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
  }
 }

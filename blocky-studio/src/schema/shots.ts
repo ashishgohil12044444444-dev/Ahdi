@@ -36,6 +36,8 @@ export const actorSpec = z.object({
   /** turn the hand items (degrees [x, y, z] about the fist). Blades point along the arm's forward (+Z when the arm hangs) */
   propRot: z.tuple([z.number(), z.number(), z.number()]).optional(),
   propRotL: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  /** keys for the right-hand prop's length along its blade (1 whole, 0 gone) */
+  propLen: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
   /** wings: how far open at local frames (0 = folded on the back, 1 = spread, up to 1.4 = raised high), and the beat strength (1 = idle) */
   wingOpen: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
   flap: z.number().optional(),
