@@ -283,5 +283,215 @@
   "licence": "original",
   "source": "synth",
   "kind": "oneshot"
+ },
+ "city_amb": {
+  "title": "city_amb",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "kitchen_amb": {
+  "title": "kitchen_amb",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "soup_bubble": {
+  "title": "soup_bubble",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "cosmic_hum": {
+  "title": "cosmic_hum",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "ice_crackle": {
+  "title": "ice_crackle",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "cricket": {
+  "title": "cricket",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "heartbeat": {
+  "title": "heartbeat",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "wood_snap": {
+  "title": "wood_snap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "glint_ting": {
+  "title": "glint_ting",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rank_rip": {
+  "title": "rank_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rank_return": {
+  "title": "rank_return",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "cage_slam": {
+  "title": "cage_slam",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "dirt_thud": {
+  "title": "dirt_thud",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "string_zip": {
+  "title": "string_zip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "string_snap": {
+  "title": "string_snap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "collar_rip": {
+  "title": "collar_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gold_burst": {
+  "title": "gold_burst",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "mask_rip": {
+  "title": "mask_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "wall_crash": {
+  "title": "wall_crash",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chain_rattle": {
+  "title": "chain_rattle",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "card_flip": {
+  "title": "card_flip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "ice_freeze": {
+  "title": "ice_freeze",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gravity_flip": {
+  "title": "gravity_flip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "catch_slap": {
+  "title": "catch_slap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rod_smash": {
+  "title": "rod_smash",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "power_down": {
+  "title": "power_down",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "phone_buzz": {
+  "title": "phone_buzz",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "evil_laugh": {
+  "title": "evil_laugh",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "baby_giggle": {
+  "title": "baby_giggle",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "family_laugh": {
+  "title": "family_laugh",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
  }
 }

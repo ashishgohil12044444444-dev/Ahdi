@@ -7,7 +7,7 @@
 //   barber -24..-8, bakery -40..-24, comics -54..-40
 //   street things: trees in dirt pits at (-14, 1.2) (Jax lands in this one), (14, 1.2), (-32, 1.2), (32, 1.2); lamps at x -36, -18, 18, 36
 //   (z 2.9); cafe tables (-4.6, -2.4) and (4.2, -2.6); sandwich board (-7.2, -0.6); hydrant (10, 3); mailbox (-21, 2.6); bench (24, 0.6);
-//   bins (-10.5, 2.9); bike rack (27.5, 2.2); parked cars on the north kerb z 5.8 at x -30, 17, 34 and the south kerb z 18.2 at x -20, 2, 24
+//   bins (-15.6, -4.9) against the barber wall; bike rack (27.5, 2.2); parked cars on the north kerb z 5.8 at x -30, 17, 34 and the south kerb z 18.2 at x -20, 2, 24
 // diner: room x -14..14, z -11..11, ceiling 11. Counter along X at z -3.5 (x -10..6, top y 3.0) with stools at z -1.6; the stove and soup
 //   pot in the counter at (-3.5, -3.9); Dad cooks behind it at about (-3.5, -5.6). Booths on the left wall (x -12) at z 5 and -1. The family
 //   table at (9, 4); the high chair in the back-right corner at (11.6, -7.6) (seat top y 4.4). Right wall x = 14 holds the old photo
@@ -357,7 +357,7 @@ export const buildRankStreet = (scene: THREE.Scene, p: RankStreetParams): Vfx[] 
   if (p.tables) { cafeTable(scene, -4.6, -2.4, "#c8302a"); cafeTable(scene, 4.2, -2.6, "#c8302a"); }
   sandwichBoard(scene, -7.2, -0.6, ["SOUP OF", "THE DAY", "TOMATO", "BASIL", "$3.50"]);
   for (const [x, z] of [[-7.6, -5.2], [7.6, -5.2]] as const) { cyl(scene, 0.9, 1.8, [x, 0.9, z], "y", M("#a05a3a", { roughness: 0.9 }), 12); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 1), M("#3a8a3a")); bush.position.set(x, 2.4, z); bush.castShadow = true; scene.add(bush); }
-  hydrant(scene, 10, 3); mailbox(scene, -21, 2.6); bench(scene, 24, 0.6); bins(scene, -10.5, 2.9); bike(scene, 27.5, 2.2);
+  hydrant(scene, 10, 3); mailbox(scene, -21, 2.6); bench(scene, 24, 0.6); bins(scene, -15.6, -4.9); bike(scene, 27.5, 2.2);
   for (let k = 0; k < 3; k++) { const c = ["#c8302a", "#2a6ac8", "#f2c230"][k]; box(scene, [1.2, 2.4, 1.0], [-26 + k * 1.4, 1.2, 2.8], M(c, { roughness: 0.5 })); box(scene, [1.0, 0.6, 0.05], [-26 + k * 1.4, 2.0, 3.31], M("#dfe8ee", { roughness: 0.2 })); }
   // traffic lights and a stop sign at the corners
   for (const [x, z, yaw] of [[56, 3.4, 0], [-76, 20.8, Math.PI]] as const) {
@@ -492,8 +492,8 @@ export const buildDiner = (scene: THREE.Scene, p: DinerParams): Vfx[] => {
   }
   // the right side: the family's own table, the high chair in the back corner, toys on a rug
   cyl(scene, 1.8, 0.15, [9, 3.0, 4], "y", M("#a8743e", { roughness: 0.6 }), 20); cyl(scene, 0.2, 3, [9, 1.5, 4], "y", M("#6a4a2a"), 8);
-  for (const a of [0.6, 2.4, 4.3]) { const cx = 9 + Math.cos(a) * 2.8, cz = 4 + Math.sin(a) * 2.8; box(scene, [1.6, 0.15, 1.6], [cx, 1.9, cz], M("#8a5a32")); for (const [lx, lz] of [[-0.65, -0.65], [0.65, -0.65], [-0.65, 0.65], [0.65, 0.65]]) box(scene, [0.12, 1.9, 0.12], [cx + lx, 0.95, cz + lz], M("#6a4a2a")); const b = box(scene, [1.6, 1.8, 0.15], [cx + Math.cos(a) * 0.8, 2.9, cz + Math.sin(a) * 0.8], M("#8a5a32")); b.rotation.y = -a + Math.PI / 2; }
-  const hc = new THREE.Group(); hc.position.set(11.6, 0, -7.6); hc.rotation.y = -Math.PI * 0.75; scene.add(hc);
+  for (const a of [0.6, 1.55, 2.5]) { const cx = 9 + Math.cos(a) * 2.8, cz = 4 + Math.sin(a) * 2.8; box(scene, [1.6, 0.15, 1.6], [cx, 1.9, cz], M("#8a5a32")); for (const [lx, lz] of [[-0.65, -0.65], [0.65, -0.65], [-0.65, 0.65], [0.65, 0.65]]) box(scene, [0.12, 1.9, 0.12], [cx + lx, 0.95, cz + lz], M("#6a4a2a")); const b = box(scene, [1.6, 1.8, 0.15], [cx + Math.cos(a) * 0.8, 2.9, cz + Math.sin(a) * 0.8], M("#8a5a32")); b.rotation.y = -a + Math.PI / 2; }
+  const hc = new THREE.Group(); hc.position.set(11.6, 0, -7.6); hc.rotation.y = -Math.PI / 4; scene.add(hc);
   const hw = M("#f4f0e6", { roughness: 0.5 }), hp = M("#f4a0c0", { roughness: 0.5 });
   for (const [lx, lz] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) { const l = box(hc, [0.18, 4.4, 0.18], [lx * 0.85, 2.2, lz * 0.85], hw); l.rotation.set(lz * 0.08, 0, -lx * 0.08); }
   box(hc, [1.7, 0.2, 1.7], [0, 4.3, 0], hw); box(hc, [1.7, 1.8, 0.18], [0, 5.3, -0.8], hw); box(hc, [0.18, 0.9, 1.6], [-0.85, 4.8, 0], hw); box(hc, [0.18, 0.9, 1.6], [0.85, 4.8, 0], hw);

@@ -126,7 +126,7 @@ vfx.add("chains", (p) => {
 vfx.add("cage", (p, seed) => {
   const g = new THREE.Group(), cg = new THREE.Group(), [w, h, d] = (p.size ?? [3.4, 6.4, 3.4]) as number[], color = p.color ?? "#c070ff", per = p.bars ?? 5;
   g.position.copy(V(p.pos)); g.add(cg);
-  const barM = glowMat(color, 2.2), r = rng(seed); barM.transparent = true;
+  const barM = glowMat(color, p.glow ?? 2.2), r = rng(seed); barM.transparent = true;
   const bars: { m: THREE.Mesh; home: THREE.Vector3; out: THREE.Vector3; spin: number }[] = [];
   const put = (m: THREE.Mesh, x: number, y: number, z: number) => { m.position.set(x, y, z); cg.add(m); bars.push({ m, home: m.position.clone(), out: new THREE.Vector3(x, 0.3 + r() * 0.5, z).normalize(), spin: (r() - 0.5) * 0.3 }); };
   const bar = (x: number, z: number) => put(new THREE.Mesh(new THREE.BoxGeometry(0.09, h, 0.09), barM), x, h / 2, z);

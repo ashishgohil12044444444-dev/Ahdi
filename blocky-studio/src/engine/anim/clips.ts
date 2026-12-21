@@ -174,3 +174,30 @@ clips.add("stumble", { tracks: { torsoPitch: K([[0, 0], [3, 38, "snap"], [14, 20
 clips.add("scribble", { loop: true, period: 14, tracks: { "R.shoulderPitch": K([[0, 55], [4, 62, "sine"], [7, 55, "sine"], [10, 62, "sine"], [14, 55, "sine"]]), "R.shoulderRoll": K([[0, -10], [7, -2, "sine"], [14, -10, "sine"]]), torsoPitch: K([[0, 18]]), headPitch: K([[0, 25]]) } });
 // a beckoning "come here"
 clips.add("beckon", { loop: true, period: 16, tracks: { "R.shoulderPitch": K([[0, 70], [8, 105, "sine"], [16, 70, "sine"]]), "R.shoulderRoll": K([[0, -15]]) } });
+// ---- "Triple Zero"
+// stirring a pot with the right hand: the arm forward and down, circling
+clips.add("stir", { loop: true, period: 20, tracks: { "R.shoulderPitch": K([[0, 52], [5, 60, "sine"], [10, 52, "sine"], [15, 44, "sine"], [20, 52, "sine"]]), "R.shoulderRoll": K([[0, -14], [5, -6, "sine"], [10, 2, "sine"], [15, -6, "sine"], [20, -14, "sine"]]), "L.shoulderPitch": K([[0, 20]]), torsoPitch: K([[0, 6]]) } });
+// both hands to the collar at the neck, held, then flung wide apart: ripping it off
+clips.add("collarRip", { tracks: { ...both("shoulderPitch", K([[0, 0], [5, 150, "smooth"], [14, 150], [16, 120, "snap"], [22, 100, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [5, -52, "smooth"], [14, -54], [16, 70, "snap"], [22, 64, "smooth"]])), headPitch: K([[0, 0], [5, -10], [16, -22, "snap"], [24, -14, "smooth"]]), torsoPitch: K([[0, 0], [14, 4], [16, -10, "snap"], [24, -6, "smooth"]]) } });
+// both hands to the collar and a click: putting it back on (no fling)
+clips.add("collarOn", { tracks: { ...both("shoulderPitch", K([[0, 0], [6, 150, "smooth"], [16, 150], [24, 0, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [6, -52, "smooth"], [16, -54], [24, 0, "smooth"]])), headPitch: K([[0, 0], [6, -12], [24, 0, "smooth"]]) } });
+// an underhand toss with the right hand
+clips.add("toss", { tracks: { "R.shoulderPitch": K([[0, 10], [5, -25, "smooth"], [9, 110, "snap"], [20, 70, "smooth"]]), torsoPitch: K([[0, 0], [5, 8], [9, -6, "snap"], [20, 0, "smooth"]]) } });
+// an overhead smash with the right hand: wind up, then down hard
+clips.add("smash", { tracks: { "R.shoulderPitch": K([[0, 40], [6, 175, "smooth"], [8, 180], [11, 60, "snap"], [22, 50, "smooth"]]), "L.shoulderPitch": K([[0, 20], [6, 60], [11, 30, "snap"]]), torsoPitch: K([[0, 0], [6, -10, "smooth"], [11, 24, "snap"], [22, 14, "smooth"]]), headPitch: K([[0, 0], [11, 10, "snap"]]) } });
+// catching something with the right hand up, then pulling it in
+clips.add("catchHigh", { tracks: { "R.shoulderPitch": K([[0, 20], [3, 150, "snap"], [8, 140], [16, 95, "smooth"]]), "R.shoulderRoll": K([[0, 0], [3, 12, "snap"], [16, -10, "smooth"]]), headPitch: K([[0, 0], [3, -18, "snap"], [16, -4, "smooth"]]) } });
+// arms pinned to the sides and straining (wrapped in chains)
+clips.add("pinned", { loop: true, period: 8, tracks: { ...both("shoulderPitch", K([[0, 4]])), ...both("shoulderRoll", K([[0, 6], [4, 12, "sine"], [8, 6, "sine"]])), torsoPitch: K([[0, -4], [2, 2, "sine"], [4, -4, "sine"], [6, 1, "sine"], [8, -4, "sine"]]), headPitch: K([[0, -8], [4, -14, "sine"], [8, -8, "sine"]]) } });
+// a punch with the whole body behind it
+clips.add("bigPunch", { tracks: { "R.shoulderPitch": K([[0, 30], [5, 40, "smooth"], [7, 95, "snap"], [16, 90], [24, 30, "smooth"]]), "R.shoulderRoll": K([[0, -10], [5, 20], [7, -4, "snap"]]), "L.shoulderPitch": K([[0, 60], [7, 20, "snap"]]), torsoPitch: K([[0, 0], [5, -8, "smooth"], [7, 18, "snap"], [20, 6, "smooth"]]), "L.hipPitch": K([[0, 0], [7, 24, "snap"]]), "R.hipPitch": K([[0, 0], [7, -18, "snap"]]) } });
+// a baby's happy wiggle: arms bouncing up and down
+clips.add("babyWiggle", { loop: true, period: 12, tracks: { ...both("shoulderPitch", K([[0, 70], [6, 120, "sine"], [12, 70, "sine"]])), ...both("shoulderRoll", K([[0, 30]])), headYaw: K([[0, -8], [6, 8, "sine"], [12, -8, "sine"]]) } });
+// pointing straight ahead with the right hand, held
+clips.add("pointAt", { tracks: { "R.shoulderPitch": K([[0, 0], [4, 92, "snap"]]), "R.shoulderRoll": K([[0, 0], [4, -4, "snap"]]), headPitch: K([[0, 0], [4, -4]]) } });
+// arms out at the sides, rising: power flowing out (the baby levitating, the hero transforming)
+clips.add("powerUp", { tracks: { ...both("shoulderPitch", K([[0, 0], [10, 40, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [10, 55, "smooth"]])), headPitch: K([[0, 0], [10, -10, "smooth"]]) } });
+// waving a ladle about while talking, goofy
+clips.add("goofyWave", { loop: true, period: 18, tracks: { "R.shoulderPitch": K([[0, 100], [9, 140, "sine"], [18, 100, "sine"]]), "R.shoulderRoll": K([[0, 10], [9, 40, "sine"], [18, 10, "sine"]]), "L.shoulderRoll": K([[0, 20], [9, 34, "sine"], [18, 20, "sine"]]), headYaw: K([[0, -10], [9, 10, "sine"], [18, -10, "sine"]]), torsoPitch: K([[0, 0], [9, 4, "sine"], [18, 0, "sine"]]) } });
+// shrugging with an awkward grin, a hand rubbing the back of the head
+clips.add("sheepish", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 196, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, -34, "smooth"]]), "L.shoulderRoll": K([[0, 0], [6, 18, "smooth"]]), headPitch: K([[0, 0], [6, 6, "smooth"]]), headYaw: K([[0, 0], [6, 8, "smooth"]]) } });
