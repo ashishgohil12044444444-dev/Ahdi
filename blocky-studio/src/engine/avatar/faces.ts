@@ -4,7 +4,7 @@
 export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines" | "x" | "empty" | "squeeze" | "anime" | "animeWide" | "animeNarrow";
 export type Brows = "none" | "angry" | "worried" | "oneArch" | "flat";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy" | "tiny" | "tinyOpen";
-export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean; cut?: boolean; blush?: boolean; sweat?: boolean; vein?: boolean; sparkle?: boolean };
+export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean; cut?: boolean; blush?: boolean; sweat?: boolean; vein?: boolean; sparkle?: boolean; smear?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
@@ -81,6 +81,9 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   aIrritated: { eyes: "animeNarrow", brows: "angry", mouth: "dash", vein: true },
   aWorry: { eyes: "anime", brows: "worried", mouth: "tinyOpen", sweat: true },
   aFrozen: { eyes: "animeWide", brows: "worried", mouth: "o" },
+  // "Unseen": a face in a dirty glass, smeared until no feature is clear
+  aSmudge: { eyes: "anime", brows: "flat", mouth: "tiny", smear: true },
+  aEmpty: { eyes: "anime", brows: "worried", mouth: "tiny", look: [0, 0.01] },
 };
 
 let INK = "#0b0b0b";

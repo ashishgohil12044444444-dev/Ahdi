@@ -493,5 +493,75 @@
   "licence": "original",
   "source": "synth",
   "kind": "oneshot"
+ },
+ "station_amb": {
+  "title": "station_amb",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "wind_low": {
+  "title": "wind_low",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "footsteps_wet": {
+  "title": "footsteps_wet",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "door_slam": {
+  "title": "door_slam",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "lock_click": {
+  "title": "lock_click",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "train_depart": {
+  "title": "train_depart",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chime_station": {
+  "title": "chime_station",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "tube_buzz": {
+  "title": "tube_buzz",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "heartbeat_slow": {
+  "title": "heartbeat_slow",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "dissolve": {
+  "title": "dissolve",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
  }
 }

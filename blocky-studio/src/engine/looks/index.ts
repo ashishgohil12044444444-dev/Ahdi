@@ -145,6 +145,36 @@ looks.add("STAR_ROOM_RED", { sky: { top: "#04060e", horizon: "#0a1024", gradient
   lights: { hemi: { sky: "#5a4a7a", ground: "#2a1018", intensity: 0.35 }, key: { color: "#7a90e0", intensity: 0.35, from: [-0.8, 0.6, 0.15], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.85, radius: 0.8, threshold: 0.68 }, ao: { radius: 1.0, intensity: 0.65 }, grade: { saturation: 1.12, contrast: 1.12, lift: [0.015, 0, 0.005], gain: [1.06, 0.92, 0.95], gamma: 1, vignette: 0.42 } } });
 
+/** "Unseen": a station platform late at night: cold tube light from above, a dark sky, low haze. Little bloom, muted colour */
+looks.add("UN_NIGHT", { sky: { top: "#04060a", horizon: "#121822", gradientHeight: 0.4, haze: "#161c26", hazeHeight: 0.08, cloudLight: "#20242e", cloudDark: "#06080c", cloudCover: 0.3, cloudScale: 1.2, cloudSeed: 3 },
+  fog: { color: "#141a22", density: 0.0055 },
+  lights: { hemi: { sky: "#8a96aa", ground: "#2a2a2e", intensity: 0.48 }, key: { color: "#d4def0", intensity: 0.7, from: [0.12, 1, 0.42], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.16, radius: 0.5, threshold: 0.95 }, ao: { radius: 1.3, intensity: 0.9 }, grade: { saturation: 0.82, contrast: 1.06, lift: [0.008, 0.012, 0.02], gain: [0.96, 1.0, 1.04], gamma: 1, vignette: 0.3 } } });
+looks.add("UN_DARK", { sky: { top: "#04060a", horizon: "#121822", gradientHeight: 0.4, haze: "#161c26", hazeHeight: 0.08, cloudLight: "#20242e", cloudDark: "#06080c", cloudCover: 0.3, cloudScale: 1.2, cloudSeed: 3 },
+  fog: { color: "#141a22", density: 0.0055 },
+  lights: { hemi: { sky: "#8a96aa", ground: "#2a2a2e", intensity: 0.3 }, key: { color: "#d4def0", intensity: 0.42, from: [0.12, 1, 0.42], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.16, radius: 0.5, threshold: 0.95 }, ao: { radius: 1.3, intensity: 0.9 }, grade: { saturation: 0.82, contrast: 1.06, lift: [0.008, 0.012, 0.02], gain: [0.96, 1.0, 1.04], gamma: 1, vignette: 0.36 } } });
+/** "Unseen": the same platform, a warmer amber rim from a lamp behind (a memory) */
+looks.add("UN_AMBER", { sky: { top: "#06050a", horizon: "#1a1612", gradientHeight: 0.4, haze: "#1e1a16", hazeHeight: 0.08, cloudLight: "#2a2420", cloudDark: "#08070a", cloudCover: 0.3, cloudScale: 1.2, cloudSeed: 3 },
+  fog: { color: "#1c1814", density: 0.0055 },
+  lights: { hemi: { sky: "#a89884", ground: "#2a241e", intensity: 0.55 }, key: { color: "#ffc88e", intensity: 1.1, from: [-0.45, 0.55, -0.7], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.18, radius: 0.55, threshold: 0.94 }, ao: { radius: 1.3, intensity: 0.9 }, grade: { saturation: 0.86, contrast: 1.05, lift: [0.014, 0.01, 0.004], gain: [1.06, 0.99, 0.9], gamma: 1, vignette: 0.32 } } });
+/** "Unseen": the ticket hall: cool blue-grey, soft overhead panels */
+looks.add("UN_HALL", { sky: { top: "#0a0e14", horizon: "#1a2230", gradientHeight: 0.4, haze: "#1e2632", hazeHeight: 0.05, cloudLight: "#2a3240", cloudDark: "#0a0e14", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#222a34", density: 0.0035 },
+  lights: { hemi: { sky: "#aab6ca", ground: "#3a3a40", intensity: 0.72 }, key: { color: "#dfe6f2", intensity: 0.55, from: [0.2, 1, 0.3], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.14, radius: 0.5, threshold: 0.95 }, ao: { radius: 1.3, intensity: 0.9 }, grade: { saturation: 0.8, contrast: 1.04, lift: [0.006, 0.01, 0.02], gain: [0.95, 0.99, 1.05], gamma: 1, vignette: 0.24 } } });
+/** "Unseen": the footbridge under a flat overcast sky: muted daylight */
+looks.add("UN_OVERCAST", { sky: { top: "#7e8690", horizon: "#b4bac2", gradientHeight: 0.5, haze: "#c0c4ca", hazeHeight: 0.06, cloudLight: "#c8ccd2", cloudDark: "#7a8088", cloudCover: 0.85, cloudScale: 1.4, cloudSeed: 9 },
+  fog: { color: "#a4aab2", density: 0.0032 },
+  lights: { hemi: { sky: "#c8ced6", ground: "#6a6660", intensity: 1.2 }, key: { color: "#eef0f2", intensity: 0.75, from: [0.35, 1, 0.45], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.08, radius: 0.5, threshold: 0.97 }, ao: { radius: 1.4, intensity: 0.9 }, grade: { saturation: 0.74, contrast: 1.03, lift: [0.01, 0.012, 0.016], gain: [0.98, 1.0, 1.02], gamma: 1, vignette: 0.18 } } });
+/** "Unseen": the platform in fog: low contrast, everything far is gone */
+looks.add("UN_FOG", { sky: { top: "#20262e", horizon: "#3a424c", gradientHeight: 0.5, haze: "#3e4650", hazeHeight: 0.2, cloudLight: "#3e4650", cloudDark: "#20262e", cloudCover: 0, cloudScale: 1, cloudSeed: 2 },
+  fog: { color: "#353d47", density: 0.018 },
+  lights: { hemi: { sky: "#8a96a6", ground: "#2e3036", intensity: 0.6 }, key: { color: "#c8d2e0", intensity: 0.5, from: [0.1, 1, 0.3], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.12, radius: 0.6, threshold: 0.95 }, ao: { radius: 1.3, intensity: 0.8 }, grade: { saturation: 0.66, contrast: 0.94, lift: [0.025, 0.03, 0.036], gain: [0.96, 0.99, 1.02], gamma: 1, vignette: 0.34 } } });
+
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));
   scene.fog = new THREE.FogExp2(look.fog.color, look.fog.density);

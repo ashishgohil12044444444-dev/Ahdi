@@ -96,6 +96,19 @@ export const characterDef = z.object({
     watch: hex.optional(),
     /** a small backpack */
     backpack: hex.optional(),
+    /** a long wool overcoat worn open: back and front panels, notch lapels and a collar, buttons, flap pockets, a lining at
+     *  the opening, sleeves with turned-back cuffs, a skirt that swings with the legs (length 1 = to the knee); belt: a trench belt */
+    coat: z.object({ color: hex, lining: hex.optional(), buttons: hex.optional(), belt: z.boolean().optional(), length: z.number().min(0.3).max(1.3).optional() }).strict().optional(),
+    /** a knitted scarf wrapped twice round the neck, two ends down the chest with stripes and a fringe */
+    scarf: z.object({ color: hex, stripe: hex.optional() }).strict().optional(),
+    /** a leather messenger bag on the back, its strap across the chest from the left shoulder */
+    satchel: hex.optional(),
+    /** a cardigan front: V neck over a collared shirt, a button placket, two patch pockets */
+    cardigan: z.object({ shirt: hex, buttons: hex.optional() }).strict().optional(),
+    /** plain over-ear headphones (no lights); neck: resting round the neck */
+    headphones: z.object({ color: hex, neck: z.boolean().optional() }).strict().optional(),
+    /** jeans stitching in this thread colour: curved front pockets, a coin pocket, side seams, back pockets */
+    stitch: hex.optional(),
   }).strict().optional(),
   outfit: z.object({
     torso,

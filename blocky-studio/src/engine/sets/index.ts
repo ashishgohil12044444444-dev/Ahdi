@@ -103,3 +103,9 @@ sets.add("diner", (scene, p) => buildDiner(scene, { ...DINER_DEFAULTS, ...(p as 
 import { buildGamerRoom, buildStarArena, GAMER_ROOM_DEFAULTS, STAR_ARENA_DEFAULTS, type GamerRoomParams, type StarArenaParams } from "./starSets";
 sets.add("starArena", (scene, p) => buildStarArena(scene, { ...STAR_ARENA_DEFAULTS, ...(p as Partial<StarArenaParams>) }));
 sets.add("gamerRoom", (scene, p) => buildGamerRoom(scene as THREE.Scene, { ...GAMER_ROOM_DEFAULTS, ...(p as Partial<GamerRoomParams>) }));
+
+// ---- "Unseen" sets
+import { buildStation, STATION_DEFAULTS, type StationParams, buildConcourse, CONCOURSE_DEFAULTS, type ConcourseParams, buildFootbridge, BRIDGE_DEFAULTS, type BridgeParams } from "./station";
+sets.add("station", (scene, p) => buildStation(scene, { ...STATION_DEFAULTS, ...(p as Partial<StationParams>) }));
+sets.add("concourse", (scene, p) => buildConcourse(scene, { ...CONCOURSE_DEFAULTS, ...(p as Partial<ConcourseParams>) }));
+sets.add("footbridge", (scene, p) => buildFootbridge(scene, { ...BRIDGE_DEFAULTS, ...(p as Partial<BridgeParams>) }));

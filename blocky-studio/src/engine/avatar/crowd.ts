@@ -10,7 +10,7 @@ import { headTexture } from "./outfits";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Tag } from "../vfx/rank";
 
-export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
+export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string; hairs?: string[] }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
   /** school uniforms: white and pale-blue shirts, navy and grey trousers */
@@ -22,6 +22,9 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   /** the Under-Silt: ash-grey, rust and brown work clothes */
   silt: { shirts: ["#5a5248", "#4a4a52", "#6a5440", "#7a5a3a", "#3e3a36", "#5e544a"], legs: ["#3a342e", "#2e2c30", "#4a4036", "#2a2622"], flag: "#7a5a3a" },
   /** a busy city street: bright everyday clothes */
+  /** commuters at night: coats and jackets in navy, charcoal, camel, olive, grey, wine */
+  commute: { shirts: ["#2a3244", "#3a3c42", "#8a6e4e", "#4a5240", "#5a5a62", "#5a2a32", "#6a6458", "#2c2e34", "#7a7a80"], legs: ["#24262c", "#2e3440", "#3a3630", "#4a4e58", "#1c1c20"], flag: "#2a3244",
+    hairs: ["#17120f", "#221812", "#2e1e14", "#3a2418", "#4a3a2c", "#5a5c60", "#7a7a7c"] },
   city: { shirts: ["#e8742a", "#2a8ad8", "#f2f2ee", "#d83a4a", "#3aa86a", "#f2c230", "#8a4ac8", "#1e2a3a", "#e87aa8", "#4ac8c8"], legs: ["#2a3a5a", "#1c1c20", "#5a6a8a", "#7a6a4a", "#3a3a3e"], flag: "#2a8ad8" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
@@ -40,7 +43,7 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "school" | "college" | "aether" | "silt" | "city";
+  palette: "fire" | "water" | "school" | "college" | "aether" | "silt" | "city" | "commute";
   /** floating rank tags over heads (see the shots schema) */
   tags?: { fraction?: number; size?: number; stealAt?: number; stealTo?: [number, number, number]; returnAt?: number; style?: string; dead?: boolean };
   /** fraction that have wings on their backs, and the wing colours to pick from */
@@ -115,7 +118,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
     legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
-    const hc = HAIRS[Math.floor(r() * HAIRS.length)]; hairS.setColorAt(i, c.set(hc)); hairB.setColorAt(i, c);
+    const hs = (pal as { hairs?: string[] }).hairs ?? HAIRS, hc = hs[Math.floor(r() * hs.length)]; hairS.setColorAt(i, c.set(hc)); hairB.setColorAt(i, c);
   });
   // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
   const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();

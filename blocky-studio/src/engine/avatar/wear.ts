@@ -60,7 +60,7 @@ const cloth = (color: string, o: { rib?: boolean; twill?: boolean; repeat?: numb
 const plain = (color: string, rough = 0.7, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 const glowM = (color: string, k = 2.2) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: k, roughness: 0.4 });
 
-export function buildWear(w: Wear, P: WearParts) {
+export function buildWear(w: Wear, P: WearParts, def?: CharacterDef) {
   const put = (parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, shadow = true) => {
     const mesh = new THREE.Mesh(g, m); mesh.position.set(x, y, z); mesh.rotation.set(rx, ry, rz);
     mesh.castShadow = shadow; mesh.receiveShadow = true; parent.add(mesh); return mesh;
@@ -167,5 +167,117 @@ export function buildWear(w: Wear, P: WearParts) {
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.8, 0.48, 0.12), new THREE.Vector3(0.74, 0.34, 0.44), new THREE.Vector3(0.44, 0.28, 0.66)]);
     put(P.head, new THREE.TubeGeometry(curve, 16, 0.035, 6), hm, 0, 0, 0, 0, 0, 0, false);
     put(P.head, new THREE.SphereGeometry(0.08, 12, 8), pad, 0.4, 0.28, 0.69, 0, 0, 0, false);
+  }
+
+  // ---- "Unseen": heavier everyday clothes for a night commute ------------------------------------------------------
+  const zf = w.coat ? 0.6 : 0.5; // the front surface (a coat stands off the body)
+  /** a thin stitched line (a tube) through points in a part's frame */
+  const seam = (parent: THREE.Object3D, pts: [number, number, number][], m: THREE.Material, r = 0.014) =>
+    put(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), 18, r, 5), m, 0, 0, 0, 0, 0, 0, false);
+  /** a strap or band: a box laid from a to b */
+  const strap = (parent: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3, wdt: number, th: number, m: THREE.Material) => {
+    const mid = a.clone().add(b).multiplyScalar(0.5), len = a.distanceTo(b);
+    const mesh = put(parent, box(wdt, len, th), m, mid.x, mid.y, mid.z, 0, 0, 0, false);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); return mesh;
+  };
+  if (w.stitch) { // jeans: curved front pockets, side seams, a coin pocket, back pocket patches with a stitched V
+    const th = plain(w.stitch, 0.8), legC = def?.outfit.legs.color ?? "#3d5f92";
+    const patch = cloth(shade(legC, 0.92), { twill: true, repeat: 1 });
+    for (const [s, sx] of sides) {
+      const H = P.hip[s];
+      seam(H, [[sx * 0.06, -0.03, 0.505], [sx * 0.2, -0.3, 0.505], [sx * 0.47, -0.44, 0.505]], th);
+      put(H, box(0.012, 1.7, 0.03), th, sx * 0.49, -1.0, 0.0, 0, 0, 0, false);
+      put(H, rbox(0.42, 0.48, 0.03, 0.02), patch, sx * 0.04, -0.36, -0.505);
+      seam(H, [[sx * -0.15, -0.16, -0.525], [sx * 0.04, -0.3, -0.525], [sx * 0.23, -0.16, -0.525]], th, 0.011);
+    }
+    put(P.hip.R, box(0.22, 0.012, 0.02), th, -0.28, -0.16, 0.51, 0, 0, 0, false); // coin pocket
+    put(P.hip.R, box(0.012, 0.18, 0.02), th, -0.39, -0.25, 0.51, 0, 0, 0, false);
+  }
+  if (w.cardigan) { // V neck over a collared shirt, the placket's edge trim, buttons, two patch pockets
+    const shirt = plain(w.cardigan.shirt, 0.85), torsoC = def?.outfit.torso.color ?? "#6a5a44";
+    const trim = cloth(shade(torsoC, 0.85), { rib: true, repeat: 1 }), btn = plain(w.cardigan.buttons ?? "#3a2a1e", 0.4, 0.1);
+    const v = new THREE.Shape(); v.moveTo(-0.34, 0); v.lineTo(0.34, 0); v.lineTo(0, -0.78); v.closePath();
+    put(P.lean, new THREE.ShapeGeometry(v), shirt, 0, 4.0, 0.506, 0, 0, 0, false);
+    for (const [, sx] of sides) {
+      const c = new THREE.Shape(); c.moveTo(0, 0); c.lineTo(sx * 0.36, 0.02); c.lineTo(sx * 0.2, -0.3); c.closePath();
+      put(P.lean, new THREE.ExtrudeGeometry(c, { depth: 0.03, bevelEnabled: false }), shirt, sx * 0.02, 3.99, 0.51, 0.18, 0, 0, false);
+      strap(P.lean, new THREE.Vector3(sx * 0.36, 4.0, 0.515), new THREE.Vector3(0, 3.2, 0.515), 0.12, 0.03, trim);
+      put(P.lean, rbox(0.5, 0.46, 0.04, 0.02), cloth(torsoC, { repeat: 1 }), sx * 0.58, 2.55, 0.51);
+      put(P.lean, box(0.5, 0.08, 0.05), trim, sx * 0.58, 2.76, 0.515, 0, 0, 0, false);
+    }
+    put(P.lean, box(0.13, 1.16, 0.03), trim, 0, 2.62, 0.515, 0, 0, 0, false);
+    for (const y of [2.3, 2.6, 2.9, 3.18]) put(P.lean, cyl(0.055, 0.055, 0.04, 10), btn, 0, y, 0.535, Math.PI / 2, 0, 0, false);
+  }
+  if (w.coat) { // an open overcoat: the inner top shows between the front panels
+    const C = w.coat, cm = cloth(C.color, { repeat: 3, rough: 0.95 }), lin = plain(C.lining ?? shade(C.color, 0.55), 0.9);
+    const dark = cloth(shade(C.color, 0.82), { repeat: 2, rough: 0.95 }), btn = plain(C.buttons ?? "#1a1614", 0.35, 0.2);
+    put(P.lean, rbox(2.18, 2.1, 0.2, 0.08), cm, 0, 3.0, -0.5);                       // back
+    for (const [s, sx] of sides) {
+      put(P.lean, rbox(0.2, 2.1, 1.2, 0.08), cm, sx * 1.0, 3.0, 0);                      // side
+      put(P.lean, rbox(0.86, 2.1, 0.2, 0.08), cm, sx * 0.67, 3.0, 0.5);                  // front panel
+      put(P.lean, rbox(0.82, 0.16, 1.2, 0.06), cm, sx * 0.68, 4.0, 0);                   // shoulder yoke
+      put(P.lean, box(0.06, 2.02, 0.22), lin, sx * 0.25, 3.0, 0.5, 0, 0, 0, false);      // lining at the opening
+      // notch lapel, then the collar above it
+      put(P.lean, rbox(0.34, 1.04, 0.07, 0.03), dark, sx * 0.43, 3.5, 0.62, -0.06, 0, -sx * 0.32);
+      put(P.lean, rbox(0.3, 0.3, 0.07, 0.03), dark, sx * 0.55, 3.98, 0.6, -0.1, 0, -sx * 0.95);
+      put(P.lean, rbox(0.5, 0.13, 0.07, 0.03), dark, sx * 0.66, 2.42, 0.61);             // pocket flap
+      put(P.lean, box(0.46, 0.02, 0.02), lin, sx * 0.66, 2.35, 0.6, 0, 0, 0, false);
+      // sleeves over the arms with a turned-back cuff (the hand and a little wrist show below)
+      put(P.shoulder[s], rbox(1.12, 1.72, 1.12, 0.1), cm, sx * 0.5, -0.86, 0);
+      put(P.shoulder[s], rbox(1.16, 0.22, 1.16, 0.06), dark, sx * 0.5, -1.62, 0);
+      for (let k = 0; k < 2; k++) put(P.shoulder[s], cyl(0.045, 0.045, 0.03, 8), btn, sx * 0.5 + sx * 0.585, -1.62, 0.25 - k * 0.16, 0, 0, Math.PI / 2, false);
+      // the skirt hangs from the hips and swings with each leg (one side a hair deeper: no flicker where they meet)
+      const Ls = 1.05 * (C.length ?? 1);
+      put(P.hip[s], rbox(1.04, Ls, s === "L" ? 1.16 : 1.13, 0.09), cm, 0, -Ls / 2 + 0.04, 0);
+      put(P.hip[s], box(1.0, 0.05, s === "L" ? 1.17 : 1.14), dark, 0, -Ls + 0.08, 0, 0, 0, 0, false); // hem
+    }
+    put(P.lean, rbox(1.3, 0.36, 0.16, 0.05), dark, 0, 4.12, -0.5, -0.3, 0, 0);          // collar behind the neck
+    for (const y of [2.35, 2.8, 3.25]) {
+      put(P.lean, cyl(0.075, 0.075, 0.05, 12), btn, -0.42, y, 0.61, Math.PI / 2, 0, 0, false);
+      put(P.lean, box(0.16, 0.025, 0.02), lin, 0.42, y, 0.605, 0, 0, 0, false);         // buttonholes
+    }
+    put(P.lean, box(0.34, 0.05, 0.03), dark, 0.7, 3.42, 0.605, 0, 0, 0, false);         // breast welt
+    if (C.belt) {
+      const bm = cloth(shade(C.color, 0.9), { repeat: 1 });
+      put(P.lean, box(2.24, 0.18, 0.08), bm, 0, 2.32, -0.62, 0, 0, 0, false);
+      for (const [, sx] of sides) { put(P.lean, box(0.08, 0.18, 1.22), bm, sx * 1.12, 2.32, 0, 0, 0, 0, false); put(P.lean, box(0.62, 0.17, 0.06), bm, sx * 0.72, 2.32, 0.63, 0, 0, 0, false); }
+      put(P.lean, box(0.15, 0.7, 0.05), bm, 0.5, 1.98, 0.64, 0, 0, 0.12, false);
+      put(P.lean, box(0.15, 0.55, 0.05), bm, 0.33, 2.04, 0.66, 0, 0, -0.1, false);
+    }
+  }
+  if (w.scarf) { // wrapped twice, two ends down the chest
+    const sm = cloth(w.scarf.color, { rib: true, repeat: 1.5 }), st = cloth(w.scarf.stripe ?? shade(w.scarf.color, 0.6), { rib: true, repeat: 1 });
+    // both turns sit low on the collar and dip at the front, so the mouth stays clear in a close shot
+    put(P.lean, new THREE.TorusGeometry(0.7, 0.15, 10, 32), sm, 0, 3.92, 0.03, Math.PI / 2 + 0.08, 0, 0);
+    put(P.lean, new THREE.TorusGeometry(0.64, 0.1, 10, 32), sm, 0, 4.02, 0.01, Math.PI / 2 + 0.1, 0, 0.06);
+    const ends: [number, number, number, number, number][] = [[0.36, 3.3, zf + 0.14, 1.3, 0.06], [0.02, 3.5, zf + 0.18, 0.95, -0.16]];
+    for (const [x, y, z, h, rz] of ends) {
+      const e = new THREE.Group(); e.position.set(x, y, z); e.rotation.set(-0.06, 0, rz); P.lean.add(e);
+      put(e, rbox(0.42, h, 0.13, 0.05), sm, 0, 0, 0);
+      for (const k of [0, 1]) put(e, box(0.43, 0.07, 0.14), st, 0, -h / 2 + 0.16 + k * 0.13, 0, 0, 0, 0, false);
+      for (let k = 0; k < 6; k++) put(e, box(0.035, 0.17, 0.035), sm, -0.18 + k * 0.072, -h / 2 - 0.07, 0, 0, 0, 0, false);
+    }
+  }
+  if (w.satchel) { // a messenger bag riding on the lower back, the strap over the left shoulder and across the chest
+    const lm = plain(w.satchel, 0.55), dark = plain(shade(w.satchel, 0.6), 0.6), metal = plain("#b8a888", 0.3, 0.8);
+    const zb = zf + 0.04;
+    strap(P.lean, new THREE.Vector3(0.74, 4.06, zb), new THREE.Vector3(-0.86, 2.25, zb), 0.17, 0.05, dark);
+    strap(P.lean, new THREE.Vector3(0.74, 4.06, -zb), new THREE.Vector3(-0.3, 2.75, -zb - 0.12), 0.17, 0.05, dark);
+    put(P.lean, box(0.17, 0.06, zb * 2), dark, 0.74, 4.08, 0, 0, 0, 0, false);
+    put(P.lean, box(0.22, 0.16, 0.06), metal, 0.42, 3.7, zb + 0.02, 0, 0, 0.84, false); // strap buckle
+    const bag = new THREE.Group(); bag.position.set(-0.32, 2.42, -zb - 0.24); bag.rotation.z = 0.08; P.lean.add(bag);
+    put(bag, rbox(1.05, 0.78, 0.34, 0.08), lm, 0, 0, 0);
+    put(bag, rbox(1.08, 0.5, 0.06, 0.03), dark, 0, 0.16, -0.19, 0.05);
+    for (const x of [-0.25, 0.25]) put(bag, box(0.1, 0.22, 0.04), metal, x, -0.08, -0.22, 0, 0, 0, false);
+  }
+  if (w.headphones) { // plain headphones: on the ears, or resting round the neck
+    const hm = plain(w.headphones.color, 0.45, 0.15), pad = plain("#18181c", 0.95);
+    if (w.headphones.neck) {
+      put(P.lean, new THREE.TorusGeometry(0.68, 0.07, 8, 32, Math.PI), hm, 0, 4.12, -0.05, -Math.PI / 2, 0, 0);
+      for (const [, sx] of sides) { put(P.lean, cyl(0.3, 0.3, 0.2, 22), hm, sx * 0.62, 4.16, 0.22, 0.25, 0, sx * 0.5); put(P.lean, cyl(0.24, 0.24, 0.06, 18), pad, sx * 0.58, 4.26, 0.24, 0.25, 0, sx * 0.5, false); }
+    } else {
+      put(P.head, new THREE.TorusGeometry(0.76, 0.07, 8, 36, Math.PI), hm, 0, 0.6, -0.02);
+      for (const [, sx] of sides) { put(P.head, cyl(0.31, 0.33, 0.22, 24), hm, sx * 0.73, 0.56, 0, 0, 0, Math.PI / 2); put(P.head, new THREE.TorusGeometry(0.25, 0.075, 8, 20), pad, sx * 0.62, 0.56, 0, 0, Math.PI / 2, 0, false); }
+    }
   }
 }

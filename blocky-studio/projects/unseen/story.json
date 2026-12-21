@@ -1,0 +1,3927 @@
+{
+ "audio": "audio/unseen.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [
+  "Arun"
+ ],
+ "sfx": [],
+ "endHoldFrames": 150,
+ "shots": [
+  {
+   "id": "01_open",
+   "cueT": 0.001,
+   "set": "station",
+   "look": "UN_FOG",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 14
+   },
+   "setParams": {
+    "lights": [
+     -8,
+     8
+    ],
+    "lit": [
+     -16,
+     -8,
+     0,
+     8
+    ],
+    "fog": [
+     {
+      "f": 0,
+      "v": 1
+     }
+    ],
+    "train": 64,
+    "flicker": [
+     -24
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -16,
+      1.6
+     ],
+     "yaw": 98,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "rest",
+       "at": 101
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -16,
+        1.6
+       ]
+      },
+      {
+       "f": 109,
+       "pos": [
+        -7.5,
+        2.2
+       ]
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 59,
+       "v": 0.02
+      },
+      {
+       "f": 109,
+       "v": 0.12
+      },
+      {
+       "f": 142,
+       "v": 0.96
+      },
+      {
+       "f": 150,
+       "v": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       5.5,
+       3.4,
+       6.5
+      ],
+      "target": [
+       -14,
+       4.4,
+       0.6
+      ]
+     },
+     {
+      "f": 165,
+      "pos": [
+       4.0,
+       3.6,
+       6.0
+      ],
+      "target": [
+       -9,
+       4.2,
+       1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 20,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "fogBank",
+     "centre": [
+      -10,
+      1,
+      6
+     ],
+     "box": [
+      60,
+      6,
+      20
+     ],
+     "count": 34,
+     "size": 10,
+     "color": "#8a96a2",
+     "opacity": 0.2,
+     "drift": 0.02
+    },
+    {
+     "type": "wisps",
+     "pos": [
+      -7.5,
+      2.2
+     ],
+     "count": 70,
+     "opacity": 0.45,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 92,
+       "v": 0.1
+      },
+      {
+       "f": 117,
+       "v": 0.9
+      },
+      {
+       "f": 146,
+       "v": 1
+      },
+      {
+       "f": 166,
+       "v": 0.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 2,
+     "gain": -16
+    },
+    {
+     "type": "dissolve",
+     "word": 7,
+     "gain": -10
+    },
+    {
+     "type": "door_slam",
+     "at": 163,
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "02_title",
+   "cueT": 5.55,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ]
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.94,
+       9.4
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 91,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "train_depart",
+     "at": 10,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "03_hall",
+   "cue": 11,
+   "set": "concourse",
+   "look": "UN_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.9,
+       17.0
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8,
+       4.9,
+       15.6
+      ],
+      "target": [
+       0,
+       4.6,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": [
+    [
+     0,
+     121
+    ]
+   ],
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 26,
+     "area": [
+      -34,
+      6,
+      34,
+      11
+     ],
+     "walk": 0.95,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 5,
+     "speed": 1.3
+    },
+    {
+     "palette": "commute",
+     "count": 40,
+     "area": [
+      -40,
+      -14,
+      40,
+      -2
+     ],
+     "walk": 0.9,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 9,
+     "speed": 1.2
+    },
+    {
+     "palette": "commute",
+     "count": 30,
+     "area": [
+      -40,
+      -26,
+      40,
+      -16
+     ],
+     "walk": 0.6,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 13
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "chime_station",
+     "at": 20,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "04_push",
+   "cue": 22,
+   "set": "concourse",
+   "look": "UN_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "word": 30,
+       "v": "aCalm"
+      },
+      {
+       "word": 31,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "c1",
+     "pos": [
+      -9,
+      7.4
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 2,
+       "pos": [
+        -9,
+        7.4
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        9,
+        7.4
+       ]
+      }
+     ],
+     "show": [
+      2,
+      48
+     ],
+     "prop": "briefcase"
+    },
+    {
+     "character": "c3",
+     "pos": [
+      9,
+      8.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 30,
+       "pos": [
+        9,
+        8.6
+       ]
+      },
+      {
+       "f": 80,
+       "pos": [
+        -9,
+        8.6
+       ]
+      }
+     ],
+     "show": [
+      30,
+      80
+     ]
+    },
+    {
+     "character": "c5",
+     "pos": [
+      -9,
+      7.8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 62,
+       "pos": [
+        -9,
+        7.8
+       ]
+      },
+      {
+       "f": 112,
+       "pos": [
+        9,
+        7.8
+       ]
+      }
+     ],
+     "show": [
+      62,
+      112
+     ],
+     "propL": "umbrella"
+    },
+    {
+     "character": "c8",
+     "pos": [
+      9,
+      7.2
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 92,
+       "pos": [
+        9,
+        7.2
+       ]
+      },
+      {
+       "f": 140,
+       "pos": [
+        -9,
+        7.2
+       ]
+      }
+     ],
+     "show": [
+      92,
+      140
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.8,
+       15.0
+      ],
+      "target": [
+       0,
+       4.45,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       4.7,
+       10.5
+      ],
+      "target": [
+       0,
+       4.4,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": [
+    [
+     0,
+     134
+    ]
+   ],
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 34,
+     "area": [
+      -40,
+      -14,
+      40,
+      -2
+     ],
+     "walk": 0.9,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 9,
+     "speed": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "heartbeat_slow",
+     "word": 30,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "05_high",
+   "cue": 33,
+   "set": "concourse",
+   "look": "UN_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       14,
+       21,
+       20
+      ],
+      "target": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "f": 119,
+      "pos": [
+       11,
+       22.5,
+       16
+      ],
+      "target": [
+       0,
+       0,
+       1.5
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 110,
+     "area": [
+      -44,
+      -26,
+      44,
+      14
+     ],
+     "walk": 0.9,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 21,
+     "speed": 1.25
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -15
+    }
+   ]
+  },
+  {
+   "id": "06_walk",
+   "cue": 42,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -14,
+      2.4
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -14,
+        2.4
+       ]
+      },
+      {
+       "f": 92,
+       "pos": [
+        -5.5,
+        2.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "meera",
+     "pos": [
+      2.7,
+      -0.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "c2",
+     "pos": [
+      -30,
+      -0.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "c6",
+     "pos": [
+      18,
+      -12.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -6.5,
+       4.4,
+       10.5
+      ],
+      "target": [
+       -13,
+       4.2,
+       1.0
+      ]
+     },
+     {
+      "f": 92,
+      "pos": [
+       0.5,
+       4.4,
+       10.5
+      ],
+      "target": [
+       -6,
+       4.2,
+       1.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -18
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 0,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "07_shelter",
+   "cue": 50,
+   "set": "station",
+   "look": "UN_DARK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -8
+    ],
+    "flicker": []
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -8,
+      2.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "word": 54,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "word": 54
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       2.6,
+       13.0
+      ],
+      "target": [
+       -8,
+       4.6,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       2.8,
+       10.5
+      ],
+      "target": [
+       -8,
+       4.9,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "tube_buzz",
+     "at": 6,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "08_sting",
+   "cue": 60,
+   "set": "station",
+   "look": "UN_DARK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -8
+    ],
+    "flicker": [
+     -8
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -8,
+      2.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 64,
+       "v": "aHurt"
+      },
+      {
+       "word": 67,
+       "v": "aSad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.0115645957916986,
+       4.71,
+       6.26792806579765
+      ],
+      "target": [
+       -8,
+       4.26,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.370176844296695,
+       4.656,
+       5.755776697901933
+      ],
+      "target": [
+       -8,
+       4.26,
+       2.0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "roll": -8
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "tube_buzz",
+     "at": 0,
+     "gain": -12
+    },
+    {
+     "type": "tube_buzz",
+     "word": 66,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "09_her_fear",
+   "cue": 69,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8,
+     8
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      2.6,
+      5.0
+     ],
+     "yaw": 142.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "meera",
+     "pos": [
+      6.2,
+      0.4
+     ],
+     "yaw": -38.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "word": 71,
+       "v": "aNervous"
+      },
+      {
+       "word": 72,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneUp",
+       "at": 0
+      },
+      {
+       "clip": "rest",
+       "word": 70
+      },
+      {
+       "clip": "dodgeBack",
+       "word": 73
+      }
+     ],
+     "prop": "phone",
+     "path": [
+      {
+       "word": 73,
+       "pos": [
+        6.2,
+        0.4
+       ]
+      },
+      {
+       "word": 77,
+       "pos": [
+        7.6,
+        -1.2000000000000002
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.183991923380775,
+       5.3,
+       7.7220281556566555
+      ],
+      "target": [
+       6.2,
+       4.2,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.6659128925750823,
+       5.168,
+       6.843384776977857
+      ],
+      "target": [
+       6.2,
+       4.2,
+       0.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "heartbeat_slow",
+     "word": 71,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "10_his_smile",
+   "cue": 78,
+   "set": "station",
+   "look": "UN_AMBER",
+   "shadow": {
+    "focus": [
+     16,
+     0,
+     0
+    ],
+    "extent": 14
+   },
+   "setParams": {
+    "lights": [
+     8,
+     24
+    ]
+   },
+   "actors": [
+    {
+     "character": "dada",
+     "pos": [
+      16,
+      -0.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "word": 80,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "look": [
+      0.01,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       16.9,
+       4.3,
+       8.4
+      ],
+      "target": [
+       16,
+       3.7,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       16.6,
+       4.2,
+       6.2
+      ],
+      "target": [
+       16,
+       3.75,
+       -0.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      18.5,
+      4.5,
+      3.5
+     ],
+     "color": "#ffc890",
+     "intensity": 6,
+     "distance": 9
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "chime_station",
+     "at": 40,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "11_seen_as",
+   "cueT": 36.6,
+   "set": "station",
+   "look": "UN_AMBER",
+   "shadow": {
+    "focus": [
+     16,
+     0,
+     0
+    ],
+    "extent": 14
+   },
+   "setParams": {
+    "lights": [
+     8,
+     24
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      15.0,
+      6.0
+     ],
+     "yaw": 171.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 30,
+       "v": "aSad"
+      }
+     ]
+    },
+    {
+     "character": "dada",
+     "pos": [
+      16,
+      -0.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       17.9,
+       4.0,
+       0.3
+      ],
+      "target": [
+       15.0,
+       4.4,
+       6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       17.7,
+       4.05,
+       0.7
+      ],
+      "target": [
+       15.0,
+       4.4,
+       6.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      16.5,
+      5.5,
+      3.0
+     ],
+     "color": "#ffc890",
+     "intensity": 4,
+     "distance": 9
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "12_friend",
+   "cue": 84,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kabir",
+     "pos": [
+      -6,
+      -2.6
+     ],
+     "yaw": 65.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      },
+      {
+       "word": 86,
+       "v": "aGrin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 85
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       4.0,
+       4.9,
+       1.6
+      ],
+      "target": [
+       -6,
+       4.4,
+       -2.6
+      ]
+     },
+     {
+      "f": 62,
+      "pos": [
+       0.6,
+       4.85,
+       1.0
+      ],
+      "target": [
+       -6,
+       4.4,
+       -2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 0,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "13_stranger",
+   "cue": 88,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "stranger",
+     "pos": [
+      -14,
+      -3.6
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      },
+      {
+       "word": 90,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsCrossed",
+       "at": 0
+      }
+     ],
+     "look": [
+      -0.03,
+      0
+     ]
+    },
+    {
+     "character": "arun",
+     "pos": [
+      -8,
+      1.2
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        1.2
+       ]
+      },
+      {
+       "f": 73,
+       "pos": [
+        -12.5,
+        1.2
+       ]
+      }
+     ],
+     "show": [
+      0,
+      40
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.6,
+       4.7,
+       2.6
+      ],
+      "target": [
+       -14,
+       4.3,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.2,
+       4.65,
+       1.6
+      ],
+      "target": [
+       -14,
+       4.3,
+       -3.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "14_closest",
+   "cue": 93,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "riya",
+     "pos": [
+      -34.0,
+      1.6
+     ],
+     "yaw": -75,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "arun",
+     "pos": [
+      -26,
+      0.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "rest",
+       "at": 36
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -24,
+        0.6
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        -28.5,
+        0.8
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -17,
+       6.2,
+       -3.0
+      ],
+      "target": [
+       -31,
+       3.6,
+       1.0
+      ]
+     },
+     {
+      "f": 50,
+      "pos": [
+       -19.5,
+       6.0,
+       -2.4
+      ],
+      "target": [
+       -32,
+       3.8,
+       1.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "15_turned_away",
+   "cue": 103,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "riya",
+     "pos": [
+      -34.0,
+      1.6
+     ],
+     "yaw": -75,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 108,
+       "v": "aWorry"
+      },
+      {
+       "f": 104,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "word": 108
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -38.3,
+       4.75,
+       3.8000000000000003
+      ],
+      "target": [
+       -34.0,
+       4.45,
+       1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -37.8,
+       4.72,
+       3.5
+      ],
+      "target": [
+       -34.0,
+       4.45,
+       1.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "16_ask",
+   "cue": 110,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -20,
+      2.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -11.5,
+       5.6,
+       0.5
+      ],
+      "target": [
+       -20,
+       4.0,
+       3.2
+      ]
+     },
+     {
+      "f": 79,
+      "pos": [
+       -9.0,
+       6.4,
+       -1.5
+      ],
+      "target": [
+       -20,
+       3.8,
+       3.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "train_depart",
+     "at": 10,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "17_survive",
+   "cue": 119,
+   "set": "footbridge",
+   "look": "UN_OVERCAST",
+   "shadow": {
+    "focus": [
+     -12,
+     0,
+     0
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -20,
+      -1.2
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 124,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -17.68076091125743,
+       4.659999999999999,
+       1.5639615160938802
+      ],
+      "target": [
+       -20,
+       4.26,
+       -1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -17.912684820131688,
+       4.619999999999999,
+       1.2875653644844922
+      ],
+      "target": [
+       -20,
+       4.26,
+       -1.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "18_glass",
+   "cue": 125,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     24,
+     40
+    ],
+    "kiosk": 0
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      29,
+      2.2
+     ],
+     "yaw": 135,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "rest",
+       "at": 79
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        29,
+        2.2
+       ]
+      },
+      {
+       "f": 77,
+       "pos": [
+        36.0,
+        -3.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "arun",
+     "pos": [
+      36.0,
+      -10.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmudge"
+      }
+     ],
+     "scale": [
+      -1,
+      1,
+      1
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.1
+      }
+     ],
+     "show": [
+      77,
+      99
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       22.5,
+       5.0,
+       7.0
+      ],
+      "target": [
+       31,
+       4.2,
+       -3.0
+      ]
+     },
+     {
+      "f": 98,
+      "pos": [
+       25.0,
+       5.0,
+       5.0
+      ],
+      "target": [
+       35,
+       4.4,
+       -5.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 0,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "19_reflection",
+   "cue": 133,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     24,
+     40
+    ],
+    "kiosk": 0
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      36.0,
+      -3.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "arun",
+     "pos": [
+      36.0,
+      -10.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmudge"
+      }
+     ],
+     "scale": [
+      -1,
+      1,
+      1
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.113
+      },
+      {
+       "f": 7,
+       "v": 0.102
+      },
+      {
+       "f": 14,
+       "v": 0.107
+      },
+      {
+       "f": 21,
+       "v": 0.118
+      },
+      {
+       "f": 28,
+       "v": 0.09
+      },
+      {
+       "f": 35,
+       "v": 0.1
+      },
+      {
+       "f": 42,
+       "v": 0.112
+      },
+      {
+       "f": 49,
+       "v": 0.138
+      },
+      {
+       "f": 56,
+       "v": 0.129
+      },
+      {
+       "f": 63,
+       "v": 0.091
+      },
+      {
+       "f": 70,
+       "v": 0.14
+      },
+      {
+       "f": 77,
+       "v": 0.129
+      },
+      {
+       "f": 84,
+       "v": 0.107
+      },
+      {
+       "f": 91,
+       "v": 0.136
+      },
+      {
+       "f": 98,
+       "v": 0.106
+      },
+      {
+       "f": 105,
+       "v": 0.119
+      },
+      {
+       "f": 112,
+       "v": 0.099
+      },
+      {
+       "f": 119,
+       "v": 0.126
+      },
+      {
+       "f": 126,
+       "v": 0.113
+      },
+      {
+       "f": 133,
+       "v": 0.12
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       39.0,
+       5.5,
+       0.6
+      ],
+      "target": [
+       36.2,
+       4.7,
+       -7.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       38.0,
+       5.2,
+       -0.8
+      ],
+      "target": [
+       36.0,
+       4.6,
+       -10.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "heartbeat_slow",
+     "word": 140,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "20_breath",
+   "cue": 142,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     24,
+     40
+    ],
+    "kiosk": 0
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      36.0,
+      -3.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 147,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 148
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       36.8,
+       4.8,
+       -6.7
+      ],
+      "target": [
+       36,
+       4.3,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       36.7,
+       4.78,
+       -6.45
+      ],
+      "target": [
+       36,
+       4.3,
+       -3.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "21_edge",
+   "cue": 152,
+   "set": "station",
+   "look": "UN_FOG",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 14
+   },
+   "setParams": {
+    "lights": [
+     -8,
+     8
+    ],
+    "lit": [
+     -16,
+     -8,
+     0,
+     8
+    ],
+    "fog": [
+     {
+      "f": 0,
+      "v": 1
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      3.0
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.068
+      },
+      {
+       "f": 5,
+       "v": 0.086
+      },
+      {
+       "f": 10,
+       "v": 0.109
+      },
+      {
+       "f": 15,
+       "v": 0.157
+      },
+      {
+       "f": 20,
+       "v": 0.14
+      },
+      {
+       "f": 25,
+       "v": 0.07
+      },
+      {
+       "f": 30,
+       "v": 0.159
+      },
+      {
+       "f": 35,
+       "v": 0.14
+      },
+      {
+       "f": 40,
+       "v": 0.099
+      },
+      {
+       "f": 45,
+       "v": 0.152
+      },
+      {
+       "f": 50,
+       "v": 0.098
+      },
+      {
+       "f": 55,
+       "v": 0.121
+      },
+      {
+       "f": 60,
+       "v": 0.085
+      },
+      {
+       "f": 65,
+       "v": 0.134
+      },
+      {
+       "f": 70,
+       "v": 0.111
+      },
+      {
+       "f": 75,
+       "v": 0.123
+      },
+      {
+       "f": 80,
+       "v": 0.096
+      },
+      {
+       "f": 85,
+       "v": 0.065
+      },
+      {
+       "f": 90,
+       "v": 0.086
+      },
+      {
+       "f": 95,
+       "v": 0.104
+      },
+      {
+       "f": 100,
+       "v": 0.05
+      },
+      {
+       "f": 105,
+       "v": 0.068
+      },
+      {
+       "f": 110,
+       "v": 0.096
+      },
+      {
+       "f": 115,
+       "v": 0.158
+      },
+      {
+       "f": 120,
+       "v": 0.13
+      },
+      {
+       "f": 125,
+       "v": 0.081
+      },
+      {
+       "f": 130,
+       "v": 0.096
+      },
+      {
+       "f": 135,
+       "v": 0.072
+      },
+      {
+       "f": 140,
+       "v": 0.113
+      },
+      {
+       "f": 145,
+       "v": 0.158
+      },
+      {
+       "f": 150,
+       "v": 0.151
+      },
+      {
+       "f": 155,
+       "v": 0.102
+      },
+      {
+       "f": 160,
+       "v": 0.135
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -2.6,
+       0.9,
+       7.6
+      ],
+      "target": [
+       -4,
+       2.4,
+       3.0
+      ]
+     },
+     {
+      "f": 162,
+      "pos": [
+       -2.9,
+       1.1,
+       7.4
+      ],
+      "target": [
+       -4,
+       5.6,
+       2.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fogBank",
+     "centre": [
+      -4,
+      1,
+      6
+     ],
+     "box": [
+      50,
+      7,
+      18
+     ],
+     "count": 34,
+     "size": 9,
+     "color": "#8a96a2",
+     "opacity": 0.24,
+     "drift": 0.02
+    },
+    {
+     "type": "wisps",
+     "pos": [
+      -4.0,
+      3.0
+     ],
+     "count": 40,
+     "opacity": 0.3,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.15
+      },
+      {
+       "f": 163,
+       "v": 0.35
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "22_thin1",
+   "cue": 165,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ],
+    "train": 40
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.08
+      },
+      {
+       "f": 32,
+       "v": 0.11
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       30,
+       13.2,
+       4.6
+      ],
+      "target": [
+       -6,
+       1.0,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 80,
+     "area": [
+      -36,
+      -11,
+      26,
+      -4.2
+     ],
+     "walk": 0.75,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 31,
+     "speed": 1.0
+    },
+    {
+     "palette": "commute",
+     "count": 13,
+     "area": [
+      -36,
+      3.9,
+      26,
+      4.8
+     ],
+     "walk": 1.0,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 35,
+     "speed": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "chime_station",
+     "at": 4,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "23_thin2",
+   "cue": 169,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ],
+    "train": 40
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.11
+      },
+      {
+       "f": 72,
+       "v": 0.14
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       30,
+       13.2,
+       4.6
+      ],
+      "target": [
+       -6,
+       1.0,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 40,
+     "area": [
+      -36,
+      -11,
+      26,
+      -4.2
+     ],
+     "walk": 0.75,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 31,
+     "speed": 1.0
+    },
+    {
+     "palette": "commute",
+     "count": 6,
+     "area": [
+      -36,
+      3.9,
+      26,
+      4.8
+     ],
+     "walk": 1.0,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 35,
+     "speed": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -19
+    }
+   ]
+  },
+  {
+   "id": "24_thin3",
+   "cue": 172,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ],
+    "train": 40,
+    "trainMove": [
+     {
+      "f": 0,
+      "v": 40
+     },
+     {
+      "f": 20,
+      "v": 42
+     },
+     {
+      "f": 39,
+      "v": 140
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.14
+      },
+      {
+       "f": 39,
+       "v": 0.17
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       30,
+       13.2,
+       4.6
+      ],
+      "target": [
+       -6,
+       1.0,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 16,
+     "area": [
+      -36,
+      -11,
+      26,
+      -4.2
+     ],
+     "walk": 0.75,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 31,
+     "speed": 1.0
+    },
+    {
+     "palette": "commute",
+     "count": 2,
+     "area": [
+      -36,
+      3.9,
+      26,
+      4.8
+     ],
+     "walk": 1.0,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 35,
+     "speed": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "train_depart",
+     "at": 0,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "25_thin4",
+   "cue": 178,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.16999999999999998
+      },
+      {
+       "f": 72,
+       "v": 0.19999999999999998
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       30,
+       13.2,
+       4.6
+      ],
+      "target": [
+       -6,
+       1.0,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "commute",
+     "count": 5,
+     "area": [
+      -36,
+      -11,
+      26,
+      -4.2
+     ],
+     "walk": 0.75,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 31,
+     "speed": 1.0
+    },
+    {
+     "palette": "commute",
+     "count": 1,
+     "area": [
+      -36,
+      3.9,
+      26,
+      4.8
+     ],
+     "walk": 1.0,
+     "bothWays": true,
+     "facing": 90,
+     "seed": 35,
+     "speed": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -25
+    }
+   ]
+  },
+  {
+   "id": "26_quiet",
+   "cue": 183,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -24,
+     -8,
+     8,
+     24,
+     40
+    ],
+    "flicker": [
+     24
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.18
+      },
+      {
+       "f": 110,
+       "v": 0.24
+      }
+     ]
+    },
+    {
+     "character": "c8",
+     "pos": [
+      -30,
+      -1.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -30,
+        -1.0
+       ]
+      },
+      {
+       "f": 100,
+       "pos": [
+        34,
+        -1.0
+       ]
+      }
+     ],
+     "show": [
+      0,
+      100
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       30,
+       13.2,
+       4.6
+      ],
+      "target": [
+       -6,
+       1.0,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 6,
+     "gain": -20
+    },
+    {
+     "type": "tube_buzz",
+     "at": 50,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "27_edges",
+   "cue": 187,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -8,
+     0
+    ],
+    "flicker": [
+     8
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "word": 197,
+       "v": "aSad"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.24
+      },
+      {
+       "f": 56,
+       "v": 0.28
+      },
+      {
+       "f": 138,
+       "v": 0.42
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8044996558616688,
+       4.359999999999999,
+       8.957055265017146
+      ],
+      "target": [
+       -4.0,
+       4.26,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.024049690275502,
+       4.35,
+       8.281349738515432
+      ],
+      "target": [
+       -4.0,
+       4.26,
+       2.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "wisps",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "count": 60,
+     "opacity": 0.4,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.1
+      },
+      {
+       "f": 56,
+       "v": 0.2
+      },
+      {
+       "f": 138,
+       "v": 0.7
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "dissolve",
+     "word": 194,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "28_no_story",
+   "cue": 198,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -8,
+     0
+    ],
+    "flicker": [
+     8
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.42
+      },
+      {
+       "f": 127,
+       "v": 0.46
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -3.0,
+       4.4,
+       9.0
+      ],
+      "target": [
+       -4,
+       4.2,
+       2.4
+      ]
+     },
+     {
+      "f": 126,
+      "pos": [
+       8.0,
+       8.5,
+       28.0
+      ],
+      "target": [
+       -4,
+       3.4,
+       0.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "wisps",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "count": 60,
+     "opacity": 0.4,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.6
+      },
+      {
+       "f": 127,
+       "v": 0.7
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "station_amb",
+     "dur": "shot",
+     "gain": -34
+    }
+   ]
+  },
+  {
+   "id": "29_thought",
+   "cue": 209,
+   "set": "station",
+   "look": "UN_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -8,
+     0
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 65,
+       "v": "aClosed"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.44
+      },
+      {
+       "f": 81,
+       "v": 0.47
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.2352500954334835,
+       4.46,
+       7.641478316148804
+      ],
+      "target": [
+       -4.0,
+       4.26,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.2964300877988046,
+       4.444,
+       7.2061600508569
+      ],
+      "target": [
+       -4.0,
+       4.26,
+       2.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "wisps",
+     "pos": [
+      -4.0,
+      2.2
+     ],
+     "count": 60,
+     "opacity": 0.42,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.7
+      },
+      {
+       "f": 81,
+       "v": 0.8
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "heartbeat_slow",
+     "at": 4,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "30_gone",
+   "cue": 213,
+   "set": "station",
+   "look": "UN_FOG",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 14
+   },
+   "setParams": {
+    "lights": [
+     -8
+    ],
+    "lit": [
+     -16,
+     -8,
+     0,
+     8
+    ],
+    "fog": [
+     {
+      "f": 0,
+      "v": 1
+     }
+    ],
+    "flicker": [
+     8
+    ]
+   },
+   "actors": [
+    {
+     "character": "arun",
+     "pos": [
+      -4.0,
+      3.0
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      }
+     ],
+     "erase": [
+      {
+       "f": 0,
+       "v": 0.47
+      },
+      {
+       "f": 45,
+       "v": 0.56
+      },
+      {
+       "f": 93,
+       "v": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -1.0,
+       3.6,
+       13.5
+      ],
+      "target": [
+       -4,
+       4.0,
+       2.6
+      ]
+     },
+     {
+      "f": 246,
+      "pos": [
+       -0.4,
+       4.2,
+       17.0
+      ],
+      "target": [
+       -4,
+       3.8,
+       2.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fogBank",
+     "centre": [
+      -4,
+      1,
+      6
+     ],
+     "box": [
+      50,
+      7,
+      18
+     ],
+     "count": 34,
+     "size": 9,
+     "color": "#8a96a2",
+     "opacity": 0.24,
+     "drift": 0.02
+    },
+    {
+     "type": "wisps",
+     "pos": [
+      -4.0,
+      3.0
+     ],
+     "count": 80,
+     "opacity": 0.45,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.6
+      },
+      {
+       "f": 45,
+       "v": 0.9
+      },
+      {
+       "f": 93,
+       "v": 1
+      },
+      {
+       "f": 123,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 133,
+       "v": 0
+      },
+      {
+       "f": 157,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "dissolve",
+     "word": 219,
+     "gain": -8
+    },
+    {
+     "type": "lock_click",
+     "at": 175,
+     "gain": 4
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "t0": 5.8,
+   "t1": 8.3,
+   "kind": "title",
+   "title": "UNSEEN"
+  }
+ ],
+ "captionLeadBlank": true,
+ "blankGaps": 1.0
+}

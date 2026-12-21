@@ -30,9 +30,9 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase"]).optional(),
   /** item in the left hand */
-  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad"]).optional(),
+  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase"]).optional(),
   /** turn the hand items (degrees [x, y, z] about the fist). Blades point along the arm's forward (+Z when the arm hangs) */
   propRot: z.tuple([z.number(), z.number(), z.number()]).optional(),
   propRotL: z.tuple([z.number(), z.number(), z.number()]).optional(),
@@ -47,6 +47,9 @@ export const actorSpec = z.object({
   scale: z.union([z.number(), z.tuple([z.number(), z.number(), z.number()])]).optional(),
   /** see-through: opacity keyed on local frames (a ghost, a reflection, something fading in) */
   fade: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
+  /** dissolving into fog: 0 = whole, 1 = gone. The silhouette's edges go first and grey to ash; between keys the edge crawls
+   *  (a small value makes the outline flicker) */
+  erase: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
   /** the face drawing glows (light ink on a dark face reads as glowing eyes) */
   glow: z.number().optional(),
   /** lift off the ground (studs) */
@@ -93,7 +96,7 @@ export const shotSpec = z.object({
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
-    palette: z.enum(["fire", "water", "school", "college", "aether", "silt", "city"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+    palette: z.enum(["fire", "water", "school", "college", "aether", "silt", "city", "commute"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
     grid: z.tuple([z.number().int(), z.number().int()]).optional(), sit: z.number().optional(), y: z.number().optional(),

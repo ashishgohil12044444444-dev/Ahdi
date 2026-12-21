@@ -20,8 +20,10 @@ import { hash01, rng } from "../core/rng";
 import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
 import { flicker, glitchAt, Tag } from "../vfx/rank";
+import { makeErasable, type Erasable } from "../avatar/erase";
 import "../vfx/heartbeat";
 import "../vfx/star";
+import "../vfx/unseen";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -71,6 +73,26 @@ export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     const roti = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 18), PM("#d8a868"))); roti.position.set(0.5, -0.32, 0.1); g.add(roti);
     const glass = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.45, 12), new THREE.MeshStandardMaterial({ color: "#bfe0f0", transparent: true, opacity: 0.6, roughness: 0.05 }))); glass.position.set(-0.95, 0.5, 0.28); g.add(glass);
     g.position.set(1.4, -0.25, 0.55); g.traverse((o) => { o.castShadow = true; });
+    return g;
+  },
+  umbrella: (color) => { // a furled umbrella hanging from the fist by its crook, the tip near the ground
+    const g = new THREE.Group(), cloth = PM(color ?? "#1c2230", { roughness: 0.8 }), dark = PM("#141414", { roughness: 0.5 }), metal = PM("#b8bcc2", { metalness: 0.7, roughness: 0.3 });
+    const crook = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 16, Math.PI), dark); crook.position.set(0, 0.05, -0.2); crook.rotation.y = Math.PI / 2; g.add(crook);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.7, 8), metal); shaft.position.y = -0.8; g.add(shaft);
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.06, 1.35, 8), cloth); canopy.position.y = -0.95; g.add(canopy);
+    const fold = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.35, 8), cloth); fold.position.y = -0.4; g.add(fold);
+    const strapB = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.42), cloth); strapB.position.set(0.14, -0.55, 0); g.add(strapB);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.25, 6), metal); tip.position.y = -1.75; g.add(tip);
+    g.position.set(0, -0.1, 0.38); g.rotation.x = 0.1; g.traverse((o) => { o.castShadow = true; });
+    return g;
+  },
+  briefcase: (color) => { // a leather briefcase carried by its handle at the side
+    const g = new THREE.Group(), leather = PM(color ?? "#3a2418", { roughness: 0.45 }), metal = PM("#c8b078", { metalness: 0.8, roughness: 0.3 });
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 6, 14, Math.PI), leather); handle.rotation.y = Math.PI / 2; handle.position.y = -0.2; g.add(handle);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.95, 1.4), leather); body.position.y = -0.72; g.add(body);
+    for (const z of [-0.4, 0.4]) { const lock = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.1, 0.16), metal); lock.position.set(0, -0.3, z); g.add(lock); }
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 1.42), PM("#1e140e")); seam.position.y = -0.42; g.add(seam);
+    g.position.set(0, -0.05, 0.05); g.traverse((o) => { o.castShadow = true; });
     return g;
   },
   phone: (color) => {
@@ -293,6 +315,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     if (a.glow) av.setFaceGlow(a.glow);
     const fadeMats: THREE.Material[] = [];
     if (a.fade?.length) av.root.traverse((o) => { const m = (o as THREE.Mesh).material; for (const mm of (Array.isArray(m) ? m : m ? [m] : []) as THREE.Material[]) if (!fadeMats.includes(mm)) { mm.transparent = true; fadeMats.push(mm); } });
+    const er: Erasable | null = a.erase?.length ? makeErasable(av.root) : null;
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
@@ -312,7 +335,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     };
     let tag: Tag | null = null;
     if (a.tag) { tag = new Tag(a.tag.size ?? 0.85); scene.add(tag.group); }
-    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats, holdR, tag };
+    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats, holdR, tag, er };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -335,7 +358,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats, holdR, tag }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats, holdR, tag, er }, ai) => {
       const [x, z, dist, heading] = at(local);
       let y = a.y ?? 0, px = x, pz = z;
       if (a.air?.length) { const p = lerpKeys(a.air.map((k) => ({ f: k.f, v: k.pos })), local); px = p[0]; y = p[1]; pz = p[2]; }
@@ -345,6 +368,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         const op = Math.max(0, Math.min(1, lerpKeys(a.fade.map((k) => ({ f: k.f, v: [k.v] })), local)[0]));
         for (const m of fadeMats) { m.opacity = op; m.depthWrite = op > 0.97; }
         if (op < 0.01) holder.visible = false;
+      }
+      if (er && a.erase) {
+        const v = Math.max(0, Math.min(1, lerpKeys(a.erase.map((k) => ({ f: k.f, v: [k.v] })), local)[0]));
+        er.set(v, start + local); (blob.material as THREE.MeshBasicMaterial).opacity = 1 - v;
+        if (v > 0.995) holder.visible = false;
       }
       blob.position.set(px, 0.02, pz); blob.visible = !a.attach && holder.visible && y < 1.5;
       if (a.rot?.length) { const r = lerpKeys(a.rot.map((k) => ({ f: k.f, v: k.v })), local); tilt.rotation.set(THREE.MathUtils.degToRad(r[0]), 0, THREE.MathUtils.degToRad(r[1])); }

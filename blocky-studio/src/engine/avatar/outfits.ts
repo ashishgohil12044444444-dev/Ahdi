@@ -363,6 +363,12 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts, i
       }
     }
     drawFace(face.getContext("2d")!, F, spec, opts, ink, iris);
+    if (spec.smear) { // blur the drawing hard and drag it down, then lay smudges of skin over it: no clear feature survives
+      const t = document.createElement("canvas"); t.width = t.height = F; const tg = t.getContext("2d")!;
+      tg.filter = "blur(36px)"; tg.drawImage(face, 0, 0); tg.filter = "blur(18px)"; tg.globalAlpha = 0.45; tg.drawImage(face, 0, 30); tg.drawImage(face, 18, 64); tg.globalAlpha = 1; tg.filter = "none";
+      const fg = face.getContext("2d")!; fg.clearRect(0, 0, F, F); fg.globalAlpha = 0.5; fg.drawImage(t, 0, 0); fg.globalAlpha = 1;
+      const rr = rng(97); for (let k = 0; k < 14; k++) { const x = F * (0.25 + rr() * 0.5), y = F * (0.3 + rr() * 0.45), rad = F * (0.04 + rr() * 0.08); const gr = fg.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, skin + "cc"); gr.addColorStop(1, skin + "00"); fg.fillStyle = gr; fg.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+    }
     // columns covering angles -80..80 degrees around the front
     for (let x = 0; x < 1024; x++) {
       const ang = (x / 1024 - 0.5) * Math.PI * 2;

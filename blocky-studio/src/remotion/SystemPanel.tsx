@@ -16,6 +16,7 @@ export type Panel = {
   pos?: "top" | "center" | "low" | "left" | "right";
   width?: number;                        // fraction of the frame width (default 0.46)
   glitch?: boolean;                      // the box shakes and splits colour (an error, an entity the System can't read)
+  kind?: "title";                        // "title": no box, just the title in quiet spaced capitals that fade in, drift apart and blur away
 };
 
 const TONES = {
@@ -98,9 +99,23 @@ const PanelBox: React.FC<{ p: Panel; frame: number }> = ({ p, frame }) => {
   );
 };
 
+// a film title over black: thin spaced capitals, a slow fade in, the letters drifting apart, then a blur away
+const TitleCard: React.FC<{ p: Panel; frame: number }> = ({ p, frame }) => {
+  const { width, height } = useVideoConfig();
+  const k = height / 1080, local = frame - p.f0, len = p.f1 - p.f0, u = local / Math.max(1, len);
+  const fin = Math.min(1, local / 18), fout = Math.min(1, (p.f1 - frame) / 16), op = Math.min(fin, fout) * 0.92;
+  const spread = 14 + u * 10, blur = (1 - fout) * 6 * k;
+  return (
+    <div style={{ position: "absolute", top: "50%", left: 0, width, transform: "translateY(-50%)", textAlign: "center", opacity: op, filter: blur ? `blur(${blur}px)` : undefined }}>
+      <div style={{ fontFamily: "PanelText", fontSize: 58 * k, letterSpacing: spread * k, paddingLeft: spread * k, color: "#c9d0d8", textShadow: `0 0 ${10 * k}px rgba(160,175,190,0.25)` }}>{p.title}</div>
+      {p.lines?.length ? <div style={{ marginTop: 18 * k, fontFamily: "PanelText", fontSize: 22 * k, letterSpacing: 6 * k, color: "#7d8692" }}>{p.lines[0]}</div> : null}
+    </div>
+  );
+};
+
 export const SystemPanels: React.FC<{ panels?: Panel[] }> = ({ panels }) => {
   const frame = useCurrentFrame();
   const ready = usePanelFonts();
   if (!ready || !panels?.length) return null;
-  return <>{panels.filter((p) => frame >= p.f0 && frame < p.f1).map((p, i) => <PanelBox key={i} p={p} frame={frame} />)}</>;
+  return <>{panels.filter((p) => frame >= p.f0 && frame < p.f1).map((p, i) => p.kind === "title" ? <TitleCard key={i} p={p} frame={frame} /> : <PanelBox key={i} p={p} frame={frame} />)}</>;
 };

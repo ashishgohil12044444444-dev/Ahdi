@@ -93,7 +93,7 @@ export class Avatar {
     if (def.collar) this.buildCollar(def.collar);
     if (def.mask) this.buildMask(def.mask);
     this.buildGear(def);
-    if (def.wear) buildWear(def.wear, { lean: this.lean, head: this.head, shoulder: this.shoulder, hip: this.hip });
+    if (def.wear) buildWear(def.wear, { lean: this.lean, head: this.head, shoulder: this.shoulder, hip: this.hip }, def);
     if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
   }

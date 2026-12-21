@@ -1,0 +1,25 @@
+# id|speaker|exaggeration|cfg|text   (speaker NARR = Arun, the narrator; a low cfg slows the pace, the ellipses give the pauses)
+V01|NARR|0.45|0.2|When everyone stops thinking about you... you don't exist at all.
+V02|NARR|0.4|0.25|In this world, you have no real existence of your own.
+V03|NARR|0.4|0.25|We tell ourselves we have a name... a face... an identity.
+V04|NARR|0.45|0.25|Yet we were never truly in control of it.
+V05|NARR|0.4|0.25|Every mind paints a different picture of you.
+V06|NARR|0.45|0.25|For some, you're the shelter they found in the dark.
+V07|NARR|0.45|0.25|For others, you're the mistakes that still sting today.
+V08|NARR|0.4|0.25|In her fear, one version of you is written.
+V09|NARR|0.4|0.2|In his memories... you're someone else.
+V10|NARR|0.4|0.25|Friends call you strong.
+V11|NARR|0.4|0.25|Strangers watch you with doubt.
+V12|NARR|0.45|0.2|And the one who used to be closest to you... probably sees you as an unfinished question.
+V13|NARR|0.45|0.2|So ask yourself... when everyone builds a different you, where does the real you survive?
+V14|NARR|0.4|0.25|Stand in front of the glass, and look.
+V15|NARR|0.45|0.2|There's no clear face inside... just a blurred shape.
+V16|NARR|0.4|0.2|The voice is the same. The breath is the same.
+V17|NARR|0.45|0.2|Yet the moment no one is watching... even that shape loses its weight.
+V18|NARR|0.4|0.25|Little by little, the crowd clears out.
+V19|NARR|0.4|0.25|People head back to their homes... back to their own lives.
+V20|NARR|0.4|0.2|The platform goes quiet.
+V21|NARR|0.45|0.2|And as the gazes pull away, your edges start to erase.
+V22|NARR|0.45|0.2|Because you aren't the hero, or the villain, of any story.
+V23|NARR|0.5|0.2|You are their thought.
+V24|NARR|0.45|0.2|And when everyone stops thinking about you... you don't exist at all.
