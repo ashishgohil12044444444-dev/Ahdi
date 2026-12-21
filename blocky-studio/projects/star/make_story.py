@@ -230,7 +230,8 @@ def story():
     begin(23.6)
     n = N()
     S("13_night", "room", [ME(*SEAT, 180, "aHappy", room=True, y=0.75, clips=[HELD("sitDesk")], faces=[(42, "aCalm")])],
-      TK([(0, (0.0, 5.6, -5.2), (0, 5.6, -7.3)), (round(n * 0.45), (1.6, 8.4, -1.4), (0, 5.2, -6.0)), (n - 1, (5.2, 8.2, 5.6), (-0.4, 4.4, -4.2), "easeInOutSine")], fov=48),
+      TK([(0, (0.0, 5.7, -5.3), (0, 5.6, -7.3)), (round(n * 0.3), (0.8, 7.7, -4.7), (0, 5.4, -6.9)), (round(n * 0.6), (2.6, 8.5, -1.6), (0, 5.0, -5.8)),
+          (n - 1, (5.2, 8.2, 5.6), (-0.4, 4.4, -4.2), "easeInOutSine")], fov=48),
       setParams={"timer": TIMER()},
       vfx=[FLASH(0, "#ffffff", 0.5, 8)],
       sfx=[{"type": "transition", "at": 0, "gain": -10}, {"type": "cricket", "dur": "shot", "gain": -26}, {"type": "clock_tick", "at": 40, "gain": -18}, {"type": "clock_tick", "at": 70, "gain": -18}])
