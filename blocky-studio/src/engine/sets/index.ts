@@ -98,3 +98,8 @@ sets.add("sectorEdge", (scene, p) => buildEdge(scene, { ...EDGE_DEFAULTS, ...(p 
 import { buildDiner, buildRankStreet, DINER_DEFAULTS, RANK_STREET_DEFAULTS, type DinerParams, type RankStreetParams } from "./heartbeatSets";
 sets.add("rankStreet", (scene, p) => buildRankStreet(scene, { ...RANK_STREET_DEFAULTS, ...(p as Partial<RankStreetParams>) }));
 sets.add("diner", (scene, p) => buildDiner(scene, { ...DINER_DEFAULTS, ...(p as Partial<DinerParams>) }));
+
+// ---- "The Star" sets
+import { buildGamerRoom, buildStarArena, GAMER_ROOM_DEFAULTS, STAR_ARENA_DEFAULTS, type GamerRoomParams, type StarArenaParams } from "./starSets";
+sets.add("starArena", (scene, p) => buildStarArena(scene, { ...STAR_ARENA_DEFAULTS, ...(p as Partial<StarArenaParams>) }));
+sets.add("gamerRoom", (scene, p) => buildGamerRoom(scene as THREE.Scene, { ...GAMER_ROOM_DEFAULTS, ...(p as Partial<GamerRoomParams>) }));

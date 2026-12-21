@@ -62,6 +62,41 @@ export const characterDef = z.object({
   pauldrons: hex.optional(),
   /** an empty scabbard at the left hip (colour) */
   scabbard: hex.optional(),
+  /** 3D clothes: real geometry layered over the body (each part is optional; colours) */
+  wear: z.object({
+    /** fabric parts get soft rounded edges and a knit relief (default true) */
+    soft: z.boolean().optional(),
+    /** a hood lying on the back with a roll round the neck */
+    hood: hex.optional(),
+    /** hoodie drawstrings with metal tips */
+    strings: hex.optional(),
+    /** a kangaroo pocket on the belly */
+    pocket: hex.optional(),
+    /** a raised zip down the front with a pull tab */
+    zip: hex.optional(),
+    /** ribbed waistband at the bottom of the top */
+    hem: hex.optional(),
+    /** ribbed cuffs at the wrists */
+    cuffs: hex.optional(),
+    /** a stand-up jacket collar */
+    collar: hex.optional(),
+    /** a quilted puffer jacket: padded bands round the body and arms */
+    puffer: hex.optional(),
+    /** a belt with a buckle */
+    belt: z.object({ color: hex, buckle: hex.optional() }).strict().optional(),
+    /** rolled-up trouser cuffs above the shoes */
+    rolled: hex.optional(),
+    /** cargo pockets on the outside of the legs */
+    cargo: hex.optional(),
+    /** chunky sneakers: upper, sole, laces, a stripe */
+    shoes: z.object({ color: hex, sole: hex.optional(), laces: hex.optional(), stripe: hex.optional() }).strict().optional(),
+    /** a gaming headset with glowing ear cups and a mic */
+    headset: z.object({ color: hex, glow: hex.optional() }).strict().optional(),
+    /** a wristwatch on the left wrist */
+    watch: hex.optional(),
+    /** a small backpack */
+    backpack: hex.optional(),
+  }).strict().optional(),
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),

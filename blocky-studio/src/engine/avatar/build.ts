@@ -9,6 +9,7 @@ import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, stoneHeadTexture, stoneSkin, torsoFront, torsoSide } from "./outfits";
 import { rng } from "../core/rng";
+import { buildWear, knitNormal, rbox, twillNormal } from "./wear";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -49,24 +50,27 @@ export class Avatar {
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const fine = !def.outline; // the drawn stone peg-people stay plain
-    const side = mat({ map: torsoSide(outfit.torso, fine) }), top = mat({ color: outfit.torso.color });
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso, fine) }), side]));
+    // 3D clothes: the body's cloth gets soft rounded edges and a knit / denim relief; the layers come in buildWear
+    const soft = !!def.wear && def.wear.soft !== false;
+    const knit = (m: THREE.MeshStandardMaterial, twill = false) => { if (soft) { m.normalMap = twill ? twillNormal() : knitNormal(); m.normalScale.set(0.6, 0.6); } return m; };
+    const side = knit(mat({ map: torsoSide(outfit.torso, fine) })), top = knit(mat({ color: outfit.torso.color }));
+    const torso = shadow(new THREE.Mesh(soft ? rbox(2, 2, 1, 0.08) : TORSO, [side, side, top, top, knit(mat({ map: torsoFront(outfit.torso, fine) })), side]));
     torso.position.y = 3;
     this.lean.add(torso);
 
-    const armM = mat({ map: armSide(outfit, skin, fine) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
-    const legM = mat({ map: legSide(outfit, skin, fine) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    const armM = knit(mat({ map: armSide(outfit, skin, fine) })), armTop = knit(mat({ color: outfit.sleeves?.color ?? outfit.torso.color })), hand = mat({ color: skin });
+    const legM = knit(mat({ map: legSide(outfit, skin, fine) }), true), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
       this.shoulder[s].position.set(sx * 1, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
-      const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
+      const arm = shadow(new THREE.Mesh(soft ? rbox(1, 2, 1, 0.07) : LIMB, [armM, armM, armTop, hand, armM, armM]));
       arm.position.set(sx * 0.5, -1, 0);
       this.shoulder[s].add(arm);
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
-      const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
+      const leg = shadow(new THREE.Mesh(soft ? rbox(0.975, 2, 1, 0.07) : LEG, [legM, legM, legTop, sole, legM, legM]));
       leg.position.y = -1;
       this.hip[s].add(leg);
       this.legsMeshes.push(leg);
@@ -89,6 +93,7 @@ export class Avatar {
     if (def.collar) this.buildCollar(def.collar);
     if (def.mask) this.buildMask(def.mask);
     this.buildGear(def);
+    if (def.wear) buildWear(def.wear, { lean: this.lean, head: this.head, shoulder: this.shoulder, hip: this.hip });
     if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
   }

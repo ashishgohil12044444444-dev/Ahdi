@@ -72,6 +72,8 @@ export class Engine {
   renderFrame(frame: number) {
     this.update(frame);
     const s = this.stage;
+    // a scene may draw other views into textures first (a monitor showing a live picture): scene.userData.preRender
+    for (const fn of (s.scene.userData.preRender ?? []) as ((r: THREE.WebGLRenderer, f: number) => void)[]) fn(this.renderer, frame);
     if (s.post) {
       let c = this.composers.get(s);
       if (!c) this.composers.set(s, (c = makePipeline(this.renderer, s.scene, s.camera, this.width * this.scale, this.height * this.scale, s.post)));

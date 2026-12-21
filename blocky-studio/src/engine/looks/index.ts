@@ -129,6 +129,22 @@ looks.add("HB_GOLDEN", { sky: { top: "#5a8ad8", horizon: "#ffd8a0", gradientHeig
   lights: { hemi: { sky: "#fff0d8", ground: "#9a8060", intensity: 1.5 }, key: { color: "#ffd8a0", intensity: 2.6, from: [-0.6, 0.55, 0.6], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.45, radius: 0.8, threshold: 0.86 }, ao: { radius: 1.2, intensity: 0.5 }, grade: { saturation: 1.14, contrast: 1.03, lift: [0.01, 0.005, 0], gain: [1.06, 1.0, 0.92], gamma: 1, vignette: 0.12 } } });
 
+/** "The Star": the game server, a bright saturated noon over a sea of clouds */
+looks.add("STAR_DAY", { sky: { top: "#3a8ae8", horizon: "#cfe8fb", gradientHeight: 0.42, haze: "#e8f4fc", hazeHeight: 0.06, cloudLight: "#ffffff", cloudDark: "#c8dcf0", cloudCover: 0.35, cloudScale: 1.2, cloudSeed: 4 },
+  fog: { color: "#d8ecfa", density: 0.0016 },
+  lights: { hemi: { sky: "#eaf4ff", ground: "#8a9a7a", intensity: 1.4 }, key: { color: "#fff4e0", intensity: 2.2, from: [0.45, 0.8, 0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.3, radius: 0.6, threshold: 0.93 }, ao: { radius: 1.2, intensity: 0.5 }, grade: { saturation: 1.18, contrast: 1.04, lift: [0, 0, 0.01], gain: [1.02, 1.0, 1.0], gamma: 1, vignette: 0.1 } } });
+/** "The Star": the bedroom at night: moonlight through the blinds, the LED strip, the screen */
+looks.add("STAR_ROOM", { sky: { top: "#04060e", horizon: "#0a1024", gradientHeight: 0.4, haze: "#0a1024", hazeHeight: 0.05, cloudLight: "#1a2040", cloudDark: "#04060e", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#0a0e1e", density: 0.002 },
+  lights: { hemi: { sky: "#6a78b8", ground: "#2a2030", intensity: 0.85 }, key: { color: "#8aa8ff", intensity: 0.5, from: [-0.8, 0.6, 0.15], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.7, radius: 0.7, threshold: 0.72 }, ao: { radius: 1.0, intensity: 0.6 }, grade: { saturation: 1.1, contrast: 1.08, lift: [0.005, 0.005, 0.02], gain: [0.98, 0.98, 1.06], gamma: 1, vignette: 0.3 } } });
+/** "The Star": the same room once the lamp dies and the Star turns red */
+looks.add("STAR_ROOM_RED", { sky: { top: "#04060e", horizon: "#0a1024", gradientHeight: 0.4, haze: "#0a1024", hazeHeight: 0.05, cloudLight: "#1a2040", cloudDark: "#04060e", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#12040a", density: 0.004 },
+  lights: { hemi: { sky: "#5a4a7a", ground: "#2a1018", intensity: 0.35 }, key: { color: "#7a90e0", intensity: 0.35, from: [-0.8, 0.6, 0.15], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.85, radius: 0.8, threshold: 0.68 }, ao: { radius: 1.0, intensity: 0.65 }, grade: { saturation: 1.12, contrast: 1.12, lift: [0.015, 0, 0.005], gain: [1.06, 0.92, 0.95], gamma: 1, vignette: 0.42 } } });
+
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));
   scene.fog = new THREE.FogExp2(look.fog.color, look.fog.density);

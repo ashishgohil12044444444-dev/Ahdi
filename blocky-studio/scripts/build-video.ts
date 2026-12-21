@@ -46,7 +46,13 @@ const captionText = (spoken: string) => {
 const hidden = (story.noCaptions ?? []) as [number, number][];
 const captions = words.map((w, i) => ({ w: hidden.some(([a, b]) => i >= a && i <= b) ? "" : captionText(w.w), f: frameOf(i) }))
   .filter((c, i) => c.w || hidden.some(([a]) => a === i));
-if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start
+// nothing blank at the start, unless the story opens on a silent scene (captionLeadBlank)
+if (captions.length && captions[0].f > 0 && !story.captionLeadBlank) captions[0].f = Math.min(captions[0].f, 2);
+// blankGaps: s  -> a pause longer than this clears the last word off the screen shortly after it is said
+if (story.blankGaps) words.forEach((w, i) => {
+  const next = i + 1 < words.length ? words[i + 1].t : Infinity;
+  if (next - w.end > story.blankGaps) captions.push({ w: "", f: Math.round((w.end + 0.35) * FPS) });
+});
 
 // caption-only sound words sit in the pause after a spoken word
 const sounds: { t: number; type: string; dur?: number; gain?: number }[] = [];

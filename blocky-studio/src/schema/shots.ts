@@ -30,9 +30,9 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad"]).optional(),
   /** item in the left hand */
-  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle"]).optional(),
+  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad"]).optional(),
   /** turn the hand items (degrees [x, y, z] about the fist). Blades point along the arm's forward (+Z when the arm hangs) */
   propRot: z.tuple([z.number(), z.number(), z.number()]).optional(),
   propRotL: z.tuple([z.number(), z.number(), z.number()]).optional(),

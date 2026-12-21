@@ -21,6 +21,7 @@ import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
 import { flicker, glitchAt, Tag } from "../vfx/rank";
 import "../vfx/heartbeat";
+import "../vfx/star";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -44,6 +45,21 @@ const lerpKeys = (keys: { f: number; v: number[] }[], f: number) => {
 const PM = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const upright = (m: THREE.Mesh) => { m.rotation.x = Math.PI / 2; return m; }; // a cylinder standing on the tray / in the hand (axis along local Z)
 export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
+  dodgeball: (color) => { // a rubber dodgeball with two seams, held in the palm
+    const g = new THREE.Group(), m = PM(color ?? "#e8402e", { roughness: 0.55 }), seam = PM("#f4f2ea", { roughness: 0.6 });
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), m); g.add(ball);
+    for (const r of [0, Math.PI / 2]) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.625, 0.03, 6, 40), seam); t.rotation.y = r; g.add(t); }
+    g.position.set(0, -0.2, 0.62); g.traverse((o) => { o.castShadow = true; });
+    return g;
+  },
+  gamepad: (color) => { // a game controller: body, two grips, sticks and lit buttons
+    const g = new THREE.Group(), m = PM(color ?? "#1c1c22", { roughness: 0.45 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.22), m); g.add(body);
+    for (const sx of [-1, 1]) { const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.36, 4, 8), m); grip.position.set(sx * 0.46, -0.3, 0); grip.rotation.z = sx * 0.35; g.add(grip); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 10), PM("#3a3a44")); st.rotation.x = Math.PI / 2; st.position.set(sx * 0.18, -0.08, 0.14); g.add(st); }
+    for (const [x, y, c] of [[0.38, 0.1, "#3ad86a"], [0.46, 0.02, "#e8402e"], [0.3, 0.02, "#3a8ad8"], [0.38, -0.06, "#f2c230"]] as const) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })); b.position.set(x, y, 0.12); g.add(b); }
+    g.position.set(-0.4, -0.3, 0.4); g.rotation.x = -0.4;
+    return g;
+  },
   tray: (color) => { // a canteen tray: steel plate of rice and dal, a roti, a glass of water
     const g = new THREE.Group(), steel = PM("#c4c8cc", { metalness: 0.5, roughness: 0.35 });
     const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.1), PM(color ?? "#d8dce0", { metalness: 0.4, roughness: 0.4 })); g.add(t);
