@@ -167,7 +167,7 @@ def story():
       crowds=STREET_CROWD(), vfx=[black_in(0, 16)], sfx=[CITY(-12), {"type": "heartbeat", "at": 8, "gain": -8}])
     panel(0.2, 3.0, tone="blue", title="TRIPLE ZERO", lines=["A Heartbeat Rank story"], typeEndT=1.4, pos="center", width=0.4)
     begin(8)  # (glowing) Heartbeat Rank floating above their head,
-    S("02_tags", "day", [], C((-12.0, 4.6, 8.0), (-12.0, 4.0, 24.4), (-8.0, 4.6, 8.0), (-8.0, 4.0, 24.4), fov=40),
+    S("02_tags", "day", [], C((-9.0, 4.6, 8.0), (-9.6, 4.0, 24.4), (-9.0, 4.6, 9.2), (-8.4, 4.0, 24.4), fov=40),
       crowds=[{"palette": "city", "count": 18, "area": [-18, 21.8, -2, 26.4], "walk": 0.8, "bothWays": True, "facing": 90, "tags": {"fraction": 1, "size": 0.75}}],
       sfx=[CITY(-14), {"type": "sys_blip", "word": 9, "gain": -14}])
     begin(15)  # Jax is the joke of the neighborhood.
@@ -213,7 +213,7 @@ def story():
     begin(72)  # and snaps a wooden spoon in half.
     k = LF(73)
     S("13_snap", "diner", [P("dad", -3.0, -5.5, 0, "aGoofy", prop="spoon", tag=DADTAG(), clips=[HELD("stir")], faces=[(73, "aShock")]),],
-      C((-3.4, 5.4, 0.2), (-4.4, 4.2, -3.8), (-3.5, 5.3, -0.1), (-4.4, 4.2, -3.8), fov=36, shake=IMPACT(k, 0.4)),
+      C((-1.8, 6.2, 1.8), (-3.9, 4.7, -4.4), (-1.9, 6.1, 1.4), (-3.9, 4.7, -4.4), fov=42, shake=IMPACT(k, 0.4)), setParams={"steam": False, "lamps": 0.45},
       vfx=[BURST((-4.5, 4.4, -3.6), k, 2.0, "radial", "#ffffff", 8), thing("spoonHalf", [{"f": k, "pos": [-4.6, 4.6, -3.6], "rot": [0, 0, 20]}, {"f": k + 16, "pos": [-6.0, 3.2, -2.4], "rot": [300, 80, 200], "ease": "in"}], show=[k, 999])],
       sfx=[KITCHEN(-18), {"type": "wood_snap", "word": 73, "gain": -2}])
     shots[-1]["actors"][0]["propLen"] = [{"f": 0, "v": 1}, {"f": k, "v": 0.45}]
@@ -271,8 +271,7 @@ def story():
       vfx=[{"type": "cage", **CAGE, "bars": 3, "glow": 1.3}], sfx=[DRONE(-16), {"type": "rune_hum", "dur": "shot", "gain": -18}])
     begin(129)  # JAX: Grandpa! Let him go!
     S("23_lethimgo", "dark", [P("jax", -8.6, 1.4, yaw_to(-8.6, 1.4, *PUP), "aRage", tag=JAXTAG(glitch=0.6), talk=[129, 132], clips=[("guard", 130)])],
-      FACE(-8.6, 1.4, 0.82, yaw_to(-8.6, 1.4, *PUP) - 22, 0.28, 38, dy=-0.3), vfx=[VIOLET((-8, 3, 2), (6, 4, 6), 30)],
-      sfx=[DRONE(-16)])
+      FACE(-8.6, 1.4, 0.82, yaw_to(-8.6, 1.4, *PUP) - 22, 0.28, 38, dy=-0.3), sfx=[DRONE(-16)])
     begin(133)  # Jax rushes forward,
     n = N()
     S("24_rush", "dark", [P("jax", *JRUN0, yaw_to(*JRUN0, *PUP), "aRage", tag=JAXTAG(), path=[{"u": 0, "pos": list(JRUN0)}, {"u": 1, "pos": list(JRUN1)}], clips=[("runLeaning", AT(0))]),
