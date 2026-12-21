@@ -8,6 +8,7 @@ import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { Tag } from "../vfx/rank";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
@@ -20,6 +21,8 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   aether: { shirts: ["#f4efe6", "#e8dcc0", "#d8b04a", "#cfd6e0", "#e6e8f0", "#b8c8e0", "#f2ead8"], legs: ["#e8e2d6", "#c8c0b0", "#8a96a8", "#d8dae2"], flag: "#d8b04a" },
   /** the Under-Silt: ash-grey, rust and brown work clothes */
   silt: { shirts: ["#5a5248", "#4a4a52", "#6a5440", "#7a5a3a", "#3e3a36", "#5e544a"], legs: ["#3a342e", "#2e2c30", "#4a4036", "#2a2622"], flag: "#7a5a3a" },
+  /** a busy city street: bright everyday clothes */
+  city: { shirts: ["#e8742a", "#2a8ad8", "#f2f2ee", "#d83a4a", "#3aa86a", "#f2c230", "#8a4ac8", "#1e2a3a", "#e87aa8", "#4ac8c8"], legs: ["#2a3a5a", "#1c1c20", "#5a6a8a", "#7a6a4a", "#3a3a3e"], flag: "#2a8ad8" },
 };
 const SKINS = ["#e8c6a2", "#d7a07c", "#c98f66", "#8a5a3a", "#f0d2b4", "#4a2c22"];
 const HAIRS = ["#17120f", "#3a2418", "#7a3a22", "#c9a878", "#e3cf7a", "#c4201a", "#6a6e74"];
@@ -37,7 +40,9 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "school" | "college" | "aether" | "silt";
+  palette: "fire" | "water" | "school" | "college" | "aether" | "silt" | "city";
+  /** floating rank tags over heads (see the shots schema) */
+  tags?: { fraction?: number; size?: number; stealAt?: number; stealTo?: [number, number, number]; returnAt?: number; style?: string; dead?: boolean };
   /** fraction that have wings on their backs, and the wing colours to pick from */
   wings?: number;
   wingColors?: string[];
@@ -156,6 +161,14 @@ export const buildCrowd = (spec: CrowdSpec) => {
     wingWho.forEach((w, k) => { (w as typeof w & { wk: number }).wk = k; wingIM!.setColorAt(k, c.set(wc[Math.floor(hash01(w.i * 3 + 1, seed) * wc.length)])); });
     g.add(wingIM);
   }
+  // rank tags: one sprite per tagged member, a random three-digit rank
+  const tagged = spec.tags ? who.filter((w) => hash01(w.i * 11 + 4, seed + 21) < (spec.tags!.fraction ?? 1)).map((w) => {
+    const t = new Tag(spec.tags!.size ?? 0.75), num = String(100 + Math.floor(hash01(w.i * 13 + 7, seed + 5) * 880));
+    g.add(t.group); return { w, t, num, lag: Math.floor(hash01(w.i * 17 + 9, seed) * 18) };
+  }) : [];
+  const headPos = new THREE.Vector3(), arc = (a: THREE.Vector3, b: number[], u: number, out: THREE.Vector3) => {
+    const e = u * u * (3 - 2 * u); out.set(a.x + (b[0] - a.x) * e, a.y + (b[1] - a.y) * e + Math.sin(u * Math.PI) * 3, a.z + (b[2] - a.z) * e); return out;
+  };
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
     local.makeTranslation(x, y, z);
@@ -184,6 +197,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       const lift = (spec.y ?? 0) + (spec.sit !== undefined ? spec.sit - 1.5 : 0);
       if (spec.sit !== undefined) { swing = Math.PI / 2; bob = 0; if (!w.cheer) up = upR = 0.6; }
       base.makeRotationY(yaw).setPosition(x, bob + lift + w.ty, z);
+      (w as typeof w & { cur?: THREE.Vector3 }).cur = new THREE.Vector3(x, lift + w.ty, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       if (spec.sit !== undefined) { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, -swing); }
       else { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing); }
@@ -193,6 +207,24 @@ export const buildCrowd = (spec: CrowdSpec) => {
       put(grp.im, w.slot, 0, 3.96, 0);
       const wk = (w as typeof w & { wk?: number }).wk;
       if (wingIM && wk !== undefined) put(wingIM, wk, 0, 0, 0);
+    }
+    for (const tg of tagged) {
+      const ts = spec.tags!, w = tg.w;
+      const mp = (w as typeof w & { cur?: THREE.Vector3 }).cur; if (!mp) continue;
+      headPos.set(mp.x, mp.y + 5.45, mp.z);
+      const style = ts.style ?? "num";
+      let pos = headPos, op = 1, text = tg.num, st = style, sc = 1;
+      const s0 = ts.stealAt !== undefined ? ts.stealAt + tg.lag : Infinity, r0 = ts.returnAt !== undefined ? ts.returnAt + tg.lag : Infinity;
+      if (f >= s0 && f < r0) {
+        const u = Math.min(1, (f - s0) / 22);
+        if (u < 1) { pos = arc(headPos, ts.stealTo ?? [0, 8, 0], u, new THREE.Vector3()); st = "stolen"; sc = 1 - u * 0.5; }
+        else if (ts.dead) { text = "---"; st = "dead"; }
+        else op = 0;
+      } else if (f >= r0) {
+        const u = Math.min(1, (f - r0) / 22);
+        if (u < 1) { const from = new THREE.Vector3(...(ts.stealTo ?? [0, 8, 0])); pos = arc(from, [headPos.x, headPos.y, headPos.z], u, new THREE.Vector3()); sc = 0.5 + u * 0.5; st = "gold"; }
+      }
+      tg.t.group.position.copy(pos); tg.t.set(text, st, op, 1, sc);
     }
     for (const im of [legL, legR, torso, armL, armR, hairS, hairB]) im.instanceMatrix.needsUpdate = true;
     if (wingIM) wingIM.instanceMatrix.needsUpdate = true;

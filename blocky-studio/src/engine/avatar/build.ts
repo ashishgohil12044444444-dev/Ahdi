@@ -85,6 +85,9 @@ export class Avatar {
       for (const sx of [1, -1]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.17, 4, 8), mm); m.rotation.z = Math.PI / 2 + sx * 0.32; m.position.set(sx * 0.1, 0.35, 0.585); this.head.add(m); }
     }
     this.lean.add(this.head);
+    if (def.headScale) this.head.scale.setScalar(def.headScale);
+    if (def.collar) this.buildCollar(def.collar);
+    if (def.mask) this.buildMask(def.mask);
     this.buildGear(def);
     if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
@@ -283,6 +286,78 @@ export class Avatar {
     g.position.set(0, 0.645, 0.6); this.head.add(g);
   }
 
+  // ---- "Triple Zero": a rusted collar with a tag plate, and a theatre mask that can be torn in half
+  private collarG: THREE.Group | null = null;
+  private maskFull: THREE.Mesh | null = null;
+  private maskHalf: THREE.Mesh | null = null;
+  private buildCollar(c: NonNullable<CharacterDef["collar"]>) {
+    const cv = document.createElement("canvas"); cv.width = 256; cv.height = 64;
+    const g = cv.getContext("2d")!, r = rng(5);
+    g.fillStyle = c.color; g.fillRect(0, 0, 256, 64);
+    for (let k = 0; k < 500; k++) { g.fillStyle = r() < 0.5 ? "rgba(140,60,20,0.35)" : "rgba(30,20,10,0.3)"; const s = 1 + r() * 4; g.fillRect(r() * 256, r() * 64, s, s); }
+    g.fillStyle = "rgba(0,0,0,0.35)"; for (let x = 6; x < 256; x += 22) { g.beginPath(); g.arc(x, 32, 3, 0, Math.PI * 2); g.fill(); }
+    const ring = new THREE.CanvasTexture(cv); ring.colorSpace = THREE.SRGBColorSpace; ring.wrapS = THREE.RepeatWrapping; ring.repeat.set(3, 1);
+    const metal = new THREE.MeshStandardMaterial({ map: ring, roughness: 0.55, metalness: 0.55 });
+    const grp = new THREE.Group(); grp.position.set(0, 3.98, 0);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.74, 0.24, 28, 1, true), metal); band.material.side = THREE.DoubleSide; band.castShadow = true; grp.add(band);
+    for (const y of [-0.12, 0.12]) { const lip = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.035, 6, 28), metal); lip.rotation.x = Math.PI / 2; lip.position.y = y; grp.add(lip); }
+    const tv = document.createElement("canvas"); tv.width = 256; tv.height = 160;
+    const t = tv.getContext("2d")!;
+    t.fillStyle = c.plate ?? "#7a6a5a"; t.fillRect(0, 0, 256, 160);
+    for (let k = 0; k < 300; k++) { t.fillStyle = r() < 0.5 ? "rgba(150,70,20,0.4)" : "rgba(20,15,10,0.3)"; const s = 1 + r() * 5; t.fillRect(r() * 256, r() * 160, s, s); }
+    t.strokeStyle = "rgba(0,0,0,0.6)"; t.lineWidth = 8; t.strokeRect(6, 6, 244, 148);
+    t.fillStyle = "rgba(0,0,0,0.6)"; for (const [x, y] of [[20, 20], [236, 20], [20, 140], [236, 140]]) { t.beginPath(); t.arc(x, y, 7, 0, Math.PI * 2); t.fill(); }
+    if (c.text) { t.font = "900 72px Poppins, Arial Black, Impact, Arial"; t.textAlign = "center"; t.textBaseline = "middle"; t.fillStyle = "#c81e1e"; t.fillText(c.text, 128, 84); t.lineWidth = 3; t.strokeStyle = "rgba(40,0,0,0.7)"; t.strokeText(c.text, 128, 84); }
+    const tt = new THREE.CanvasTexture(tv); tt.colorSpace = THREE.SRGBColorSpace;
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.39, 0.06), [metal, metal, metal, metal, new THREE.MeshStandardMaterial({ map: tt, roughness: 0.5, metalness: 0.4 }), metal]);
+    plate.position.set(0, -0.3, 0.77); plate.rotation.x = -0.12; plate.castShadow = true; grp.add(plate);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 6, 12), metal); loop.position.set(0, -0.06, 0.76); grp.add(loop);
+    this.collarG = grp; this.lean.add(grp);
+  }
+  /** world position just above the top of the head (for the floating rank tag) */
+  headTop(out: THREE.Vector3) { return this.head.localToWorld(out.set(0, 1.3, 0)); }
+  /** show or hide the collar (ripped off, snapped back on) */
+  setCollar(on: boolean) { if (this.collarG) this.collarG.visible = on; }
+  private buildMask(m: NonNullable<CharacterDef["mask"]>) {
+    // a theatre mask: a shallow shell over the front of the head with a painted grin. u runs across the shell, v down it.
+    const paint = (half: boolean) => {
+      const W = 512, H = 512, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const g = cv.getContext("2d")!, ink = m.paint ?? "#1a1014", r = rng(half ? 13 : 7);
+      g.clearRect(0, 0, W, H);
+      g.save(); g.beginPath(); g.ellipse(W / 2, H * 0.5, W * 0.46, H * 0.48, 0, 0, Math.PI * 2);
+      if (half) { // keep only the viewer's left half, torn along a jagged line
+        g.restore(); g.save(); g.beginPath(); g.moveTo(0, 0); let x = W * 0.5; g.lineTo(x, 0);
+        for (let y = 0; y <= H; y += H / 18) { x = W * (0.47 + r() * 0.08); g.lineTo(x, y); } g.lineTo(0, H); g.closePath(); g.clip();
+        g.beginPath(); g.ellipse(W / 2, H * 0.5, W * 0.46, H * 0.48, 0, 0, Math.PI * 2);
+      }
+      const gr = g.createRadialGradient(W * 0.45, H * 0.4, 10, W / 2, H / 2, W * 0.5); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, m.color);
+      g.fillStyle = gr; g.fill(); g.lineWidth = 6; g.strokeStyle = "rgba(60,40,40,0.5)"; g.stroke();
+      // arched brows, slanted eye holes, rosy cheeks, the wide painted grin of a comedy mask
+      g.fillStyle = ink;
+      for (const sx of [-1, 1]) {
+        const cx = W / 2 + sx * W * 0.16;
+        g.beginPath(); g.moveTo(cx - sx * W * 0.1, H * 0.4); g.quadraticCurveTo(cx, H * 0.3, cx + sx * W * 0.1, H * 0.45); g.quadraticCurveTo(cx, H * 0.44, cx - sx * W * 0.1, H * 0.4); g.fill();
+        g.lineWidth = 10; g.strokeStyle = ink; g.beginPath(); g.moveTo(cx - sx * W * 0.12, H * 0.3); g.quadraticCurveTo(cx, H * 0.2, cx + sx * W * 0.12, H * 0.27); g.stroke();
+        const ck = g.createRadialGradient(cx + sx * W * 0.04, H * 0.62, 0, cx + sx * W * 0.04, H * 0.62, W * 0.09); ck.addColorStop(0, "rgba(220,80,90,0.55)"); ck.addColorStop(1, "rgba(220,80,90,0)");
+        g.fillStyle = ck; g.fillRect(cx - W * 0.12, H * 0.5, W * 0.24, H * 0.24); g.fillStyle = ink;
+      }
+      g.beginPath(); g.moveTo(W * 0.24, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.98, W * 0.76, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.8, W * 0.24, H * 0.66); g.fill();
+      g.fillStyle = "#f4ece0"; for (let k = 0; k < 7; k++) { const x = W * (0.32 + k * 0.06); g.fillRect(x, H * (0.72 + Math.sin((k / 6) * Math.PI) * 0.06), W * 0.035, H * 0.04); }
+      g.strokeStyle = "#c8a040"; g.lineWidth = 5; g.beginPath(); g.moveTo(W * 0.5, H * 0.08); g.lineTo(W * 0.5, H * 0.2); g.stroke(); // a gold seam on the brow
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(90,70,60,${0.05 + r() * 0.1})`; g.fillRect(r() * W, r() * H, 3, 3); }
+      g.restore();
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+    };
+    const geo = new THREE.CylinderGeometry(0.64, 0.6, 1.08, 24, 1, true, -1.25, 2.5); geo.translate(0, 0.62, 0);
+    const mk = (half: boolean) => { const me = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: paint(half), transparent: true, alphaTest: 0.5, roughness: 0.45, side: THREE.DoubleSide })); me.castShadow = true; this.head.add(me); return me; };
+    this.maskFull = mk(false); this.maskHalf = mk(true); this.maskHalf.visible = false;
+  }
+  /** 0 = the whole mask, 1 = torn: only the viewer's left half left, 2 = no mask */
+  setMask(state: number) {
+    if (!this.maskFull || !this.maskHalf) return;
+    this.maskFull.visible = state < 0.5; this.maskHalf.visible = state >= 0.5 && state < 1.5;
+  }
+
   /** attach something to the torso (it leans and bobs with it): a school bag on the back */
   torsoAnchor() { const a = new THREE.Object3D(); this.lean.add(a); return a; }
   /** attach something to the head (it turns with it) */
@@ -353,7 +428,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = this.def.stone ? stoneHeadTexture(this.def.skin, name, opts, this.def.ink ?? "#3a332c", this.def.stone.seed ?? 1) : headTexture(this.def.skin, name, opts, this.def.ink, this.def.iris);
+    this.headMat.map = this.def.stone ? stoneHeadTexture(this.def.skin, name, opts, this.def.ink ?? "#3a332c", this.def.stone.seed ?? 1) : headTexture(this.def.skin, name, opts, this.def.ink, this.def.iris, this.def.stubble);
     if (this.faceGlow > 0) this.headMat.emissiveMap = this.headMat.map;
     this.headMat.needsUpdate = true;
   }

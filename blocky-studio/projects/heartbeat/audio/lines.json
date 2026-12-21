@@ -1,0 +1,275 @@
+[
+ {
+  "i": 0,
+  "speaker": "NARR",
+  "text": "In a city where every citizen has a glowing Heartbeat Rank floating above their head, Jax is the joke of the neighborhood.",
+  "t": 0.4,
+  "end": 8.583
+ },
+ {
+  "i": 1,
+  "speaker": "NARR",
+  "text": "His number is stuck on a flickering triple zero, so everyone assumes he is weak.",
+  "t": 8.863,
+  "end": 14.26
+ },
+ {
+  "i": 2,
+  "speaker": "BULLY1",
+  "text": "Hey, look! It's Triple Zero!",
+  "t": 14.68,
+  "end": 17.21
+ },
+ {
+  "i": 3,
+  "speaker": "BULLY2",
+  "text": "Zero, zero, zero! My hamster has a higher rank than you!",
+  "t": 17.63,
+  "end": 21.863
+ },
+ {
+  "i": 4,
+  "speaker": "NARR",
+  "text": "Bully kids laugh at him on the sidewalk, while at home, his massive, overprotective dad tries to stir soup, and snaps a wooden spoon in half.",
+  "t": 22.283,
+  "end": 31.863
+ },
+ {
+  "i": 5,
+  "speaker": "DAD",
+  "text": "Oops. Heh. Weak spoon.",
+  "t": 32.283,
+  "end": 33.984
+ },
+ {
+  "i": 6,
+  "speaker": "NARR",
+  "text": "Dad always wears a rusted collar that reads Error, acting goofy and harmless.",
+  "t": 34.404,
+  "end": 39.843
+ },
+ {
+  "i": 7,
+  "speaker": "NARR",
+  "text": "Then the sky turns dark.",
+  "t": 40.643,
+  "end": 42.696
+ },
+ {
+  "i": 8,
+  "speaker": "NARR",
+  "text": "Purple fog swallows the street.",
+  "t": 42.976,
+  "end": 45.26
+ },
+ {
+  "i": 9,
+  "speaker": "NARR",
+  "text": "The Masked Puppeteer arrives, tearing glowing ranks straight out of people's chests, and locking Grandpa inside a cage of light.",
+  "t": 45.54,
+  "end": 53.881
+ },
+ {
+  "i": 10,
+  "speaker": "GRANDPA",
+  "text": "Jax! Stay back!",
+  "t": 54.301,
+  "end": 55.787
+ },
+ {
+  "i": 11,
+  "speaker": "JAX",
+  "text": "Grandpa! Let him go!",
+  "t": 56.207,
+  "end": 57.33
+ },
+ {
+  "i": 12,
+  "speaker": "NARR",
+  "text": "Jax rushes forward, only to get knocked back into the dirt.",
+  "t": 57.75,
+  "end": 61.815
+ },
+ {
+  "i": 13,
+  "speaker": "PUPPET",
+  "text": "Triple zero? That number is nothing, boy, compared to what I just stole from your grandfather.",
+  "t": 62.235,
+  "end": 69.954
+ },
+ {
+  "i": 14,
+  "speaker": "NARR",
+  "text": "Golden control strings shoot toward Jax.",
+  "t": 70.754,
+  "end": 73.77
+ },
+ {
+  "i": 15,
+  "speaker": "NARR",
+  "text": "And in a single second, Dad's goofy smile disappears.",
+  "t": 74.05,
+  "end": 77.725
+ },
+ {
+  "i": 16,
+  "speaker": "DAD",
+  "text": "Get away from my son.",
+  "t": 78.145,
+  "end": 79.722
+ },
+ {
+  "i": 17,
+  "speaker": "NARR",
+  "text": "He grabs his rusted collar with both hands, and rips it apart.",
+  "t": 80.142,
+  "end": 84.172
+ },
+ {
+  "i": 18,
+  "speaker": "NARR",
+  "text": "The Error tag explodes into golden light, and transforms into Sovereign Zero.",
+  "t": 84.452,
+  "end": 90.084
+ },
+ {
+  "i": 19,
+  "speaker": "SYSTEM",
+  "text": "Founder detected. Rank: Sovereign Zero.",
+  "t": 90.504,
+  "end": 93.813
+ },
+ {
+  "i": 20,
+  "speaker": "NARR",
+  "text": "Dad is the vanished founder of the Ranking System, the man who gave up his crown for a quiet life.",
+  "t": 94.233,
+  "end": 100.581
+ },
+ {
+  "i": 21,
+  "speaker": "NARR",
+  "text": "The villain tears half his mask away, exposing himself as Grandpa's old rival, the man who stole the prototype engine years ago.",
+  "t": 100.861,
+  "end": 110.097
+ },
+ {
+  "i": 22,
+  "speaker": "GRANDPA",
+  "text": "You! After all these years!",
+  "t": 110.517,
+  "end": 112.459
+ },
+ {
+  "i": 23,
+  "speaker": "NARR",
+  "text": "Before Dad can finish the fight, the Puppeteer targets Mom's frozen rank, and wraps Dad in glowing chains.",
+  "t": 113.259,
+  "end": 120.463
+ },
+ {
+  "i": 24,
+  "speaker": "PUPPET",
+  "text": "One more move, Founder, and her rank is mine.",
+  "t": 120.883,
+  "end": 125.676
+ },
+ {
+  "i": 25,
+  "speaker": "NARR",
+  "text": "Victory looks certain, until the corner of the room lights up.",
+  "t": 126.096,
+  "end": 129.868
+ },
+ {
+  "i": 26,
+  "speaker": "NARR",
+  "text": "Jax's baby sister drops her pacifier, floats above her high chair, and flips her tag to Infinity, System Admin.",
+  "t": 130.148,
+  "end": 138.317
+ },
+ {
+  "i": 27,
+  "speaker": "SYSTEM",
+  "text": "Administrator online.",
+  "t": 138.737,
+  "end": 140.846
+ },
+ {
+  "i": 28,
+  "speaker": "NARR",
+  "text": "She freezes the purple fog in midair. She turns gravity upside down, for a deadpan pause.",
+  "t": 141.266,
+  "end": 147.729
+ },
+ {
+  "i": 29,
+  "speaker": "PUPPET",
+  "text": "What.",
+  "t": 148.149,
+  "end": 150.528
+ },
+ {
+  "i": 30,
+  "speaker": "NARR",
+  "text": "Then she tosses Jax a glowing Reboot Key.",
+  "t": 150.948,
+  "end": 154.131
+ },
+ {
+  "i": 31,
+  "speaker": "NARR",
+  "text": "Jax catches it, and smashes the control rod.",
+  "t": 154.411,
+  "end": 157.687
+ },
+ {
+  "i": 32,
+  "speaker": "NARR",
+  "text": "Light floods back across the city. Stolen ranks return to the crowd, and Grandpa steps out of the cage unharmed.",
+  "t": 158.487,
+  "end": 166.16
+ },
+ {
+  "i": 33,
+  "speaker": "NARR",
+  "text": "Dad calmly snaps his rusted collar back on.",
+  "t": 166.44,
+  "end": 169.571
+ },
+ {
+  "i": 34,
+  "speaker": "DAD",
+  "text": "Sorry I burned dinner, honey. And, uh, cracked the drywall.",
+  "t": 169.991,
+  "end": 173.219
+ },
+ {
+  "i": 35,
+  "speaker": "MOM",
+  "text": "Again?",
+  "t": 173.639,
+  "end": 174.154
+ },
+ {
+  "i": 36,
+  "speaker": "NARR",
+  "text": "And everyone laughs like nothing happened.",
+  "t": 174.574,
+  "end": 177.292
+ },
+ {
+  "i": 37,
+  "speaker": "NARR",
+  "text": "But just as the camera pulls back, Jax's phone buzzes with a harsh red alert.",
+  "t": 177.572,
+  "end": 183.071
+ },
+ {
+  "i": 38,
+  "speaker": "SYSTEM",
+  "text": "Warning. Someone else just awakened a triple zero rank.",
+  "t": 183.491,
+  "end": 187.245
+ }
+]

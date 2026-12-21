@@ -4,7 +4,7 @@
 export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chevron" | "dots" | "lines" | "x" | "empty" | "squeeze" | "anime" | "animeWide" | "animeNarrow";
 export type Brows = "none" | "angry" | "worried" | "oneArch" | "flat";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy" | "tiny" | "tinyOpen";
-export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean; cut?: boolean };
+export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; bruise?: boolean; cut?: boolean; blush?: boolean; sweat?: boolean; vein?: boolean; sparkle?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
@@ -66,6 +66,21 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   aHurtPain: { eyes: "squeeze", brows: "worried", mouth: "grit", bruise: true, cut: true },
   aHurtShock: { eyes: "animeWide", brows: "worried", mouth: "tinyOpen", bruise: true, cut: true },
   aHurtCold: { eyes: "animeNarrow", brows: "flat", mouth: "tiny", bruise: true, cut: true },
+  // "Triple Zero": the user's expression sheet (happy arcs, blush lines, sweat drops, anger marks, deadpan, sparkly eyes)
+  aHappy: { eyes: "arcs", brows: "flat", mouth: "smileU", blush: true },
+  aGoofy: { eyes: "arcs", brows: "worried", mouth: "bigD", blush: true, sweat: true },
+  aGrin: { eyes: "anime", brows: "flat", mouth: "smileU" },
+  aDeadpan: { eyes: "halfLid", brows: "flat", mouth: "dash" },
+  aConfused: { eyes: "anime", brows: "oneArch", mouth: "wavy", sweat: true },
+  aRage: { eyes: "animeNarrow", brows: "angry", mouth: "grit", vein: true },
+  aCute: { eyes: "anime", brows: "flat", mouth: "smileU", blush: true, sparkle: true },
+  aSparkle: { eyes: "animeWide", brows: "flat", mouth: "tinyOpen", sparkle: true, blush: true },
+  aTriumph: { eyes: "arcs", brows: "flat", mouth: "bigD", blush: true },
+  aNervous: { eyes: "anime", brows: "worried", mouth: "tiny", sweat: true },
+  aEvil: { eyes: "animeNarrow", brows: "angry", mouth: "smirk", vein: true },
+  aIrritated: { eyes: "animeNarrow", brows: "angry", mouth: "dash", vein: true },
+  aWorry: { eyes: "anime", brows: "worried", mouth: "tinyOpen", sweat: true },
+  aFrozen: { eyes: "animeWide", brows: "worried", mouth: "o" },
 };
 
 let INK = "#0b0b0b";
@@ -245,6 +260,31 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     g.lineWidth = P(0.008); g.beginPath(); g.moveTo(P(0.7), P(0.23)); g.quadraticCurveTo(P(0.72), P(0.3), P(0.71), P(0.36)); g.stroke();
     g.lineWidth = P(0.01); g.beginPath(); g.moveTo(P(0.2), P(0.66)); g.lineTo(P(0.29), P(0.7)); g.stroke();
     g.strokeStyle = INK; g.lineCap = "butt";
+  }
+  if (spec.blush) { // pink hatch lines on both cheeks
+    g.save(); g.strokeStyle = "rgba(236,92,120,0.85)"; g.lineWidth = 0.014 * S; g.lineCap = "round";
+    for (const cx of [0.24, 0.76]) for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(P(cx + k * 0.035 - 0.012), P(0.68)); g.lineTo(P(cx + k * 0.035 + 0.012), P(0.62)); g.stroke(); }
+    g.restore(); g.strokeStyle = INK;
+  }
+  if (spec.sweat) { // a big blue drop by the temple
+    const x = 0.86, y = 0.3; g.save();
+    g.fillStyle = "rgba(150,210,255,0.95)"; g.beginPath(); g.moveTo(P(x), P(y - 0.08)); g.quadraticCurveTo(P(x + 0.05), P(y + 0.01), P(x), P(y + 0.03)); g.quadraticCurveTo(P(x - 0.05), P(y + 0.01), P(x), P(y - 0.08)); g.fill();
+    g.strokeStyle = "#2a5a9a"; g.lineWidth = 0.008 * S; g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.arc(P(x - 0.012), P(y), P(0.008), 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  if (spec.vein) { // the red cross-shaped anger mark on the forehead
+    const x = 0.8, y = 0.17; g.save(); g.strokeStyle = "#d8202a"; g.lineWidth = 0.022 * S; g.lineCap = "round";
+    for (const [a, b] of [[[-1, -1], [-0.3, -0.3]], [[1, -1], [0.3, -0.3]], [[-1, 1], [-0.3, 0.3]], [[1, 1], [0.3, 0.3]]] as const) {
+      g.beginPath(); g.moveTo(P(x + a[0] * 0.05), P(y + a[1] * 0.05)); g.quadraticCurveTo(P(x + b[0] * 0.05 + a[0] * 0.02), P(y + b[1] * 0.05 - a[1] * 0.02), P(x + b[0] * 0.03), P(y + b[1] * 0.03)); g.stroke();
+    }
+    g.restore();
+  }
+  if (spec.sparkle && spec.eyes.startsWith("anime")) { // four-point stars shining in both eyes
+    g.save(); g.fillStyle = "#ffffff";
+    for (const cx of [0.37, 0.63]) for (const [dx, dy, r] of [[-0.02, -0.02, 0.03], [0.022, 0.03, 0.016]] as const) {
+      const x = P(cx + dx), y = P(0.46 + dy), R = P(r);
+      g.beginPath(); g.moveTo(x, y - R); g.quadraticCurveTo(x, y, x + R, y); g.quadraticCurveTo(x, y, x, y + R); g.quadraticCurveTo(x, y, x - R, y); g.quadraticCurveTo(x, y, x, y - R); g.fill();
+    }
+    g.restore();
   }
   if (spec.cheeks) {
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();

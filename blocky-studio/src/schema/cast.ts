@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat", "animeSpiky", "animeSwept", "animeLong", "animeShort"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat", "animeSpiky", "animeSwept", "animeLong", "animeShort", "hood"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -21,6 +21,12 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("robe"), color: hex, trim: hex, sash: hex.optional() }).strict(),
   /** plate armour: a ridged chest plate, banded lames below, rivets, a round crest */
   z.object({ kind: z.literal("armor"), color: hex, trim: hex, crest: hex.optional() }).strict(),
+  /** a work shirt under a bib apron with a front pocket and neck strap */
+  z.object({ kind: z.literal("apron"), color: hex, apron: hex, strap: hex.optional() }).strict(),
+  /** a baby's onesie with a round bib (a little duck on it) */
+  z.object({ kind: z.literal("baby"), color: hex, bib: hex }).strict(),
+  /** a zip-up jacket: centre zip, chest pocket, a darker yoke over the shoulders */
+  z.object({ kind: z.literal("zip"), color: hex, yoke: hex, zip: hex.optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -32,6 +38,14 @@ export const characterDef = z.object({
   glasses: hex.optional(),
   /** a moustache (colour) */
   mustache: hex.optional(),
+  /** a metal collar round the neck with a small tag plate in front (text on the plate) */
+  collar: z.object({ color: hex, text: z.string().max(8).optional(), plate: hex.optional() }).strict().optional(),
+  /** stubble on the jaw (colour) */
+  stubble: hex.optional(),
+  /** a theatre mask over the face: white with a painted grin; it can be torn in half in a shot */
+  mask: z.object({ color: hex, paint: hex.optional() }).strict().optional(),
+  /** head size relative to the body (a baby 1.5, a child 1.1) */
+  headScale: z.number().min(0.6).max(2).optional(),
   /** ripped, dirty clothes */
   torn: z.boolean().optional(),
   /** a hand-drawn outline around every part (the stone peg-people) */

@@ -53,7 +53,10 @@ export type TorsoPrint =
   | { kind: "school"; color: string; tie: string; tie2?: string; badge?: string } // uniform shirt: collar, striped tie, pocket badge
   | { kind: "hoodie"; color: string; trim: string; print?: string } // hoodie: kangaroo pocket, drawstrings, chest print
   | { kind: "robe"; color: string; trim: string; sash?: string }    // wrap robe: V collar with trim, sash at the waist
-  | { kind: "armor"; color: string; trim: string; crest?: string }; // chest plate: ridge, lames, rivets, round crest
+  | { kind: "armor"; color: string; trim: string; crest?: string } // chest plate: ridge, lames, rivets, round crest
+  | { kind: "apron"; color: string; apron: string; strap?: string } // work shirt under a bib apron
+  | { kind: "baby"; color: string; bib: string }                     // onesie with a round bib
+  | { kind: "zip"; color: string; yoke: string; zip?: string };      // zip-up jacket
 
 export type Outfit = {
   torso: TorsoPrint;
@@ -189,6 +192,37 @@ export const torsoFront = (p: TorsoPrint, fine = true) =>
       g.strokeStyle = p.trim; g.lineWidth = 0.014 * S; for (const u of [0.43, 0.57]) { g.beginPath(); g.moveTo(u * S, 0.14 * S); g.lineTo((u + (u < 0.5 ? -0.01 : 0.01)) * S, 0.38 * S); g.stroke(); g.fillStyle = "#ddd"; g.fillRect((u - 0.012) * S, 0.38 * S, 0.024 * S, 0.04 * S); }
       if (p.print) { g.fillStyle = p.trim; g.font = `900 ${Math.round(S * 0.13)}px Poppins, Arial Black, Arial`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p.print, 0.5 * S, 0.5 * S); }
     }
+    if (p.kind === "apron") { // a bib apron over the shirt: neck strap, a big front pocket, stains, ties at the waist
+      const strap = p.strap ?? "rgba(0,0,0,0.55)";
+      g.fillStyle = "rgba(0,0,0,0.2)"; g.beginPath(); g.moveTo(0.36 * S, 0); g.lineTo(0.64 * S, 0); g.lineTo(0.5 * S, 0.18 * S); g.closePath(); g.fill(); // open collar
+      g.fillStyle = p.apron; g.beginPath(); g.moveTo(0.22 * S, 0.16 * S); g.lineTo(0.78 * S, 0.16 * S); g.lineTo(0.82 * S, 0.5 * S); g.lineTo(0.9 * S, S); g.lineTo(0.1 * S, S); g.lineTo(0.18 * S, 0.5 * S); g.closePath(); g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 0.014 * S; g.stroke();
+      g.strokeStyle = strap; g.lineWidth = 0.035 * S; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo((0.5 + sx * 0.26) * S, 0.17 * S); g.lineTo((0.5 + sx * 0.33) * S, 0); g.stroke(); }
+      g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(0.3 * S, 0.58 * S, 0.4 * S, 0.2 * S); g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 0.01 * S; g.strokeRect(0.3 * S, 0.58 * S, 0.4 * S, 0.2 * S);
+      g.beginPath(); g.moveTo(0.5 * S, 0.58 * S); g.lineTo(0.5 * S, 0.78 * S); g.stroke();
+      g.fillStyle = "rgba(255,255,255,0.1)"; g.fillRect(0.22 * S, 0.17 * S, 0.56 * S, 0.03 * S);
+      const r = rng(seedOf("ap" + p.apron)); for (let k = 0; k < 5; k++) { g.fillStyle = `rgba(${60 + r() * 40},${30 + r() * 20},10,${0.18 + r() * 0.15})`; g.beginPath(); g.ellipse((0.28 + r() * 0.44) * S, (0.3 + r() * 0.6) * S, (0.02 + r() * 0.04) * S, (0.015 + r() * 0.03) * S, r() * 3, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = strap; g.fillRect(0, 0.47 * S, 0.19 * S, 0.035 * S); g.fillRect(0.81 * S, 0.47 * S, 0.19 * S, 0.035 * S); // waist ties
+    }
+    if (p.kind === "baby") { // a round bib with a little yellow duck, snap buttons down the front
+      g.fillStyle = p.bib; g.beginPath(); g.ellipse(0.5 * S, 0.22 * S, 0.3 * S, 0.27 * S, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 0.012 * S; g.stroke();
+      g.fillStyle = p.color; g.beginPath(); g.ellipse(0.5 * S, 0.0, 0.14 * S, 0.1 * S, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#f2c430"; g.beginPath(); g.ellipse(0.5 * S, 0.3 * S, 0.075 * S, 0.06 * S, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(0.56 * S, 0.23 * S, 0.045 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#e8742a"; g.beginPath(); g.moveTo(0.6 * S, 0.23 * S); g.lineTo(0.65 * S, 0.245 * S); g.lineTo(0.6 * S, 0.255 * S); g.closePath(); g.fill();
+      g.fillStyle = "#111"; g.beginPath(); g.arc(0.57 * S, 0.22 * S, 0.008 * S, 0, Math.PI * 2); g.fill();
+      for (const v of [0.6, 0.72, 0.84]) button(g, 0.5, v, S, "rgba(255,255,255,0.7)");
+    }
+    if (p.kind === "zip") { // a zip-up jacket: a darker yoke over the shoulders, centre zip, stand-up collar, chest pocket zip
+      g.fillStyle = p.yoke; g.fillRect(0, 0, S, 0.2 * S);
+      g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, 0.2 * S, S, 0.012 * S);
+      g.fillStyle = p.yoke; g.beginPath(); g.moveTo(0.3 * S, 0); g.lineTo(0.7 * S, 0); g.lineTo(0.62 * S, 0.1 * S); g.lineTo(0.38 * S, 0.1 * S); g.closePath(); g.fill();
+      g.fillStyle = p.zip ?? "#c8c8cc"; g.fillRect(0.49 * S, 0.02 * S, 0.02 * S, 0.93 * S);
+      g.fillStyle = "rgba(0,0,0,0.5)"; for (let v = 0.04; v < 0.94; v += 0.03) { g.fillRect(0.475 * S, v * S, 0.015 * S, 0.01 * S); g.fillRect(0.51 * S, (v + 0.015) * S, 0.015 * S, 0.01 * S); }
+      g.fillStyle = p.zip ?? "#c8c8cc"; g.fillRect(0.48 * S, 0.12 * S, 0.04 * S, 0.06 * S);
+      g.fillStyle = "rgba(0,0,0,0.35)"; g.fillRect(0.62 * S, 0.32 * S, 0.2 * S, 0.014 * S); g.fillRect(0.12 * S, 0.62 * S, 0.016 * S, 0.22 * S); g.fillRect(0.864 * S, 0.62 * S, 0.016 * S, 0.22 * S);
+      g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, 0.9 * S, S, 0.1 * S);
+    }
     if (p.kind === "coat") {
       const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
       g.fillStyle = light; g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.2 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();        // collar, two lapels
@@ -245,6 +279,8 @@ export const torsoSide = (p: TorsoPrint, fine = true) =>
     if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
     if (p.kind === "jacket") { g.fillStyle = p.collar; g.fillRect(0, 0, 256, 0.08 * 256); }
+    if (p.kind === "zip") { g.fillStyle = p.yoke; g.fillRect(0, 0, 256, 0.2 * 256); g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
+    if (p.kind === "apron") { g.fillStyle = p.strap ?? "rgba(0,0,0,0.55)"; g.fillRect(0, 0.47 * 256, 256, 0.035 * 256); g.fillStyle = p.apron; g.fillRect(0, 0.5 * 256, 0.18 * 256, 0.5 * 256); g.fillRect(0.82 * 256, 0.5 * 256, 0.18 * 256, 0.5 * 256); }
     if (p.kind === "hoodie") { g.fillStyle = p.trim; g.fillRect(0, 0.92 * 256, 256, 0.08 * 256); g.fillStyle = "rgba(0,0,0,0.14)"; g.beginPath(); g.ellipse(128, 0, 120, 60, 0, 0, Math.PI); g.fill(); }
     if (p.kind === "school") { g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0.9 * 256, 256, 0.1 * 256); }
     if (p.kind === "robe") { g.fillStyle = p.sash ?? p.trim; g.fillRect(0, 0.62 * 256, 256, 0.13 * 256); g.fillStyle = p.trim; g.fillRect(0, 0.94 * 256, 256, 0.06 * 256); }
@@ -302,8 +338,8 @@ export const legSide = (o: Outfit, skin: string, fine = true) =>
  * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
  * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
  */
-export const headTexture = (skin: string, expression: string, opts?: FaceOpts, ink?: string, iris?: string) =>
-  tex("hd" + skin + (ink ?? "") + (iris ?? "") + faceKey(expression, opts), 1024, 512, (g) => {
+export const headTexture = (skin: string, expression: string, opts?: FaceOpts, ink?: string, iris?: string, stubble?: string) =>
+  tex("hd" + skin + (ink ?? "") + (iris ?? "") + (stubble ?? "") + faceKey(expression, opts), 1024, 512, (g) => {
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
@@ -316,6 +352,16 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts, i
     const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, `rgba(${sh2},0)`); chin.addColorStop(1, `rgba(${sh2},0.36)`); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
+    if (stubble) { // short dark stubble over the jaw and round the mouth, drawn under the face lines
+      const fg = face.getContext("2d")!, r = rng(seedOf("st" + stubble)), c = new THREE.Color(stubble);
+      const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
+      for (let k = 0; k < 2600; k++) {
+        const u = r(), v = 0.62 + r() * 0.36, dx = (u - 0.5) * 2, w = Math.abs(dx);
+        if (v < 0.7 + 0.12 * (1 - w) && w < 0.75) continue;                         // bare cheeks above the jaw line
+        if (Math.abs(u - 0.5) < 0.08 && v > 0.8 && v < 0.9) continue;                 // keep the mouth clear
+        fg.fillStyle = `rgba(${rgb},${(0.25 + r() * 0.35).toFixed(2)})`; fg.fillRect(u * F, v * F, 2 + r() * 2, 2 + r() * 2);
+      }
+    }
     drawFace(face.getContext("2d")!, F, spec, opts, ink, iris);
     // columns covering angles -80..80 degrees around the front
     for (let x = 0; x < 1024; x++) {

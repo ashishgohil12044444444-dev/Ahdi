@@ -93,3 +93,8 @@ import { ALLEY_DEFAULTS, buildAlley, buildArbiterHall, buildEdge, EDGE_DEFAULTS,
 sets.add("siltAlley", (scene, p) => buildAlley(scene, { ...ALLEY_DEFAULTS, ...(p as Partial<AlleyParams>) }));
 sets.add("arbiterHall", (scene, p) => buildArbiterHall(scene, { ...HALL_DEFAULTS, ...(p as Partial<HallParams>) }));
 sets.add("sectorEdge", (scene, p) => buildEdge(scene, { ...EDGE_DEFAULTS, ...(p as Partial<EdgeParams>) }));
+
+// ---- "Triple Zero" sets
+import { buildDiner, buildRankStreet, DINER_DEFAULTS, RANK_STREET_DEFAULTS, type DinerParams, type RankStreetParams } from "./heartbeatSets";
+sets.add("rankStreet", (scene, p) => buildRankStreet(scene, { ...RANK_STREET_DEFAULTS, ...(p as Partial<RankStreetParams>) }));
+sets.add("diner", (scene, p) => buildDiner(scene, { ...DINER_DEFAULTS, ...(p as Partial<DinerParams>) }));

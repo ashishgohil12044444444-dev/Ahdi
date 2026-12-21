@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { rng } from "../core/rng";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat"
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat" | "hood"
   | "animeSpiky" | "animeSwept" | "animeLong" | "animeShort";
 
 // ---------------------------------------------------------------- the head profile (r, y), chin to crown, and its offset normal
@@ -368,6 +368,19 @@ export const buildHair = (style: HairStyle, color: string, color2?: string, acce
       for (const d of [-1, 0, 1]) add(grp, disc, pip, [d * 0.35, yc - d * 0.35, W / 2 + 0.01]);
       for (const sx of [-1, 1]) for (const a of [-1, 1]) for (const b of [-1, 0, 1]) add(grp, disc, pip, [sx * (W / 2 + 0.01), yc + b * 0.36, a * 0.27], [0, sx * Math.PI / 2, 0], [0.8, 1, 1]);
       add(grp, disc, pip, [0, y0 + H + 0.01, 0], [-Math.PI / 2, 0, 0]);
+      break;
+    }
+    case "hood": { // a deep cloth hood: open in front, a soft peak over the brow, falling onto the shoulders (color2 = the dark inside)
+      const cloth = new THREE.MeshStandardMaterial({ color, roughness: 0.92, side: THREE.DoubleSide });
+      const inner = new THREE.MeshStandardMaterial({ color: color2 ?? new THREE.Color(color).multiplyScalar(0.35).getStyle(), roughness: 1, side: THREE.BackSide });
+      const open = 0.95, R2 = 0.8;
+      add(grp, new THREE.CylinderGeometry(R2, R2 + 0.12, 1.25, 28, 1, true, open, Math.PI * 2 - 2 * open), cloth, [0, 0.55, -0.02]);
+      add(grp, new THREE.CylinderGeometry(R2 - 0.04, R2 + 0.08, 1.25, 28, 1, true, open, Math.PI * 2 - 2 * open), inner, [0, 0.55, -0.02]);
+      add(grp, new THREE.SphereGeometry(R2, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), cloth, [0, 1.17, -0.02], [0, 0, 0], [1, 0.62, 1]);
+      add(grp, new THREE.SphereGeometry(R2 - 0.04, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), inner, [0, 1.17, -0.02], [0, 0, 0], [1, 0.6, 1]);
+      add(grp, new THREE.ConeGeometry(0.42, 0.5, 4), cloth, [0, 1.5, -0.35], [-0.9, Math.PI / 4, 0], [1, 1, 0.5]);              // the point at the back
+      add(grp, new THREE.BoxGeometry(1.05, 0.16, 0.34), cloth, [0, 1.12, 0.62], [0.35, 0, 0]);                                   // the peak over the brow
+      add(grp, new THREE.CylinderGeometry(R2 + 0.12, 1.25, 0.5, 28, 1, true, open + 0.25, Math.PI * 2 - 2 * open - 0.5), cloth, [0, -0.15, -0.02]); // the drape on the shoulders
       break;
     }
     case "beanie": { // a knitted beanie with a folded rim

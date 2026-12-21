@@ -103,6 +103,32 @@ looks.add("EDGE_NIGHT", { sky: { top: "#05070f", horizon: "#1a2034", gradientHei
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.7, radius: 0.85, threshold: 0.72 }, ao: { radius: 1.5, intensity: 1.1 }, grade: { saturation: 0.95, contrast: 1.12, lift: [0, 0.005, 0.02], gain: [0.95, 0.98, 1.08], gamma: 1, vignette: 0.38 } } });
 
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
+/** "Triple Zero": a bright city afternoon, flat and colourful, light shadows */
+looks.add("HB_DAY", { sky: { top: "#4a90e8", horizon: "#cfe4f6", gradientHeight: 0.32, haze: "#e6f0f8", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c0d0e4", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 11 },
+  fog: { color: "#d4e2f0", density: 0.0016 },
+  lights: { hemi: { sky: "#f2f6ff", ground: "#a09888", intensity: 1.55 }, key: { color: "#fff4e2", intensity: 2.5, from: [0.55, 0.8, 0.6], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.25, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.2, intensity: 0.5 }, grade: { saturation: 1.14, contrast: 1.04, lift: [0, 0, 0], gain: [1.02, 1.0, 0.98], gamma: 1, vignette: 0.08 } } });
+/** "Triple Zero": the Puppeteer's purple dark over the street */
+looks.add("HB_PURPLE", { sky: { top: "#1a0a2e", horizon: "#5a2a7a", gradientHeight: 0.45, haze: "#7a3a9a", hazeHeight: 0.1, cloudLight: "#8a4aaa", cloudDark: "#2a1040", cloudCover: 0.6, cloudScale: 1.1, cloudSeed: 8 },
+  fog: { color: "#4a2464", density: 0.006 },
+  lights: { hemi: { sky: "#b08ad8", ground: "#3a2040", intensity: 1.25 }, key: { color: "#d8b8ff", intensity: 1.4, from: [-0.4, 0.8, 0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.6, radius: 0.8, threshold: 0.8 }, ao: { radius: 1.2, intensity: 0.6 }, grade: { saturation: 1.1, contrast: 1.08, lift: [0.01, 0, 0.02], gain: [1.0, 0.94, 1.08], gamma: 1, vignette: 0.28 } } });
+/** "Triple Zero": the diner, warm lamplight and daylight through the front windows */
+looks.add("HB_DINER", { sky: { top: "#8ab8e8", horizon: "#e0ecf4", gradientHeight: 0.4, haze: "#e8eef4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d0dce8", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e8dcc8", density: 0.0008 },
+  lights: { hemi: { sky: "#fff2e0", ground: "#8a6a50", intensity: 1.45 }, key: { color: "#fff0d8", intensity: 1.8, from: [0.3, 0.7, 0.8], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.3, radius: 0.6, threshold: 0.9 }, ao: { radius: 1.1, intensity: 0.55 }, grade: { saturation: 1.1, contrast: 1.03, lift: [0, 0, 0], gain: [1.04, 1.0, 0.95], gamma: 1, vignette: 0.12 } } });
+/** "Triple Zero": the diner with the purple fog pushing in */
+looks.add("HB_DINER_PURPLE", { sky: { top: "#2a1040", horizon: "#6a3a8a", gradientHeight: 0.4, haze: "#7a4a9a", hazeHeight: 0.05, cloudLight: "#8a5aaa", cloudDark: "#2a1040", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#3e2050", density: 0.006 },
+  lights: { hemi: { sky: "#c8a0e8", ground: "#4a2a40", intensity: 1.2 }, key: { color: "#e0c0ff", intensity: 1.2, from: [0.3, 0.7, 0.8], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.6, radius: 0.8, threshold: 0.8 }, ao: { radius: 1.1, intensity: 0.6 }, grade: { saturation: 1.08, contrast: 1.06, lift: [0.01, 0, 0.02], gain: [1.02, 0.95, 1.06], gamma: 1, vignette: 0.26 } } });
+/** "Triple Zero": the light comes back: warm gold, glowing haze */
+looks.add("HB_GOLDEN", { sky: { top: "#5a8ad8", horizon: "#ffd8a0", gradientHeight: 0.45, haze: "#ffe4b8", hazeHeight: 0.07, cloudLight: "#fff0d0", cloudDark: "#d8a88a", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 5 },
+  fog: { color: "#f4dcc0", density: 0.0022 },
+  lights: { hemi: { sky: "#fff0d8", ground: "#9a8060", intensity: 1.5 }, key: { color: "#ffd8a0", intensity: 2.6, from: [-0.6, 0.55, 0.6], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.45, radius: 0.8, threshold: 0.86 }, ao: { radius: 1.2, intensity: 0.5 }, grade: { saturation: 1.14, contrast: 1.03, lift: [0.01, 0.005, 0], gain: [1.06, 1.0, 0.92], gamma: 1, vignette: 0.12 } } });
+
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));
   scene.fog = new THREE.FogExp2(look.fog.color, look.fog.density);

@@ -1,0 +1,44 @@
+# Triple Zero voice script: SPEAKER|line. A line with only "---" is a scene break (longer pause).
+NARR|In a city where every citizen has a glowing Heartbeat Rank floating above their head, Jax is the joke of the neighborhood.
+NARR|His number is stuck on a flickering triple zero, so everyone assumes he is weak.
+BULLY1|Hey, look! It's Triple Zero!
+BULLY2|Zero, zero, zero! My hamster has a higher rank than you!
+NARR|Bully kids laugh at him on the sidewalk, while at home, his massive, overprotective dad tries to stir soup, and snaps a wooden spoon in half.
+DAD|Oops. Heh. Weak spoon.
+NARR|Dad always wears a rusted collar that reads Error, acting goofy and harmless.
+---
+NARR|Then the sky turns dark.
+NARR|Purple fog swallows the street.
+NARR|The Masked Puppeteer arrives, tearing glowing ranks straight out of people's chests, and locking Grandpa inside a cage of light.
+GRANDPA|Jax! Stay back!
+JAX|Grandpa! Let him go!
+NARR|Jax rushes forward, only to get knocked back into the dirt.
+PUPPET|Triple zero? That number is nothing, boy, compared to what I just stole from your grandfather.
+---
+NARR|Golden control strings shoot toward Jax.
+NARR|And in a single second, Dad's goofy smile disappears.
+DAD|Get away from my son.
+NARR|He grabs his rusted collar with both hands, and rips it apart.
+NARR|The Error tag explodes into golden light, and transforms into Sovereign Zero.
+SYSTEM|Founder detected. Rank: Sovereign Zero.
+NARR|Dad is the vanished founder of the Ranking System, the man who gave up his crown for a quiet life.
+NARR|The villain tears half his mask away, exposing himself as Grandpa's old rival, the man who stole the prototype engine years ago.
+GRANDPA|You! After all these years!
+---
+NARR|Before Dad can finish the fight, the Puppeteer targets Mom's frozen rank, and wraps Dad in glowing chains.
+PUPPET|One more move, Founder, and her rank is mine.
+NARR|Victory looks certain, until the corner of the room lights up.
+NARR|Jax's baby sister drops her pacifier, floats above her high chair, and flips her tag to Infinity, System Admin.
+SYSTEM|Administrator online.
+NARR|She freezes the purple fog in midair. She turns gravity upside down, for a deadpan pause.
+PUPPET|What.
+NARR|Then she tosses Jax a glowing Reboot Key.
+NARR|Jax catches it, and smashes the control rod.
+---
+NARR|Light floods back across the city. Stolen ranks return to the crowd, and Grandpa steps out of the cage unharmed.
+NARR|Dad calmly snaps his rusted collar back on.
+DAD|Sorry I burned dinner, honey. And, uh, cracked the drywall.
+MOM|Again?
+NARR|And everyone laughs like nothing happened.
+NARR|But just as the camera pulls back, Jax's phone buzzes with a harsh red alert.
+SYSTEM|Warning. Someone else just awakened a triple zero rank.

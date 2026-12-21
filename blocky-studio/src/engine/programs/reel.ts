@@ -19,6 +19,8 @@ import "../vfx/shadow";
 import { hash01, rng } from "../core/rng";
 import { roughRock } from "../sets/pegDetail";
 import type { Mouth } from "../avatar/faces";
+import { flicker, glitchAt, Tag } from "../vfx/rank";
+import "../vfx/heartbeat";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -132,6 +134,45 @@ export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     const orb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshStandardMaterial({ color: "#fff4c8", emissive: "#ffd060", emissiveIntensity: 2.5 })); orb.position.y = 4.8; g.add(orb);
     g.position.set(0, 0, 0.55); g.traverse((o) => { o.castShadow = true; }); return g;
   },
+  // ---- "Triple Zero"
+  spoon: (color) => { // a long wooden spoon: handle in the fist, the bowl at +Z
+    const g = new THREE.Group(), wood = PM(color ?? "#c89a5a", { roughness: 0.8 });
+    const h = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 2.0, 8), wood)); h.position.z = 0.7; g.add(h);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8), wood); b.scale.set(1, 0.35, 1.4); b.position.z = 1.9; g.add(b);
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
+  },
+  spoonHalf: (color) => { // what is left after the snap: the handle with a splintered end
+    const g = new THREE.Group(), wood = PM(color ?? "#c89a5a", { roughness: 0.8 });
+    const h = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.9, 8), wood)); h.position.z = 0.25; g.add(h);
+    for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.28, 3), PM("#e8c890")); sp.rotation.x = Math.PI / 2 + (k - 1.5) * 0.25; sp.position.set((k - 1.5) * 0.03, (k % 2) * 0.03, 0.8); g.add(sp); }
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
+  },
+  ladle: (color) => { const g = new THREE.Group(), m = PM(color ?? "#b8bcc4", { metalness: 0.6, roughness: 0.3 }); const h = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 8), m)); h.position.z = 0.7; g.add(h); const b = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), m); b.position.z = 1.8; g.add(b); g.position.y = -0.15; return g; },
+  controlRod: (color) => { // the Puppeteer's control: a dark staff, a gold cross-bar near the top, a violet gem, strings hanging from the bar
+    const g = new THREE.Group(), gold = new THREE.MeshStandardMaterial({ color: color ?? "#f0c050", emissive: "#ffb020", emissiveIntensity: 1.6, metalness: 0.7, roughness: 0.3 });
+    const dark = PM("#1e1424", { metalness: 0.4, roughness: 0.4 });
+    const staff = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 4.6, 8), dark)); staff.position.z = 1.3; g.add(staff);
+    for (const z of [-0.9, 3.0]) { const band = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 10), gold)); band.position.z = z; g.add(band); }
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 0.14), gold); bar.position.z = 3.25; g.add(bar);
+    const bar2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.2, 0.14), gold); bar2.position.z = 3.25; g.add(bar2);
+    for (const x of [-1, 1]) { const end = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), gold); end.position.set(x, 0, 3.25); g.add(end); }
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshStandardMaterial({ color: "#d8a0ff", emissive: "#9a3cff", emissiveIntensity: 3 })); gem.position.z = 3.75; gem.scale.set(1, 1, 1.5); g.add(gem);
+    const str = new THREE.MeshBasicMaterial({ color: "#ffe090", transparent: true, opacity: 0.85 });
+    for (const [x, y] of [[-1, 0], [1, 0], [0, 0.6], [0, -0.6]]) { const st = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.4, 4), str)); st.position.set(x, y, 2.55); g.add(st); }
+    const l = new THREE.PointLight("#ffc060", 5, 6, 2); l.position.z = 3.3; g.add(l);
+    g.position.y = -0.15; g.traverse((o) => { o.castShadow = o.type === "Mesh"; }); return g;
+  },
+  rebootKey: () => { // a glowing key: a round bow with a power symbol, a long shaft, square teeth
+    const g = new THREE.Group(), glow = new THREE.MeshStandardMaterial({ color: "#e8fff8", emissive: "#40f0d0", emissiveIntensity: 2.6, metalness: 0.3, roughness: 0.3 });
+    const gold = new THREE.MeshStandardMaterial({ color: "#ffe8a0", emissive: "#ffc040", emissiveIntensity: 1.4, metalness: 0.6, roughness: 0.3 });
+    const bow = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.08, 8, 20), gold); bow.rotation.y = Math.PI / 2; bow.position.z = 0.15; g.add(bow);
+    const core = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 6, 16, Math.PI * 1.6), glow); core.rotation.set(0, Math.PI / 2, Math.PI * 0.7); core.position.z = 0.15; g.add(core);
+    const shaft = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.3, 8), glow)); shaft.position.z = 1.05; g.add(shaft);
+    for (const [z, h] of [[1.45, 0.3], [1.62, 0.2]]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, 0.12), glow); t.position.set(0, -h / 2, z); g.add(t); }
+    const l = new THREE.PointLight("#60ffe0", 6, 6, 2); l.position.z = 0.8; g.add(l);
+    g.position.y = -0.2; return g;
+  },
+  pacifier: () => { const g = new THREE.Group(); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 16), PM("#f4a0c0", { roughness: 0.4 })); g.add(sh); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.035, 6, 14), PM("#f8f0f4", { roughness: 0.4 })); ring.position.y = -0.12; ring.rotation.x = Math.PI / 2; g.add(ring); const nip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), PM("#f8e0a0", { roughness: 0.3 })); nip.position.y = 0.08; g.add(nip); return g; },
   crate: (color) => { // a wooden crate carried in front with both arms out
     const g = new THREE.Group(), wood = PM(color ?? "#8a6a44", { roughness: 0.9 }), slat = PM("#6a4e30", { roughness: 0.9 });
     const b = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.5, 1.4), wood); g.add(b);
@@ -253,7 +294,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats, holdR };
+    let tag: Tag | null = null;
+    if (a.tag) { tag = new Tag(a.tag.size ?? 0.85); scene.add(tag.group); }
+    return { av, a, at, blob, path, holder, tilt, pivot, fadeMats, holdR, tag };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -276,7 +319,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats, holdR }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, holder, tilt, fadeMats, holdR, tag }, ai) => {
       const [x, z, dist, heading] = at(local);
       let y = a.y ?? 0, px = x, pz = z;
       if (a.air?.length) { const p = lerpKeys(a.air.map((k) => ({ f: k.f, v: k.pos })), local); px = p[0]; y = p[1]; pz = p[2]; }
@@ -309,6 +352,21 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       av.animate(local / 30, a.wingOpen?.length ? lerpKeys(a.wingOpen.map((q) => ({ f: q.f, v: [q.v] })), local)[0] : 1, a.flap ?? 1);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
+      if (a.collar?.length) av.setCollar(evalStep(a.collar, k) > 0.5);
+      if (a.mask?.length) av.setMask(evalStep(a.mask, k));
+      if (tag && a.tag) {
+        const T = a.tag, keys = [...T.keys].sort((p, q) => p.f - q.f);
+        let cur = keys[0]; for (const q of keys) if (q.f <= k) cur = q;
+        let squash = 1;
+        for (const F of T.flip ?? []) if (Math.abs(k - F) <= 5) squash = Math.min(squash, Math.abs(Math.sin(((k - F) / 5) * (Math.PI / 2))));
+        let sc = 1;
+        if (T.pop !== undefined) { const t = local - T.pop; sc = t < 0 ? 0 : t < 4 ? (t / 4) * 1.25 : t < 8 ? 1.25 - ((t - 4) / 4) * 0.25 : 1; }
+        let op = T.fade?.length ? Math.max(0, Math.min(1, lerpKeys(T.fade.map((q) => ({ f: q.f, v: [q.v] })), local)[0])) : 1;
+        op *= flicker(k, ai * 31 + 7, T.flicker ?? 0);
+        holder.updateMatrixWorld(true);
+        av.headTop(tag.group.position); tag.group.position.y += T.lift ?? 0.35;
+        tag.set(cur.text, cur.style ?? "num", holder.visible ? op : 0, squash, Math.max(1e-3, sc), glitchAt(k, ai * 13 + 5, T.glitch ?? 0));
+      }
     });
     evalCamera(camera, spec.camera, local, seed);
     for (const c of crowds) c.update(local);
