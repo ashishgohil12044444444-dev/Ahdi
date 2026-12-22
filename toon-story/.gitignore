@@ -1,3 +1,6 @@
 data/*.wav
 data/cues.json
 renders/*.jpg
+grandma/data/*.wav
+grandma/data/cache/
+grandma/data/cues.json
