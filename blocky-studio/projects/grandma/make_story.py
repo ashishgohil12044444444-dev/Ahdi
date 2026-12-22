@@ -188,6 +188,14 @@ story(); CUES[:] = [s.get("cue", s.get("cueT")) for s in shots]; NEXT.update({c:
 assert len(set(map(str, CUES))) == len(CUES), "two shots share a cue"
 assert all(fr(CUES[i]) < fr(CUES[i + 1]) for i in range(len(CUES) - 1)), [(shots and None, CUES[i]) for i in range(len(CUES) - 1) if fr(CUES[i]) >= fr(CUES[i + 1])]
 story()
+# the second cut: the characters bigger in the frame, as in the earlier films (Aetheris was shot on a 40-44 lens). Every camera keeps
+# its place and its aim, so nothing new comes between it and the actors; its lens narrows until the frame shows CROP of the height it
+# did at the aim, but never tighter than head and chest (HMIN studs), and a shot already that tight keeps its lens.
+CROP, HMIN = float(os.environ.get("GM_CROP", "0.75")), 4.4
+def tighten(cam):
+    k0 = cam["keys"][0]; d = math.dist(k0["pos"], k0["target"]); h = 2 * d * math.tan(math.radians(cam["fov"] / 2))
+    h2 = max(h * CROP, min(h, HMIN)); cam["fov"] = round(math.degrees(2 * math.atan(h2 / (2 * d))), 1)
+for _s in shots: tighten(_s["camera"])
 story_json = {"audio": "audio/grandma.wav", "width": 1920, "height": 1080, "names": ["Jeanne", "Mattis"], "sfx": [], "endHoldFrames": HOLD, "shots": shots, "panels": PANELS,
               "captionLeadBlank": True, "blankGaps": 1.0}
 json.dump(story_json, open(os.environ.get("GM_STORY") or os.path.join(HERE, "story.json"), "w"), indent=1)

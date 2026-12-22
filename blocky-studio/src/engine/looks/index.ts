@@ -262,3 +262,13 @@ looks.add("GM_SEPIA", { sky: { top: "#c8a878", horizon: "#e8d8b8", gradientHeigh
 /** evening dinner inside: lamp light */
 looks.add("GM_EVE", { sky: { top: "#2a3a6a", horizon: "#e8a070", gradientHeight: 0.4, haze: "#c88a6a", hazeHeight: 0.04, cloudLight: "#f4c8a0", cloudDark: "#6a5a7a", cloudCover: 0.2, cloudScale: 1, cloudSeed: 1 },
   fog: { color: "#3a2e2a", density: 0.0008 }, lights: { hemi: { sky: "#ffd8b0", ground: "#5a4030", intensity: 1.1 }, key: { color: "#ffd0a0", intensity: 1.2, from: [0.3, 0.85, 0.4], shadow: true } }, post: GM_POST(1.05, [1.06, 0.98, 0.9], 0.18) });
+/** the grandma story, second cut: the light of the earlier films (Aetheris) on every grandma look but the sepia flashback: a lower,
+ *  stronger sun with real shadows, less flat sky fill, deeper contact shadows, more contrast, a warmer grade and a soft vignette.
+ *  Bloom stays low (no glow). */
+for (const id of ["GM_DAY", "GM_SUMMER", "GM_AUTUMN", "GM_STORM", "GM_HOME", "GM_HOSP", "GM_CELLAR", "GM_GYM", "GM_SNOW", "GM_EVE"]) {
+  const l = looks.get(id), [x, y, z] = l.lights.key.from;
+  l.lights.hemi.intensity *= 0.78; l.lights.key.intensity *= 1.25; l.lights.key.from = [x * 1.3, y * 0.72, z * 1.3];
+  const g = l.post.grade;
+  l.post = { ...l.post, bloom: { strength: 0.22, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.5, intensity: 1.0 },
+    grade: { ...g, contrast: 1.1, saturation: g.saturation * 1.03, lift: [0.006, 0.002, 0.012], gain: [g.gain[0] * 1.03, g.gain[1], g.gain[2] * 0.96], vignette: g.vignette + 0.12 } };
+}
