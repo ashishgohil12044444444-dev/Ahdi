@@ -155,7 +155,7 @@ def part1():
     S("l06_second", "living",
       [A("jeanne", *JE_L, 0, "bigHappy", clips=[("tossUnder", AT(ft - 6))], prop="bunny", propLen=K((0, 1), (ft, 1), (ft + 1, 0))),
        A("youBaby", *BB, 180, "bigHappy", faces=[(AT(fc), "happyArcs")], clips=[("babyReach", AT(0))], scale=S_BABY, y=BBY, prop="bunny")],
-      P2(JE_L, BB, 100, 7.2, y=2.0, k=0.55),
+      P2(JE_L, BB, 100, 8.8, y=3.0, k=0.55),
       vfx=[ARC("bunny", ft, fc, hand(*JE_L, 0, 1.0, 1.6, -0.9, 3.4), hand(*BB, 180, 1.0, 0.75, -0.42, 1.6 + BBY), h=1.5, r1=(0, 180, 0), before=False, scale=0.45)],
       sfx=[AMB("kitchen_amb", -34), SFX("whoosh_quick", ft, g=-18), SFX("pop_soft", fc, g=-14)], **lv)
     begin(w("G009", 0))        # For the third,  -- Jeanne holds up a third
@@ -302,7 +302,7 @@ def part1():
     S("w10_water", "yard",
       [A("youKid", *PATCH, 90, "bigHappy", clips=[("waterPlant", AT(4))], scale=ks, prop="bucket"),
        A("jeanne", PATCH[0] - 2.6, PATCH[1] - 2.4, 50, "happyArcs", clips=[("handsHips", AT(0))])],
-      P(*PATCH, 30, "full", s=ks, el=10, H=6.0),
+      P(*PATCH, 30, "full", s=ks, el=10, H=8.6),
       setParams={"patch": 0.12}, vfx=[SPRAY(hand(*PATCH, 90, ks, 2.0, 0, 1.4), 16, count=8, up=0.2, spread=0.3, life=20, size=0.12)],
       sfx=[AMB("wind_low", -26), SFX("drip", 16, g=-14)])
     begin(w("G019", 0))        # except you shook it so much hauling it up  -- the bucket swings and slops on the way up

@@ -220,7 +220,7 @@ def tighten(shot):
     k = CROP_OF.get(shot["id"], CROP)
     while k < 1.0 and not fits(k): k = round(k + 0.025, 3)
     cam["fov"] = round(fits(k) or fov0, 1) if k < 1.0 else fov0
-CROP_OF = {"b08_secs": 1.0, "l09_video": 1.0}   # shots that keep the first cut's lens: a card sits where the face would go; an over-the-shoulder that needs the room
+CROP_OF = {"b08_secs": 1.0, "l09_video": 1.0, "w11_shake": 1.0, "r05_slide": 1.0, "a13_bunny": 1.0, "e04_logs": 1.0, "f09_turned": 1.0, "f10_pinky": 1.0}   # shots that keep the first cut's lens: a card sits where the face would go; an over-the-shoulder that needs the room
 for _s in shots: tighten(_s)
 story_json = {"audio": "audio/grandma.wav", "width": 1920, "height": 1080, "names": ["Jeanne", "Mattis"], "sfx": [], "endHoldFrames": HOLD, "shots": shots, "panels": PANELS,
               "captionLeadBlank": True, "blankGaps": 1.0}

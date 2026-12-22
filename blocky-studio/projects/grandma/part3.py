@@ -558,14 +558,14 @@ def part3():
     n = N()
     S("h02_pull", "yard",
       [A("youTeen", *YW, KWY, "grittedAngry", faces=[(AT(n // 2), "pain")], clips=[("heave", AT(0)), ("strain", AT(6))], scale=k16)],
-      C([fwd(*YW, KWY - 50, 6.5)[0], 4.6, fwd(*YW, KWY - 50, 6.5)[1]], [YW[0], 3.2, YW[1]], push=0.03),
+      C([fwd(*YW, KWY + 35, 6.8)[0], 4.6, fwd(*YW, KWY + 35, 6.8)[1]], [YW[0], 3.4, YW[1]], push=0.03),
       setParams={"patch": 1.0}, vfx=[bucket([(0, 0.6)]), ROPE([[WELL[0], 2.05, WELL[1]], PULLEY, hands_of(*YW, KWY, k16)], sag=0.0)],
       sfx=[AMB("wind_low", -28), SFX("squeak", 6, g=-16), SFX("riser", 2, g=-24)])
     begin(w("G107", 15))       # and the bucket doesn't budge a millimeter.
     n = N()
     S("h03_budge", "yard",
       [A("youTeen", *YW, KWY, "pain", faces=[(AT(n // 2), "hollowShock")], clips=[("heave", AT(0)), ("strain", AT(0))], scale=k16)],
-      C([fwd(*YW, KWY + 55, 7.0)[0], 4.4, fwd(*YW, KWY + 55, 7.0)[1]], [YW[0], 3.2, YW[1]], push=0.03),
+      C([fwd(*YW, KWY + 44, 5.8)[0], 4.3, fwd(*YW, KWY + 44, 5.8)[1]], [YW[0], 3.3, YW[1]], push=0.03),
       setParams={"patch": 1.0}, vfx=[bucket([(0, 0.6)]), ROPE([[WELL[0], 2.05, WELL[1]], PULLEY, hands_of(*YW, KWY, k16)], sag=0.0)],
       sfx=[AMB("wind_low", -28), SFX("squeak", 4, g=-18)])
     begin(w("G108", 0))        # Grandma sips her coffee on the patio:
