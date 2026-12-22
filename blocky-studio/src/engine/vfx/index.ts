@@ -485,7 +485,7 @@ vfx.add("crack", (p, seed) => {
     }
   }
   grp.position.set(...at);
-  if (p.yaw) grp.rotation.y = THREE.MathUtils.degToRad(p.yaw);
+  grp.rotation.set(p.flat ? -Math.PI / 2 : 0, THREE.MathUtils.degToRad(p.yaw ?? 0), 0, "YXZ"); // flat: lying on a floor
   return { object: grp, update: (f) => { const u = (f - start) / dur; for (const s of segs) s.m.visible = u >= s.k - 0.2; } };
 });
 

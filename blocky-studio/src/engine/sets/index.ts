@@ -119,3 +119,22 @@ sets.add("diningRoom", (scene, p) => buildDiningRoom(scene, { ...DINING_DEFAULTS
 sets.add("bathroom", (scene, p) => buildBathroom(scene, { ...BATHROOM_DEFAULTS, ...(p as Partial<BathroomParams>) }));
 sets.add("parkObby", (scene, p) => buildParkObby(scene, { ...PARK_OBBY_DEFAULTS, ...(p as Partial<ParkObbyParams>) }));
 sets.add("townSquare", (scene, p) => buildTownSquare(scene, { ...TOWN_SQUARE_DEFAULTS, ...(p as Partial<TownSquareParams>) }));
+// ---- the grandma story's sets
+import {
+  buildHospital, HOSPITAL_DEFAULTS, type HospitalParams, buildGrannyHouse, HOUSE_DEFAULTS, type HouseParams, buildGrannyYard, YARD_DEFAULTS, type YardParams,
+  buildCellar, CELLAR_DEFAULTS, type CellarParams,
+} from "./grandmaSets";
+sets.add("hospital", (scene, p) => buildHospital(scene, { ...HOSPITAL_DEFAULTS, ...(p as Partial<HospitalParams>) }));
+sets.add("grannyHouse", (scene, p) => buildGrannyHouse(scene, { ...HOUSE_DEFAULTS, ...(p as Partial<HouseParams>) }));
+sets.add("grannyYard", (scene, p) => buildGrannyYard(scene, { ...YARD_DEFAULTS, ...(p as Partial<YardParams>) }));
+sets.add("cellar", (scene, p) => buildCellar(scene, { ...CELLAR_DEFAULTS, ...(p as Partial<CellarParams>) }));
+import {
+  buildVillage, VILLAGE_DEFAULTS, type VillageParams, buildParkingLot, LOT_DEFAULTS, type LotParams, buildSchoolGym, GYM_DEFAULTS, type GymParams,
+  buildSchoolGrounds, GROUNDS_DEFAULTS, type GroundsParams, buildContestField, CONTEST_DEFAULTS, type ContestParams, buildSkiCourse, SKI_DEFAULTS, type SkiParams,
+} from "./grandmaSets2";
+sets.add("village", (scene, p) => buildVillage(scene, { ...VILLAGE_DEFAULTS, ...(p as Partial<VillageParams>) }));
+sets.add("parkingLot", (scene, p) => buildParkingLot(scene, { ...LOT_DEFAULTS, ...(p as Partial<LotParams>) }));
+sets.add("schoolGym", (scene, p) => buildSchoolGym(scene, { ...GYM_DEFAULTS, ...(p as Partial<GymParams>) }));
+sets.add("schoolGrounds", (scene, p) => buildSchoolGrounds(scene, { ...GROUNDS_DEFAULTS, ...(p as Partial<GroundsParams>) }));
+sets.add("contestField", (scene, p) => buildContestField(scene, { ...CONTEST_DEFAULTS, ...(p as Partial<ContestParams>) }));
+sets.add("skiCourse", (scene, p) => buildSkiCourse(scene, { ...SKI_DEFAULTS, ...(p as Partial<SkiParams>) }));

@@ -195,7 +195,7 @@ vfx.add("speedLines", (p) => {
 // (a chair pulled away, a bag snatched and slammed down, a tray knocked over, a swinging punching bag)
 const SM = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const bx = (g: THREE.Object3D, s: [number, number, number], p: [number, number, number], m: THREE.Material) => { const k = new THREE.Mesh(new THREE.BoxGeometry(...s), m); k.position.set(...p); k.castShadow = k.receiveShadow = true; g.add(k); return k; };
-const THINGS: Record<string, (color?: string) => THREE.Object3D> = {
+export const THINGS: Record<string, (color?: string) => THREE.Object3D> = {
   chair: (color) => { // a moulded plastic canteen chair, seat top at y = 2
     const g = new THREE.Group(), m = SM(color ?? "#c83a32", { roughness: 0.45 }), leg = SM("#8a8e94", { metalness: 0.5, roughness: 0.4 });
     bx(g, [2.2, 0.22, 2.1], [0, 2.0, 0], m); bx(g, [2.2, 2.4, 0.2], [0, 3.3, -1.0], m);

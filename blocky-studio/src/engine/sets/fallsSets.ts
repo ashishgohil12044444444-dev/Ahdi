@@ -32,18 +32,18 @@ import {
 } from "./heartbeatSets";
 
 type Key = { f: number; v: number; ease?: string };
-const val = (v: number | Key[] | undefined, f: number, def: number) => (v === undefined ? def : typeof v === "number" ? v : keyed(v, f, def));
+export const val = (v: number | Key[] | undefined, f: number, def: number) => (v === undefined ? def : typeof v === "number" ? v : keyed(v, f, def));
 const d2r = Math.PI / 180;
-const ico = (parent: THREE.Object3D, r: number, pos: [number, number, number], mat: THREE.Material, detail = 1) => {
+export const ico = (parent: THREE.Object3D, r: number, pos: [number, number, number], mat: THREE.Material, detail = 1) => {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, detail), mat); m.position.set(...pos); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 };
-const disc = (parent: THREE.Object3D, r: number, h: number, pos: [number, number, number], mat: THREE.Material, seg = 24, rTop = r) => {
+export const disc = (parent: THREE.Object3D, r: number, h: number, pos: [number, number, number], mat: THREE.Material, seg = 24, rTop = r) => {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg), mat); m.position.set(...pos); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 };
-const group = (parent: THREE.Object3D, pos: [number, number, number], yaw = 0) => { const g = new THREE.Group(); g.position.set(...pos); g.rotation.y = yaw; parent.add(g); return g; };
+export const group = (parent: THREE.Object3D, pos: [number, number, number], yaw = 0) => { const g = new THREE.Group(); g.position.set(...pos); g.rotation.y = yaw; parent.add(g); return g; };
 
 // ---------------------------------------------------------------- textures
-const woodPlanks = (base: string, seed = 1) => tex("planks" + base + seed, 512, 512, (g, w, h) => {
+export const woodPlanks = (base: string, seed = 1) => tex("planks" + base + seed, 512, 512, (g, w, h) => {
   const r = rng(seed), c = new THREE.Color(base);
   for (let y = 0; y < h; y += 32) {
     let x = -Math.floor(r() * 200);
@@ -56,7 +56,7 @@ const woodPlanks = (base: string, seed = 1) => tex("planks" + base + seed, 512, 
     g.fillStyle = "rgba(40,24,12,0.4)"; g.fillRect(0, y, w, 2);
   }
 });
-const tiles = (a: string, b: string, n: number, grout: string, key: string) => tex("tiles" + key, 512, 512, (g, w, h) => {
+export const tiles = (a: string, b: string, n: number, grout: string, key: string) => tex("tiles" + key, 512, 512, (g, w, h) => {
   const s = w / n, r = rng(7);
   g.fillStyle = grout; g.fillRect(0, 0, w, h);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * s + 2, y * s + 2, s - 4, s - 4); g.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.08})`; g.fillRect(x * s + 4, y * s + 4, s * 0.4, s * 0.15); }
@@ -68,7 +68,7 @@ const subway = (color: string, key: string) => tex("subway" + key, 512, 512, (g,
     g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(x + 4, y + 4, 56, 5);
   }
 });
-const wallpaper = (base: string, ink: string, key: string) => tex("wp" + key, 512, 512, (g, w, h) => {
+export const wallpaper = (base: string, ink: string, key: string) => tex("wp" + key, 512, 512, (g, w, h) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h);
   g.fillStyle = ink; for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 3, h);
   for (let y = 0; y < h; y += 96) for (let x = 0; x < w; x += 64) {
@@ -78,7 +78,7 @@ const wallpaper = (base: string, ink: string, key: string) => tex("wp" + key, 51
   }
   grime(g, w, h, 3, 0.15, false);
 });
-const rugTex = () => tex("rug", 1024, 768, (g, w, h) => {
+export const rugTex = () => tex("rug", 1024, 768, (g, w, h) => {
   g.fillStyle = "#8a2e2a"; g.fillRect(0, 0, w, h);
   g.strokeStyle = "#e8d2a0"; g.lineWidth = 18; g.strokeRect(30, 30, w - 60, h - 60);
   g.strokeStyle = "#1e3a5a"; g.lineWidth = 30; g.strokeRect(70, 70, w - 140, h - 140);
@@ -148,7 +148,7 @@ const powerLines = (parent: THREE.Object3D, x0: number, x1: number, zA: number, 
   const flagC = ["#c8302a", "#f2c230", "#2a8ad8", "#3aa86a", "#e87ab8"];
   for (let k = 0; k <= 30; k++) { const u = k / 30, x = x0 + 2 + u * (x1 - x0 - 4), y = 15.6 - Math.sin(u * Math.PI) * 1.6; const f = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.9, 3), M(flagC[k % 5])); f.position.set(x, y - 0.45, (zA + zB) / 2 + (u - 0.5) * 1.5); f.rotation.x = Math.PI; parent.add(f); }
 };
-const planter = (parent: THREE.Object3D, x: number, z: number, flowers: string[], seed: number) => {
+export const planter = (parent: THREE.Object3D, x: number, z: number, flowers: string[], seed: number) => {
   const r = rng(seed);
   box(parent, [3.6, 1.4, 1.6], [x, 0.7, z], M("#8a6a4a", { roughness: 0.9 })); box(parent, [3.8, 0.2, 1.8], [x, 1.45, z], M("#6a4a32"));
   box(parent, [3.4, 0.1, 1.4], [x, 1.4, z], M("#4a3424", { roughness: 1 }), { cast: false });
@@ -255,7 +255,7 @@ export const buildPhoneStreet = (scene: THREE.Scene, p: PhoneStreetParams): Vfx[
 
 // ---------------------------------------------------------------- diningRoom
 /** a wooden dining chair with a seat cushion; built facing +Z with its origin under the seat's centre */
-const diningChair = (parent: THREE.Object3D, cushion: string) => {
+export const diningChair = (parent: THREE.Object3D, cushion: string) => {
   const g = new THREE.Group(); parent.add(g);
   const wd = M("#7a4e2e", { roughness: 0.7 }), cu = M(cushion, { roughness: 0.95 });
   for (const sx of [-0.95, 0.95]) for (const sz of [-0.95, 0.95]) box(g, [0.24, 1.45, 0.24], [sx, 0.72, sz], wd);
@@ -433,12 +433,12 @@ export const buildBathroom = (scene: THREE.Scene, p: BathroomParams): Vfx[] => {
 };
 
 // ---------------------------------------------------------------- parkObby
-const grassTex = (key: string, base = "#6aa84a") => tex("grass" + key, 512, 512, (g, w, h) => {
+export const grassTex = (key: string, base = "#6aa84a") => tex("grass" + key, 512, 512, (g, w, h) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h); const r = rng(12), c = new THREE.Color(base);
   for (let k = 0; k < 4000; k++) { g.fillStyle = new THREE.Color().copy(c).offsetHSL((r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.12).getStyle(); g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 5); }
   for (let k = 0; k < 30; k++) { g.fillStyle = "rgba(255,255,255,0.05)"; g.beginPath(); g.arc(r() * w, r() * h, 20 + r() * 40, 0, 7); g.fill(); }
 });
-const gravelTex = () => tex("gravel", 256, 256, (g, w, h) => { g.fillStyle = "#d8c8a8"; g.fillRect(0, 0, w, h); const r = rng(5); for (let k = 0; k < 1600; k++) { g.fillStyle = ["#c8b898", "#e8dcc0", "#b8a888", "#f0e6d0"][k % 4]; g.fillRect(r() * w, r() * h, 2 + r() * 2, 2 + r() * 2); } });
+export const gravelTex = () => tex("gravel", 256, 256, (g, w, h) => { g.fillStyle = "#d8c8a8"; g.fillRect(0, 0, w, h); const r = rng(5); for (let k = 0; k < 1600; k++) { g.fillStyle = ["#c8b898", "#e8dcc0", "#b8a888", "#f0e6d0"][k % 4]; g.fillRect(r() * w, r() * h, 2 + r() * 2, 2 + r() * 2); } });
 const checker = (a: string, b: string, n: number) => tex("chk" + a + b + n, 256, 256, (g, w, h) => { const s = w / n; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * s, y * s, s, s); } });
 /** an obby platform on posts; returns the top's y */
 const obbyPad = (parent: THREE.Object3D, x0: number, x1: number, z0: number, z1: number, top: number, mat: THREE.Material, rim: string) => {
@@ -507,7 +507,7 @@ export const buildParkObby = (scene: THREE.Scene, p: ParkObbyParams): Vfx[] => {
 };
 
 // ---------------------------------------------------------------- townSquare
-const paversTex = () => tex("pavers", 1024, 1024, (g, w, h) => {
+export const paversTex = () => tex("pavers", 1024, 1024, (g, w, h) => {
   g.fillStyle = "#b8ab98"; g.fillRect(0, 0, w, h); const r = rng(8), cx = w / 2, cy = h / 2;
   for (let ring = 0; ring < 24; ring++) {
     const r0 = 40 + ring * 20, n = Math.floor((r0 * Math.PI * 2) / 34);

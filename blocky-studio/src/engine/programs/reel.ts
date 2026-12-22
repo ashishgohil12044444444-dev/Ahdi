@@ -25,6 +25,7 @@ import "../vfx/heartbeat";
 import "../vfx/star";
 import "../vfx/unseen";
 import "../vfx/falls";
+import { GRANDMA_HAND } from "../vfx/grandma";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -234,6 +235,7 @@ export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     g.position.set(1.5, -0.8, 0.45); g.traverse((o) => { o.castShadow = true; }); return g;
   },
 };
+Object.assign(HAND_PROPS, GRANDMA_HAND); // the grandma story's buckets, bunnies, brooms and trays
 /** a school bag on the back: body, front pocket, a top handle, straps over the shoulders */
 const backpack = (color: string) => {
   const g = new THREE.Group(), m = PM(color, { roughness: 0.8 }), dark = PM("#1c1c20");

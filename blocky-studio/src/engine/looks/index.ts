@@ -227,3 +227,38 @@ looks.add("FL_BATH", { sky: { top: "#a8c8e8", horizon: "#e8f0f4", gradientHeight
   fog: { color: "#e4ecee", density: 0.0008 },
   lights: { hemi: { sky: "#f4f8fa", ground: "#8a9498", intensity: 1.2 }, key: { color: "#fff8ee", intensity: 1.3, from: [0.3, 0.9, 0.45], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.1, radius: 0.5, threshold: 0.96 }, ao: { radius: 1.0, intensity: 0.6 }, grade: { saturation: 1.04, contrast: 1.05, lift: [0, 0, 0.005], gain: [0.99, 1.0, 1.01], gamma: 1, vignette: 0.15 } } });
+// ---- the grandma story. Plain daylight like the reference: bright, soft shadows, no heavy grading.
+const GM_POST = (sat = 1.06, gain: [number, number, number] = [1, 0.99, 0.97], vig = 0.1) => ({ toneMapping: "none", exposure: 1, bloom: { strength: 0.1, radius: 0.5, threshold: 0.96 }, ao: { radius: 1.2, intensity: 0.5 }, grade: { saturation: sat, contrast: 1.04, lift: [0, 0, 0] as [number, number, number], gain, gamma: 1, vignette: vig } });
+/** a clear mountain morning: blue sky, puffy clouds, warm sun from the side */
+looks.add("GM_DAY", { sky: { top: "#4a8ae0", horizon: "#d2e6f6", gradientHeight: 0.32, haze: "#e4eef6", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c8d6e6", cloudCover: 0.32, cloudScale: 1.4, cloudSeed: 11 },
+  fog: { color: "#d8e6f2", density: 0.0012 }, lights: { hemi: { sky: "#eef4fc", ground: "#8a927a", intensity: 1.3 }, key: { color: "#fff2dc", intensity: 2.0, from: [0.55, 0.75, 0.55], shadow: true } }, post: GM_POST() });
+/** a summer lunch outside: warmer, the sun higher */
+looks.add("GM_SUMMER", { sky: { top: "#3a86e8", horizon: "#e2eef8", gradientHeight: 0.3, haze: "#f0f2ee", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d4dce6", cloudCover: 0.18, cloudScale: 1.4, cloudSeed: 4 },
+  fog: { color: "#e2ecf2", density: 0.0011 }, lights: { hemi: { sky: "#f4f6f8", ground: "#9a9270", intensity: 1.35 }, key: { color: "#fff0d0", intensity: 2.15, from: [0.3, 0.88, 0.4], shadow: true } }, post: GM_POST(1.1, [1.02, 1.0, 0.95]) });
+/** autumn morning in the courtyard: lower, golden sun */
+looks.add("GM_AUTUMN", { sky: { top: "#5a8ad0", horizon: "#f0e2c8", gradientHeight: 0.36, haze: "#f2e8d8", hazeHeight: 0.04, cloudLight: "#fff8ee", cloudDark: "#d8c8b8", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 6 },
+  fog: { color: "#e8e0d0", density: 0.0014 }, lights: { hemi: { sky: "#f4ece0", ground: "#8a7a5a", intensity: 1.25 }, key: { color: "#ffe2b8", intensity: 1.9, from: [0.7, 0.55, 0.45], shadow: true } }, post: GM_POST(1.08, [1.03, 0.99, 0.93]) });
+/** a storm coming: grey sky, flat light */
+looks.add("GM_STORM", { sky: { top: "#4a525e", horizon: "#8a929a", gradientHeight: 0.4, haze: "#7a828a", hazeHeight: 0.05, cloudLight: "#9aa2aa", cloudDark: "#3a424a", cloudCover: 0.85, cloudScale: 1.1, cloudSeed: 9 },
+  fog: { color: "#7a828a", density: 0.0025 }, lights: { hemi: { sky: "#b8c2cc", ground: "#5a5a52", intensity: 1.15 }, key: { color: "#dce4ee", intensity: 0.9, from: [0.3, 0.85, 0.4], shadow: true } }, post: GM_POST(0.92, [0.97, 0.99, 1.02], 0.16) });
+/** indoors by day at Jeanne's: window light, warm fill */
+looks.add("GM_HOME", { sky: { top: "#8ab8e8", horizon: "#e0ecf4", gradientHeight: 0.4, haze: "#e8eef4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d0dce8", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e8dcc8", density: 0.0006 }, lights: { hemi: { sky: "#fff2e0", ground: "#7a6050", intensity: 1.3 }, key: { color: "#fff0d8", intensity: 1.4, from: [0.4, 0.8, 0.5], shadow: true } }, post: GM_POST(1.06, [1.02, 1.0, 0.96], 0.14) });
+/** the maternity room: cool and clean */
+looks.add("GM_HOSP", { sky: { top: "#a8c8e8", horizon: "#e8f0f4", gradientHeight: 0.4, haze: "#eef4f6", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d8e4ec", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e4ecee", density: 0.0008 }, lights: { hemi: { sky: "#f4f8fa", ground: "#8a9498", intensity: 1.3 }, key: { color: "#fff8ee", intensity: 1.25, from: [0.4, 0.85, 0.55], shadow: true } }, post: GM_POST(1.02, [0.99, 1.0, 1.01], 0.12) });
+/** the cellar: one warm bulb, dim but readable */
+looks.add("GM_CELLAR", { sky: { top: "#2a2420", horizon: "#3a322a", gradientHeight: 0.4, haze: "#3a322a", hazeHeight: 0.03, cloudLight: "#4a423a", cloudDark: "#2a2420", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#2a2420", density: 0.004 }, lights: { hemi: { sky: "#e8c8a0", ground: "#5a4a3a", intensity: 0.95 }, key: { color: "#ffd8a8", intensity: 0.9, from: [0.2, 0.9, 0.3], shadow: true } }, post: GM_POST(1.0, [1.04, 0.98, 0.9], 0.2) });
+/** the school gym: bright overhead light */
+looks.add("GM_GYM", { sky: { top: "#8ab8e8", horizon: "#e0ecf4", gradientHeight: 0.4, haze: "#e8eef4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d0dce8", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e8e4dc", density: 0.0005 }, lights: { hemi: { sky: "#f8f6f0", ground: "#8a7a62", intensity: 1.35 }, key: { color: "#fffaf0", intensity: 1.3, from: [0.2, 0.92, 0.3], shadow: true } }, post: GM_POST(1.05, [1.0, 1.0, 0.98], 0.1) });
+/** the ski resort: snow glare, deep blue sky */
+looks.add("GM_SNOW", { sky: { top: "#2a6ad8", horizon: "#d8e8f8", gradientHeight: 0.3, haze: "#eef4fa", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c8d8e8", cloudCover: 0.22, cloudScale: 1.5, cloudSeed: 13 },
+  fog: { color: "#e2ecf6", density: 0.0012 }, lights: { hemi: { sky: "#f2f6fc", ground: "#c8d0d8", intensity: 1.25 }, key: { color: "#fff6e8", intensity: 1.9, from: [0.5, 0.72, 0.5], shadow: true } }, post: GM_POST(1.05, [0.99, 1.0, 1.02], 0.1) });
+/** an old photo come to life: warm sepia, soft */
+looks.add("GM_SEPIA", { sky: { top: "#c8a878", horizon: "#e8d8b8", gradientHeight: 0.4, haze: "#e0d0b0", hazeHeight: 0.04, cloudLight: "#f4e8d0", cloudDark: "#c8b090", cloudCover: 0.3, cloudScale: 1.3, cloudSeed: 3 },
+  fog: { color: "#d8c8a8", density: 0.0022 }, lights: { hemi: { sky: "#f4e8d0", ground: "#8a7050", intensity: 1.25 }, key: { color: "#ffe8c0", intensity: 1.6, from: [0.5, 0.7, 0.5], shadow: true } }, post: { ...GM_POST(0.35, [1.08, 0.98, 0.82], 0.32) } });
+/** evening dinner inside: lamp light */
+looks.add("GM_EVE", { sky: { top: "#2a3a6a", horizon: "#e8a070", gradientHeight: 0.4, haze: "#c88a6a", hazeHeight: 0.04, cloudLight: "#f4c8a0", cloudDark: "#6a5a7a", cloudCover: 0.2, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#3a2e2a", density: 0.0008 }, lights: { hemi: { sky: "#ffd8b0", ground: "#5a4030", intensity: 1.1 }, key: { color: "#ffd0a0", intensity: 1.2, from: [0.3, 0.85, 0.4], shadow: true } }, post: GM_POST(1.05, [1.06, 0.98, 0.9], 0.18) });
