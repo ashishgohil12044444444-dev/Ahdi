@@ -192,10 +192,36 @@ story()
 # its place and its aim, so nothing new comes between it and the actors; its lens narrows until the frame shows CROP of the height it
 # did at the aim, but never tighter than head and chest (HMIN studs), and a shot already that tight keeps its lens.
 CROP, HMIN = float(os.environ.get("GM_CROP", "0.75")), 4.4
-def tighten(cam):
-    k0 = cam["keys"][0]; d = math.dist(k0["pos"], k0["target"]); h = 2 * d * math.tan(math.radians(cam["fov"] / 2))
-    h2 = max(h * CROP, min(h, HMIN)); cam["fov"] = round(math.degrees(2 * math.atan(h2 / (2 * d))), 1)
-for _s in shots: tighten(_s["camera"])
+def _ndc(k0, fov, q):
+    """where a world point lands for a camera key: (x, y) in -1..1 across the 16:9 frame, or None behind the camera"""
+    p, t = k0["pos"], k0["target"]
+    f = [t[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)); f = [v / n for v in f]
+    r = [-f[2], 0.0, f[0]]; n = math.hypot(r[0], r[2]) or 1.0; r = [r[0] / n, 0.0, r[2] / n]
+    u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    v = [q[i] - p[i] for i in range(3)]; z = sum(v[i] * f[i] for i in range(3))
+    if z <= 0.3: return None
+    th = math.tan(math.radians(fov / 2)); return (sum(v[i] * r[i] for i in range(3)) / (z * th * 16 / 9), sum(v[i] * u[i] for i in range(3)) / (z * th))
+def tighten(shot):
+    cam = shot["camera"]; fov0 = cam["fov"]; keys = cam["keys"]
+    k0 = keys[0]; d = math.dist(k0["pos"], k0["target"]); h = 2 * d * math.tan(math.radians(fov0 / 2))
+    heads = []                 # (camera key, head middle, head top with hair) for every head the first cut shows: each must stay whole
+    for a in shot.get("actors", []):
+        s = a.get("scale", 1.0); y = a.get("y", 0.0)
+        for x, z in [a["pos"]] + [k["pos"] for k in a.get("path", []) if "pos" in k]:
+            for ck in (keys[0], keys[-1]):
+                c = _ndc(ck, fov0, (x, y + 4.6 * s, z))
+                if c and abs(c[0]) <= 0.9 and abs(c[1]) <= 0.9: heads.append((ck, (x, y + 4.6 * s, z), (x, y + 6.0 * s, z)))
+    def fits(k):
+        fv = math.degrees(2 * math.atan(max(h * k, min(h, HMIN)) / (2 * d)))
+        for ck, mid, top in heads:
+            m, t = _ndc(ck, fv, mid), _ndc(ck, fv, top)
+            if not m or not t or abs(m[0]) > 0.9 or t[1] > 0.95 or m[1] < -0.9: return None
+        return fv
+    k = CROP_OF.get(shot["id"], CROP)
+    while k < 1.0 and not fits(k): k = round(k + 0.025, 3)
+    cam["fov"] = round(fits(k) or fov0, 1) if k < 1.0 else fov0
+CROP_OF = {"b08_secs": 1.0, "l09_video": 1.0}   # shots that keep the first cut's lens: a card sits where the face would go; an over-the-shoulder that needs the room
+for _s in shots: tighten(_s)
 story_json = {"audio": "audio/grandma.wav", "width": 1920, "height": 1080, "names": ["Jeanne", "Mattis"], "sfx": [], "endHoldFrames": HOLD, "shots": shots, "panels": PANELS,
               "captionLeadBlank": True, "blankGaps": 1.0}
 json.dump(story_json, open(os.environ.get("GM_STORY") or os.path.join(HERE, "story.json"), "w"), indent=1)

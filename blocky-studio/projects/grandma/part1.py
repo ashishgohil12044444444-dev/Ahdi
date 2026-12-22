@@ -404,7 +404,7 @@ def part1():
     begin(w("G023", "The", 1))    # The carp.  -- deadpan
     S("c08_carp", "yard",
       [A("jeanneApron", *JWIN, 0, "deadpan", clips=[("rest", AT(0))], rot=lean, pivotY=2.0, talk=TALK("G023", "The", "carp"))],
-      P(*JWIN, -6, "close", el=-3, dy=-0.6, oz=0.9, H=2.8),
+      P(*JWIN, -6, "close", el=-3, oz=0.9),
       setParams=win, sfx=[AMB("wind_low", -26), SFX("boing", 14, g=-26)])
     begin(w("G024", 0))        # She latches onto the bucket handle; you just have to pull a little harder than her.
     S("c09_explain", "yard",
