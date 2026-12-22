@@ -40,6 +40,8 @@ export const MOODS: Record<string, string[]> = {
   shocked: ["shocked", "hollowShock", "mouthSmall", "shocked"],
   scared: ["worried", "nervous", "shocked", "scream"],
   bored: ["blank", "deadpan", "neutralTalk", "blank"],
+  /** glued to a screen: blank stares and small smiles */
+  screen: ["blank", "dotSmile", "neutralTalk", "blank", "deadpan"],
 };
 
 export type CrowdSpec = {
@@ -76,6 +78,12 @@ export type CrowdSpec = {
   /** seated around a ring of tiered stands instead of a rectangle: centre, inner and outer radius, angles (degrees, 0 = +Z),
    *  tier depth and rise. Members face the centre. */
   ring?: { c: [number, number]; r0: number; r1: number; a0: number; a1: number; tier?: [number, number] };
+  /** fraction holding a phone at chest height, head bowed over it */
+  phones?: number;
+  /** from this frame (plus a per-member lag of up to 24 frames) the phones go into pockets and the heads come up and look round */
+  phonesOffAt?: number;
+  /** fraction with a gauze wrap round the head and a plaster on the cheek */
+  bandages?: number;
 };
 
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -169,12 +177,28 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const t = new Tag(spec.tags!.size ?? 0.75), num = String(100 + Math.floor(hash01(w.i * 13 + 7, seed + 5) * 880));
     g.add(t.group); return { w, t, num, lag: Math.floor(hash01(w.i * 17 + 9, seed) * 18) };
   }) : [];
+  // phones in hands (a dark slab and a softly lit screen), gauze wraps and cheek plasters
+  const phoneWho = who.filter((w) => hash01(w.i * 19 + 5, seed + 3) < (spec.phones ?? 0)), phoneIdx = new Map(phoneWho.map((w, k) => [w.i, k]));
+  let phoneIM: THREE.InstancedMesh | null = null, screenIM: THREE.InstancedMesh | null = null;
+  if (phoneWho.length) {
+    phoneIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.9), new THREE.MeshStandardMaterial({ color: "#1a1a1e", roughness: 0.3, metalness: 0.4 }), phoneWho.length);
+    screenIM = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.42, 0.8).rotateX(-Math.PI / 2).translate(0, 0.045, 0), new THREE.MeshStandardMaterial({ color: "#a8c8ee", emissive: "#7aa8e0", emissiveIntensity: 0.45, roughness: 0.3 }), phoneWho.length);
+    for (const im of [phoneIM, screenIM]) { im.frustumCulled = false; g.add(im); } phoneIM.castShadow = true;
+  }
+  const bandWho = who.filter((w) => hash01(w.i * 23 + 7, seed + 4) < (spec.bandages ?? 0)), bandIdx = new Map(bandWho.map((w, k) => [w.i, k]));
+  let bandIM: THREE.InstancedMesh | null = null, plasterIM: THREE.InstancedMesh | null = null;
+  if (bandWho.length) {
+    bandIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.66, 0.66, 0.26, 20).rotateZ(0.06).translate(0, 1.0, 0), new THREE.MeshStandardMaterial({ color: "#f4f2ec", roughness: 0.95 }), bandWho.length);
+    plasterIM = new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(0.36, 0.14, 0.04).rotateZ(0.5), new THREE.BoxGeometry(0.36, 0.14, 0.04).rotateZ(-0.5)]).translate(-0.3, 0.42, 0.62), new THREE.MeshStandardMaterial({ color: "#e8b890", roughness: 0.8 }), bandWho.length);
+    for (const im of [bandIM, plasterIM]) { im.frustumCulled = false; g.add(im); }
+  }
   const headPos = new THREE.Vector3(), arc = (a: THREE.Vector3, b: number[], u: number, out: THREE.Vector3) => {
     const e = u * u * (3 - 2 * u); out.set(a.x + (b[0] - a.x) * e, a.y + (b[1] - a.y) * e + Math.sin(u * Math.PI) * 3, a.z + (b[2] - a.z) * e); return out;
   };
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
-  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
+  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0, ry = 0) => {
     local.makeTranslation(x, y, z);
+    if (ry) local.multiply(rot.makeRotationY(ry));
     if (rx) local.multiply(rot.makeRotationX(rx));
     im.setMatrixAt(i, out.multiplyMatrices(base, local));
   };
@@ -197,6 +221,15 @@ export const buildCrowd = (spec: CrowdSpec) => {
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
         bob = 0.15 * Math.abs(Math.sin(t));
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
+      // a phone in the right hand: arm forward at chest height, head bowed; later pocketed, head up, looking round
+      let headRx = 0, headRy = 0, phoneOn = false;
+      const pk = phoneIdx.get(w.i);
+      if (pk !== undefined) {
+        const lag = Math.floor(hash01(w.i * 29 + 3, seed) * 24), t0 = spec.phonesOffAt !== undefined ? spec.phonesOffAt + lag : Infinity;
+        const u = Math.min(1, Math.max(0, (f - t0) / 12)), e = u * u * (3 - 2 * u), hold = (78 * Math.PI) / 180;
+        upR = hold + (upR - hold) * e; headRx = 0.4 * (1 - e); phoneOn = u < 0.6;
+        if (f > t0) headRy = Math.sin((f - t0) * 0.07 + w.phase) * 0.55 * Math.min(1, (f - t0) / 20);
+      }
       const lift = (spec.y ?? 0) + (spec.sit !== undefined ? spec.sit - 1.5 : 0);
       if (spec.sit !== undefined) { swing = Math.PI / 2; bob = 0; if (!w.cheer) up = upR = 0.6; }
       base.makeRotationY(yaw).setPosition(x, bob + lift + w.ty, z);
@@ -204,10 +237,16 @@ export const buildCrowd = (spec: CrowdSpec) => {
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       if (spec.sit !== undefined) { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, -swing); }
       else { put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing); }
-      put(torso, w.i, 0, 3, 0); put(w.bob ? hairB : hairS, w.i, 0, 3.96, 0); (w.bob ? hairS : hairB).setMatrixAt(w.i, ZERO);
+      put(torso, w.i, 0, 3, 0); put(w.bob ? hairB : hairS, w.i, 0, 3.96, 0, headRx, headRy); (w.bob ? hairS : hairB).setMatrixAt(w.i, ZERO);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
-      put(grp.im, w.slot, 0, 3.96, 0);
+      put(grp.im, w.slot, 0, 3.96, 0, headRx, headRy);
+      if (pk !== undefined && phoneIM && screenIM) {
+        if (phoneOn) { const hy = 4 - 1.7 * Math.cos(upR), hz = 1.7 * Math.sin(upR); put(phoneIM, pk, -1.25, hy + 0.2, hz + 0.05, -(upR - 0.35)); put(screenIM, pk, -1.25, hy + 0.2, hz + 0.05, -(upR - 0.35)); }
+        else { phoneIM.setMatrixAt(pk, ZERO); screenIM.setMatrixAt(pk, ZERO); }
+      }
+      const bk = bandIdx.get(w.i);
+      if (bk !== undefined && bandIM && plasterIM) { put(bandIM, bk, 0, 3.96, 0, headRx, headRy); put(plasterIM, bk, 0, 3.96, 0, headRx, headRy); }
       const wk = (w as typeof w & { wk?: number }).wk;
       if (wingIM && wk !== undefined) put(wingIM, wk, 0, 0, 0);
     }
@@ -231,6 +270,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     }
     for (const im of [legL, legR, torso, armL, armR, hairS, hairB]) im.instanceMatrix.needsUpdate = true;
     if (wingIM) wingIM.instanceMatrix.needsUpdate = true;
+    for (const im of [phoneIM, screenIM, bandIM, plasterIM]) if (im) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;

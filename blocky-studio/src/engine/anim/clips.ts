@@ -201,3 +201,33 @@ clips.add("powerUp", { tracks: { ...both("shoulderPitch", K([[0, 0], [10, 40, "s
 clips.add("goofyWave", { loop: true, period: 18, tracks: { "R.shoulderPitch": K([[0, 100], [9, 140, "sine"], [18, 100, "sine"]]), "R.shoulderRoll": K([[0, 10], [9, 40, "sine"], [18, 10, "sine"]]), "L.shoulderRoll": K([[0, 20], [9, 34, "sine"], [18, 20, "sine"]]), headYaw: K([[0, -10], [9, 10, "sine"], [18, -10, "sine"]]), torsoPitch: K([[0, 0], [9, 4, "sine"], [18, 0, "sine"]]) } });
 // shrugging with an awkward grin, a hand rubbing the back of the head
 clips.add("sheepish", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 196, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, -34, "smooth"]]), "L.shoulderRoll": K([[0, 0], [6, 18, "smooth"]]), headPitch: K([[0, 0], [6, 6, "smooth"]]), headYaw: K([[0, 0], [6, 8, "smooth"]]) } });
+// ---- "Everybody Falls"
+// eyes on a phone held in the right hand at chest height (layer it over walk or runLeaning: it overrides the right arm and head)
+clips.add("phoneLook", { tracks: { "R.shoulderPitch": K([[0, 74]]), "R.shoulderRoll": K([[0, -26]]), headPitch: K([[0, 26]]) } });
+// both hands on the phone, thumbs scrolling, head bowed (standing or sitting)
+clips.add("phoneTwo", { loop: true, period: 24, tracks: { ...both("shoulderPitch", K([[0, 66]])), "L.shoulderRoll": K([[0, -30]]), "R.shoulderRoll": K([[0, -30], [6, -34, "sine"], [12, -30, "sine"]]), headPitch: K([[0, 28]]) } });
+// a notification: the phone jerks up to the face
+clips.add("phoneJolt", { tracks: { "R.shoulderPitch": K([[0, 74], [3, 104, "snap"], [10, 98]]), "R.shoulderRoll": K([[0, -26], [3, -22]]), headPitch: K([[0, 26], [3, 6, "snap"]]) } });
+// sitting, phone in the left hand, the right hand's spoon swings up and misses the mouth (overshoots to the forehead)
+clips.add("eatPhone", { loop: true, period: 34, tracks: { ...both("hipPitch", K([[0, 90]])), "L.shoulderPitch": K([[0, 70]]), "L.shoulderRoll": K([[0, -24]]), headPitch: K([[0, 24]]),
+  "R.shoulderPitch": K([[0, 52], [12, 148, "smooth"], [18, 150], [30, 52, "smooth"], [34, 52]]), "R.shoulderRoll": K([[0, -6], [12, 8, "smooth"], [30, -6, "smooth"]]) } });
+// the chair goes over backwards: legs kick up, arms fly up and out (use rot / air for the body)
+clips.add("tipBack", { tracks: { ...both("hipPitch", K([[0, 90], [6, 135, "snap"], [16, 120]])), ...both("shoulderPitch", K([[0, 60], [5, 165, "snap"], [16, 150]])), ...both("shoulderRoll", K([[0, -10], [5, 45, "snap"]])), headPitch: K([[0, 20], [5, -25, "snap"]]) } });
+// stepping on soap: the feet shoot forward, the arms windmill (use rot for the fall)
+clips.add("slipUp", { tracks: { "L.hipPitch": K([[0, 0], [4, 95, "snap"], [14, 70]]), "R.hipPitch": K([[0, 0], [4, 70, "snap"], [14, 55]]), ...both("shoulderRoll", K([[0, 10], [4, 60, "snap"]])),
+  "L.shoulderPitch": K([[0, 30], [3, 170, "snap"], [7, 120, "sine"], [11, 170, "sine"], [16, 150]]), "R.shoulderPitch": K([[0, 30], [3, 120, "snap"], [7, 170, "sine"], [11, 120, "sine"], [16, 150]]), headPitch: K([[0, 10], [4, -30, "snap"]]) } });
+// two players collide: thrown back, arms up (then tumble with rot / air)
+clips.add("bumpBack", { tracks: { torsoPitch: K([[0, 0], [2, -24, "snap"], [10, -14]]), headPitch: K([[0, 20], [2, -30, "snap"], [10, -10]]), ...both("shoulderPitch", K([[0, 60], [2, 150, "snap"], [12, 170]])), ...both("shoulderRoll", K([[0, 0], [2, 50, "snap"]])), "L.hipPitch": K([[0, 0], [3, 50, "snap"], [12, 30]]), "R.hipPitch": K([[0, 0], [3, 15, "snap"]]) } });
+// a calm thumbs-up (give the right hand the "thumb" prop)
+clips.add("thumbsUp", { tracks: { "R.shoulderPitch": K([[0, 0], [7, 80, "backOut"], [10, 76]]), "R.shoulderRoll": K([[0, 0], [7, -14, "smooth"]]), headPitch: K([[0, 0], [7, -4, "smooth"]]), headYaw: K([[0, 0], [7, 6, "smooth"]]) } });
+// hands empty, a little shrug with the palms up
+clips.add("emptyHands", { tracks: { ...both("shoulderPitch", K([[0, 0], [6, 38, "backOut"], [9, 35]])), ...both("shoulderRoll", K([[0, 0], [6, 32, "backOut"]])), headYaw: K([[0, 0], [8, -8, "smooth"]]) } });
+// getting up off the ground: push up on the hands, knees bend, then stand (pair with rot keys from -90 to 0 over ~24 frames)
+clips.add("getUp", { tracks: { ...both("shoulderPitch", K([[0, 160], [6, 80, "smooth"], [16, 40, "smooth"], [26, 10, "smooth"]])), ...both("shoulderRoll", K([[0, 40], [10, 20, "smooth"], [26, 6, "smooth"]])),
+  ...both("hipPitch", K([[0, 0], [8, 70, "smooth"], [18, 40, "smooth"], [26, 0, "smooth"]])), headPitch: K([[0, -20], [10, 10, "smooth"], [26, 0, "smooth"]]) } });
+// standing up straight and turning the head slowly from side to side: looking round
+clips.add("lookAround", { loop: true, period: 70, tracks: { headYaw: K([[0, -28], [35, 28, "sine"], [70, -28, "sine"]]), headPitch: K([[0, -4]]) } });
+// pocketing the phone: the right arm comes down to the hip and stays there
+clips.add("pocket", { tracks: { "R.shoulderPitch": K([[0, 74], [8, -6, "smooth"], [12, 0]]), "R.shoulderRoll": K([[0, -26], [8, 6, "smooth"]]), headPitch: K([[0, 26], [8, 0, "smooth"]]) } });
+// rubbing a sore head with the left hand
+clips.add("rubHead", { loop: true, period: 16, tracks: { "L.shoulderPitch": K([[0, 160]]), "L.shoulderRoll": K([[0, -30], [8, -42, "sine"], [16, -30, "sine"]]), headPitch: K([[0, 6]]), headYaw: K([[0, 0], [8, 6, "sine"], [16, 0, "sine"]]) } });

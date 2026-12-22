@@ -24,6 +24,7 @@ import { makeErasable, type Erasable } from "../avatar/erase";
 import "../vfx/heartbeat";
 import "../vfx/star";
 import "../vfx/unseen";
+import "../vfx/falls";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -179,6 +180,20 @@ export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8), wood); b.scale.set(1, 0.35, 1.4); b.position.z = 1.9; g.add(b);
     g.position.y = -0.15; g.traverse((o) => { o.castShadow = true; }); return g;
   },
+  thumb: (color) => { // a raised thumb on the fist (thumbs-up); colour = skin
+    const g = new THREE.Group(), sk = PM(color ?? "#d7a07c", { roughness: 0.7 });
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.36, 0.7), sk); t.position.set(0.18, 0.12, 0.55); t.castShadow = true; g.add(t);
+    const nail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.22), PM("#f2d8c8", { roughness: 0.4 })); nail.position.set(0.18, 0.31, 0.75); g.add(nail);
+    return g;
+  },
+  teaspoon: (color) => { // a small steel spoon with a little food in the bowl
+    const g = new THREE.Group(), st = PM(color ?? "#c8ccd2", { roughness: 0.25, metalness: 0.8 });
+    const h = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.1, 6), st)); h.position.z = 0.4; g.add(h);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 6), st); b.scale.set(1, 0.3, 1.3); b.position.z = 1.05; g.add(b);
+    const food = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), PM("#f2d27a")); food.scale.y = 0.5; food.position.set(0, 0.05, 1.05); g.add(food);
+    g.position.y = -0.12; return g;
+  },
+  soap: (color) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.28, 0.45), PM(color ?? "#f29ab8", { roughness: 0.3 })); m.castShadow = true; const g = new THREE.Group(); g.add(m); return g; },
   spoonHalf: (color) => { // what is left after the snap: the handle with a splintered end
     const g = new THREE.Group(), wood = PM(color ?? "#c89a5a", { roughness: 0.8 });
     const h = upright(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.9, 8), wood)); h.position.z = 0.25; g.add(h);

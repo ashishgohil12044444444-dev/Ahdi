@@ -109,6 +109,12 @@ export const characterDef = z.object({
     headphones: z.object({ color: hex, neck: z.boolean().optional() }).strict().optional(),
     /** jeans stitching in this thread colour: curved front pockets, a coin pocket, side seams, back pockets */
     stitch: hex.optional(),
+    /** first aid after a fall: a gauze wrap round the head, a crossed plaster on the cheek, a bandaged left forearm */
+    bandage: z.object({ color: hex.optional(), head: z.boolean().optional(), cheek: z.boolean().optional(), arm: z.boolean().optional() }).strict().optional(),
+    /** shampoo foam piled on the head (colour), with a few bubbles on the shoulders */
+    foam: hex.optional(),
+    /** a swim cap over the hair (colour) */
+    swimCap: hex.optional(),
   }).strict().optional(),
   outfit: z.object({
     torso,

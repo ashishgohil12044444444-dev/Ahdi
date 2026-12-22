@@ -109,3 +109,13 @@ import { buildStation, STATION_DEFAULTS, type StationParams, buildConcourse, CON
 sets.add("station", (scene, p) => buildStation(scene, { ...STATION_DEFAULTS, ...(p as Partial<StationParams>) }));
 sets.add("concourse", (scene, p) => buildConcourse(scene, { ...CONCOURSE_DEFAULTS, ...(p as Partial<ConcourseParams>) }));
 sets.add("footbridge", (scene, p) => buildFootbridge(scene, { ...BRIDGE_DEFAULTS, ...(p as Partial<BridgeParams>) }));
+// ---- "Everybody Falls" sets
+import {
+  buildPhoneStreet, PHONE_STREET_DEFAULTS, type PhoneStreetParams, buildDiningRoom, DINING_DEFAULTS, type DiningParams, buildBathroom, BATHROOM_DEFAULTS, type BathroomParams,
+  buildParkObby, PARK_OBBY_DEFAULTS, type ParkObbyParams, buildTownSquare, TOWN_SQUARE_DEFAULTS, type TownSquareParams,
+} from "./fallsSets";
+sets.add("phoneStreet", (scene, p) => buildPhoneStreet(scene, { ...PHONE_STREET_DEFAULTS, ...(p as Partial<PhoneStreetParams>) }));
+sets.add("diningRoom", (scene, p) => buildDiningRoom(scene, { ...DINING_DEFAULTS, ...(p as Partial<DiningParams>) }));
+sets.add("bathroom", (scene, p) => buildBathroom(scene, { ...BATHROOM_DEFAULTS, ...(p as Partial<BathroomParams>) }));
+sets.add("parkObby", (scene, p) => buildParkObby(scene, { ...PARK_OBBY_DEFAULTS, ...(p as Partial<ParkObbyParams>) }));
+sets.add("townSquare", (scene, p) => buildTownSquare(scene, { ...TOWN_SQUARE_DEFAULTS, ...(p as Partial<TownSquareParams>) }));

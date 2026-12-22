@@ -212,3 +212,18 @@ export const contactShadow = (size = 3.2, opacity = 0.75) => {
   m.renderOrder = 1;
   return m;
 };
+/** "Everybody Falls": a plain sunny day, soft shadows, almost no bloom (no glare, no glow) */
+looks.add("FL_DAY", { sky: { top: "#5a9ae0", horizon: "#cfe2f2", gradientHeight: 0.34, haze: "#e2ecf4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#c4d2e2", cloudCover: 0.3, cloudScale: 1.3, cloudSeed: 7 },
+  fog: { color: "#d2e0ec", density: 0.0018 },
+  lights: { hemi: { sky: "#eef2fa", ground: "#9a9282", intensity: 1.3 }, key: { color: "#fff2dc", intensity: 2.05, from: [0.5, 0.78, 0.62], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.12, radius: 0.5, threshold: 0.96 }, ao: { radius: 1.2, intensity: 0.55 }, grade: { saturation: 1.08, contrast: 1.05, lift: [0, 0, 0], gain: [1.0, 0.99, 0.97], gamma: 1, vignette: 0.12 } } });
+/** "Everybody Falls": indoors by day: window light from behind/left, warm fill */
+looks.add("FL_HOME", { sky: { top: "#8ab8e8", horizon: "#e0ecf4", gradientHeight: 0.4, haze: "#e8eef4", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d0dce8", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e8dcc8", density: 0.0006 },
+  lights: { hemi: { sky: "#fff0dc", ground: "#7a6050", intensity: 1.25 }, key: { color: "#fff0d8", intensity: 1.45, from: [-0.35, 0.75, -0.55], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.12, radius: 0.5, threshold: 0.95 }, ao: { radius: 1.1, intensity: 0.6 }, grade: { saturation: 1.06, contrast: 1.05, lift: [0, 0, 0], gain: [1.02, 1.0, 0.96], gamma: 1, vignette: 0.16 } } });
+/** "Everybody Falls": the bathroom: cool white tiles, soft overhead light */
+looks.add("FL_BATH", { sky: { top: "#a8c8e8", horizon: "#e8f0f4", gradientHeight: 0.4, haze: "#eef4f6", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#d8e4ec", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#e4ecee", density: 0.0008 },
+  lights: { hemi: { sky: "#f4f8fa", ground: "#8a9498", intensity: 1.2 }, key: { color: "#fff8ee", intensity: 1.3, from: [0.3, 0.9, 0.45], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.1, radius: 0.5, threshold: 0.96 }, ao: { radius: 1.0, intensity: 0.6 }, grade: { saturation: 1.04, contrast: 1.05, lift: [0, 0, 0.005], gain: [0.99, 1.0, 1.01], gamma: 1, vignette: 0.15 } } });

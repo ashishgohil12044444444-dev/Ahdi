@@ -270,6 +270,21 @@ export function buildWear(w: Wear, P: WearParts, def?: CharacterDef) {
     put(bag, rbox(1.08, 0.5, 0.06, 0.03), dark, 0, 0.16, -0.19, 0.05);
     for (const x of [-0.25, 0.25]) put(bag, box(0.1, 0.22, 0.04), metal, x, -0.08, -0.22, 0, 0, 0, false);
   }
+  if (w.bandage) { // first aid: gauze round the head with a tied tail at the back, a crossed plaster on the cheek, a wrapped forearm
+    const gz = plain(w.bandage.color ?? "#f4f2ec", 0.95), pl = plain("#e8b890", 0.8);
+    if (w.bandage.head !== false) {
+      put(P.head, cyl(0.665, 0.665, 0.26, 28), gz, 0, 1.0, 0, 0.06, 0, 0.06);
+      put(P.head, rbox(0.22, 0.34, 0.08, 0.03), gz, 0.12, 0.86, -0.68, 0.3, 0, 0.5); put(P.head, rbox(0.22, 0.3, 0.08, 0.03), gz, -0.1, 0.84, -0.68, 0.3, 0, -0.6);
+    }
+    if (w.bandage.cheek) for (const a of [0.5, -0.5]) put(P.head, box(0.36, 0.13, 0.03), pl, -0.3, 0.4, 0.615, 0, 0, a, false);
+    if (w.bandage.arm) { put(P.shoulder.L, rbox(1.08, 0.7, 1.08, 0.08), gz, 0.5, -1.35, 0); for (const y of [-1.15, -1.55]) put(P.shoulder.L, box(1.1, 0.04, 1.1), plain("#d8d4c8", 0.95), 0.5, y, 0, 0, 0, 0, false); }
+  }
+  if (w.foam) { // a heap of shampoo foam on the head and a few bubbles on the shoulders
+    const fm = new THREE.MeshStandardMaterial({ color: w.foam, roughness: 0.55 }), r = rng(77);
+    for (let k = 0; k < 16; k++) { const a = r() * Math.PI * 2, d = r() * 0.5, s = 0.18 + r() * 0.2; put(P.head, new THREE.SphereGeometry(s, 10, 8), fm, Math.cos(a) * d, 1.12 + r() * 0.35 - d * 0.3, Math.sin(a) * d); }
+    for (let k = 0; k < 6; k++) { const s = 0.1 + r() * 0.12; put(P.lean, new THREE.SphereGeometry(s, 8, 6), fm, (r() < 0.5 ? -1 : 1) * (0.6 + r() * 0.35), 4.02 + r() * 0.1, -0.2 + r() * 0.5); }
+  }
+  if (w.swimCap) { const cm = plain(w.swimCap, 0.35); const cap = put(P.head, new THREE.SphereGeometry(0.68, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), cm, 0, 0.62, 0); cap.scale.set(1, 0.95, 1.02); put(P.head, cyl(0.685, 0.685, 0.12, 28), cm, 0, 0.64, 0); }
   if (w.headphones) { // plain headphones: on the ears, or resting round the neck
     const hm = plain(w.headphones.color, 0.45, 0.15), pad = plain("#18181c", 0.95);
     if (w.headphones.neck) {

@@ -30,9 +30,9 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase"]).optional(),
+  prop: z.enum(["spear", "cane", "pickaxe", "basket", "rockChunk", "tray", "phone", "coffee", "lantern", "paperBall", "rapier", "broadsword", "erebus", "hilt", "crate", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase", "thumb", "teaspoon", "soap"]).optional(),
   /** item in the left hand */
-  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase"]).optional(),
+  propL: z.enum(["phone", "coffee", "paperBall", "tray", "rapier", "broadsword", "erebus", "hilt", "staff", "spoon", "spoonHalf", "controlRod", "rebootKey", "pacifier", "ladle", "dodgeball", "gamepad", "umbrella", "briefcase", "thumb", "teaspoon", "soap"]).optional(),
   /** turn the hand items (degrees [x, y, z] about the fist). Blades point along the arm's forward (+Z when the arm hangs) */
   propRot: z.tuple([z.number(), z.number(), z.number()]).optional(),
   propRotL: z.tuple([z.number(), z.number(), z.number()]).optional(),
@@ -104,6 +104,8 @@ export const shotSpec = z.object({
     /** floating rank tags over the members' heads; stealAt/stealTo: torn out and pulled to a point; returnAt: they fly home */
     tags: z.object({ fraction: z.number().optional(), size: z.number().optional(), stealAt: z.number().optional(), stealTo: v3.optional(), returnAt: z.number().optional(), style: z.string().optional(), dead: z.boolean().optional() }).strict().optional(),
     ring: z.object({ c: z.tuple([z.number(), z.number()]), r0: z.number(), r1: z.number(), a0: z.number(), a1: z.number(), tier: z.tuple([z.number(), z.number()]).optional() }).strict().optional(),
+    /** fraction holding phones (heads bowed); phonesOffAt: frame the phones go away and heads look round; bandages: fraction wearing gauze */
+    phones: z.number().min(0).max(1).optional(), phonesOffAt: z.number().optional(), bandages: z.number().min(0).max(1).optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),

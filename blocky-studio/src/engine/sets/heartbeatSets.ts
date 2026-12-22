@@ -22,16 +22,16 @@ import { ceilingFan, tree, wallClock } from "./school";
 type Key = { f: number; v: number; ease?: string };
 const val = (v: number | Key[] | undefined, f: number, def: number) => (v === undefined ? def : typeof v === "number" ? v : keyed(v, f, def));
 const TEX = new Map<string, THREE.Texture>();
-const tex = (k: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void) => {
+export const tex = (k: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void) => {
   let t = TEX.get(k); if (!t) { t = canvasTex(w, h, draw); TEX.set(k, t); } return t;
 };
-const plane = (parent: THREE.Object3D, w: number, h: number, pos: [number, number, number], mat: THREE.Material, rotY = 0, rotX = 0) => {
+export const plane = (parent: THREE.Object3D, w: number, h: number, pos: [number, number, number], mat: THREE.Material, rotY = 0, rotX = 0) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(...pos); m.rotation.set(rotX, rotY, 0, "YXZ"); m.receiveShadow = true; parent.add(m); return m;
 };
-const MT = (map: THREE.Texture, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ map, roughness: 0.85, ...o });
+export const MT = (map: THREE.Texture, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ map, roughness: 0.85, ...o });
 
 // ---------------------------------------------------------------- textures
-const brickTex = (base: string, mortar = "#c8bca8", seed = 1) => tex("brick" + base + mortar + seed, 512, 512, (g, w, h) => {
+export const brickTex = (base: string, mortar = "#c8bca8", seed = 1) => tex("brick" + base + mortar + seed, 512, 512, (g, w, h) => {
   g.fillStyle = mortar; g.fillRect(0, 0, w, h);
   const r = rng(seed), bh = 32, bw = 64, c = new THREE.Color(base);
   for (let y = 0, row = 0; y < h; y += bh, row++) for (let x = -(row % 2) * bw / 2; x < w; x += bw) {
@@ -41,8 +41,8 @@ const brickTex = (base: string, mortar = "#c8bca8", seed = 1) => tex("brick" + b
   }
   grime(g, w, h, seed + 3, 0.7);
 });
-const stuccoTex = (color: string, seed = 1) => tex("stucco" + color + seed, 512, 512, (g, w, h) => { g.fillStyle = color; g.fillRect(0, 0, w, h); grime(g, w, h, seed, 0.9); });
-const slabTex = (seed = 1) => tex("slab" + seed, 512, 512, (g, w, h) => {
+export const stuccoTex = (color: string, seed = 1) => tex("stucco" + color + seed, 512, 512, (g, w, h) => { g.fillStyle = color; g.fillRect(0, 0, w, h); grime(g, w, h, seed, 0.9); });
+export const slabTex = (seed = 1) => tex("slab" + seed, 512, 512, (g, w, h) => {
   const r = rng(seed); g.fillStyle = "#b8b4ac"; g.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y += 128) for (let x = 0; x < w; x += 128) { const k = 170 + Math.floor(r() * 20); g.fillStyle = `rgb(${k},${k - 3},${k - 9})`; g.fillRect(x + 2, y + 2, 124, 124); }
   g.strokeStyle = "rgba(60,55,50,0.6)"; g.lineWidth = 3; for (let v = 0; v <= w; v += 128) { g.beginPath(); g.moveTo(v, 0); g.lineTo(v, h); g.stroke(); g.beginPath(); g.moveTo(0, v); g.lineTo(w, v); g.stroke(); }
@@ -50,19 +50,19 @@ const slabTex = (seed = 1) => tex("slab" + seed, 512, 512, (g, w, h) => {
   g.fillStyle = "rgba(40,40,40,0.35)"; for (let k = 0; k < 30; k++) { g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 3, 0, 7); g.fill(); } // old gum
   grime(g, w, h, seed + 1, 0.6, false);
 });
-const asphaltTex = (seed = 1) => tex("asph" + seed, 1024, 1024, (g, w, h) => {
+export const asphaltTex = (seed = 1) => tex("asph" + seed, 1024, 1024, (g, w, h) => {
   const r = rng(seed); g.fillStyle = "#45474c"; g.fillRect(0, 0, w, h);
   for (let k = 0; k < 40000; k++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.12)"; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
   for (let k = 0; k < 6; k++) { g.fillStyle = `rgba(${r() < 0.5 ? "30,30,34" : "80,80,86"},0.35)`; g.fillRect(r() * w, r() * h, 80 + r() * 200, 60 + r() * 120); } // patches
   g.strokeStyle = "rgba(20,20,22,0.55)"; g.lineWidth = 2; for (let k = 0; k < 10; k++) { let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 10; j++) { x += (r() - 0.5) * 50; y += (r() - 0.5) * 50; g.lineTo(x, y); } g.stroke(); }
   grime(g, w, h, seed, 0.6, false);
 });
-const awningTex = (a: string, b: string) => tex("awn" + a + b, 256, 128, (g, w, h) => {
+export const awningTex = (a: string, b: string) => tex("awn" + a + b, 256, 128, (g, w, h) => {
   for (let x = 0, k = 0; x < w; x += 32, k++) { g.fillStyle = k % 2 ? a : b; g.fillRect(x, 0, 32, h); }
   g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, h * 0.8, w, h * 0.2);
   for (let x = 0; x < w; x += 32) { g.fillStyle = a; g.beginPath(); g.arc(x + 16, h * 0.9, 16, 0, Math.PI); g.fill(); }
 });
-type ShopKind = "diner" | "barber" | "bakery" | "comics" | "laundry" | "flowers" | "pharmacy" | "pizza" | "books" | "toys" | "icecream" | "electronics" | "cafe" | "gym" | "deli" | "shoes";
+export type ShopKind = "diner" | "barber" | "bakery" | "comics" | "laundry" | "flowers" | "pharmacy" | "pizza" | "books" | "toys" | "icecream" | "electronics" | "cafe" | "gym" | "deli" | "shoes";
 /** what you see through a shop window: shelves and goods, lit from inside */
 const shopInside = (kind: ShopKind, seed: number) => tex("shop" + kind + seed, 512, 256, (g, w, h) => {
   const r = rng(seed);
@@ -114,7 +114,7 @@ const winTex = (seed: number, lit: boolean) => tex("win" + seed + lit, 128, 192,
 });
 
 // ---------------------------------------------------------------- building blocks
-type Shop = { kind: ShopKind; name: string; sub?: string; color: string; awn: [string, string]; wall: { brick?: string; stucco?: string }; floors: number; fire?: boolean; tank?: boolean };
+export type Shop = { kind: ShopKind; name: string; sub?: string; color: string; awn: [string, string]; wall: { brick?: string; stucco?: string }; floors: number; fire?: boolean; tank?: boolean };
 const NORTH: [number, number, Shop][] = [
   [-54, -40, { kind: "comics", name: "COMICS & GAMES", color: "#2a2a44", awn: ["#7a3ac8", "#f2c230"], wall: { brick: "#6a4a3a" }, floors: 3, tank: true }],
   [-40, -24, { kind: "bakery", name: "SUNRISE BAKERY", sub: "FRESH BREAD DAILY", color: "#f4d8a0", awn: ["#e8742a", "#f8f0e0"], wall: { stucco: "#e8c898" }, floors: 3, fire: true }],
@@ -137,7 +137,7 @@ const SOUTH: [number, number, Shop][] = [
 ];
 
 /** one shop-house: shop front on the ground floor, flats above. Built in a group whose +Z is the street. */
-const shopHouse = (parent: THREE.Object3D, x0: number, x1: number, zFront: number, side: 1 | -1, s: Shop, seed: number, lit: boolean) => {
+export const shopHouse = (parent: THREE.Object3D, x0: number, x1: number, zFront: number, side: 1 | -1, s: Shop, seed: number, lit: boolean) => {
   const r = rng(seed), w = x1 - x0, G = new THREE.Group(), FH = 6, GH = 7.6, H = GH + (s.floors - 1) * FH, D = 16;
   G.position.set((x0 + x1) / 2, 0, zFront); G.rotation.y = side > 0 ? 0 : Math.PI; parent.add(G);
   const wallMap = s.wall.brick ? brickTex(s.wall.brick, "#c8bca8", seed % 5) : stuccoTex(s.wall.stucco!, seed % 5);
@@ -208,7 +208,7 @@ const shopHouse = (parent: THREE.Object3D, x0: number, x1: number, zFront: numbe
   return { G, H };
 };
 
-const car = (parent: THREE.Object3D, x: number, z: number, yaw: number, color: string, kind: "car" | "taxi" | "van" = "car") => {
+export const car = (parent: THREE.Object3D, x: number, z: number, yaw: number, color: string, kind: "car" | "taxi" | "van" = "car") => {
   const g = new THREE.Group(); g.position.set(x, -0.4, z); g.rotation.y = yaw; parent.add(g);
   const body = M(color, { roughness: 0.35, metalness: 0.4 }), glass = new THREE.MeshStandardMaterial({ color: "#2a3a4a", roughness: 0.1, metalness: 0.6 }), tyre = M("#1a1a1c", { roughness: 0.9 }), chrome = M("#d8dce0", { metalness: 0.8, roughness: 0.25 });
   const L = kind === "van" ? 11 : 9.4, Hb = kind === "van" ? 2.6 : 1.7;
@@ -220,7 +220,7 @@ const car = (parent: THREE.Object3D, x: number, z: number, yaw: number, color: s
   box(g, [0.3, 0.4, 4.3], [L / 2, 1.3, 0], chrome); box(g, [0.3, 0.4, 4.3], [-L / 2, 1.3, 0], chrome);
   if (kind === "taxi") { box(g, [1.4, 0.5, 0.8], [-L * 0.05, 1.2 + Hb + 1.95, 0], M("#f8f8f0", { emissive: "#fff8c0", emissiveIntensity: 0.4 })); box(g, [L, 0.3, 4.22], [0, 1.9, 0], M("#1a1a1a")); }
 };
-const lampPost = (parent: THREE.Object3D, x: number, z: number, on: number) => {
+export const lampPost = (parent: THREE.Object3D, x: number, z: number, on: number) => {
   const pole = M("#1e2226", { metalness: 0.5, roughness: 0.45 });
   cyl(parent, 0.32, 1.2, [x, 0.6, z], "y", pole, 10); cyl(parent, 0.15, 11, [x, 6, z], "y", pole, 8);
   box(parent, [0.12, 0.12, 2.2], [x, 11.2, z - 1.0], pole);
@@ -230,21 +230,21 @@ const lampPost = (parent: THREE.Object3D, x: number, z: number, on: number) => {
   if (on > 0) halo(parent, [x, 10.6, z - 2.0], 3.2, "#ffc870", on * 0.8);
   const ban = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.4), M(["#c8302a", "#2a5aa8"][Math.abs(Math.round(x)) % 2], { side: THREE.DoubleSide })); ban.position.set(x + 0.7, 8.2, z); parent.add(ban); // a street banner
 };
-const bench = (parent: THREE.Object3D, x: number, z: number, yaw = 0) => {
+export const bench = (parent: THREE.Object3D, x: number, z: number, yaw = 0) => {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = yaw; parent.add(g);
   const wd = M("#8a5a32", { roughness: 0.8 }), iron = M("#1e2226", { metalness: 0.5 });
   for (let k = 0; k < 3; k++) box(g, [5, 0.18, 0.4], [0, 1.6, -0.5 + k * 0.5], wd);
   for (let k = 0; k < 2; k++) box(g, [5, 0.4, 0.14], [0, 2.4 + k * 0.6, -0.85], wd);
   for (const sx of [-2.2, 2.2]) { box(g, [0.2, 1.6, 1.6], [sx, 0.8, -0.1], iron); box(g, [0.2, 2.0, 0.2], [sx, 2.4, -0.9], iron); }
 };
-const treePit = (parent: THREE.Object3D, x: number, z: number, seed: number) => {
+export const treePit = (parent: THREE.Object3D, x: number, z: number, seed: number) => {
   box(parent, [3.4, 0.12, 3.4], [x, 0.03, z], M("#4a3424", { roughness: 1 }), { cast: false });        // dirt
   const r = rng(seed); for (let k = 0; k < 14; k++) { const c = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12 + r() * 0.12, 0), M("#5a4030")); c.position.set(x + (r() - 0.5) * 3, 0.1, z + (r() - 0.5) * 3); parent.add(c); }
   const iron = M("#1e2226", { metalness: 0.5 });
   for (const [sx, sz, lx, lz] of [[0, -1, 3.6, 0.08], [0, 1, 3.6, 0.08], [-1, 0, 0.08, 3.6], [1, 0, 0.08, 3.6]]) { box(parent, [lx, 0.08, lz], [x + sx * 1.8, 0.9, z + sz * 1.8], iron, { cast: false }); for (let u = -1.6; u <= 1.61; u += 0.8) box(parent, [0.06, 0.9, 0.06], [x + sx * 1.8 + (sz ? u : 0), 0.45, z + sz * 1.8 + (sx ? u : 0)], iron, { cast: false }); }
   tree(parent, x, z, 14 + r() * 3, seed, 0, ["#4a8a3a", "#3f7a34", "#5a9a40"][seed % 3]);
 };
-const cafeTable = (parent: THREE.Object3D, x: number, z: number, umbrella: string) => {
+export const cafeTable = (parent: THREE.Object3D, x: number, z: number, umbrella: string) => {
   const iron = M("#2a2c30", { metalness: 0.5 }), top = M("#f4f0e8", { roughness: 0.4 });
   cyl(parent, 1.1, 0.12, [x, 2.6, z], "y", top, 18); cyl(parent, 0.1, 2.6, [x, 1.3, z], "y", iron, 6); cyl(parent, 0.6, 0.1, [x, 0.05, z], "y", iron, 12);
   for (const a of [0.4, 2.5, 4.4]) { const cx = x + Math.cos(a) * 1.9, cz = z + Math.sin(a) * 1.9; box(parent, [1.0, 0.1, 1.0], [cx, 1.7, cz], M("#2a6a8a")); box(parent, [0.08, 1.7, 0.08], [cx, 0.85, cz], iron); const back = box(parent, [1.0, 1.1, 0.1], [cx + Math.cos(a) * 0.5, 2.3, cz + Math.sin(a) * 0.5], M("#2a6a8a")); back.rotation.y = -a + Math.PI / 2; }
@@ -252,25 +252,25 @@ const cafeTable = (parent: THREE.Object3D, x: number, z: number, umbrella: strin
   const um = new THREE.Mesh(new THREE.ConeGeometry(3.0, 1.1, 8), MT(awningTex(umbrella, "#f8f4e8"), { side: THREE.DoubleSide })); um.position.set(x, 7.1, z); um.castShadow = true; parent.add(um);
   for (let k = 0; k < 2; k++) { const cup = cyl(parent, 0.14, 0.3, [x - 0.3 + k * 0.6, 2.82, z + 0.2 - k * 0.3], "y", M("#f8f8f8"), 10); cup.castShadow = true; }
 };
-const hydrant = (parent: THREE.Object3D, x: number, z: number) => {
+export const hydrant = (parent: THREE.Object3D, x: number, z: number) => {
   const red = M("#c81e1e", { roughness: 0.45, metalness: 0.2 });
   cyl(parent, 0.45, 2.0, [x, 1.0, z], "y", red, 12); const capm = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), red); capm.position.set(x, 2.0, z); parent.add(capm);
   cyl(parent, 0.2, 1.3, [x, 1.3, z], "x", red, 8); cyl(parent, 0.22, 0.4, [x, 1.3, z + 0.4], "z", M("#d8d0b0", { metalness: 0.5 }), 8); cyl(parent, 0.6, 0.2, [x, 0.1, z], "y", red, 12);
 };
-const mailbox = (parent: THREE.Object3D, x: number, z: number) => {
+export const mailbox = (parent: THREE.Object3D, x: number, z: number) => {
   const blue = M("#1e4a9a", { roughness: 0.5 }); box(parent, [1.8, 2.2, 1.6], [x, 2.2, z], blue); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 1.6, 16, 1, false, 0, Math.PI), blue); top.rotation.set(Math.PI / 2, 0, Math.PI / 2); top.position.set(x, 3.3, z); parent.add(top);
   for (const sx of [-0.7, 0.7]) for (const sz of [-0.6, 0.6]) box(parent, [0.15, 1.1, 0.15], [x + sx, 0.55, z + sz], M("#1a1a1a"));
   sign(parent, ["MAIL"], [x, 2.6, z + 0.81], 1.2, 0.45, { bg: "#1e4a9a", fg: "#ffffff", depth: 0.02 });
 };
-const bins = (parent: THREE.Object3D, x: number, z: number) => {
+export const bins = (parent: THREE.Object3D, x: number, z: number) => {
   cyl(parent, 0.8, 2.6, [x, 1.3, z], "y", M("#3a5a3a", { roughness: 0.6, metalness: 0.3 }), 16); cyl(parent, 0.85, 0.2, [x, 2.7, z], "y", M("#2a3a2a"), 16);
   cyl(parent, 0.75, 2.4, [x + 1.8, 1.2, z], "y", M("#2a4a8a", { roughness: 0.6, metalness: 0.3 }), 16); cyl(parent, 0.8, 0.2, [x + 1.8, 2.5, z], "y", M("#1a3a6a"), 16);
 };
-const sandwichBoard = (parent: THREE.Object3D, x: number, z: number, lines: string[]) => {
+export const sandwichBoard = (parent: THREE.Object3D, x: number, z: number, lines: string[]) => {
   const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
   for (const s of [-1, 1]) { const b = new THREE.Group(); b.rotation.x = s * 0.16; g.add(b); sign(b, lines, [0, 1.9, s * 0.35], 2.2, 3.4, { bg: "#1e2a22", fg: "#f4f0e0", border: "#8a5a32", yaw: s > 0 ? 0 : 180, size: 0.8 }); }
 };
-const bike = (parent: THREE.Object3D, x: number, z: number) => {
+export const bike = (parent: THREE.Object3D, x: number, z: number) => {
   const f = M("#c8302a", { metalness: 0.3, roughness: 0.4 }), t = M("#1a1a1a");
   for (const dx of [-1.3, 1.3]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 6, 20), t); w.position.set(x + dx, 0.95, z); parent.add(w); }
   const a = box(parent, [2.4, 0.1, 0.1], [x, 1.7, z], f); a.rotation.z = 0.1; const b = box(parent, [0.1, 1.2, 0.1], [x - 0.3, 1.4, z], f); b.rotation.z = 0.3;
