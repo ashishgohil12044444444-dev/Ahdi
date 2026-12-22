@@ -1,0 +1,11 @@
+{ "title": "The Calmest Delivery Man Alive", "voice": "am_michael", "speed": 1.05, "lead": 0.15, "outro": 1.0, "gap": 0.35, "music": "bounce",
+  "lines": [
+    { "text": "The calmest delivery man alive just walked into an alien invasion.", "gap": 0.35 },
+    { "text": "He thinks it's a festival.", "gap": 0.4 },
+    { "text": "One pizza left. Nine minutes.", "gap": 0.35 },
+    { "text": "Ten thousand aliens are chasing him.", "gap": 0.3 },
+    { "text": "He thinks they want a slice.", "gap": 0.45 },
+    { "text": "Then he touches the box.", "gap": 0.25 },
+    { "text": "It's cold.", "gap": 0.35 },
+    { "text": "For the first time in his life, he runs.", "gap": 0.3 }
+  ] }

@@ -1,0 +1,55 @@
+{
+ "duration": 19.533,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The calmest delivery man alive just walked into an alien invasion.",
+   "start": 0.15,
+   "end": 4.516
+  },
+  {
+   "i": 1,
+   "text": "He thinks it's a festival.",
+   "start": 4.866,
+   "end": 6.239
+  },
+  {
+   "i": 2,
+   "text": "One pizza left. Nine minutes.",
+   "start": 6.639,
+   "end": 8.641
+  },
+  {
+   "i": 3,
+   "text": "Ten thousand aliens are chasing him.",
+   "start": 8.991,
+   "end": 11.084
+  },
+  {
+   "i": 4,
+   "text": "He thinks they want a slice.",
+   "start": 11.384,
+   "end": 12.873
+  },
+  {
+   "i": 5,
+   "text": "Then he touches the box.",
+   "start": 13.323,
+   "end": 14.73
+  },
+  {
+   "i": 6,
+   "text": "It's cold.",
+   "start": 14.98,
+   "end": 15.788
+  },
+  {
+   "i": 7,
+   "text": "For the first time in his life, he runs.",
+   "start": 16.138,
+   "end": 18.233
+  }
+ ]
+}
