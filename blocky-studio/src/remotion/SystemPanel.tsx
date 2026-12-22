@@ -16,7 +16,8 @@ export type Panel = {
   pos?: "top" | "center" | "low" | "left" | "right";
   width?: number;                        // fraction of the frame width (default 0.46)
   glitch?: boolean;                      // the box shakes and splits colour (an error, an entity the System can't read)
-  kind?: "title";                        // "title": no box, just the title in quiet spaced capitals that fade in, drift apart and blur away
+  kind?: "title" | "banner";             // "title": no box, just the title in quiet spaced capitals that fade in, drift apart and blur away;
+                                         // "banner": a bright rounded card that pops in: title big and bold, lines[0] under it in teal
 };
 
 const TONES = {
@@ -113,9 +114,25 @@ const TitleCard: React.FC<{ p: Panel; frame: number }> = ({ p, frame }) => {
   );
 };
 
+const BannerCard: React.FC<{ p: Panel; frame: number }> = ({ p, frame }) => {
+  const { width, height } = useVideoConfig();
+  const k = height / 1920, local = frame - p.f0;
+  const u = Math.min(1, local / 10), back = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2, scale = local < 10 ? back : 1 + 0.012 * Math.sin(local * 0.12);
+  const op = Math.min(1, local / 5, (p.f1 - frame) / 10);
+  const top = p.pos === "low" ? "62%" : p.pos === "center" ? "40%" : "11%";
+  return (
+    <div style={{ position: "absolute", top, left: 0, width, display: "flex", justifyContent: "center", opacity: op }}>
+      <div style={{ transform: `scale(${scale}) rotate(-1.5deg)`, background: "rgba(255,255,255,0.95)", borderRadius: 38 * k, padding: `${30 * k}px ${54 * k}px ${34 * k}px`, boxShadow: `0 ${14 * k}px ${40 * k}px rgba(0,0,0,0.28)`, border: `${6 * k}px solid #2f8f86`, textAlign: "center", maxWidth: width * 0.86 }}>
+        <div style={{ fontFamily: "PanelBold", fontSize: 92 * k, lineHeight: 1.0, color: "#1c2430", letterSpacing: 1 * k }}>{p.title}</div>
+        {p.lines?.length ? <div style={{ marginTop: 12 * k, fontFamily: "PanelBold", fontSize: 72 * k, lineHeight: 1.0, color: "#2f8f86" }}>{p.lines[0]}</div> : null}
+      </div>
+    </div>
+  );
+};
+
 export const SystemPanels: React.FC<{ panels?: Panel[] }> = ({ panels }) => {
   const frame = useCurrentFrame();
   const ready = usePanelFonts();
   if (!ready || !panels?.length) return null;
-  return <>{panels.filter((p) => frame >= p.f0 && frame < p.f1).map((p, i) => p.kind === "title" ? <TitleCard key={i} p={p} frame={frame} /> : <PanelBox key={i} p={p} frame={frame} />)}</>;
+  return <>{panels.filter((p) => frame >= p.f0 && frame < p.f1).map((p, i) => p.kind === "title" ? <TitleCard key={i} p={p} frame={frame} /> : p.kind === "banner" ? <BannerCard key={i} p={p} frame={frame} /> : <PanelBox key={i} p={p} frame={frame} />)}</>;
 };

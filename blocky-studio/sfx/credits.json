@@ -563,5 +563,40 @@
   "licence": "original",
   "source": "synth",
   "kind": "oneshot"
+ },
+ "notif_ding": {
+  "title": "notif_ding",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "boing": {
+  "title": "boing",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "squeak": {
+  "title": "squeak",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chair_clatter": {
+  "title": "chair_clatter",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "foam_flop": {
+  "title": "foam_flop",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
  }
 }

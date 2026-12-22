@@ -7,7 +7,7 @@
 //   Knocked-over barrier at (-1.4, 2.6), a cone at (5.0, 2.7), the WORK ZONE tripod at (-2.4, -3.2), the steel lid leaning at (2, -5.5).
 //   THE LAMPPOST: pole at (18, 2.9) (a runner on z 2.9 coming from +X hits it). Other lamps at x -36, -18, 36 (z 2.9).
 //   Juice-bar tables at (-35, -2.4), (-29, -2.6); trees at (-14, 1.2), (-32, 1.2), (42, 1.2), (58, 1.2); hydrant (-10, 3.0);
-//   bench (26, 0.4); parked cars north kerb z 5.8 at x -30, 36, 52, south kerb z 18.2 at x -22, 4, 26.
+//   bench (26, 0.4), bike (33, -4.4); parked cars north kerb z 5.8 at x -30, 36, 52, south kerb z 18.2 at x -22, 4, 26.
 // diningRoom: room x -14..14, z -11..11, ceiling 10.5. Table at the origin (top x -4.5..4.5, z -2.6..2.6, y 2.95). Chairs (seat top
 //   y 1.55): south side z 4.1 at x -2.4 and 2.4 (facing -Z), north side z -4.1 (facing +Z), ends x ±6.4 (facing in).
 //   The south-east chair (2.4, 4.1) tips back on `tip` (degrees, keyed) about its back feet (z 5.2). Window on the back wall
@@ -236,7 +236,7 @@ export const buildPhoneStreet = (scene: THREE.Scene, p: PhoneStreetParams): Vfx[
   sandwichBoard(scene, -25.6, -0.8, ["TODAY", "2 FOR 1", "SMOOTHIES"]);
   sandwichBoard(scene, -6.6, -1.0, ["NEW CASES", "IN STOCK", "CHARGERS", "HALF PRICE"]);
   planter(scene, 10, -4.6, ["#ff5a8a", "#ffd040", "#ffffff"], 3); planter(scene, 28, -4.6, ["#ff8a3a", "#c85af0", "#ffffff"], 5);
-  hydrant(scene, -10, 3.0); mailbox(scene, -21, 2.6); bench(scene, 26, 0.4); bins(scene, -16.2, -4.9); bike(scene, 31, 2.4);
+  hydrant(scene, -10, 3.0); mailbox(scene, -21, 2.6); bench(scene, 26, 0.4); bins(scene, -16.2, -4.9); bike(scene, 33, -4.4);
   for (let k = 0; k < 3; k++) { const c = ["#c8302a", "#2a6ac8", "#f2c230"][k]; box(scene, [1.2, 2.4, 1.0], [-46 + k * 1.4, 1.2, 2.8], M(c, { roughness: 0.5 })); box(scene, [1.0, 0.6, 0.05], [-46 + k * 1.4, 2.0, 3.31], M("#dfe8ee", { roughness: 0.2 })); }
   for (const [x, z, yaw] of [[-62, 3.4, 0], [66, 20.8, Math.PI]] as const) { // traffic lights
     const g = group(scene, [x, 0, z], yaw);
@@ -362,7 +362,7 @@ export const buildDiningRoom = (scene: THREE.Scene, p: DiningParams): Vfx[] => {
     disc(scene, 1.5, 1.0, [0, H - 3.6, 0], M("#2e4a3e", { roughness: 0.5, side: THREE.DoubleSide }), 24, 0.4);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 8), new THREE.MeshStandardMaterial({ color: "#fff4dc", emissive: "#ffe2b0", emissiveIntensity: 0.5 })); bulb.position.set(0, H - 4.15, 0); scene.add(bulb);
   }
-  return [{ object: new THREE.Group(), update: (f) => { pivot.rotation.x = -val(p.tip, f, 0) * d2r; } }];
+  return [{ object: new THREE.Group(), update: (f) => { pivot.rotation.x = val(p.tip, f, 0) * d2r; } }];   // + tips the chair back, toward +Z
 };
 
 // ---------------------------------------------------------------- bathroom

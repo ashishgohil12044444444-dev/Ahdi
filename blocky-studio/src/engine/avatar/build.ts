@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
+const YAW_Q = new THREE.Quaternion(), UP_Y = new THREE.Vector3(0, 1, 0);
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, stoneHeadTexture, stoneSkin, torsoFront, torsoSide } from "./outfits";
@@ -453,6 +454,9 @@ export class Avatar {
       const pitch = v(`${s}.shoulderPitch`) + fold * 38, roll = v(`${s}.shoulderRoll`) - fold * 34;
       // roll always opens the arm outward, whether it hangs down or points up
       this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.cos(pitch * d2r) >= 0 ? 1 : -1));
+      // yaw swings the whole arm about the vertical through the shoulder, positive = inward (a raised arm brings its hand in front of the face)
+      const yaw = v(`${s}.shoulderYaw`);
+      if (yaw) this.shoulder[s].quaternion.premultiply(YAW_Q.setFromAxisAngle(UP_Y, -sx * yaw * d2r));
       this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
