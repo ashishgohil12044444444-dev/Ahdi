@@ -8,3 +8,4 @@ projects/*/sheet.json
 projects/*/storyboard.json
 lab/target/target_sheet.jpg
 __pycache__/
+projects/grandma/audio/music.wav

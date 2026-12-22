@@ -396,7 +396,7 @@ def part1():
       [A("jeanneApron", *JWIN, 0, "neutralTalk", faces=[(w("G023", "too"), "smug")], clips=[("rest", AT(0)), ("shrugOut", AT(10))], rot=lean, pivotY=2.0, talk=TALK("G023", "Oh", "too"))],
       P(*JWIN, 20, "close", el=-4, dy=-0.6, oz=0.9),
       setParams=win, sfx=[AMB("wind_low", -26)])
-    begin(w("G023", "Who"))    # Who?  -- the child, lost
+    begin(tsec(w("G023", "Who")) - 0.2)    # Who?  -- the child, lost
     S("c07_who", "yard",
       [A("youKid", *KY, yaw_to(*KY, -6.0, -20.0), "blank", faces=[(w("G023", "Who"), "worried")], clips=[("rest", AT(0))], scale=ks, talk=TALK("G023", "Who", "Who"))],
       P(*KY, yaw_to(*KY, -6.0, -20.0) - 30, "close", s=ks, el=6),

@@ -57,7 +57,7 @@ def part3():
       [A("jeanneRobe", *JN, yaw_to(*JN, *YN), "neutralTalk", faces=[(w("G080", 12), "smug")], clips=[("presentPlate", AT(-40)), ("wagFinger", AT(10))], prop="notebook", talk=TALK("G080", 0, 15))],
       P(*JN, yaw_to(*JN, *YN) + 20, "med", el=6),
       sfx=[AMB("drip", -30)])
-    begin(w("G080", 16))       # No....
+    begin(tsec(w("G080", 16)) - 0.3)       # No....
     n = N()
     S("a08_no", "cellar",
       [A("youTeen", *YN, yaw_to(*YN, *JN), "nervous", faces=[(AT(8), "deadpan")], clips=[("sheepish", AT(2))], scale=k16)],
@@ -325,13 +325,13 @@ def part3():
       [A("youSport", 27.0, 0.0, 90, "hollowShock", faces=[(AT(8), "determined")], clips=[("turnL", AT(2))], scale=k16)],
       P(27.0, 0.0, 120, "med", s=k16, el=6),
       crowds=CROWD_S, vfx=[STILL("cabin", (CB[0], 16.0, CB[1]), (6, 90, 0))], sfx=[AMB("crowd_murmur", -22), SFX("whoosh_short", 2, g=-18)])
-    begin(w("G094", 3))        # vault the barrier,
-    n = N(); fv = 6
+    begin(tsec(w("G094", 3)) - 0.1)        # vault the barrier,
+    n = N(); fv = 4
     S("e10_vault", "ski",
-      [A("youSport", 30.0, -5.0, 180, "determined", clips=[("runLeaning", AT(0)), ("armsUp", AT(fv)), ("runLeaning", AT(fv + 12))], scale=k16,
-         air=AIR((0, 30.0, 0.0, -5.0), (fv, 30.5, 0.0, -7.0), (fv + 6, 31.0, 2.8, -8.0), (fv + 12, 31.5, 0.0, -9.6), (n, 33.0, 0.0, -14.0)))],
+      [A("youSport", 30.0, -5.0, 180, "determined", clips=[("runLeaning", AT(0)), ("armsUp", AT(fv)), ("runLeaning", AT(fv + 10))], scale=k16,
+         air=AIR((0, 30.0, 0.0, -5.0), (fv, 30.5, 0.0, -7.0), (fv + 5, 31.0, 2.8, -8.0), (fv + 10, 31.5, 0.0, -9.6), (n, 33.0, 0.0, -14.0)))],
       C([36.0, 4.4, -16.0], [31.0, 2.6, -8.0], push=0.02),
-      crowds=CROWD_S, vfx=[DUST((31.5, 0.2, -9.6), fv + 12, count=12)], sfx=[AMB("crowd_murmur", -22), SFX("whoosh_air", fv, g=-14), SFX("dirt_thud", fv + 12, g=-16)])
+      crowds=CROWD_S, vfx=[DUST((31.5, 0.2, -9.6), fv + 10, count=12)], sfx=[AMB("crowd_murmur", -22), SFX("whoosh_air", fv, g=-14), SFX("dirt_thud", fv + 10, g=-16)])
     # inside the station (floor top y 1, open front toward the drop, back wall at z -12.5): the winch wheel stands upright facing Z at
     # (50, 4.4, -18.6), in front of the winch posts; the rope leaves its drum along +X at z -18.4 through the crew's hands; the crew
     # (all facing -X, toward the wheel) stand staggered either side of it, so a camera on the +Z side at the front quarter sees faces
@@ -349,7 +349,7 @@ def part3():
     def JEANNE(face="determined", faces=(), **kw): return A("jeannePurse", *JR, -90, face, faces=faces, clips=[("ropeHold", AT(0))], y=FL, **kw)
     CREW = lambda face="grittedAngry", faces=(), clips=(("ropeHold", AT(0)),): [A("rescuer", *R1, -90, face, faces=faces, clips=list(clips), y=FL), A("coach", *R2, -90, face, faces=faces, clips=list(clips), y=FL)]
     def PS(x, z, az, size="med", s=1.0, el=6, **kw): return P(x, z, az, size, y=FL, s=s, el=el, **kw)
-    begin(w("G094", 6))        # and join the winch crew.
+    begin(w("G094", 7))        # and join the winch crew.
     n = N(); fj = 14
     S("e11_crew", "station",
       CREW("grittedAngry") + [A("youSport", 63.0, -15.0, -120, "determined", clips=[("runLeaning", AT(0)), ("ropeHold", AT(fj))], scale=k16, y=FL,
