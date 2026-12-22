@@ -441,7 +441,9 @@ def part2():
     BUS_X, BUS_Z = -26.0, 74.0  # the bus faces -X with its front axle at x -26; the rear axle at x -8, the back bumper at x -3.6
     TIRE = (BUS_X + 18.0, BUS_Z - 3.7)
     EB = (TIRE[0], 0.15, 69.0)
-    MT = (-10.0, 66.0); YBU = (-0.8, 72.0)
+    MT = (-10.0, 66.0); YBU = (-3.0, 68.9)   # you stand at the back corner on the curb side, your left hand rising under the corner
+    BL = 11.0                  # the back of the bus rises 11 degrees: its bottom edge meets your hand at 5.1
+    MF = (-6.5, 62.0)          # Mattis steps back along the curb to watch, out of the line from the lift camera to you
     begin(w("G068", 0))        # Boarding the school bus, Mattis drops an earbud
     n = N(); fd = LF(w("G068", "drops"))
     S("y01_bus", "school",
@@ -460,18 +462,18 @@ def part2():
     begin(w("G069", 0))        # You slip one hand under the bumper and lift the back of the bus.
     n = N(); fl = LF(w("G069", "lift"))
     S("y03_lift", "school",
-      [A("youTeen", *YBU, -90, "dotSmile", faces=[(AT(fl + 6), "coolSmirk")], clips=[("liftUnder", AT(0)), ("liftOneUp", AT(fl))], scale=k15),
-       A("matis", *MT, 57, "worried", faces=[(AT(fl + 4), "hollowShock")], clips=[("headDown", AT(0)), ("rest", AT(fl + 2))])],
-      C([-6.0, 4.6, 60.0], [-3.0, 3.4, 70.0], push=0.03),
-      vfx=[THING("schoolBus", [(0, (BUS_X, 0, BUS_Z), (0, 0, 0), None), (fl, (BUS_X, 0, BUS_Z), (0, 0, 0), None), (fl + 10, (BUS_X, 0, BUS_Z), (0, 0, 6), "smooth")])],
+      [A("youTeen", *YBU, -90, "dotSmile", faces=[(AT(fl + 6), "coolSmirk")], clips=[("rest", AT(0)), ("liftBusL", AT(fl))], scale=k15),
+       A("matis", *MF, 27, "worried", faces=[(AT(fl + 4), "hollowShock")], clips=[("headDown", AT(0)), ("rest", AT(fl + 2))])],
+      C([-12.4, 4.6, 65.5], [-4.0, 3.8, 69.4], push=0.03),
+      vfx=[THING("schoolBus", [(0, (BUS_X, 0, BUS_Z), (0, 0, 0), None), (fl, (BUS_X, 0, BUS_Z), (0, 0, 0), None), (fl + 10, (BUS_X, 0, BUS_Z), (0, 0, BL), "smooth")])],
       sfx=[AMB("city_amb", -28), SFX("metal_clank", fl, g=-14), SFX("gear_grind", fl + 2, g=-24)])
     begin(w("G070", 0))        # Mattis films, asks for a retake because he was in photo mode,
     n = N()
     S("y04_film", "school",
-      [A("matis", *MT, 57, "bigHappy", faces=[(w("G070", "retake"), "nervous")], clips=[("phoneUp", AT(0))], prop="phone", talk=TALK("G070", 2, 11)),
-       A("youTeen", *YBU, -90, "deadpan", clips=[("liftOneUp", AT(-40))], scale=k15)],
+      [A("matis", *MF, 27, "bigHappy", faces=[(w("G070", "retake"), "nervous")], clips=[("phoneUp", AT(0))], prop="phone", talk=TALK("G070", 2, 11)),
+       A("youTeen", *YBU, -90, "deadpan", clips=[("liftBusL", AT(-40))], scale=k15)],
       C([2.0, 4.6, 60.0], [-6.0, 3.4, 68.0], push=0.03),
-      vfx=[STILL("schoolBus", (BUS_X, 0, BUS_Z), (0, 0, 6)), STILL("earbud", (EB[0] - 0.6, 0.15, EB[2] - 1.2))],
+      vfx=[STILL("schoolBus", (BUS_X, 0, BUS_Z), (0, 0, BL)), STILL("earbud", (EB[0] - 0.6, 0.15, EB[2] - 1.2))],
       sfx=[AMB("city_amb", -28), SFX("camera_shutter", 6, g=-14)])
     begin(w("G070", 12))       # and the clip passes a million views that night.
     n = N()
@@ -492,9 +494,9 @@ def part2():
     begin(w("G072", 0))        # In Mattis's video, you say you don't train, you just help your grandma in the morning.
     n = N()
     S("y07_video", "school",
-      [A("youTeen", *YBU, -90, "dotSmile", faces=[(w("G072", "grandma"), "happyArcs")], clips=[("liftOneUp", AT(-40))], scale=k15, talk=TALK("G072", 4, 15))],
-      P(*YBU, -135, "med", s=k15, el=6),
-      look="GM_DAY", vfx=[STILL("schoolBus", (BUS_X, 0, BUS_Z), (0, 0, 6))],
+      [A("youTeen", *YBU, -90, "dotSmile", faces=[(w("G072", "grandma"), "happyArcs")], clips=[("liftBusL", AT(-40))], scale=k15, talk=TALK("G072", 4, 15))],
+      C([-12.0, 5.0, 62.6], [-4.6, 4.4, 69.6], push=0.03),
+      look="GM_DAY", vfx=[STILL("schoolBus", (BUS_X, 0, BUS_Z), (0, 0, BL))],
       sfx=[AMB("city_amb", -30)])
 
     # ======================================================================= THREE PRO ATHLETES (G073-G077)

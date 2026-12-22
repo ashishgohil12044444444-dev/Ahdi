@@ -268,6 +268,8 @@ clips.add("sip", { tracks: { "R.shoulderPitch": K([[0, 70], [8, 128, "smooth"], 
 clips.add("holdCup", { tracks: { "R.shoulderPitch": K([[0, 70]]), "R.shoulderYaw": K([[0, 20]]) } });
 // the right arm straight up, holding something high overhead
 clips.add("liftOneUp", { tracks: { "R.shoulderPitch": K([[0, 40], [6, 172, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, 6]]), "L.shoulderRoll": K([[0, 0], [6, 14]]), headPitch: K([[0, 0], [6, -10]]) } });
+// the left arm swings from hanging to 140 degrees, up and forward, under the back of a bus that rises with it over the same 10 frames
+clips.add("liftBusL", { tracks: { "L.shoulderPitch": K([[0, 8], [10, 140, "smooth"]]), headPitch: K([[0, 0], [10, -6]]) } });
 // both arms straight up, holding something big overhead (a line of carts)
 clips.add("liftBothUp", { tracks: { ...both("shoulderPitch", K([[0, 60], [8, 172, "smooth"]])), ...both("shoulderRoll", K([[0, 10], [8, 8]])), headPitch: K([[0, 0], [8, -8]]) } });
 // bending to lift something low with the right hand (the back of a bus), then standing up with it
