@@ -235,7 +235,7 @@ export const couch = (g: THREE.Object3D, color = "#8a5a9a") => {
 };
 
 // ---------------------------------------------------------------- the yard
-export type YardParams = { seed: number; shutterL: Num; shutterR: Num; cellar: Num; gate: Num; leaves: number; patch: number; clothes: number; feast: boolean; scale: boolean; bucketOnRim: boolean; snow?: number; storm?: boolean; birthday?: boolean };
+export type YardParams = { seed: number; shutterL: Num; shutterR: Num; cellar: Num; gate: Num; leaves: number; patch: number; clothes: number; feast: boolean; scale: boolean; bucketOnRim: boolean; winOpen?: boolean; snow?: number; storm?: boolean; birthday?: boolean };
 export const YARD_DEFAULTS: YardParams = { seed: 12, shutterL: 0, shutterR: 0, cellar: 0, gate: 0, leaves: 0, patch: 0.4, clothes: 0, feast: false, scale: false, bucketOnRim: false };
 export const buildGrannyYard = (scene: THREE.Scene, p: YardParams): Vfx[] => {
   const out: Vfx[] = [], r = rng(p.seed);
@@ -246,11 +246,16 @@ export const buildGrannyYard = (scene: THREE.Scene, p: YardParams): Vfx[] => {
   plane(scene, 6, 40, [0, 0.005, 6], MT(rep(gravelTex(), 1.5, 8), { roughness: 0.95 }), 0, -Math.PI / 2);
   // THE HOUSE: stone walls, a tiled roof, the kitchen window with two green shutters, the door, flower boxes, the cellar doors
   const hz = -20, hw = M("#d8c8a8"), house = group(scene, [0, 0, hz]);
-  box(house, [38, 11, 12], [-5, 5.5, -6], MT(rep(stoneTex("#d8c8a8", "house"), 5, 1.6))); void hw;
+  // the body, and a 2-deep front wall built round the kitchen window so that the window is a real opening (Jeanne leans out of it)
+  const stone = stoneTex("#d8c8a8", "house"), sw = (w: number, h: number) => MT(rep(stone, w / 7.6, h / 6.9));
+  box(house, [38, 11, 10], [-5, 5.5, -7], sw(38, 11)); void hw;
+  for (const [w, h, x, y] of [[16, 11, -16, 5.5], [18, 11, 5, 5.5], [4, 3.4, -6, 1.7], [4, 3.4, -6, 9.3]] as const) box(house, [w, h, 2], [x, y, -1], sw(w, h));
+  plane(house, 4, 4.2, [-6, 5.5, -1.96], M("#e8d8b0", { roughness: 0.9 })); box(house, [4, 0.2, 2], [-6, 3.5, -1], M("#c8b898"));
+  box(house, [1.4, 1.0, 0.5], [-7.3, 6.6, -1.7], M("#c8302a")); box(house, [1.0, 1.3, 0.5], [-4.9, 6.2, -1.7], M("#3a7ab8")); // a shelf with tins inside
   roof(house, -24, 14, -6, 12, 11, 5.4, MT(rep(roofTex("#b8583a"), 7, 2)));
   box(house, [2.4, 4, 2.4], [-14, 17, -7], MT(rep(stoneTex("#a89a88", "chim"), 0.4, 0.6)));
   const winM = M("#22303a", { roughness: 0.2, metalness: 0.2 }), wf = M("#f2eee4"), shM = M("#3a7a5a", { roughness: 0.7 });
-  box(house, [4.2, 4.2, 0.2], [-6, 5.5, 0.02], winM); for (const [sx, sy, px, py] of [[4.6, 0.3, 0, 3.4], [4.6, 0.3, 0, 7.6], [0.3, 4.2, -2.15, 5.5], [0.3, 4.2, 2.15, 5.5], [0.15, 4.2, 0, 5.5]] as const) box(house, [sx, sy, 0.3], [px - 6, py, 0.15], wf);
+  if (!p.winOpen) box(house, [4.2, 4.2, 0.2], [-6, 5.5, 0.02], winM); for (const [sx, sy, px, py] of [[4.6, 0.3, 0, 3.4], [4.6, 0.3, 0, 7.6], [0.3, 4.2, -2.15, 5.5], [0.3, 4.2, 2.15, 5.5], ...(p.winOpen ? [] : [[0.15, 4.2, 0, 5.5]])] as const) box(house, [sx, sy, 0.3], [px - 6, py, 0.15], wf);
   box(house, [5.2, 0.35, 1.0], [-6, 3.25, 0.45], wf);
   const shut: THREE.Object3D[] = [];
   for (const s of [-1, 1]) { const hinge = group(house, [-6 + s * 2.3, 5.5, 0.42]); box(hinge, [2.1, 4.3, 0.18], [s * 1.05, 0, 0], shM); for (let k = 0; k < 6; k++) box(hinge, [1.9, 0.08, 0.06], [s * 1.05, -1.8 + k * 0.72, 0.12], M("#2a5a42")); shut.push(hinge); }

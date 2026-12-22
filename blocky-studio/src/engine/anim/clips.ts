@@ -298,3 +298,23 @@ clips.add("tossUnder", { tracks: { "R.shoulderPitch": K([[0, 20], [6, -20, "smoo
 clips.add("proud", { tracks: { ...both("shoulderPitch", K([[0, 0], [5, 24, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [5, 48, "smooth"]])), ...both("shoulderYaw", K([[0, 0], [5, -40, "smooth"]])), headPitch: K([[0, 0], [5, -10, "smooth"]]) } });
 // a sitting baby holding both hands up to catch
 clips.add("babyReach", { tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 60], [5, 110, "smooth"]])), ...both("shoulderRoll", K([[0, 20], [5, 12]])), headPitch: K([[0, 0], [5, -14]]) } });
+
+// ---- the grandma story, more -------------------------------------------------------------------------------------------
+// the carp's size, in three beats: both arms open wide; the left elbow tucks in (no room by the closed shutter); it opens fully
+clips.add("carpSpread", { tracks: { ...both("shoulderPitch", K([[0, 10], [8, 20, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [8, 86, "smooth"]])), headPitch: K([[0, 0], [8, -6]]) } });
+clips.add("carpTuck", { tracks: { "L.shoulderRoll": K([[0, 86], [5, 12, "smooth"]]), "L.shoulderPitch": K([[0, 20], [5, 72, "smooth"]]), headYaw: K([[0, 0], [5, 30, "smooth"]]) } });
+clips.add("carpFinish", { tracks: { "L.shoulderRoll": K([[0, 12], [7, 92, "backOut"]]), "L.shoulderPitch": K([[0, 72], [7, 20, "smooth"]]), headYaw: K([[0, 30], [7, 0, "smooth"]]) } });
+// catching with the left hand out to the side, without looking (the coffee pour goes on)
+clips.add("catchSideL", { tracks: { "L.shoulderPitch": K([[0, 30], [3, 96, "snap"], [14, 90, "smooth"]]), "L.shoulderRoll": K([[0, 0], [3, 42, "snap"]]) } });
+// riding a scooter or holding handlebars: both arms forward and a little down
+clips.add("handlebars", { tracks: { ...both("shoulderPitch", K([[0, 62]])), ...both("shoulderRoll", K([[0, -6]])), ...both("shoulderYaw", K([[0, 8]])) } });
+// a little wobble of a baby who can barely sit up
+clips.add("babyWobble", { loop: true, period: 44, tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 30]])), ...both("shoulderRoll", K([[0, 24]])), torsoPitch: K([[0, -6], [22, 8, "sine"], [44, -6, "sine"]]), headRoll: K([[0, -8], [22, 8, "sine"], [44, -8, "sine"]]) } });
+// thinking: a finger to the chin, the head tilted
+clips.add("think", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 120, "smooth"]]), "R.shoulderYaw": K([[0, 0], [6, 62, "smooth"]]), headRoll: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [6, -10, "smooth"]]) } });
+// the arm pulled back to throw something heavy, held there (the jam jar)
+clips.add("windUp", { tracks: { "R.shoulderPitch": K([[0, 10], [8, 150, "smooth"]]), "R.shoulderRoll": K([[0, 0], [8, 30, "smooth"]]), torsoPitch: K([[0, 0], [8, -10, "smooth"]]) } });
+// sitting at a table, the right hand up to catch, the left on the table
+clips.add("sitReady", { tracks: { ...both("hipPitch", K([[0, 90]])), "R.shoulderPitch": K([[0, 20], [6, 100, "smooth"]]), "L.shoulderPitch": K([[0, 20], [6, 60, "smooth"]]), torsoPitch: K([[0, 0], [6, 6]]) } });
+// yelling with both hands cupped round the mouth
+clips.add("yell", { tracks: { ...both("shoulderPitch", K([[0, 0], [5, 128, "smooth"]])), ...both("shoulderYaw", K([[0, 0], [5, 70, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [5, -10]])), headPitch: K([[0, 0], [5, -12]]) } });

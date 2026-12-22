@@ -2,7 +2,7 @@
 // track, bus stop), the village strength contest and the ski-resort obstacle race with the cable car. Floors at y = 0.
 //
 // village: the road runs along X (asphalt z -4..4); north pavement z -8..-4 with stone houses facing +Z at z = -8; south pavement
-//   z 4..8, houses facing -Z at z = 8. THE BAKERY is on the north side at x 52..64 (door at x 58), a bench at (46, -6), a stone
+//   z 4..8, then front gardens behind a low wall (z 8.6) and houses facing -Z set back at z = 18 (keep cameras at z 9..14). THE BAKERY is on the north side at x 52..64 (door at x 58), a bench at (46, -6), a stone
 //   fountain at (20, -6.5), a sign post "BOULANGERIE 3 km" at (-30, -5.5). The road climbs east to west in the story (Jeanne lives
 //   uphill, at -X); the mail carrier waits at the bottom by the bakery.
 // parkingLot: the supermarket faces +Z at z = -24 (x -30..30, doors at x -4..4); a cart shelter at (-16, -14); parking rows at z -4
@@ -62,7 +62,10 @@ export const buildVillage = (scene: THREE.Scene, p: VillageParams): Vfx[] => {
   // houses both sides, the bakery on the north side
   const walls = ["#e8d8b8", "#d8c8a8", "#f0e0c8", "#e8c8a8", "#d8d0c0"], roofs = ["#b8583a", "#a8482a", "#8a5a4a", "#c8683a"], shuts = ["#3a7a5a", "#2a4a8a", "#8a3a3a", "#5a5a8a"];
   for (let x = -112; x < 112; x += 15 + r() * 3) { if (x > 46 && x < 68) continue; cottage(scene, x, -8, 12 + r() * 2, 10, 8 + r() * 3, 0, Math.floor(x + 200), walls[Math.floor(r() * 5)], roofs[Math.floor(r() * 4)], shuts[Math.floor(r() * 4)]); }
-  for (let x = -108; x < 112; x += 15 + r() * 3) { if (x > 22 && x < 76) continue; cottage(scene, x, 8, 12 + r() * 2, 10, 8 + r() * 3, Math.PI, Math.floor(x + 400), walls[Math.floor(r() * 5)], roofs[Math.floor(r() * 4)], shuts[Math.floor(r() * 4)]); }
+  // the south side: front gardens behind a low stone wall (z 8.4), the houses set back at z 18 (room for the cameras)
+  for (let x = -108; x < 112; x += 15 + r() * 3) { if (x > 22 && x < 76) continue; cottage(scene, x, 18, 12 + r() * 2, 10, 8 + r() * 3, Math.PI, Math.floor(x + 400), walls[Math.floor(r() * 5)], roofs[Math.floor(r() * 4)], shuts[Math.floor(r() * 4)]); }
+  box(scene, [240, 1.2, 0.8], [0, 0.6, 8.6], MT(rep(stoneTex("#b8ab98", "gw"), 40, 0.2)));
+  for (let x = -110; x < 110; x += 6 + r() * 5) { if (r() < 0.5) ico(scene, 0.8 + r() * 0.6, [x, 1.2, 9.8 + r() * 3], M(["#3f8a3a", "#4a9a40", "#e84a6a", "#f2c230"][Math.floor(r() * 4)]), 1); }
   // opposite the bakery: a little green with a low stone wall, two trees and a bench (room for the cameras)
   box(scene, [52, 1.4, 1.0], [50, 0.7, 8.6], MT(rep(stoneTex("#b8ab98", "lw"), 6, 0.2))); for (const x of [32, 66]) tree(scene, x, 16, 13, x, 0);
   const bn2 = group(scene, [50, 0, 10.5], Math.PI); box(bn2, [4, 0.25, 1.2], [0, 1.4, 0], M("#7a4a2a")); box(bn2, [4, 1.0, 0.2], [0, 2.2, -0.6], M("#7a4a2a"));
@@ -76,7 +79,7 @@ export const buildVillage = (scene: THREE.Scene, p: VillageParams): Vfx[] => {
   for (const sx of [-5, 5]) { disc(bk, 0.6, 1.0, [sx, 0.6, 1.0], M("#c8643a"), 12); ico(bk, 0.8, [sx, 1.6, 1.0], M("#3f8a3a"), 1); }
   box(bk, [2.2, 3.0, 0.2], [-8, 1.5, 1.2], M("#2a2a2e")); sign(bk, ["PAIN", "CROISSANT", "BAGUETTE"], [-8, 1.7, 1.32], 2.0, 2.4, { bg: "#2a2a2e", fg: "#f4f4f4" });
   // street furniture: lamps, a fountain, a bench, flower pots, the signpost
-  for (let x = -100; x < 110; x += 28) { lamp(scene, x, -4.6); lamp(scene, x + 14, 4.6); }
+  for (let x = -100; x < 110; x += 28) lamp(scene, x, -4.6);
   const fn = group(scene, [20, 0.24, -6.6]); disc(fn, 1.6, 1.2, [0, 0.6, 0], MT(rep(stoneTex("#b8ab98", "fn"), 1, 0.3)), 16); disc(fn, 1.3, 0.05, [0, 1.15, 0], M("#4a8ac8", { roughness: 0.1 }), 16); cyl(fn, 0.25, 2.4, [0, 2.2, 0], "y", M("#a89a88"), 8);
   const bn = group(scene, [46, 0.24, -6.4]); box(bn, [4, 0.25, 1.2], [0, 1.4, 0], M("#7a4a2a")); box(bn, [4, 1.0, 0.2], [0, 2.2, -0.6], M("#7a4a2a")); for (const sx of [-1.7, 1.7]) box(bn, [0.25, 1.4, 1.0], [sx, 0.7, 0], M("#2a2a2e"));
   const sp = group(scene, [-30, 0.24, -5.6]); cyl(sp, 0.12, 5, [0, 2.5, 0], "y", M("#5a4a3a"), 6); sign(sp, ["BOULANGERIE  3 km  ->"], [0, 4.4, 0.1], 4.6, 0.8, { bg: "#f4f0e4", fg: "#2a2a2a", border: "#2a2a2a" });
@@ -247,8 +250,8 @@ export const buildSkiCourse = (scene: THREE.Scene, p: SkiParams): Vfx[] => {
   const tm = group(scene, [10, 0, 0]); box(tm, [16, 1.0, 6], [0, 0.5, 0], M("#2a2a2e")); box(tm, [15.6, 0.15, 5.4], [0, 1.1, 0], M("#3a3a40", { roughness: 0.95 })); for (const sx of [-8, 8]) cyl(tm, 0.6, 6, [sx, 0.6, 0], "z", M("#8a8e94", { metalness: 0.6 }), 12);
   for (const sz of [-3.2, 3.2]) box(tm, [16, 2.4, 0.3], [0, 1.6, sz], M("#f2c230"));
   // THE CABLE CAR STATION on the cliff edge: a concrete house open to the valley, the bullwheel, the cable, towers far out
-  const st = group(scene, [54, 0, -19]); box(st, [20, 1, 14], [0, 0.5, 0], M("#b8b4aa")); for (const sx of [-9.5, 9.5]) box(st, [1, 14, 14], [sx, 7, 0], M("#d8d4c8")); box(st, [20, 1, 14], [0, 14.5, 0], M("#a8a49a")); box(st, [20, 14, 1], [0, 7, 6.5], M("#d8d4c8"));
-  box(st, [6, 6, 0.4], [0, 4, 6.8], M("#3a3a40")); sign(st, ["CABLE CAR"], [0, 12, 7.1], 10, 1.6, { bg: "#d8302a", fg: "#ffffff" });
+  const st = group(scene, [54, 0, -19]); box(st, [20, 1, 14], [0, 0.5, 0], M("#b8b4aa")); for (const sx of [-9.5, 9.5]) for (const sz of [-6.5, 6.5]) box(st, [1.2, 14, 1.2], [sx, 7, sz], M("#d8d4c8")); for (const sx of [-9.5, 9.5]) box(st, [1, 3, 14], [sx, 12.5, 0], M("#d8d4c8")); box(st, [20, 1, 14], [0, 14.5, 0], M("#a8a49a")); box(st, [20, 14, 1], [0, 7, 6.5], M("#d8d4c8"));
+  box(st, [6, 6, 0.4], [0, 4, 6.8], M("#3a3a40")); sign(st, ["CABLE CAR"], [0, 12, 7.1], 10, 1.6, { bg: "#d8302a", fg: "#ffffff" }); for (const sx of [-1, 1]) sign(st, ["CABLE CAR"], [sx * 10.05, 12.5, 0], 9, 1.6, { bg: "#d8302a", fg: "#ffffff", yaw: sx * Math.PI / 2 });
   const bw = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.35, 8, 32), M("#8a8e94", { metalness: 0.6 })); bw.rotation.x = Math.PI / 2; bw.position.set(0, 9, -5); st.add(bw); box(st, [1.2, 9, 1.2], [0, 4.5, -5], M("#5a6270"));
   for (const sx of [-4.2, 4.2]) cyl(scene, 0.12, 240, [54 + sx, 16 - 0.0, -19 - 125], "z", M("#2a2a2e", { metalness: 0.6 }), 6);
   for (const z of [-110, -210]) { const tw = group(scene, [54, -80, z]); box(tw, [2, 100, 2], [0, 50, 0], M("#8a8e94", { metalness: 0.5 })); box(tw, [12, 1, 2], [0, 98, 0], M("#8a8e94")); }
