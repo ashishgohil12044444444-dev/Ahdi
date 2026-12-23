@@ -1,0 +1,5 @@
+# rendered / regenerable outputs (too big for git)
+*.mp4
+audio/
+assets/
+__pycache__/

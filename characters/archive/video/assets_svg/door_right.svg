@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080"><defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+</defs><rect x="0" y="0" width="960" height="1080" fill="#1A2032" stroke="#07070C" stroke-width="16"/><path d="M30,80 L930,80" stroke="#262E46" stroke-width="14"/><path d="M30,205 L930,205" stroke="#262E46" stroke-width="14"/><path d="M30,330 L930,330" stroke="#262E46" stroke-width="14"/><path d="M30,455 L930,455" stroke="#262E46" stroke-width="14"/><path d="M30,580 L930,580" stroke="#262E46" stroke-width="14"/><path d="M30,705 L930,705" stroke="#262E46" stroke-width="14"/><path d="M30,830 L930,830" stroke="#262E46" stroke-width="14"/><path d="M30,955 L930,955" stroke="#262E46" stroke-width="14"/><rect x="0" y="0" width="60" height="1080" fill="#0D1020" stroke="#07070C" stroke-width="10"/><path d="M30,380 L30,700" stroke="#46E3FF" stroke-width="6" filter="url(#glow)"/></svg>

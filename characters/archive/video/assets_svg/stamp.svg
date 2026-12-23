@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520"><defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+</defs><g transform="rotate(-8 700 260)"><rect x="60" y="90" width="1280" height="340" rx="20" fill="none" stroke="#FF3B3B" stroke-width="22"/><rect x="90" y="120" width="1220" height="280" rx="12" fill="none" stroke="#FF3B3B" stroke-width="8"/><text x="700" y="340" font-family="Teko, sans-serif" font-size="170" font-weight="600" fill="#FF3B3B" text-anchor="middle" letter-spacing="10">ARCHIVE SEALED</text></g></svg>

@@ -42,3 +42,19 @@ node render_dir.js svg png        # png/
 python3 make_sheets.py && node render_dir.js sheets sheets
 ```
 रंग बदलने हों तो `archive_chars.py` के ऊपर `CYAN`, `ORANGE`, `RED` बदलें। Expression के नाम `EYES_R`, `JAWS_R` और `S_EXPR` में हैं।
+
+## Video: Part 1 (`video/`)
+Animated video, 2:42, 1920×1080, 24 fps, Hindi आवाज़ + subtitles + background score + sound effects। पूरा code से बनता है:
+
+```bash
+cd characters/archive/video
+pip install piper-tts faster-whisper   # free, local Hindi TTS (hi_IN pratham / rohan voices)
+python3 voices.py <folder-with-piper-voices>   # audio/lines/*.wav + lines.json (lip-sync envelopes)
+python3 bgs.py && node ../render_dir.js video/assets_svg video/assets
+python3 sound.py                                # audio/mix.wav: score + SFX + voices, ducked
+python3 render_video.py --workers 4             # andhere_ka_archive_part1.mp4
+```
+- `lines.py`: script के dialogues (speaker: VO / RUDRA / SHUNYA). Line बदलें, फिर voices.py दोबारा चलाएँ; timing अपने-आप adjust हो जाती है।
+- `timeline.py`: shot list (कौन-सा shot, कौन-सी lines, pause)।
+- `render_video.py`: हर shot का animation (`sh_<shot>` function); `--preview 12.5,40` से single frames देख सकते हैं।
+- आवाज़ें TTS हैं (robotic लग सकती हैं)। असली voice actor की recording `audio/lines/NN.wav` में रखकर `sound.py` + `render_video.py` चलाएँ, lip-sync उसी से बनेगा।
