@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat", "animeSpiky", "animeSwept", "animeLong", "animeShort", "hood"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "buzz", "bald", "beanie", "rainHat", "cap", "truckerCap", "topHat", "silkHat", "animeSpiky", "animeSwept", "animeLong", "animeShort", "hood"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),

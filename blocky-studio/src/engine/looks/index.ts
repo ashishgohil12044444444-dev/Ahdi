@@ -272,3 +272,19 @@ for (const id of ["GM_DAY", "GM_SUMMER", "GM_AUTUMN", "GM_STORM", "GM_HOME", "GM
   l.post = { ...l.post, bloom: { strength: 0.22, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.5, intensity: 1.0 },
     grade: { ...g, contrast: 1.1, saturation: g.saturation * 1.03, lift: [0.006, 0.002, 0.012], gain: [g.gain[0] * 1.03, g.gain[1], g.gain[2] * 0.96], vignette: g.vignette + 0.12 } };
 }
+/** "Trust Nobody": the one-million game hall: warm, low house light, a strong key from above-front with real shadows, contrast,
+ *  a warm grade and a soft vignette (the Aetheris look), bloom kept low so only the screen and the lamps glow a little */
+const MG_SKY = { top: "#0c0608", horizon: "#1a0e0c", gradientHeight: 0.4, haze: "#1e1210", hazeHeight: 0.04, cloudLight: "#2a1a14", cloudDark: "#0c0608", cloudCover: 0, cloudScale: 1, cloudSeed: 1 };
+const MG_POST = (vig: number, sat = 1.06, gain: [number, number, number] = [1.06, 1.0, 0.92]) => ({ toneMapping: "none", exposure: 1, bloom: { strength: 0.22, radius: 0.6, threshold: 0.9 }, ao: { radius: 1.5, intensity: 1.0 },
+  grade: { saturation: sat, contrast: 1.1, lift: [0.008, 0.003, 0.004] as [number, number, number], gain, gamma: 1, vignette: vig } });
+looks.add("MG_HALL", { sky: MG_SKY, fog: { color: "#1a0e0c", density: 0.006 },
+  lights: { hemi: { sky: "#ffe0c0", ground: "#4a3028", intensity: 0.62 }, key: { color: "#ffe2bc", intensity: 1.5, from: [0.35, 0.85, 0.55], shadow: true } }, post: MG_POST(0.32) });
+/** tension: the same hall a step darker and colder in the shadows */
+looks.add("MG_TENSE", { sky: MG_SKY, fog: { color: "#140a0a", density: 0.008 },
+  lights: { hemi: { sky: "#e8c8b0", ground: "#3a2422", intensity: 0.42 }, key: { color: "#ffd8b0", intensity: 1.35, from: [-0.3, 0.9, 0.45], shadow: true } }, post: MG_POST(0.4, 1.0, [1.04, 0.97, 0.94]) });
+/** the last seconds: red screen light, deep shadow */
+looks.add("MG_RED", { sky: MG_SKY, fog: { color: "#160606", density: 0.009 },
+  lights: { hemi: { sky: "#ffb0a0", ground: "#3a1a1a", intensity: 0.4 }, key: { color: "#ffb8a0", intensity: 1.2, from: [0.1, 0.8, -0.6], shadow: true } }, post: MG_POST(0.45, 1.02, [1.08, 0.94, 0.92]) });
+/** alone: the hall's lamps off, one spotlight on the host */
+looks.add("MG_DARK", { sky: MG_SKY, fog: { color: "#080406", density: 0.012 },
+  lights: { hemi: { sky: "#b8a8b8", ground: "#1a1216", intensity: 0.18 }, key: { color: "#ffd8a8", intensity: 0.45, from: [0.2, 1, 0.3], shadow: true } }, post: MG_POST(0.55, 0.92, [1.02, 0.98, 0.96]) });

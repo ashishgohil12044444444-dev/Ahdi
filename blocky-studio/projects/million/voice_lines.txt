@@ -1,0 +1,19 @@
+# "Trust Nobody" (the one-million game) narration: one first-person narrator (Chatterbox) and the host on the arena mic (Kokoro, PA effect).
+# id|speaker|exaggeration|cfg|text   (lines are split where the picture needs room)
+V01|NARR|0.6|0.4|In this world, every player starts the game with one million Robux...
+V02|NARR|0.65|0.4|with one catch.
+V03|NARR|0.6|0.4|To win, you have to pick someone whose Robux will drop to zero.
+V04|NARR|0.5|0.4|For the first ten seconds, everyone stayed quiet.
+V05|NARR|0.55|0.4|Nobody trusted anyone.
+V06|NARR|0.6|0.4|Then the mic clicked on.
+H01|HOST|0|0|Whoever has the lowest balance gets eliminated.
+V07|NARR|0.65|0.4|Suddenly, two friends shook hands.
+V08|NARR|0.65|0.4|By the third minute, the game completely flipped.
+V09|NARR|0.6|0.4|The friends who swore they had each other's backs
+V10|NARR|0.65|0.4|started dropping secret codes, just to betray one another.
+V11|NARR|0.7|0.4|Five seconds left.
+V12|NARR|0.6|0.4|Only one name glowed on the screen...
+V13|NARR|0.65|0.4|and it wasn't a player's. It was the host's.
+V14|NARR|0.55|0.4|Because the real rule of this game was never who wins...
+V15|NARR|0.6|0.4|it was who ends up completely alone.
+V16|NARR|0.55|0.4|In this world, trusting anyone is the biggest loss.

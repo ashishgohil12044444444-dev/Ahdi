@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { rng } from "../core/rng";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat" | "hood"
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "buzz" | "bald" | "beanie" | "rainHat" | "cap" | "truckerCap" | "topHat" | "silkHat" | "hood"
   | "animeSpiky" | "animeSwept" | "animeLong" | "animeShort";
 
 // ---------------------------------------------------------------- the head profile (r, y), chin to crown, and its offset normal
@@ -355,6 +355,20 @@ export const buildHair = (style: HairStyle, color: string, color2?: string, acce
       const brim = new THREE.CylinderGeometry(0.5, 0.5, 0.06, 24, 1, false, -Math.PI / 2, Math.PI); // a half-disc visor
       add(grp, brim, front, [0, y + 0.01, 0.5], [0.16, 0, 0], [1.05, 1, 1.15]);
       add(grp, new THREE.SphereGeometry(0.06, 10, 6), smooth, [0, y + 0.48, 0]); // the button on top
+      break;
+    }
+    case "silkHat": { // a showman's silk top hat: tall crown flaring a little at the top, a band (color2), a round brim curled up at the sides
+      under(accent ?? "#2a1a12");
+      const silk = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.1 });
+      const band = new THREE.MeshStandardMaterial({ color: color2 ?? "#7a1a22", roughness: 0.5, metalness: 0.2 });
+      const y0 = 1.0, H = 1.25;
+      add(grp, new THREE.CylinderGeometry(0.66, 0.6, H, 32), silk, [0, y0 + H / 2, 0]);
+      add(grp, new THREE.CylinderGeometry(0.665, 0.665, 0.02, 32), silk, [0, y0 + H + 0.005, 0]);
+      add(grp, new THREE.CylinderGeometry(0.615, 0.605, 0.24, 32), band, [0, y0 + 0.2, 0]);
+      add(grp, new THREE.BoxGeometry(0.1, 0.2, 0.06), band, [0.42, y0 + 0.2, 0.45], [0, Math.PI / 4, 0]);   // the bow on the band
+      const brim = new THREE.TorusGeometry(0.9, 0.07, 8, 40); brim.rotateX(Math.PI / 2);
+      add(grp, brim, silk, [0, y0 + 0.03, 0], [0, 0, 0], [1, 1, 0.92]);
+      add(grp, new THREE.CylinderGeometry(0.9, 0.9, 0.05, 40), silk, [0, y0, 0], [0, 0, 0], [1, 1, 0.92]);
       break;
     }
     case "topHat": { // a die for a hat: square crown with white pips, square brim (accent = pip colour)

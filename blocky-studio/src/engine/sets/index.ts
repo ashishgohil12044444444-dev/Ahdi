@@ -138,3 +138,6 @@ sets.add("schoolGym", (scene, p) => buildSchoolGym(scene, { ...GYM_DEFAULTS, ...
 sets.add("schoolGrounds", (scene, p) => buildSchoolGrounds(scene, { ...GROUNDS_DEFAULTS, ...(p as Partial<GroundsParams>) }));
 sets.add("contestField", (scene, p) => buildContestField(scene, { ...CONTEST_DEFAULTS, ...(p as Partial<ContestParams>) }));
 sets.add("skiCourse", (scene, p) => buildSkiCourse(scene, { ...SKI_DEFAULTS, ...(p as Partial<SkiParams>) }));
+// ---- "Trust Nobody" (the one-million game)
+import { buildMillionHall, MILLION_DEFAULTS, type MillionParams } from "./millionSets";
+sets.add("millionHall", (scene, p) => buildMillionHall(scene as THREE.Scene, { ...MILLION_DEFAULTS, ...(p as Partial<MillionParams>) }));

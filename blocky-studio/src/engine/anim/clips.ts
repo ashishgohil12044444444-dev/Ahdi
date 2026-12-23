@@ -315,6 +315,11 @@ clips.add("handlebars", { tracks: { ...both("shoulderPitch", K([[0, 62]])), ...b
 // a little wobble of a baby who can barely sit up
 clips.add("babyWobble", { loop: true, period: 44, tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 30]])), ...both("shoulderRoll", K([[0, 24]])), torsoPitch: K([[0, -6], [22, 8, "sine"], [44, -6, "sine"]]), headRoll: K([[0, -8], [22, 8, "sine"], [44, -8, "sine"]]) } });
 // thinking: a finger to the chin, the head tilted
+// the one-million game: a handshake (right arm forward, two pumps, held), typing on a podium keypad (both hands low and forward,
+// fingers tapping), and the host leaning into his desk mic with one hand on the boom
+clips.add("handshake", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 72, "smooth"], [10, 62, "sine"], [14, 74, "sine"], [18, 64, "sine"], [22, 70, "sine"]]), "R.shoulderRoll": K([[0, 0], [6, -8]]), headPitch: K([[0, 0], [6, 6]]) } });
+clips.add("typeKeys", { loop: true, period: 10, tracks: { "R.shoulderPitch": K([[0, 52], [3, 46, "sine"], [5, 52, "sine"], [10, 52]]), "L.shoulderPitch": K([[0, 46], [5, 52, "sine"], [8, 46, "sine"], [10, 46]]), "R.shoulderRoll": K([[0, -10]]), "L.shoulderRoll": K([[0, -10]]), torsoPitch: K([[0, 10]]), headPitch: K([[0, 22]]) } });
+clips.add("micLean", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 96, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, -26, "smooth"]]), torsoPitch: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [6, -6, "smooth"]]) } });
 clips.add("think", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 120, "smooth"]]), "R.shoulderYaw": K([[0, 0], [6, 62, "smooth"]]), headRoll: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [6, -10, "smooth"]]) } });
 // the arm pulled back to throw something heavy, held there (the jam jar)
 clips.add("windUp", { tracks: { "R.shoulderPitch": K([[0, 10], [8, 150, "smooth"]]), "R.shoulderRoll": K([[0, 0], [8, 30, "smooth"]]), torsoPitch: K([[0, 0], [8, -10, "smooth"]]) } });
