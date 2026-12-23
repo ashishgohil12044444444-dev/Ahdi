@@ -7,7 +7,11 @@ OUT=${RUNNER_TEMP:-/tmp}/smoke; mkdir -p "$OUT"
 PROTO="$ANDROID_HOME/emulator/lib"
 GEN=$(mktemp -d)
 python3 -m grpc_tools.protoc -I "$PROTO" --python_out="$GEN" --grpc_python_out="$GEN" "$PROTO/emulator_controller.proto"
-say() { echo "Playing $1"; local t=$SECONDS; PYTHONPATH="$GEN" python3 ci/say.py "app/src/test/resources/$1" || fail "could not play $1"; echo "took $((SECONDS - t)) s"; heard; }
+mkfifo "$GEN/mic"
+PYTHONPATH="$GEN" python3 ci/say.py "$GEN/mic" &
+MIC=$!
+trap 'kill $MIC' EXIT
+say() { echo "Playing $1"; echo "$PWD/app/src/test/resources/$1" > "$GEN/mic"; sleep 7; heard; }
 heard() {
   adb logcat -d -s Jarvis:D | awk -F'[= ]' '/HEARD/ {n++; if ($0 !~ /level=0.000/) loud++; if ($NF > best) best = $NF}
     END {print n + 0, "frames,", loud + 0, "with sound, best score", best + 0}'
@@ -44,36 +48,11 @@ wait_for LISTENING 1 || fail "the service did not start listening"
 adb shell dumpsys activity services $PKG | grep -E 'isForeground=true|types=' || fail "not a foreground service"
 adb shell dumpsys notification --noredact | grep -q "pkg=$PKG" || fail "no notification"
 
-heard
-say wake_en.pcm
-wait_for REPLY 1 || fail "did not answer Hey Jarvis with the screen on"
-wait_for LISTENING 2 || fail "did not listen again after the reply"
-
-# Screen off and locked.
-adb shell locksettings set-pin 1234
-adb shell input keyevent KEYCODE_SLEEP
-sleep 15
-adb shell dumpsys power | grep -E 'mWakefulness='
-adb shell dumpsys power | grep -q 'mWakefulness=Awake' && fail "the screen did not turn off"
-adb shell dumpsys window | grep -iE 'mShowingLockscreen|isKeyguardShowing|mDreamingLockscreen' | head -3 || true
-
-say other_hi.pcm
-sleep 2
-[ "$(count WAKE)" -eq 1 ] || fail "woke up on other speech"
-say wake_en.pcm
-wait_for REPLY 2 || fail "did not answer Hey Jarvis with the screen off"
-wait_for LISTENING 3 || fail "did not listen again after the reply"
-sleep 2
-say wake_hi.pcm
-wait_for REPLY 3 || fail "did not answer the second time"
+lock() { adb shell input keyevent KEYCODE_SLEEP; sleep 5; adb shell dumpsys power | grep mWakefulness=; }
+echo "ORDER=$ORDER"
+[ "$ORDER" = lockfirst ] && lock
+for n in 1 2 3; do say wake_en.pcm; echo "after play $n: WAKE=$(count WAKE) REPLY=$(count REPLY)"; done
+[ "$ORDER" = onfirst ] && lock
+for n in 4 5; do say wake_hi.pcm; echo "after play $n: WAKE=$(count WAKE) REPLY=$(count REPLY)"; done
 adb logcat -d -s Jarvis:I | grep -v HEARD
-
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell wm dismiss-keyguard; adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER
-sleep 3
-adb exec-out screencap -p > "$OUT/2-after.png"
-show_ui
-adb shell run-as $PKG am startservice --user 0 -n $PKG/.JarvisService -a stop
-sleep 3
-adb shell dumpsys activity services $PKG | grep -q 'isForeground=true' && fail "Stop did not stop the service"
-echo "::notice::Emulator: heard Hey Jarvis twice with the screen off and locked, then stopped."
+fail "diagnosis run"
