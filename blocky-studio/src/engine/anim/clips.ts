@@ -319,7 +319,12 @@ clips.add("babyWobble", { loop: true, period: 44, tracks: { ...both("hipPitch", 
 // fingers tapping), and the host leaning into his desk mic with one hand on the boom
 clips.add("handshake", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 72, "smooth"], [10, 62, "sine"], [14, 74, "sine"], [18, 64, "sine"], [22, 70, "sine"]]), "R.shoulderRoll": K([[0, 0], [6, -8]]), headPitch: K([[0, 0], [6, 6]]) } });
 clips.add("typeKeys", { loop: true, period: 10, tracks: { "R.shoulderPitch": K([[0, 52], [3, 46, "sine"], [5, 52, "sine"], [10, 52]]), "L.shoulderPitch": K([[0, 46], [5, 52, "sine"], [8, 46, "sine"], [10, 46]]), "R.shoulderRoll": K([[0, -10]]), "L.shoulderRoll": K([[0, -10]]), torsoPitch: K([[0, 10]]), headPitch: K([[0, 22]]) } });
-clips.add("micLean", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 96, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, -26, "smooth"]]), torsoPitch: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [6, -6, "smooth"]]) } });
+clips.add("micLean", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 34, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, -6, "smooth"]]), torsoPitch: K([[0, 0], [6, 10, "smooth"]]), headPitch: K([[0, 0], [6, -4, "smooth"]]), headYaw: K([[0, 0], [6, -8, "smooth"]]) } });   // leans in to the boom mic, a hand on the desk
+clips.add("glanceL", { tracks: { headYaw: K([[0, 0], [5, 30, "smooth"]]), headPitch: K([[0, 0], [5, 3, "smooth"]]) } });   // a side-eye to the character's left
+clips.add("glanceR", { tracks: { headYaw: K([[0, 0], [5, -30, "smooth"]]), headPitch: K([[0, 0], [5, 3, "smooth"]]) } });
+clips.add("lookUpL", { tracks: { headYaw: K([[0, 0], [6, 34, "smooth"]]), headPitch: K([[0, 0], [6, -16, "smooth"]]) } });  // up toward something high on the left
+clips.add("lookUpR", { tracks: { headYaw: K([[0, 0], [6, -34, "smooth"]]), headPitch: K([[0, 0], [6, -16, "smooth"]]) } });
+clips.add("lookUp", { tracks: { headPitch: K([[0, 0], [6, -14, "smooth"]]) } });
 clips.add("think", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 120, "smooth"]]), "R.shoulderYaw": K([[0, 0], [6, 62, "smooth"]]), headRoll: K([[0, 0], [6, 12, "smooth"]]), headPitch: K([[0, 0], [6, -10, "smooth"]]) } });
 // the arm pulled back to throw something heavy, held there (the jam jar)
 clips.add("windUp", { tracks: { "R.shoulderPitch": K([[0, 10], [8, 150, "smooth"]]), "R.shoulderRoll": K([[0, 0], [8, 30, "smooth"]]), torsoPitch: K([[0, 0], [8, -10, "smooth"]]) } });

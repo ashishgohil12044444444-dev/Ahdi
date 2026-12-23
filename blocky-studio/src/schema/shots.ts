@@ -103,7 +103,7 @@ export const shotSpec = z.object({
     wings: z.number().min(0).max(1).optional(), wingColors: z.array(z.string()).optional(),
     /** floating rank tags over the members' heads; stealAt/stealTo: torn out and pulled to a point; returnAt: they fly home */
     tags: z.object({ fraction: z.number().optional(), size: z.number().optional(), stealAt: z.number().optional(), stealTo: v3.optional(), returnAt: z.number().optional(), style: z.string().optional(), dead: z.boolean().optional() }).strict().optional(),
-    ring: z.object({ c: z.tuple([z.number(), z.number()]), r0: z.number(), r1: z.number(), a0: z.number(), a1: z.number(), tier: z.tuple([z.number(), z.number()]).optional() }).strict().optional(),
+    ring: z.object({ c: z.tuple([z.number(), z.number()]), r0: z.number(), r1: z.number(), a0: z.number(), a1: z.number(), tier: z.tuple([z.number(), z.number()]).optional(), seat: z.number().optional(), skip: z.array(z.number()).optional() }).strict().optional(),
     /** fraction holding phones (heads bowed); phonesOffAt: frame the phones go away and heads look round; bandages: fraction wearing gauze */
     phones: z.number().min(0).max(1).optional(), phonesOffAt: z.number().optional(), bandages: z.number().min(0).max(1).optional(),
   }).strict()).optional(),

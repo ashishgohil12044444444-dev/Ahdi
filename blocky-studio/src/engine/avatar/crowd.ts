@@ -77,7 +77,7 @@ export type CrowdSpec = {
   y?: number;
   /** seated around a ring of tiered stands instead of a rectangle: centre, inner and outer radius, angles (degrees, 0 = +Z),
    *  tier depth and rise. Members face the centre. */
-  ring?: { c: [number, number]; r0: number; r1: number; a0: number; a1: number; tier?: [number, number] };
+  ring?: { c: [number, number]; r0: number; r1: number; a0: number; a1: number; tier?: [number, number]; seat?: number; skip?: number[] };
   /** fraction holding a phone at chest height, head bowed over it */
   phones?: number;
   /** from this frame (plus a per-member lag of up to 24 frames) the phones go into pockets and the heads come up and look round */
@@ -105,14 +105,25 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
   const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
+  // ring.seat: distinct seats this far apart along each tier (no two people in one place); ring.skip: angles (degrees) left as aisles
+  const slots: [number, number][] = [];
+  if (spec.ring?.seat) {
+    const q = spec.ring, [dep] = q.tier ?? [3, 1.6], nt = Math.max(1, Math.floor((q.r1 - q.r0) / dep));
+    for (let t = 0; t < nt; t++) {
+      const rad = q.r0 + (t + 0.5) * dep, step = (q.seat! / rad) * (180 / Math.PI), m = Math.floor((q.a1 - q.a0) / step);
+      for (let k = 0; k <= m; k++) { const a = q.a0 + (q.a1 - q.a0 - m * step) / 2 + k * step; if (!(q.skip ?? []).some((s) => Math.abs(a - s) < step * 0.75)) slots.push([t, a]); }
+    }
+    for (let k = slots.length - 1; k > 0; k--) { const j = Math.floor(hash01(k * 31 + 5, seed + 11) * (k + 1)); [slots[k], slots[j]] = [slots[j], slots[k]]; }
+  }
   const who = Array.from({ length: n }, (_, i) => {
     const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
     const gx = spec.grid ? (i % spec.grid[0]) : 0, gz = spec.grid ? Math.floor(i / spec.grid[0]) : 0;
     const px = spec.grid ? x0 + ((gx + 0.5) * W) / spec.grid[0] + (r() - 0.5) * 0.3 : x0 + r() * W, pz = spec.grid ? z0 + ((gz + 0.5) * D) / spec.grid[1] : z0 + r() * D;
     let rx = px, rz = pz, ry = 0, ryaw = baseYaw + (r() - 0.5) * (spec.grid ? 0.15 : 0.5);
     if (spec.ring) {
-      const q = spec.ring, [dep, rise] = q.tier ?? [3, 1.6], nt = Math.max(1, Math.floor((q.r1 - q.r0) / dep)), t = Math.floor(r() * nt);
-      const ang = ((q.a0 + r() * (q.a1 - q.a0)) * Math.PI) / 180, rad = q.r0 + (t + 0.5) * dep;
+      const q = spec.ring, [dep, rise] = q.tier ?? [3, 1.6], nt = Math.max(1, Math.floor((q.r1 - q.r0) / dep)), rt = Math.floor(r() * nt), ra = q.a0 + r() * (q.a1 - q.a0);
+      const sl = slots.length ? slots[i % slots.length] : null, t = sl ? sl[0] : rt;
+      const ang = ((sl ? sl[1] : ra) * Math.PI) / 180, rad = q.r0 + (t + 0.5) * dep;
       rx = q.c[0] + Math.sin(ang) * rad; rz = q.c[1] + Math.cos(ang) * rad; ry = t * rise; ryaw = ang + Math.PI + (r() - 0.5) * 0.3;
     }
     return {

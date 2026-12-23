@@ -11,7 +11,7 @@
 //     k: 0 (-17.55, -9.63)  1 (-13.42, -6.10)  2 (-8.60, -3.59)  3 (-3.34, -2.23)  4 (3.34, -2.23)  5 (8.60, -3.59)
 //        6 (13.42, -6.10)  7 (17.55, -9.63).
 //     Each: a hexagonal platform (r 2.2, top y 0.9). The player stands 0.5 out from the platform centre (away from C), facing C;
-//     the LECTERN stands 1.35 in from the centre (toward C): 2.8 wide, top y 3.8, its front (facing C) carries the name plate and
+//     the LECTERN stands 1.35 in from the centre (toward C): 2.8 wide, top y 3.0 (hip height), its front (facing C) carries the name plate and
 //     the balance display; a keypad on its sloped top faces the player.
 //   HOST BOOTH: a balcony on the screen wall at (22, -23.2), floor y 7.6, facing yaw -52 (toward (0, -6)); glass front,
 //     desk with a boom mic (just left of his face), monitors, the big red button; roof at 7.6 above the booth floor.
@@ -25,9 +25,10 @@
 //
 // Params (keyed values take [{f, v}] on the shot's frames):
 //   screen  "logo" | "rules" | "timer" | "board" | "host" | "off" ; timer: seconds shown (keyed) ; bal: eight balances (keyed each)
+//   demo    the balance on the rules card (keyed: roll it down to 0)
 //   codes   [{k, at, text}] code cards rising from podium k's keypad at frame `at`
 //   house   0..1 how bright the hall's own lamps are (sconces, truss cans, stand lights); spot: the host booth's spotlight on
-//   lit     podium index whose lectern glows gold
+//   lit     podium index whose lectern glows gold; pspot: podium index lit by a spotlight from the truss
 import * as THREE from "three";
 import { rng } from "../core/rng";
 import type { Vfx } from "../vfx";
@@ -45,11 +46,11 @@ export const NAMES = ["ZARA", "BRUNO", "PIP", "YOU", "JAX", "MILO", "NOVA", "REX
 const FONT = (px: number, w = 800) => `${w} ${Math.round(px)}px "Poppins", "Montserrat", "Arial Black", Arial, sans-serif`;
 
 export type MillionParams = {
-  seed: number; screen: string; timer: Num; bal: Num[]; codes: { k: number; at: number; text: string }[];
-  house: number; spot: boolean; lit: number; crowdLights: boolean;
+  seed: number; screen: string; timer: Num; bal: Num[]; demo: Num; codes: { k: number; at: number; text: string }[];
+  house: number; spot: boolean; lit: number; crowdLights: boolean; pspot: number;
 };
 export const MILLION_DEFAULTS: MillionParams = {
-  seed: 7, screen: "logo", timer: 10, bal: Array(8).fill(1000000), codes: [], house: 1, spot: true, lit: -1, crowdLights: true,
+  seed: 7, screen: "logo", timer: 10, demo: 1000000, bal: Array(8).fill(1000000), codes: [], house: 1, spot: true, lit: -1, crowdLights: true, pspot: -1,
 };
 
 // ---------------------------------------------------------------- textures
@@ -151,7 +152,7 @@ const vignette = (g: CanvasRenderingContext2D, w: number, h: number, a = 0.55) =
   const gr = g.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, w * 0.62); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, `rgba(0,0,0,${a})`);
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 };
-const drawScreen = (g: CanvasRenderingContext2D, w: number, h: number, mode: string, timer: number, bal: number[]) => {
+const drawScreen = (g: CanvasRenderingContext2D, w: number, h: number, mode: string, timer: number, bal: number[], demo: number) => {
   // deep burgundy-to-black background with a faint diamond lattice
   const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#2a0a12"); bg.addColorStop(1, "#0c0406");
   g.fillStyle = mode === "off" ? "#050506" : bg; g.fillRect(0, 0, w, h);
@@ -163,52 +164,53 @@ const drawScreen = (g: CanvasRenderingContext2D, w: number, h: number, mode: str
   const title = (s: string, y: number, px: number, fill: string | CanvasGradient = gold(y - px / 2, y + px / 2)) => {
     g.font = FONT(px, 900); g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.lineWidth = px * 0.14; g.strokeText(s, w / 2, y); g.fillStyle = fill; g.fillText(s, w / 2, y);
   };
+  // everything that matters sits in the middle 40% of the width: a 9:16 frame only ever sees that much of the screen
   if (mode === "logo") {
-    coin(g, w / 2, h * 0.34, h * 0.19);
-    title("THE MILLION", h * 0.66, h * 0.13);
-    g.fillStyle = "#e8d8b8"; g.font = FONT(h * 0.055, 700); g.fillText("EVERY PLAYER STARTS WITH", w / 2, h * 0.79);
-    title(fmt(bal[0]), h * 0.9, h * 0.085, "#fff0c0");
+    coin(g, w / 2, h * 0.3, h * 0.17);
+    title("THE MILLION", h * 0.6, h * 0.1);
+    g.fillStyle = "#e8d8b8"; g.font = FONT(h * 0.045, 700); g.fillText("EVERY PLAYER STARTS WITH", w / 2, h * 0.72);
+    coin(g, w / 2 - h * 0.25, h * 0.85, h * 0.045); title(fmt(bal[0]), h * 0.85, h * 0.085, "#fff0c0");
   } else if (mode === "rules") {
-    title("THE CATCH", h * 0.15, h * 0.11);
-    g.fillStyle = "#f0e2c8"; g.font = FONT(h * 0.07, 800); g.fillText("PICK ONE PLAYER", w / 2, h * 0.34);
-    // a little podium card: 1,000,000 -> 0
-    const cy = h * 0.6;
-    for (const [x, s, col] of [[w * 0.3, "1,000,000", "#ffd870"], [w * 0.7, "0", "#ff4a3a"]] as const) {
-      g.fillStyle = "#1a0c08"; g.strokeStyle = "#d4a52e"; g.lineWidth = 6;
-      g.fillRect(x - w * 0.16, cy - h * 0.1, w * 0.32, h * 0.2); g.strokeRect(x - w * 0.16, cy - h * 0.1, w * 0.32, h * 0.2);
-      coin(g, x - w * 0.11, cy, h * 0.055); g.fillStyle = col; g.font = FONT(h * 0.085, 900); g.textAlign = "center"; g.fillText(s, x + w * 0.03, cy + 2);
-    }
-    g.fillStyle = "#ff5a40"; g.beginPath(); g.moveTo(w * 0.47, cy - 26); g.lineTo(w * 0.53, cy); g.lineTo(w * 0.47, cy + 26); g.closePath(); g.fill();
-    g.fillRect(w * 0.44, cy - 9, w * 0.04, 18);
-    g.fillStyle = "#f0e2c8"; g.font = FONT(h * 0.065, 800); g.fillText("THEIR BALANCE HITS ZERO", w / 2, h * 0.86);
+    title("THE CATCH", h * 0.13, h * 0.1);
+    g.fillStyle = "#f0e2c8"; g.font = FONT(h * 0.055, 800); g.fillText("PICK ONE PLAYER", w / 2, h * 0.27);
+    // one player's card: a little avatar, a name, the balance rolling down to zero
+    const x0 = w * 0.32, x1 = w * 0.68, y0 = h * 0.35, y1 = h * 0.7, zero = demo <= 0.5;
+    g.fillStyle = zero ? "#2a0806" : "#1a0c08"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    g.strokeStyle = zero ? "#ff4a3a" : "#d4a52e"; g.lineWidth = 8; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    g.fillStyle = "#3a2a20"; g.fillRect(w / 2 - h * 0.05, y0 + h * 0.04, h * 0.1, h * 0.1); g.fillRect(w / 2 - h * 0.08, y0 + h * 0.15, h * 0.16, h * 0.06);
+    g.fillStyle = "#e8d8b8"; g.font = FONT(h * 0.07, 900); g.fillText("?", w / 2, y0 + h * 0.095);
+    coin(g, x0 + h * 0.08, y1 - h * 0.08, h * 0.045);
+    g.fillStyle = zero ? "#ff4a3a" : "#ffd870"; g.font = FONT(h * 0.08, 900); g.textAlign = "right"; g.fillText(fmt(demo), x1 - h * 0.04, y1 - h * 0.075); g.textAlign = "center";
+    g.fillStyle = "#f0e2c8"; g.font = FONT(h * 0.05, 800); g.fillText("WHEN THEY HIT ZERO,", w / 2, h * 0.79);
+    g.fillStyle = zero ? "#ffd870" : "#f0e2c8"; g.fillText("YOU WIN", w / 2, h * 0.86);
   } else if (mode === "timer") {
     const s = Math.max(0, Math.ceil(timer - 1e-6)), red = timer <= 5.5;
-    const txt = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    const txt = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     g.fillStyle = red ? "rgba(140,10,10,0.35)" : "rgba(0,0,0,0)"; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#e8d8b8"; g.font = FONT(h * 0.07, 800); g.fillText(red ? "FINAL SECONDS" : "TIME LEFT", w / 2, h * 0.18);
-    g.font = FONT(h * 0.42, 900); g.lineWidth = h * 0.03; g.strokeStyle = "#140604"; g.strokeText(txt, w / 2, h * 0.56);
-    g.fillStyle = red ? "#ff4232" : gold(h * 0.35, h * 0.77); g.fillText(txt, w / 2, h * 0.56);
+    g.fillStyle = "#e8d8b8"; g.font = FONT(h * 0.06, 800); g.fillText(red ? "FINAL SECONDS" : "TIME LEFT", w / 2, h * 0.2);
+    g.font = FONT(h * 0.32, 900); g.lineWidth = h * 0.025; g.strokeStyle = "#140604"; g.strokeText(txt, w / 2, h * 0.53);
+    g.fillStyle = red ? "#ff4232" : gold(h * 0.37, h * 0.69); g.fillText(txt, w / 2, h * 0.53);
     // the progress bar
-    g.fillStyle = "rgba(255,255,255,0.1)"; g.fillRect(w * 0.12, h * 0.86, w * 0.76, h * 0.035);
-    g.fillStyle = red ? "#ff4232" : "#d4a52e"; g.fillRect(w * 0.12, h * 0.86, w * 0.76 * Math.max(0, Math.min(1, timer <= 10 ? timer / 10 : (timer % 60) / 60)), h * 0.035);
+    g.fillStyle = "rgba(255,255,255,0.1)"; g.fillRect(w * 0.3, h * 0.8, w * 0.4, h * 0.035);
+    g.fillStyle = red ? "#ff4232" : "#d4a52e"; g.fillRect(w * 0.3, h * 0.8, w * 0.4 * Math.max(0, Math.min(1, timer <= 10 ? timer / 10 : (timer % 60 || 60) / 60)), h * 0.035);
   } else if (mode === "board") {
-    title("BALANCES", h * 0.11, h * 0.09);
-    const lo = bal.indexOf(Math.min(...bal));
+    title("BALANCES", h * 0.1, h * 0.075);
+    const lo = Math.min(...bal), anyLow = bal.some((b) => b > lo + 1);
     for (let i = 0; i < 8; i++) {
-      const col = i % 2, row = Math.floor(i / 2), x = w * (col ? 0.53 : 0.07), y = h * (0.25 + row * 0.18), bw = w * 0.4, bh = h * 0.14;
-      g.fillStyle = i === lo ? "rgba(150,16,16,0.75)" : "rgba(20,10,8,0.8)"; g.fillRect(x, y, bw, bh);
-      g.strokeStyle = i === lo ? "#ff5a40" : "rgba(212,165,46,0.8)"; g.lineWidth = 4; g.strokeRect(x, y, bw, bh);
-      g.textAlign = "left"; g.fillStyle = "#f0e2c8"; g.font = FONT(bh * 0.42, 800); g.fillText(NAMES[i], x + bh * 0.3, y + bh / 2);
-      g.textAlign = "right"; g.fillStyle = i === lo ? "#ffb0a0" : "#ffd870"; g.font = FONT(bh * 0.46, 900); g.fillText(fmt(bal[i]), x + bw - bh * 0.25, y + bh / 2);
+      const x = w * 0.3, bw = w * 0.4, y = h * (0.18 + i * 0.098), bh = h * 0.085, isLo = anyLow && bal[i] <= lo + 1;
+      g.fillStyle = isLo ? "rgba(150,16,16,0.8)" : "rgba(20,10,8,0.85)"; g.fillRect(x, y, bw, bh);
+      g.strokeStyle = isLo ? "#ff5a40" : "rgba(212,165,46,0.8)"; g.lineWidth = 4; g.strokeRect(x, y, bw, bh);
+      g.textAlign = "left"; g.fillStyle = "#f0e2c8"; g.font = FONT(bh * 0.5, 800); g.fillText(NAMES[i], x + bh * 0.3, y + bh / 2 + 2);
+      g.textAlign = "right"; g.fillStyle = isLo ? "#ffb0a0" : bal[i] < 200000 ? "#ff9a5a" : "#ffd870"; g.font = FONT(bh * 0.55, 900); g.fillText(fmt(bal[i]), x + bw - bh * 0.25, y + bh / 2 + 2);
     }
     g.textAlign = "center";
   } else if (mode === "host") {
     g.fillStyle = "#040203"; g.fillRect(0, 0, w, h);
-    const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.45); gr.addColorStop(0, "rgba(212,165,46,0.35)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.3); gr.addColorStop(0, "rgba(212,165,46,0.4)"); gr.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = "rgba(230,210,170,0.5)"; g.font = FONT(h * 0.06, 700); g.fillText("ONE NAME LEFT", w / 2, h * 0.24);
-    title("THE HOST", h * 0.52, h * 0.2);
-    g.fillStyle = "rgba(230,210,170,0.35)"; g.font = FONT(h * 0.05, 700); g.fillText("ALONE", w / 2, h * 0.76);
+    g.fillStyle = "rgba(230,210,170,0.55)"; g.font = FONT(h * 0.05, 700); g.fillText("ONE NAME LEFT", w / 2, h * 0.26);
+    title("HOST", h * 0.52, h * 0.24);
+    g.fillStyle = "rgba(230,210,170,0.4)"; g.font = FONT(h * 0.045, 700); g.fillText("WINNER", w / 2, h * 0.76);
   }
   scanlines(g, w, h); vignette(g, w, h, 0.45);
 };
@@ -366,20 +368,20 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
     const step = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.6, 0.3, 6), black); step.position.y = 0.15; step.receiveShadow = true; g.add(step);
     // the lectern
     const L = group(g, [0, 0.9, -1.35]);
-    box(L, [2.8, 2.4, 1.0], [0, 1.2, 0], wood, { uv: 2 });
-    box(L, [3.0, 0.16, 1.2], [0, 0.08, 0], B); box(L, [3.0, 0.12, 1.25], [0, 2.4, 0.02], B);
-    const top = box(L, [3.0, 0.18, 1.35], [0, 2.62, 0.05], darkWood); top.rotation.x = -0.22;
-    for (const sx of [-1, 1]) box(L, [0.16, 2.4, 1.08], [sx * 1.4, 1.2, 0], B);
+    box(L, [2.8, 1.75, 1.0], [0, 0.875, 0], wood, { uv: 2 });
+    box(L, [3.0, 0.16, 1.2], [0, 0.08, 0], B); box(L, [3.0, 0.12, 1.25], [0, 1.75, 0.02], B);
+    const top = box(L, [3.0, 0.18, 1.35], [0, 1.95, 0.05], darkWood); top.rotation.x = -0.22;
+    for (const sx of [-1, 1]) box(L, [0.16, 1.75, 1.08], [sx * 1.4, 0.875, 0], B);
     // the front (faces C = local -Z): balance display and a coin medallion below
     const lv = live(512, 256);
     const pm = new THREE.MeshStandardMaterial({ map: lv.t, emissive: new THREE.Color("#ffffff"), emissiveMap: lv.t, emissiveIntensity: 0.6, roughness: 0.4 });
-    const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), pm); pf.position.set(0, 1.62, -0.51); pf.rotation.y = Math.PI; L.add(pf);
-    box(L, [2.56, 1.36, 0.06], [0, 1.62, -0.5], black, { cast: false });
+    const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.15), pm); pf.position.set(0, 1.0, -0.565); pf.rotation.y = Math.PI; L.add(pf);
+    box(L, [2.5, 1.3, 0.06], [0, 1.0, -0.52], black, { cast: false });
     const med = new THREE.Mesh(new THREE.CircleGeometry(0.42, 32), new THREE.MeshStandardMaterial({ map: emblem("med", null), metalness: 0.6, roughness: 0.35, transparent: true }));
-    med.position.set(0, 0.55, -0.515); med.rotation.y = Math.PI; L.add(med);
+    med.scale.setScalar(0.42); med.position.set(0, 0.26, -0.515); med.rotation.y = Math.PI; L.add(med);
     panels.push({ live: lv, key: "" });
     // the keypad on the sloped top (faces the player): a little screen and a grid of keys
-    const kp = group(L, [0, 2.75, 0.12]); kp.rotation.x = -0.22;
+    const kp = group(L, [0, 2.08, 0.12]); kp.rotation.x = -0.22;
     const ks = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), new THREE.MeshStandardMaterial({ map: kst, emissive: new THREE.Color("#ffffff"), emissiveMap: kst, emissiveIntensity: 0.35 }));
     ks.rotation.x = -Math.PI / 2; ks.rotation.z = Math.PI; ks.position.set(-0.6, 0.1, 0.05); kp.add(ks);
     for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) box(kp, [0.18, 0.06, 0.16], [0.35 + i * 0.24, 0.12, -0.3 + j * 0.2], i === 2 && j === 3 ? M("#c82a2a") : M("#d8d4cc", { roughness: 0.6 }), { cast: false });
@@ -412,14 +414,14 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
     sm.position.set(0, 0.95, 0.06); mon.add(sm);
   }
   // the boom mic: a base, a post, an arm reaching toward the host's mouth, the mic with a grille
-  disc(bg, 0.28, 0.08, [-0.7, 2.06, 1.6], black, 16); rod(bg, [-0.7, 2.06, 1.6], [-0.7, 3.3, 1.6], 0.05, black);
-  rod(bg, [-0.7, 3.3, 1.6], [-0.55, 4.05, 0.75], 0.045, black);
+  disc(bg, 0.28, 0.08, [-1.5, 2.06, 1.6], black, 16); rod(bg, [-1.5, 2.06, 1.6], [-1.5, 3.4, 1.6], 0.05, black);
+  rod(bg, [-1.5, 3.4, 1.6], [-0.62, 4.05, 0.72], 0.045, black);
   const mic = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.3, 6, 12), M("#2a2a30", { metalness: 0.5, roughness: 0.4 })); mic.position.set(-0.52, 4.12, 0.62); mic.rotation.x = 1.25; mic.rotation.z = 0.25; bg.add(mic);
   const grill = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), M("#6a6a72", { metalness: 0.6, roughness: 0.5 })); grill.position.set(-0.47, 4.2, 0.48); bg.add(grill);
   sconce(bg, [-2.9, 4.6, -2.7], 0, house); sconce(bg, [2.9, 4.6, -2.7], 0, house);
-  const hostSpot = new THREE.SpotLight("#ffd8a0", p.spot ? 220 : 0, 26, 0.32, 0.6, 1.6);
-  hostSpot.position.set(19, 17, -12); hostSpot.target.position.set(21.2, 9.5, -24.3); hostSpot.castShadow = false; scene.add(hostSpot, hostSpot.target);
-  const booth = new THREE.PointLight("#ffc890", 14 * (0.4 + 0.6 * house), 12, 1.6); booth.position.set(22, 14.6, -23.2); scene.add(booth);
+  const hostSpot = new THREE.SpotLight("#ffd8a0", p.spot ? 130 : 0, 32, 0.13, 0.5, 1.6);
+  hostSpot.position.set(12.6, 19, -15.9); hostSpot.target.position.set(22.15, 11.5, -23.3); hostSpot.castShadow = false; scene.add(hostSpot, hostSpot.target);
+  const booth = new THREE.PointLight("#ffc890", 6 * (0.4 + 0.6 * house), 12, 1.6); booth.position.set(20.2, 13.0, -21.8); scene.add(booth);
 
   // ---- the stands: four tiers round C behind the podiums, seats, a brass rail, aisle stairs, a front wall
   const st = seats(); st.wrapS = THREE.RepeatWrapping;
@@ -482,12 +484,18 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
     const stl = new THREE.PointLight("#ffb070", 14 * house, 30, 1.6); stl.position.set(0, 10, 14); scene.add(stl);
   }
 
+  if (p.pspot >= 0) {
+    const a = PODIUM_ANG[p.pspot], [sx2, sz2] = at(a, 11), [px2, pz2] = at(a, 24.3);
+    const ps = new THREE.SpotLight("#ffe2c0", 150, 40, 0.2, 0.6, 1.5); ps.position.set(sx2, 15, sz2); ps.target.position.set(px2, 4.2, pz2);
+    ps.castShadow = true; ps.shadow.mapSize.set(1024, 1024); scene.add(ps, ps.target);
+  }
+
   // ---- code cards (sprites) that rise from a keypad
   const cards = p.codes.map((c) => {
     const lv = live(512, 256); drawCode(lv.g, 512, 256, c.text); lv.t.needsUpdate = true;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: lv.t, transparent: true, depthWrite: false, fog: false }));
     s.scale.set(2.6, 1.3, 1); s.visible = false; scene.add(s);
-    const [x, z] = at(PODIUM_ANG[c.k], 24 - 0.6);
+    const [x, z] = at(PODIUM_ANG[c.k], 22.1);                      // just in front of the lectern, below the face
     return { s, x, z, at: c.at };
   });
 
@@ -496,9 +504,9 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
   return [{
     object: new THREE.Group(),
     update: (f) => {
-      const timer = val(p.timer, f, 10), bal = p.bal.map((b) => val(b, f, 1000000));
-      const sk = `${p.screen}|${Math.ceil(timer - 1e-6)}|${bal.map((b) => Math.round(b / 1000)).join(",")}`;
-      if (sk !== scrK.v) { scrK.v = sk; drawScreen(scr.g, scr.c.width, scr.c.height, p.screen, timer, bal); scr.t.needsUpdate = true; }
+      const timer = val(p.timer, f, 10), bal = p.bal.map((b) => val(b, f, 1000000)), demo = val(p.demo, f, 1000000);
+      const sk = `${p.screen}|${Math.ceil(timer - 1e-6)}|${bal.map((b) => Math.round(b / 1000)).join(",")}|${Math.round(demo / 1000)}`;
+      if (sk !== scrK.v) { scrK.v = sk; drawScreen(scr.g, scr.c.width, scr.c.height, p.screen, timer, bal, demo); scr.t.needsUpdate = true; }
       const tk = `${Math.ceil(timer - 1e-6)}`;
       if (tk !== timK.v) {
         timK.v = tk; const s = Math.max(0, Math.ceil(timer - 1e-6)), red = timer <= 5.5, g = tim.g;
@@ -514,7 +522,7 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
         c.s.visible = u >= 0 && u <= 1;
         if (c.s.visible) {
           const e = Math.min(1, u * 5), out = u > 0.8 ? (1 - u) / 0.2 : 1;
-          c.s.position.set(c.x, 5.6 + u * 2.2, c.z); (c.s.material as THREE.SpriteMaterial).opacity = e * out; c.s.scale.set(2.6 * (0.8 + 0.2 * e), 1.3 * (0.8 + 0.2 * e), 1);
+          c.s.position.set(c.x, 3.0 + u * 1.2, c.z); (c.s.material as THREE.SpriteMaterial).opacity = e * out; c.s.scale.set(2.6 * (0.8 + 0.2 * e), 1.3 * (0.8 + 0.2 * e), 1);
         }
       }
     },
