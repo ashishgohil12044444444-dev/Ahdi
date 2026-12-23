@@ -1,0 +1,107 @@
+name: Jarvis APK
+on:
+  push:
+    paths:
+      - 'jarvis/**'
+      - '.github/workflows/jarvis-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: jarvis
+
+jobs:
+  test:
+    name: Code check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - name: Unit tests and lint
+        run: ./gradlew testDebugUnitTest lintDebug
+
+  emulator:
+    name: Locked-phone test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: ./gradlew assembleDebug
+      - name: Virtual microphone and KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -yq pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=mic rate=16000
+          pactl load-module module-null-sink sink_name=speaker
+          pactl set-default-source mic.monitor
+          pactl set-default-sink speaker
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -allow-host-audio
+          script: bash jarvis/ci/smoke.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: emulator-screenshots
+          path: ${{ runner.temp }}/smoke
+
+  apk:
+    name: Signed APK
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.JARVIS_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.JARVIS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::APK नहीं बना: JARVIS_KEYSTORE_BASE64 और JARVIS_KEYSTORE_PASSWORD secrets जोड़ें, फिर Re-run all jobs दबाएँ।"
+            exit 0
+          fi
+          printf %s "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/jarvis.p12" || true
+          if ! keytool -list -keystore "$RUNNER_TEMP/jarvis.p12" -storepass:env KEYSTORE_PASSWORD -alias jarvis > /dev/null; then
+            echo "::error::Signing key नहीं खुली: दोनों secrets पूरे और सही copy हुए हैं या नहीं, जाँचें।"
+            exit 1
+          fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        if: steps.key.outputs.ready
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - name: Build
+        if: steps.key.outputs.ready
+        env:
+          JARVIS_KEYSTORE_FILE: ${{ runner.temp }}/jarvis.p12
+          JARVIS_KEYSTORE_PASSWORD: ${{ secrets.JARVIS_KEYSTORE_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon assembleRelease
+          APK="Jarvis-1.0.$GITHUB_RUN_NUMBER.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/$APK"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$RUNNER_TEMP/$APK"
+          echo "APK=$RUNNER_TEMP/$APK" >> "$GITHUB_ENV"
+      - name: Delete the signing key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/jarvis.p12"
+      - uses: actions/upload-artifact@v7
+        if: steps.key.outputs.ready
+        with:
+          path: ${{ env.APK }}
+          archive: false
+          if-no-files-found: error

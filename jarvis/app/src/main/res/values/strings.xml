@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="channel_name">Jarvis सुन रहा है</string>
+    <string name="notif_listening">\"Hey Jarvis\" का इंतज़ार है</string>
+    <string name="stop">बंद करें (Stop)</string>
+    <string name="start">Jarvis चालू करें</string>
+
+    <string name="status_off">बंद है</string>
+    <string name="status_starting">चालू हो रहा है…</string>
+    <string name="status_listening">\"Hey Jarvis\" बोलिए</string>
+    <string name="status_replying">Yes sir</string>
+    <string name="status_mic_busy">माइक दूसरी app इस्तेमाल कर रही है</string>
+    <string name="error_line">गड़बड़: %1$s</string>
+    <string name="error_tts">आवाज़ नहीं बोल पाया। फ़ोन की Settings में \"Text-to-speech\" खोजकर Google वाला engine चुनें।</string>
+    <string name="was_killed">पिछली बार Jarvis अपने आप बंद हुआ था (फ़ोन restart या बैटरी सेटिंग)। नीचे के कदम जाँचकर फिर चालू करें।</string>
+
+    <string name="setup_title">तैयारी</string>
+    <string name="setup_mic">1. माइक की अनुमति</string>
+    <string name="setup_mic_help">\"While using the app\" चुनें। Android में हमेशा वाला विकल्प नहीं होता।</string>
+    <string name="setup_notif">2. Notification की अनुमति</string>
+    <string name="setup_notif_help">Stop बटन इसी में दिखता है।</string>
+    <string name="setup_battery">3. बैटरी: Unrestricted</string>
+    <string name="setup_battery_help">इसके बिना screen बंद होने पर फ़ोन Jarvis को रोक सकता है।</string>
+    <string name="setup_brand">Xiaomi, Vivo, Oppo, Realme, OnePlus, Samsung: App info खोलकर Autostart / Background activity भी चालू करें।</string>
+    <string name="open_app_info">App info खोलें</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="done">✓ हो गया</string>
+
+    <string name="test_title">जाँच</string>
+    <string name="mic_level">माइक की आवाज़</string>
+    <string name="wake_count">कितनी बार जागा: %1$d</string>
+    <string name="last_wake">आख़िरी बार: %1$s (score %2$d%%)</string>
+    <string name="sensitivity">पकड़ने की सीमा: %1$d%%</string>
+    <string name="sensitivity_help">न सुने तो कम करें। अपने आप जागे तो बढ़ाएँ।</string>
+</resources>
