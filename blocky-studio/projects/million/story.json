@@ -1184,7 +1184,7 @@
      {
       "f": 44,
       "v": 0,
-      "ease": "in"
+      "ease": "easeInQuad"
      }
     ]
    },
