@@ -147,7 +147,7 @@ def story():
     begin(22)        # whose Robux will drop to zero.  -- the card rolls down to 0
     n = N()
     S("06_zero", ALL(), SCREEN(H=19.5, y=15.6),
-      setParams={"screen": "rules", "demo": [{"f": 4, "v": M1}, {"f": 44, "v": 0, "ease": "in"}]},
+      setParams={"screen": "rules", "demo": [{"f": 4, "v": M1}, {"f": 44, "v": 0, "ease": "easeInQuad"}]},
       sfx=[AMB("crowd_murmur", -30), SFX("money", 4, -16), SFX("sys_error", 44, -12)])
 
     # ---- 2. ten quiet seconds ---------------------------------------------------------------------------------------------
