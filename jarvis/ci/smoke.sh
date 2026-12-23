@@ -4,14 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PKG=com.personal.jarvis
 OUT=${RUNNER_TEMP:-/tmp}/smoke; mkdir -p "$OUT"
-PROTO="$ANDROID_HOME/emulator/lib"
-GEN=$(mktemp -d)
-python3 -m grpc_tools.protoc -I "$PROTO" --python_out="$GEN" --grpc_python_out="$GEN" "$PROTO/emulator_controller.proto"
-mkfifo "$GEN/mic"
-PYTHONPATH="$GEN" python3 ci/say.py "$GEN/mic" &
-MIC=$!
-trap 'kill $MIC' EXIT
-say() { echo "Playing $1"; echo "$PWD/app/src/test/resources/$1" > "$GEN/mic"; sleep 7; heard; }
+say() { echo "Playing $1"; paplay --device=mic --raw --rate=16000 --channels=1 --format=s16le "app/src/test/resources/$1"; sleep 4; heard; }
 heard() {
   adb logcat -d -s Jarvis:D | awk -F'[= ]' '/HEARD/ {n++; if ($0 !~ /level=0.000/) loud++; if ($NF > best) best = $NF}
     END {print n + 0, "frames,", loud + 0, "with sound, best score", best + 0}'
@@ -49,10 +42,9 @@ adb shell dumpsys activity services $PKG | grep -E 'isForeground=true|types=' ||
 adb shell dumpsys notification --noredact | grep -q "pkg=$PKG" || fail "no notification"
 
 lock() { adb shell input keyevent KEYCODE_SLEEP; sleep 5; adb shell dumpsys power | grep mWakefulness=; }
-echo "ORDER=$ORDER"
-[ "$ORDER" = lockfirst ] && lock
+pactl list short source-outputs
 for n in 1 2 3; do say wake_en.pcm; echo "after play $n: WAKE=$(count WAKE) REPLY=$(count REPLY)"; done
-[ "$ORDER" = onfirst ] && lock
+lock
 for n in 4 5; do say wake_hi.pcm; echo "after play $n: WAKE=$(count WAKE) REPLY=$(count REPLY)"; done
 adb logcat -d -s Jarvis:I | grep -v HEARD
 fail "diagnosis run"
