@@ -161,8 +161,11 @@ class JarvisService : Service() {
                     if (n <= 0) return null
                     filled += n
                 }
-                JarvisState.micLevel.value = level(frame)
+                val level = level(frame)
+                JarvisState.micLevel.value = level
                 val score = detector.process(frame)
+                // Turn on with: adb shell setprop log.tag.Jarvis DEBUG
+                if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "HEARD level=%.3f score=%.3f".format(level, score))
                 if (score >= prefs.threshold) return score
             }
             return null
