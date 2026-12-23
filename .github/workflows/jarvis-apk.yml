@@ -34,24 +34,18 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: ./gradlew assembleDebug
-      - name: Virtual microphone and KVM
+      - name: Emulator tools
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -q
-          sudo apt-get install -yq pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=mic rate=16000
-          pactl load-module module-null-sink sink_name=speaker
-          pactl set-default-source mic.monitor
-          pactl set-default-sink speaker
+          pip install --user --break-system-packages -q grpcio-tools
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -allow-host-audio
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -grpc 8554
           script: bash jarvis/ci/smoke.sh
       - uses: actions/upload-artifact@v7
         if: always()
