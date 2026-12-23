@@ -394,7 +394,7 @@ export const buildMillionHall = (scene: THREE.Scene, p: MillionParams): Vfx[] =>
   box(bg, [8, 1.4, 0.3], [0, 0.7, 2.9], wood); box(bg, [8.1, 0.14, 0.4], [0, 1.45, 2.9], B);
   const glass = new THREE.Mesh(new THREE.BoxGeometry(8, 2.4, 0.08), new THREE.MeshStandardMaterial({ color: "#a8c0d0", transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.2 }));
   glass.position.set(0, 2.65, 2.95); bg.add(glass);
-  for (const sx of [-1, 0, 1]) box(bg, [0.1, 2.4, 0.12], [sx * 4, 2.65, 2.95], B, { cast: false });
+  for (const sx of [-1, 1]) box(bg, [0.1, 2.4, 0.12], [sx * 4, 2.65, 2.95], B, { cast: false });   // no centre bar: it would cross the host
   box(bg, [8, 7.6, 0.3], [0, 3.8, -2.9], MT(damask()));
   box(bg, [0.3, 7.6, 6], [-4, 3.8, 0], darkWood); box(bg, [0.3, 7.6, 6], [4, 3.8, 0], darkWood);
   box(bg, [8.4, 0.4, 6.4], [0, 7.8, 0], darkWood); box(bg, [8.5, 0.16, 6.5], [0, 7.56, 0], B, { cast: false });
