@@ -57,4 +57,5 @@ python3 render_video.py --workers 4             # andhere_ka_archive_part1.mp4
 - `lines.py`: script के dialogues (speaker: VO / RUDRA / SHUNYA). Line बदलें, फिर voices.py दोबारा चलाएँ; timing अपने-आप adjust हो जाती है।
 - `timeline.py`: shot list (कौन-सा shot, कौन-सी lines, pause)।
 - `render_video.py`: हर shot का animation (`sh_<shot>` function); `--preview 12.5,40` से single frames देख सकते हैं।
+- **Gemini आवाज़ (बेहतर):** `GEMINI_API_KEY` environment variable में key हो (या `x-goog-api-key` header वाला network secret), तो `python3 gemini_voices.py` चलाएँ (voices.py की जगह), फिर `python3 sound.py && python3 render_video.py --workers 4`।
 - आवाज़ें TTS हैं (robotic लग सकती हैं)। असली voice actor की recording `audio/lines/NN.wav` में रखकर `sound.py` + `render_video.py` चलाएँ, lip-sync उसी से बनेगा।
