@@ -141,3 +141,8 @@ sets.add("skiCourse", (scene, p) => buildSkiCourse(scene, { ...SKI_DEFAULTS, ...
 // ---- "Trust Nobody" (the one-million game)
 import { buildMillionHall, MILLION_DEFAULTS, type MillionParams } from "./millionSets";
 sets.add("millionHall", (scene, p) => buildMillionHall(scene as THREE.Scene, { ...MILLION_DEFAULTS, ...(p as Partial<MillionParams>) }));
+// ---- "I Chose the Poorest One" (Choosing Day, the toymaker's cottage, the toy room)
+import { buildChoosingDay, buildToyCottage, buildToyHome, CHOOSING_DAY_DEFAULTS, TOY_COTTAGE_DEFAULTS, TOY_HOME_DEFAULTS, type ChoosingDayParams, type ToyCottageParams, type ToyHomeParams } from "./parentsSets";
+sets.add("choosingDay", (scene, p) => buildChoosingDay(scene as THREE.Scene, { ...CHOOSING_DAY_DEFAULTS, ...(p as Partial<ChoosingDayParams>) }));
+sets.add("toyCottage", (scene, p) => buildToyCottage(scene as THREE.Scene, { ...TOY_COTTAGE_DEFAULTS, ...(p as Partial<ToyCottageParams>) }));
+sets.add("toyHome", (scene, p) => buildToyHome(scene as THREE.Scene, { ...TOY_HOME_DEFAULTS, ...(p as Partial<ToyHomeParams>) }));

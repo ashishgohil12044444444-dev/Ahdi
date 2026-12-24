@@ -332,3 +332,10 @@ clips.add("windUp", { tracks: { "R.shoulderPitch": K([[0, 10], [8, 150, "smooth"
 clips.add("sitReady", { tracks: { ...both("hipPitch", K([[0, 90]])), "R.shoulderPitch": K([[0, 20], [6, 100, "smooth"]]), "L.shoulderPitch": K([[0, 20], [6, 60, "smooth"]]), torsoPitch: K([[0, 0], [6, 6]]) } });
 // yelling with both hands cupped round the mouth
 clips.add("yell", { tracks: { ...both("shoulderPitch", K([[0, 0], [5, 128, "smooth"]])), ...both("shoulderYaw", K([[0, 0], [5, 70, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [5, -10]])), headPitch: K([[0, 0], [5, -12]]) } });
+// "I Chose the Poorest One": walking hand in hand (the kid on the man's left: the kid's right hand up to the man's left)
+clips.add("holdHandR", { tracks: { "R.shoulderPitch": K([[0, 0], [6, 30, "smooth"]]), "R.shoulderRoll": K([[0, 0], [6, 22, "smooth"]]) } });
+clips.add("holdHandL", { tracks: { "L.shoulderPitch": K([[0, 0], [6, 12, "smooth"]]), "L.shoulderRoll": K([[0, 0], [6, 12, "smooth"]]) } });
+// both hands held out low, offering something small (the shoes)
+clips.add("offerBoth", { tracks: { ...both("shoulderPitch", K([[0, 0], [10, 58, "smooth"]])), ...both("shoulderRoll", K([[0, 0], [10, -8, "smooth"]])), headPitch: K([[0, 0], [10, 10, "smooth"]]) } });
+// a happy little bounce on the spot (new shoes)
+clips.add("bounce", { loop: true, period: 14, tracks: { rootY: K([[0, 0], [4, 0.45, "easeOutQuad"], [8, 0, "easeInQuad"], [14, 0]]), ...both("shoulderRoll", K([[0, 10]])) } });

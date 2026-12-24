@@ -288,3 +288,22 @@ looks.add("MG_RED", { sky: MG_SKY, fog: { color: "#160606", density: 0.009 },
 /** alone: the hall's lamps off, one spotlight on the host */
 looks.add("MG_DARK", { sky: MG_SKY, fog: { color: "#080406", density: 0.012 },
   lights: { hemi: { sky: "#b8a8b8", ground: "#1a1216", intensity: 0.3 }, key: { color: "#ffd8a8", intensity: 0.7, from: [0.2, 1, 0.3], shadow: true } }, post: MG_POST(0.55, 0.92, [1.02, 0.98, 0.96]) });
+
+/** "I Chose the Poorest One": Choosing Day, a warm clear morning: a low-ish sun from the right, real shadows, a soft warm grade */
+const PA_POST = (vig: number, sat = 1.06, gain: [number, number, number] = [1.04, 1.0, 0.95], bloom = 0.16) => ({ toneMapping: "none", exposure: 1, bloom: { strength: bloom, radius: 0.55, threshold: 0.92 }, ao: { radius: 1.4, intensity: 0.8 },
+  grade: { saturation: sat, contrast: 1.05, lift: [0.005, 0, 0] as [number, number, number], gain, gamma: 1, vignette: vig } });
+looks.add("PA_DAY", { sky: { top: "#4a8ad8", horizon: "#e6e4d6", gradientHeight: 0.36, haze: "#f2ead8", hazeHeight: 0.04, cloudLight: "#ffffff", cloudDark: "#cfd6e2", cloudCover: 0.28, cloudScale: 1.4, cloudSeed: 5 },
+  fog: { color: "#e4e2d8", density: 0.0016 },
+  lights: { hemi: { sky: "#eef0f8", ground: "#9a8e7a", intensity: 1.15 }, key: { color: "#fff0d8", intensity: 2.6, from: [0.62, 0.62, 0.48], shadow: true } }, post: PA_POST(0.14) });
+/** the walk home: sunset behind the hills, a long orange key from the left, blue in the shadows */
+looks.add("PA_DUSK", { sky: { top: "#2a3a6a", horizon: "#f0a070", gradientHeight: 0.5, haze: "#e89a78", hazeHeight: 0.07, cloudLight: "#ffc8a0", cloudDark: "#7a6a8a", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 8 },
+  fog: { color: "#a88a8a", density: 0.0026 },
+  lights: { hemi: { sky: "#8a9ac8", ground: "#4a3a34", intensity: 0.85 }, key: { color: "#ffb478", intensity: 2.0, from: [-0.8, 0.3, -0.5], shadow: true } }, post: PA_POST(0.22, 1.08, [1.06, 0.98, 0.94], 0.22) });
+/** the one room by the one lamp: warm, low, deep shadow, the window cold */
+looks.add("PA_LAMP", { sky: { top: "#1a2244", horizon: "#3a3a5a", gradientHeight: 0.4, haze: "#3a3a52", hazeHeight: 0.05, cloudLight: "#4a4a62", cloudDark: "#1a1a2a", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#2a1e18", density: 0.004 },
+  lights: { hemi: { sky: "#ffd8b0", ground: "#4a3428", intensity: 0.7 }, key: { color: "#ffd4a4", intensity: 1.25, from: [0.45, 0.75, 0.48], shadow: true } }, post: PA_POST(0.26, 0.98, [1.04, 0.99, 0.93], 0.18) });
+/** the toy room: honey-gold lamplight from above, shelves glowing warm */
+looks.add("PA_TOYS", { sky: { top: "#1a2244", horizon: "#3a3a5a", gradientHeight: 0.4, haze: "#3a3a52", hazeHeight: 0.05, cloudLight: "#4a4a62", cloudDark: "#1a1a2a", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
+  fog: { color: "#3a2a1a", density: 0.003 },
+  lights: { hemi: { sky: "#fff0dc", ground: "#5a4436", intensity: 0.9 }, key: { color: "#ffe6c4", intensity: 1.35, from: [0.25, 0.92, 0.3], shadow: true } }, post: PA_POST(0.22, 0.97, [1.03, 1.0, 0.95], 0.18) });

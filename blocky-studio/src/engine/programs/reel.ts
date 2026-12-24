@@ -26,6 +26,7 @@ import "../vfx/star";
 import "../vfx/unseen";
 import "../vfx/falls";
 import { GRANDMA_HAND } from "../vfx/grandma";
+import { PARENTS_HAND } from "../sets/parentsSets";
 
 const d2r = Math.PI / 180;
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
@@ -236,6 +237,7 @@ export const HAND_PROPS: Record<string, (color?: string) => THREE.Object3D> = {
   },
 };
 Object.assign(HAND_PROPS, GRANDMA_HAND); // the grandma story's buckets, bunnies, brooms and trays
+Object.assign(HAND_PROPS, PARENTS_HAND); // the toymaker's carved horse and the tenth pair of shoes
 /** a school bag on the back: body, front pocket, a top handle, straps over the shoulders */
 const backpack = (color: string) => {
   const g = new THREE.Group(), m = PM(color, { roughness: 0.8 }), dark = PM("#1c1c20");

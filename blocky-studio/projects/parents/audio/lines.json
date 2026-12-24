@@ -1,0 +1,128 @@
+[
+ {
+  "id": "V01",
+  "speaker": "NARR",
+  "t0": 0.6,
+  "t1": 3.47,
+  "text": "In this world, nobody is born into a family."
+ },
+ {
+  "id": "V02",
+  "speaker": "NARR",
+  "t0": 3.72,
+  "t1": 6.15,
+  "text": "When you turn ten, you choose your own parents."
+ },
+ {
+  "id": "V03",
+  "speaker": "NARR",
+  "t0": 6.5,
+  "t1": 9.19,
+  "text": "On Choosing Day, every kid ran to the rich ones."
+ },
+ {
+  "id": "V04",
+  "speaker": "NARR",
+  "t0": 9.49,
+  "t1": 13.25,
+  "text": "The man with the golden watch. The lady with the giant mansion."
+ },
+ {
+  "id": "V05",
+  "speaker": "NARR",
+  "t0": 13.75,
+  "t1": 16.41,
+  "text": "But in the corner stood a man in a patched coat."
+ },
+ {
+  "id": "V06",
+  "speaker": "NARR",
+  "t0": 16.76,
+  "t1": 19.97,
+  "text": "Every year, he came. Every year, nobody chose him."
+ },
+ {
+  "id": "V07",
+  "speaker": "NARR",
+  "t0": 20.42,
+  "t1": 21.6,
+  "text": "My friends laughed."
+ },
+ {
+  "id": "F01",
+  "speaker": "KID",
+  "t0": 21.8,
+  "t1": 23.38,
+  "text": "Him? He can't even buy you shoes!"
+ },
+ {
+  "id": "V08",
+  "speaker": "NARR",
+  "t0": 23.98,
+  "t1": 26.74,
+  "text": "I walked past the golden watches... and took his hand."
+ },
+ {
+  "id": "V09",
+  "speaker": "NARR",
+  "t0": 27.59,
+  "t1": 31.0,
+  "text": "His house was tiny. One room. One lamp. One bed."
+ },
+ {
+  "id": "V10",
+  "speaker": "NARR",
+  "t0": 31.5,
+  "t1": 33.04,
+  "text": "Then he opened a door."
+ },
+ {
+  "id": "V11",
+  "speaker": "NARR",
+  "t0": 33.99,
+  "t1": 37.23,
+  "text": "Shelves. Thousands of tiny wooden toys."
+ },
+ {
+  "id": "V12",
+  "speaker": "NARR",
+  "t0": 37.83,
+  "t1": 39.81,
+  "text": "He had made one, every single day."
+ },
+ {
+  "id": "M01",
+  "speaker": "MAN",
+  "t0": 40.36,
+  "t1": 44.21,
+  "text": "Just in case... someone ever chose me."
+ },
+ {
+  "id": "V13",
+  "speaker": "NARR",
+  "t0": 45.11,
+  "t1": 49.46,
+  "text": "And on the top shelf, ten pairs of little shoes. One for every year."
+ },
+ {
+  "id": "V14",
+  "speaker": "NARR",
+  "t0": 50.06,
+  "t1": 52.01,
+  "text": "The last pair fit me perfectly."
+ },
+ {
+  "id": "V15",
+  "speaker": "NARR",
+  "t0": 52.91,
+  "t1": 56.3,
+  "text": "In this world, the richest parent isn't the one with the most money."
+ },
+ {
+  "id": "V16",
+  "speaker": "NARR",
+  "t0": 56.6,
+  "t1": 58.84,
+  "text": "It's the one who never stopped waiting for you."
+ }
+]
