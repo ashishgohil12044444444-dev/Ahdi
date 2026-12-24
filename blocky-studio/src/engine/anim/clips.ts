@@ -292,6 +292,7 @@ clips.add("handOver", { tracks: { "R.shoulderPitch": K([[0, 10], [8, 72, "smooth
 clips.add("pinky", { tracks: { "R.shoulderPitch": K([[0, 10], [10, 46, "smooth"]]), "R.shoulderYaw": K([[0, 0], [10, 22]]), headPitch: K([[0, 0], [10, 24, "smooth"]]) } });
 // checking a wristwatch on the left wrist
 clips.add("checkWatch", { tracks: { "L.shoulderPitch": K([[0, 10], [7, 80, "smooth"]]), "L.shoulderYaw": K([[0, 0], [7, 52, "smooth"]]), headPitch: K([[0, 0], [7, 26, "smooth"]]), headYaw: K([[0, 0], [7, 14, "smooth"]]) } });
+clips.add("admireWatch", { tracks: { "L.shoulderPitch": K([[0, 10], [7, 56, "smooth"]]), "L.shoulderYaw": K([[0, 0], [7, 30, "smooth"]]), headPitch: K([[0, 0], [7, 20, "smooth"]]), headYaw: K([[0, 0], [7, 12, "smooth"]]) } });
 // sitting and leaning back fast (the soup coming)
 clips.add("sitLeanBack", { tracks: { ...both("hipPitch", K([[0, 90]])), ...both("shoulderPitch", K([[0, 18], [4, 40, "snap"]])), ...both("shoulderRoll", K([[0, 0], [4, 30, "snap"]])), torsoPitch: K([[0, 0], [4, -24, "snap"]]), headPitch: K([[0, 0], [4, -12, "snap"]]) } });
 // sitting at a table catching with both hands up

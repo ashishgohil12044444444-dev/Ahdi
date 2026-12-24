@@ -298,7 +298,7 @@ looks.add("PA_DAY", { sky: { top: "#4a8ad8", horizon: "#e6e4d6", gradientHeight:
 /** the walk home: sunset behind the hills, a long orange key from the left, blue in the shadows */
 looks.add("PA_DUSK", { sky: { top: "#2a3a6a", horizon: "#f0a070", gradientHeight: 0.5, haze: "#e89a78", hazeHeight: 0.07, cloudLight: "#ffc8a0", cloudDark: "#7a6a8a", cloudCover: 0.35, cloudScale: 1.3, cloudSeed: 8 },
   fog: { color: "#a88a8a", density: 0.0026 },
-  lights: { hemi: { sky: "#8a9ac8", ground: "#4a3a34", intensity: 0.85 }, key: { color: "#ffb478", intensity: 2.0, from: [-0.8, 0.3, -0.5], shadow: true } }, post: PA_POST(0.22, 1.08, [1.06, 0.98, 0.94], 0.22) });
+  lights: { hemi: { sky: "#8a9ac8", ground: "#4a3a34", intensity: 0.85 }, key: { color: "#ffb478", intensity: 1.8, from: [0.72, 0.34, 0.6], shadow: true } }, post: PA_POST(0.22, 1.08, [1.06, 0.98, 0.94], 0.22) });
 /** the one room by the one lamp: warm, low, deep shadow, the window cold */
 looks.add("PA_LAMP", { sky: { top: "#1a2244", horizon: "#3a3a5a", gradientHeight: 0.4, haze: "#3a3a52", hazeHeight: 0.05, cloudLight: "#4a4a62", cloudDark: "#1a1a2a", cloudCover: 0, cloudScale: 1, cloudSeed: 1 },
   fog: { color: "#2a1e18", density: 0.004 },

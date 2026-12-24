@@ -9,7 +9,7 @@
 //     L-15 GOLDWATCH, R-15 THE GRAND MANSION, L-4 SKY TOWER, R-4 PONY RANCH, L7 CANDY FACTORY, R7 YACHT CLUB.
 //     A parent stands in front of the counter at x = +-10.8.
 //   THE CORNER, front right, outside the fair: the man stands at (24, 18.5) by a bare tree (27.5, 16.5); a broken bench
-//     (26.8, 21), a crate with a carved horse (21.6, 16.6), an old unlit lamp post (20.2, 20.5), a low stone wall at z 14.5 (x 18..31).
+//     (26.8, 21), a crate with a carved horse (21.6, 16.6), an old unlit lamp post (19.2, 15.6), a low stone wall at z 14.5 (x 18..31).
 //   The kids gather round (0, 17) and run up the aisle.
 // toyCottage (looks PA_DUSK): the cottage's front at z 0, x -6..6 (door x 1.6, lit window x -3); the fence at z 7 (gate x 0.6..2.8);
 //   the lane runs from the gate toward +Z.
@@ -396,7 +396,7 @@ export const buildChoosingDay = (scene: THREE.Scene, p: ChoosingDayParams): Vfx[
   box(bg, [4.4, 0.36, 0.12], [0, 2.4, -0.85], wd); for (const sx of [-1.9, 1.9]) { box(bg, [0.18, 1.6, 1.5], [sx, 0.8, -0.1], iron); box(bg, [0.18, 1.9, 0.18], [sx, 2.4, -0.85], iron); }
   box(scene, [1.6, 1.3, 1.3], [21.6, 0.65, 16.6], MT(rep(woodPlanks("#8a6a48", 9), 0.5, 0.5)), { rot: [0, 0.3, 0] });
   const horse = toyMesh("horse", 3, { wood: 1 }); horse.position.set(21.6, 1.3, 16.6); horse.rotation.y = 0.9; horse.scale.setScalar(0.62); scene.add(horse);
-  const lp = group(scene, [20.2, 0, 20.5], 0); lp.rotation.z = 0.05; lampPost(lp, 0, 0, 0);
+  const lp = group(scene, [19.2, 0, 15.6], 0); lp.rotation.z = 0.05; lampPost(lp, 0, 0, 0);
   for (let k = 0; k < 10; k++) { const rr = rng(k + 77); box(scene, [0.3, 0.03, 0.22], [20 + rr() * 9, 0.04, 16 + rr() * 6], M(["#8a5a2a", "#a8742e"][k % 2]), { cast: false, rot: [0, rr() * 3, 0] }); }
   return [];
 };

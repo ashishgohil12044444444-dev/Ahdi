@@ -27,7 +27,7 @@
   "line": "When you turn ten,",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "close-up, push-in 4 %"
+  "camera": "medium, push-in 4 %"
  },
  {
   "n": 4,
@@ -37,17 +37,17 @@
   "line": "you choose your own parents.",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "wide, push-in 4 %"
+  "camera": "wide, push-in 5 %"
  },
  {
   "n": 5,
-  "id": "04_square",
+  "id": "04_booths",
   "t": 6.53,
   "dur": 0.9,
   "line": "On Choosing Day,",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "wide"
+  "camera": "medium, push-in 4 %"
  },
  {
   "n": 6,
@@ -57,7 +57,7 @@
   "line": "every kid ran to the rich ones.",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "wide, push-in 5 %"
+  "camera": "wide, push-in 4 %"
  },
  {
   "n": 7,
@@ -107,7 +107,7 @@
   "line": "Every year, he came.",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "close-up, push-in 7 %"
+  "camera": "close-up, push-in 5 %"
  },
  {
   "n": 12,
@@ -127,7 +127,7 @@
   "line": "My friends laughed.",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "close-up, push-in 4 %"
+  "camera": "medium, push-in 4 %"
  },
  {
   "n": 14,
@@ -147,7 +147,7 @@
   "line": "I walked past the golden watches",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "medium, push-in 7 %"
+  "camera": "medium, push-in 6 %"
  },
  {
   "n": 16,
@@ -167,7 +167,7 @@
   "line": "",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "close-up, push-in 4 %"
+  "camera": "medium, push-in 4 %"
  },
  {
   "n": 18,
@@ -227,7 +227,7 @@
   "line": "Shelves.",
   "look": "PA_TOYS",
   "set": "toyHome",
-  "camera": "medium, push-in 15 %"
+  "camera": "medium, push-in 8 %"
  },
  {
   "n": 24,
@@ -257,7 +257,7 @@
   "line": "He had made one, every single day.",
   "look": "PA_TOYS",
   "set": "toyHome",
-  "camera": "medium, push-in 4 %"
+  "camera": "medium, push-in 7 %"
  },
  {
   "n": 27,
@@ -307,7 +307,7 @@
   "line": "One for every year.",
   "look": "PA_TOYS",
   "set": "toyHome",
-  "camera": "close-up, push-in 15 %, pan/whip"
+  "camera": "close-up, push-in 10 %, pan/whip"
  },
  {
   "n": 32,
@@ -317,7 +317,7 @@
   "line": "The last pair fit",
   "look": "PA_TOYS",
   "set": "toyHome",
-  "camera": "close-up, push-in 9 %"
+  "camera": "close-up, push-in 7 %"
  },
  {
   "n": 33,
@@ -351,12 +351,12 @@
  },
  {
   "n": 36,
-  "id": "35_bench",
+  "id": "35_home",
   "t": 56.5,
   "dur": 4.33,
   "line": "It's the one who never stopped waiting for you.",
   "look": "PA_DUSK",
   "set": "toyCottage",
-  "camera": "medium, pull-back x1.6"
+  "camera": "medium, pull-back x1.7"
  }
 ]
