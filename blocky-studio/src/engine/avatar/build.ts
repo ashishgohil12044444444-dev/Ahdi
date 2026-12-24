@@ -11,6 +11,7 @@ import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, stoneHeadTexture, stoneSkin, torsoFront, torsoSide } from "./outfits";
 import { rng } from "../core/rng";
 import { buildWear, knitNormal, rbox, twillNormal } from "./wear";
+import { buildShoes } from "./shoes";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -77,6 +78,8 @@ export class Avatar {
       this.legsMeshes.push(leg);
       this.lean.add(this.hip[s]);
     }
+    if (fine && !def.wear?.shoes && outfit.legs.shoe?.style !== "none")
+      for (const sh of buildShoes(this.hip, outfit.legs.shoes ?? "#26222a", outfit.legs.shoe, (outfit.legs.length ?? 1) < 0.85)) this.legsMeshes.push(sh);
 
     this.head.position.set(0, 3.96, 0);
     this.headMat = mat({ roughness: 0.7 });
@@ -93,10 +96,36 @@ export class Avatar {
     if (def.headScale) this.head.scale.setScalar(def.headScale);
     if (def.collar) this.buildCollar(def.collar);
     if (def.mask) this.buildMask(def.mask);
+    if (def.patches && fine) this.addPatches(def.patches);
     this.buildGear(def);
     if (def.wear) buildWear(def.wear, { lean: this.lean, head: this.head, shoulder: this.shoulder, hip: this.hip }, def);
     if (def.outline) this.addOutline(def.outline);
     this.setExpression(expression);
+  }
+
+  /** mended clothes: thin sewn-on patches (a woven or checked square, a dashed running stitch, cross-stitched corners) */
+  private addPatches(p: NonNullable<CharacterDef["patches"]>) {
+    const mk = (seed: number, check: boolean) => {
+      const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!;
+      g.fillStyle = p.color; g.fillRect(0, 0, 128, 128);
+      const r = rng(seed);
+      for (let k = 0; k < 128; k += 3) { g.fillStyle = `rgba(0,0,0,${0.05 + r() * 0.05})`; g.fillRect(0, k, 128, 1); g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(k, 0, 1, 128); }
+      if (check && p.color2) { g.globalAlpha = 0.55; g.fillStyle = p.color2; for (let k = 8; k < 128; k += 32) { g.fillRect(k, 0, 12, 128); g.fillRect(0, k, 128, 12); } g.globalAlpha = 1; }
+      for (let k = 0; k < 260; k++) { g.fillStyle = `rgba(0,0,0,${r() * 0.12})`; g.fillRect(r() * 128, r() * 128, 2, 2); }
+      g.strokeStyle = p.thread ?? "#e8dcc0"; g.lineWidth = 4; g.setLineDash([9, 7]); g.strokeRect(10, 10, 108, 108); g.setLineDash([]);
+      g.lineWidth = 3; for (const [x, y] of [[10, 10], [118, 10], [10, 118], [118, 118]]) { g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); g.stroke(); }
+      g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 2; g.strokeRect(2, 2, 124, 124);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    };
+    const patch = (parent: THREE.Object3D, w: number, h: number, pos: [number, number, number], ry: number, rz: number, seed: number, check: boolean) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.012), mk(seed, check)); m.position.set(...pos); m.rotation.set(0, ry, rz); m.receiveShadow = true; parent.add(m);
+    };
+    patch(this.lean, 0.52, 0.46, [0.46, 2.58, 0.507], 0, 0.12, 3, true);                      // lower chest, the left side
+    patch(this.lean, 0.38, 0.34, [-0.56, 3.58, 0.507], 0, -0.09, 5, false);                    // the right shoulder
+    patch(this.shoulder.L, 0.5, 0.42, [1.007, -1.05, 0.02], Math.PI / 2, 0.08, 7, true);      // the left elbow (outer side)
+    patch(this.shoulder.L, 0.46, 0.4, [0.5, -1.1, 0.507], 0, -0.06, 9, false);               // and its front
+    patch(this.hip.R, 0.5, 0.44, [0.0, -0.98, 0.507], 0, 0.1, 11, true);                      // the right knee
   }
 
   /** the carved stone peg-person: same joints as the blocky body, rounded sculpted parts (after the reference's clay-like pegs) */

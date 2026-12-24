@@ -48,6 +48,8 @@ export const characterDef = z.object({
   headScale: z.number().min(0.6).max(2).optional(),
   /** ripped, dirty clothes */
   torn: z.boolean().optional(),
+  /** sewn-on patches (a mended coat): on the chest, a shoulder, the left elbow and the right knee; color2 = a check, thread = stitching */
+  patches: z.object({ color: hex, color2: hex.optional(), thread: hex.optional() }).strict().optional(),
   /** a hand-drawn outline around every part (the stone peg-people) */
   outline: hex.optional(),
   /** a carved stone peg-person: rounded sculpted body, round head with a carved face, moss (seed varies the moss) */
@@ -119,7 +121,9 @@ export const characterDef = z.object({
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
-    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
+    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(),
+      /** modelled shoes in the `shoes` colour (default a sneaker): style, sole, accent (panels, stripes), laces; "none" = the old painted band */
+      shoe: z.object({ style: z.enum(["sneaker", "canvas", "boot", "worn", "dress", "flat", "none"]).optional(), sole: hex.optional(), accent: hex.optional(), laces: hex.optional() }).strict().optional() }).strict(),
   }).strict(),
 }).strict();
 
