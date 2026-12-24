@@ -101,13 +101,13 @@
  },
  {
   "n": 11,
-  "id": "10_boots",
+  "id": "10_waits",
   "t": 16.77,
   "dur": 1.2,
   "line": "Every year, he came.",
   "look": "PA_DAY",
   "set": "choosingDay",
-  "camera": "close-up, push-in 5 %"
+  "camera": "wide"
  },
  {
   "n": 12,
@@ -177,7 +177,7 @@
   "line": "His house was tiny.",
   "look": "PA_DUSK",
   "set": "toyCottage",
-  "camera": "wide, push-in 4 %"
+  "camera": "wide, push-in 5 %"
  },
  {
   "n": 19,
@@ -357,6 +357,6 @@
   "line": "It's the one who never stopped waiting for you.",
   "look": "PA_DUSK",
   "set": "toyCottage",
-  "camera": "medium, pull-back x1.7"
+  "camera": "close-up, pull-back x1.8"
  }
 ]

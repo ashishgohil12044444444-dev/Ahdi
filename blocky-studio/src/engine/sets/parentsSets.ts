@@ -484,9 +484,9 @@ const shelfWall = (parent: THREE.Object3D, at: [number, number], yaw: number, le
     if (rows > 1) box(g, [len, 0.2, d * 0.42], [len / 2, y + 0.1, d * 0.21 + 0.08], wood);
     for (let row = 0; row < rows; row++) {
       const z = row === 0 ? d * 0.66 : d * 0.25 + 0.06, y0 = row === 0 ? y : y + 0.2;
-      for (let x = 0.4 + r() * 0.2; x < len - 0.35; x += 0.56 + r() * 0.16) {
-        if (ups.some((u) => Math.abs(u - x) < 0.32) || r() < 0.06) continue;
-        const t = TOY_KINDS[Math.floor(r() * TOY_KINDS.length)], s = 0.42 + r() * 0.2;
+      for (let x = 0.4 + r() * 0.2; x < len - 0.35; x += 0.6 + r() * 0.12) {
+        if (ups.some((u) => Math.abs(u - x) < 0.34) || r() < 0.04) continue;
+        const t = TOY_KINDS[Math.floor(r() * TOY_KINDS.length)], s = (row === 0 ? 0.6 : 0.68) + r() * 0.2;
         const yaw2 = PROFILE.has(t) ? (r() < 0.5 ? 0 : PI) + (r() - 0.5) * 0.4 : (r() - 0.5) * 0.5;
         out.push(toyAt(frame, t, x, y0, z, yaw2, s, r));
       }

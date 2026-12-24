@@ -165,12 +165,10 @@ def story():
     n = N()
     S("09_man", "plaza", [MAN("aCalm", faces=[(26, "aSad")])], ON(MX, MZ, MYAW + 24, "knees", el=3), shadow=SH((MX, MZ), 9),
       sfx=[AMB("crowd_murmur", -32), AMB("wind_low", -30)])
-    begin(51)        # Every year, he came.  -- his worn old boots on the stones
+    begin(51)        # Every year, he came.  -- over his shoulder: the fair he comes to watch, every year
     n = N()
-    bz = math.radians(MYAW + 84)
-    S("10_boots", "plaza", [MAN("aSad")], C([MX + 5.6 * math.sin(bz), 1.6, MZ + 5.6 * math.cos(bz)], [MX, 1.3, MZ],
-      [MX + 5.3 * math.sin(bz), 1.6, MZ + 5.3 * math.cos(bz)], [MX, 1.3, MZ], fov=42), shadow=SH((MX, MZ), 6),
-      sfx=[AMB("crowd_murmur", -32), SFX("wind_low", 0, -24)])
+    S("10_waits", "plaza", [MAN("aSad")] + parents(), C([30.4, 6.2, 26.0], [12.0, 3.0, 10.0], [30.0, 6.2, 25.6], [12.0, 3.0, 10.0], fov=42),
+      shadow=SH((20, 16), 14), crowds=CROWD(), sfx=[AMB("crowd_murmur", -30), SFX("wind_low", 0, -24)])
     begin(55)        # Every year, nobody chose him.  -- families stroll past behind him; his head goes down
     n = N()
     walkers = [A("p3", 31.0, 23.6, -90, "aSmile", clips=[("walk", 0)], path=[{"f": 0, "pos": [31.0, 23.6]}, {"f": n, "pos": [22.0, 23.6]}]),
@@ -180,10 +178,10 @@ def story():
       ON(MX, MZ, MYAW + 16, "knees", el=3, H=10.4), shadow=SH((24, 20), 10), sfx=[AMB("crowd_murmur", -30), AMB("wind_low", -30)])
     begin(60)        # My friends laughed.  -- Bo and Lia laugh and point at him
     n = N()
-    BO, LIA = (12.0, 15.2), (12.8, 16.9)
+    BO, LIA = (12.0, 14.6), (12.9, 16.4)
     fy = lambda p: yaw_to(*p, MX, MZ)
     S("12_laugh", "plaza", [A("bo", *BO, fy(BO), "aLaugh", clips=[("pointLaugh", 0)]), A("lia", *LIA, fy(LIA), "aLaugh", clips=[("laughHard", 2)])],
-      ON(12.4, 16.0, fy((12.4, 16.0)) - 66, "knees", kid=True, el=2, H=8.6), shadow=SH((12.4, 16), 8), sfx=[AMB("crowd_murmur", -28)])
+      ON(12.4, 15.5, fy((12.4, 15.5)) + 50, "knees", kid=True, el=3, H=8.6), shadow=SH((12.4, 16), 8), sfx=[AMB("crowd_murmur", -28)])
     begin(63)        # Him? He can't even buy you shoes!  -- Bo says it, pointing
     n = N()
     S("13_bo", "plaza", [A("bo", *BO, fy(BO), "aMock", clips=[("pointAt", 0)], talk=[[0, LF(69) + 10]]), A("lia", *LIA, fy(LIA), "aLaugh", clips=[("laughHard", 0)])],
@@ -203,7 +201,7 @@ def story():
     MY3 = yaw_to(MX, MZ, *ME3)
     S("15_hand", "plaza", [A("me", *ME3, yaw_to(*ME3, MX, MZ), "aSmile", clips=[("reachForward", 4)]),
                            MAN("aShock", yaw=MY3, faces=[(30, "aSparkle")], clips=[("headDown", 4), ("reachForward", 14)])],
-      ON(23.1, 18.0, MY3 + 58, "knees", el=2, H=10.6), shadow=SH((23, 18), 8), sfx=[AMB("crowd_murmur", -32), AMB("wind_low", -34)])
+      ON(23.5, 18.2, MY3 + 50, "knees", el=3, H=10.6), shadow=SH((23, 18), 8), sfx=[AMB("crowd_murmur", -32), AMB("wind_low", -34)])
     begin(26.75)     # (the beat)  -- his face: nobody ever chose him; and now a smile
     n = N()
     S("16_face", "plaza", [MAN("aSparkle", yaw=MY3, faces=[(12, "aSmile")], clips=[("headDown", -30), ("headUp", 4)])],
@@ -213,7 +211,7 @@ def story():
     n = N()
     S("17_lane", "cottage", [A("man", 2.7, 15.4, 180, "aSmile", clips=[("walk", 0), ("holdHandL", 0)], path=[{"f": 0, "pos": [2.7, 15.4]}, {"f": n, "pos": [2.7, 12.6]}]),
                              A("me", 0.4, 15.4, 180, "aSmile", clips=[("walk", 6), ("holdHandR", 0)], path=[{"f": 0, "pos": [0.4, 15.4]}, {"f": n, "pos": [0.4, 12.6]}])],
-      C([12.0, 4.6, 27.0], [0.4, 4.6, 3.0], [11.4, 4.6, 26.0], [0.4, 4.6, 3.0], fov=44), shadow=SH((1.5, 8), 14),
+      C([1.9, 5.0, 27.0], [1.0, 4.6, 2.0], [1.9, 5.0, 25.8], [1.0, 4.6, 2.0], fov=44), shadow=SH((1.5, 8), 14),
       sfx=[AMB("cricket", -26), AMB("wind_low", -34), SFX("gate_creak", 14, -24)])
     begin(84)        # One room.  -- inside: the one room
     n = N()
@@ -263,8 +261,8 @@ def story():
     # ---- 6. the shoes -------------------------------------------------------------------------------------------------------
     begin(115)       # And on the top shelf,  -- the two of us look up at the cabinet
     n = N()
-    S("28_shelf", "toys", [A("man", -1.4, -18.8, 180, "aCalm", clips=[("lookUp", 4)]), A("me", 1.2, -18.4, 180, "aCalm", clips=[("lookUp", 0)], prop="toyHorse")],
-      C([0.2, 6.6, -11.4], [0, 5.5, -23.4], [0.2, 6.6, -12.4], [0, 5.6, -23.4], fov=46), shadow=SH((0, -20), 9), sfx=[AMB("clock_tick", -30)])
+    S("28_shelf", "toys", [A("man", -1.0, -18.8, 180, "aCalm", clips=[("lookUp", 4)]), A("me", 1.0, -18.4, 180, "aCalm", clips=[("lookUp", 0)], prop="toyHorse")],
+      C([0.2, 6.6, -11.0], [0, 5.4, -23.4], [0.2, 6.6, -12.0], [0, 5.5, -23.4], fov=50), shadow=SH((0, -20), 9), sfx=[AMB("clock_tick", -30)])
     begin(120)       # ten pairs of little shoes.  -- along the top shelf, from the tiniest
     n = N()
     S("29_shoes", "toys", [], C([SHOE_X[0] - 0.2, 7.1, -18.3], [SHOE_X[0] - 0.2, 6.55, SHOE_Z], [SHOE_X[4], 7.1, -18.3], [SHOE_X[4], 6.55, SHOE_Z], fov=40, ease="linear"),
@@ -285,17 +283,18 @@ def story():
     # ---- 7. the richest parent -------------------------------------------------------------------------------------------------
     begin(135)       # In this world, the richest parent  -- the hug, with the shoes behind us
     n = N()
-    S("33_hug", "toys", [A("man", -0.4, -16.8, 90, "aClosed", faces=[(30, "aSmile")], clips=[("hug", 6)]), A("meNew", 0.9, -16.8, -90, "aClosed", clips=[("hug", 2)])],
-      ON(0.25, -16.8, 22, "knees", el=3, fov=50), shadow=SH((0.3, -17), 7), sfx=[AMB("clock_tick", -32)])
+    S("33_hug", "toys", [A("man", -2.0, -18.0, 0, "aClosed", faces=[(30, "aSmile")], clips=[("hug", 6)]), A("meNew", -2.0, -16.75, 180, "aClosed", clips=[("hug", 2)])],
+      ON(-2.0, -17.4, -12, "knees", el=10, fov=50), shadow=SH((0.3, -17), 7), sfx=[AMB("clock_tick", -32)])
     begin(143)       # isn't the one with the most money.  -- back at the square: the gold watch at his booth, a kid bored beside him
     n = N()
     S("34_gold", "plaza", [A("gold", -10.8, -15, GY, "aDeadpan", clips=[("admireWatch", -8)]), A("bo", -8.4, -13.4, 150, "aDeadpan", clips=[("headDown", 6)])],
       ON(-10.4, -14.6, GY + 24, "knees", el=4), shadow=SH((-10, -15), 10), sfx=[AMB("crowd_murmur", -30), SFX("clock_tick", 0, -22)])
     begin(148)       # It's the one who never stopped waiting for you.  -- dusk, the two of us at his door, hand in hand; the camera drifts back; fade
     n = N()
-    S("35_home", "cottage", [A("man", -1.3, 2.7, 14, "aSmile", faces=[(40, "aClosed"), (80, "aSmile")], clips=[("holdHandL", 0), ("headDown", 30)]),
-                             A("meNew", 0.5, 2.8, -16, "aHappy", faces=[(50, "aSmile")], clips=[("holdHandR", 0), ("lookUp", 20)])],
-      C([0.0, 3.8, 10.2], [-0.4, 3.4, 1.4], [0.3, 4.6, 16.0], [-0.4, 3.8, 1.4], fov=44, ease="easeInOutSine"), setParams={"window": 0.6},
+    S("35_home", "cottage", [A("man", -0.6, 4.4, 14, "aSmile", faces=[(40, "aClosed"), (80, "aSmile")], clips=[("holdHandL", 0), ("headDown", 30)]),
+                             A("meNew", 1.2, 4.5, -16, "aHappy", faces=[(50, "aSmile")], clips=[("holdHandR", 0), ("lookUp", 20)])],
+      C([1.4, 3.9, 10.6], [0.3, 3.5, 3.0], [1.7, 4.6, 16.8], [0.1, 3.9, 3.0], fov=44, ease="easeInOutSine"), setParams={"window": 0.6},
+      lookOverrides={"lights": {"hemi": {"sky": "#9aa8d4", "ground": "#5a463a", "intensity": 1.15}, "key": {"color": "#ffb478", "intensity": 2.0, "from": [0.15, 0.55, 0.82], "shadow": True}}},
       shadow=SH((-3, 2), 8), vfx=[black_out(n - 26, n)], sfx=[AMB("cricket", -24), AMB("wind_low", -34)])
     panel(tsec(156) + 0.9, END / 30 - 0.4, kind="banner", title="He never stopped waiting.", lines=[], pos="top")
 

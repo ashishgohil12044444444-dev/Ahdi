@@ -14,14 +14,14 @@
 | 8 | 11.23 | 2.50 | The lady with the giant mansion. | choosingDay | PA_DAY | lady [aSmile] (proud); lia [aSparkle] | 26 city crowd, 22 city crowd | medium, push-in 4 % | crowd_murmur |
 | 9 | 13.73 | 1.20 | But in the corner stood a | choosingDay | PA_DAY | man [aCalm]; gold [aSmile]; lady [aSmile]; p1 [aSmile]; p2 [aSmile]; p3 [aSmile]; p4 [aSmile] | 26 city crowd, 22 city crowd | wide, push-in 5 % | crowd_murmur, wind_low |
 | 10 | 14.93 | 1.83 | man in a patched coat. | choosingDay | PA_DAY | man [aCalm → aSad] | — | medium, push-in 4 % | crowd_murmur, wind_low |
-| 11 | 16.77 | 1.20 | Every year, he came. | choosingDay | PA_DAY | man [aSad] | — | close-up, push-in 5 % | crowd_murmur, wind_low |
+| 11 | 16.77 | 1.20 | Every year, he came. | choosingDay | PA_DAY | man [aSad]; gold [aSmile] (wave); lady [aSmile] (wave); p1 [aSmile] (wave); p2 [aSmile] (wave); p3 [aSmile] (wave); p4 [aSmile] (wave) | 26 city crowd, 22 city crowd | wide | crowd_murmur, wind_low |
 | 12 | 17.97 | 2.40 | Every year, nobody chose him. | choosingDay | PA_DAY | man [aSad] (headDown); p3 [aSmile] (walk); k3 [aHappy] (walk); p4 [aSmile] (walk) | — | medium, push-in 4 % | crowd_murmur, wind_low |
 | 13 | 20.37 | 1.50 | My friends laughed. | choosingDay | PA_DAY | bo [aLaugh] (pointLaugh); lia [aLaugh] (laughHard) | — | medium, push-in 4 % | crowd_murmur |
 | 14 | 21.87 | 2.17 | Him? He can't even buy you shoes! | choosingDay | PA_DAY | bo [aMock] (pointAt); lia [aLaugh] (laughHard) | — | close-up, push-in 4 % | crowd_murmur |
 | 15 | 24.03 | 1.63 | I walked past the golden watches | choosingDay | PA_DAY | me [aCalm] (walk); gold [aSmile] (beckon); lady [aSmile] (beckon); man [aCalm] | — | medium, push-in 6 % | crowd_murmur |
 | 16 | 25.67 | 1.10 | and took his hand. | choosingDay | PA_DAY | me [aSmile] (reachForward); man [aShock → aSparkle] (headDown, reachForward) | — | medium, push-in 4 % | crowd_murmur, wind_low |
 | 17 | 26.77 | 0.87 | (silent) | choosingDay | PA_DAY | man [aSparkle → aSmile] (headDown, headUp) | — | medium, push-in 4 % | crowd_murmur |
-| 18 | 27.63 | 1.20 | His house was tiny. | toyCottage | PA_DUSK | man [aSmile] (walk, holdHandL); me [aSmile] (walk, holdHandR) | — | wide, push-in 4 % | cricket, wind_low |
+| 18 | 27.63 | 1.20 | His house was tiny. | toyCottage | PA_DUSK | man [aSmile] (walk, holdHandL); me [aSmile] (walk, holdHandR) | — | wide, push-in 5 % | cricket, wind_low |
 | 19 | 28.83 | 0.73 | One room. | toyHome | PA_LAMP | man [aSmile]; me [aCalm] (lookAround) | — | medium, push-in 4 % | fire |
 | 20 | 29.57 | 0.63 | One lamp. | toyHome | PA_LAMP | — | — | close-up, push-in 4 % | fire |
 | 21 | 30.20 | 1.33 | One bed. | toyHome | PA_LAMP | — | — | close-up, push-in 4 % | fire |
@@ -39,4 +39,4 @@
 | 33 | 50.83 | 1.80 | me perfectly. | toyHome | PA_TOYS | meNew [aHappy] (bounce); man [aSmile] (proud) | — | medium, push-in 4 % | clock_tick |
 | 34 | 52.63 | 2.33 | In this world, the richest parent isn't the | toyHome | PA_TOYS | man [aClosed → aSmile] (hug); meNew [aClosed] (hug) | — | medium, push-in 4 % | clock_tick |
 | 35 | 54.97 | 1.53 | one with the most money. | choosingDay | PA_DAY | gold [aDeadpan] (admireWatch); bo [aDeadpan] (headDown) | — | medium, push-in 4 % | crowd_murmur, clock_tick |
-| 36 | 56.50 | 4.33 | It's the one who never stopped waiting for you. | toyCottage | PA_DUSK | man [aSmile → aClosed → aSmile] (holdHandL, headDown); meNew [aHappy → aSmile] (holdHandR, lookUp) | fade | medium, pull-back x1.7 | cricket, wind_low |
+| 36 | 56.50 | 4.33 | It's the one who never stopped waiting for you. | toyCottage | PA_DUSK | man [aSmile → aClosed → aSmile] (holdHandL, headDown); meNew [aHappy → aSmile] (holdHandR, lookUp) | fade | close-up, pull-back x1.8 | cricket, wind_low |
