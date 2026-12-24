@@ -1,0 +1,308 @@
+[
+ {
+  "i": 0,
+  "speaker": "NARR",
+  "w0": 0,
+  "w1": 25,
+  "t": 0.0,
+  "end": 8.12,
+  "text": "In the world of Aetheris, they measure the worth of a soul by two things: the span of its wings, and the song of its steel."
+ },
+ {
+  "i": 1,
+  "speaker": "NARR",
+  "w0": 26,
+  "w1": 44,
+  "t": 8.7,
+  "end": 15.78,
+  "text": "From the moment a child takes their seventeenth breath beneath the Spire of Judgment, the sky claims its own."
+ },
+ {
+  "i": 2,
+  "speaker": "NARR",
+  "w0": 45,
+  "w1": 73,
+  "t": 16.3,
+  "end": 27.32,
+  "text": "Gold wings for the Sovereigns, born to command the upper clouds. Silver for the Wardens, sworn to guard the gates. Iron for the Vanguard, forged to march into storms."
+ },
+ {
+  "i": 3,
+  "speaker": "NARR",
+  "w0": 74,
+  "w1": 83,
+  "t": 27.32,
+  "end": 31.5,
+  "text": "Each feather is a promise. Each blade is a birthright."
+ },
+ {
+  "i": 4,
+  "speaker": "NARR",
+  "w0": 84,
+  "w1": 108,
+  "t": 31.92,
+  "end": 40.48,
+  "text": "And for those who step forward with bare shoulders and a silent scabbard? The world does not call them unfortunate. It calls them an error."
+ },
+ {
+  "i": 5,
+  "speaker": "NARR",
+  "w0": 109,
+  "w1": 137,
+  "t": 41.0,
+  "end": 49.96,
+  "text": "This is the story of the boy who fell through the cracks of heaven. His name is Kai. And tonight, the dark is going to learn how to bleed."
+ },
+ {
+  "i": 6,
+  "speaker": "NARR",
+  "w0": 138,
+  "w1": 159,
+  "t": 50.74,
+  "end": 60.68,
+  "text": "Below the floating districts of High Aetheris lies the Under-Silt, a graveyard of rusted gears, dripping pipes, and people the sky forgot."
+ },
+ {
+  "i": 7,
+  "speaker": "NARR",
+  "w0": 160,
+  "w1": 183,
+  "t": 61.22,
+  "end": 71.16,
+  "text": "The sun never reaches the cobblestones here. Only the gray ash drifting down from the nobles' forges, settling into every collar and every wound."
+ },
+ {
+  "i": 8,
+  "speaker": "KAI",
+  "w0": 184,
+  "w1": 199,
+  "t": 71.72,
+  "end": 76.38,
+  "text": "Easy. Just three more crates and Foreman Vance will finally sign off on the water rations."
+ },
+ {
+  "i": 9,
+  "speaker": "SYSTEM",
+  "w0": 200,
+  "w1": 224,
+  "t": 76.94,
+  "end": 88.72,
+  "text": "Notice: physical exertion threshold reached. Rank: F. Wing span: zero. Blade affinity: null. Daily labor credit adjusted by minus twelve percent due to low-output classification."
+ },
+ {
+  "i": 10,
+  "speaker": "KAI",
+  "w0": 225,
+  "w1": 235,
+  "t": 89.7,
+  "end": 92.76,
+  "text": "Twelve percent? I moved two tons of iron ore since dawn."
+ },
+ {
+  "i": 11,
+  "speaker": "VANCE",
+  "w0": 236,
+  "w1": 270,
+  "t": 93.3,
+  "end": 105.52,
+  "text": "Arguing with the System again, Wingless? You know the law. F-Rank bodies burn twice the air and produce half the spark. Be grateful they let you haul scrap instead of tossing you over the Rim."
+ },
+ {
+  "i": 12,
+  "speaker": "KAI",
+  "w0": 271,
+  "w1": 278,
+  "t": 105.96,
+  "end": 107.88,
+  "text": "The law doesn't haul crates, Vance. I do."
+ },
+ {
+  "i": 13,
+  "speaker": "VANCE",
+  "w0": 279,
+  "w1": 308,
+  "t": 108.5,
+  "end": 118.54,
+  "text": "Careful, boy. That mouth is going to get your rations cut to zero. Here, take the broken hilts down to the smelting pit. And wipe that look off your face."
+ },
+ {
+  "i": 14,
+  "speaker": "VANCE",
+  "w0": 309,
+  "w1": 323,
+  "t": 119.02,
+  "end": 124.36,
+  "text": "The Appraisal Trial is tomorrow. Your kind doesn't even belong on the terrace watching it."
+ },
+ {
+  "i": 15,
+  "speaker": "NARR",
+  "w0": 324,
+  "w1": 348,
+  "t": 124.7,
+  "end": 133.4,
+  "text": "Kai did not look down at his empty hands. He looked up past the smoke, past the rust, toward the glittering Spire piercing the clouds."
+ },
+ {
+  "i": 16,
+  "speaker": "NARR",
+  "w0": 349,
+  "w1": 363,
+  "t": 134.04,
+  "end": 139.24,
+  "text": "Seventeen years old. Every soul in the city already knew what the stone would say."
+ },
+ {
+  "i": 17,
+  "speaker": "NARR",
+  "w0": 364,
+  "w1": 399,
+  "t": 140.02,
+  "end": 154.36,
+  "text": "The next morning, the Spire of Judgment opened its iron gates. At the center of the arena stood the Monolith of Resonance, a thirty-foot pillar of white obsidian carved with runes that predated the first king."
+ },
+ {
+  "i": 18,
+  "speaker": "HERALD",
+  "w0": 400,
+  "w1": 417,
+  "t": 154.98,
+  "end": 162.1,
+  "text": "Step forward, initiates! Place your palm upon the monolith. Let the steel within your blood answer the call!"
+ },
+ {
+  "i": 19,
+  "speaker": "SYSTEM",
+  "w0": 418,
+  "w1": 432,
+  "t": 164.98,
+  "end": 174.22,
+  "text": "Initiate Lyra Vale. Wing classification: ivory-crested, tier two. Blade form: sun-piercer rapier. Rank assigned: A-rank."
+ },
+ {
+  "i": 20,
+  "speaker": "NARR",
+  "w0": 433,
+  "w1": 455,
+  "t": 174.22,
+  "end": 183.5,
+  "text": "Rank S, the mythic blades, whispered to split clouds with a single breath. Rank A, the radiant, sworn protectors of the upper rings."
+ },
+ {
+  "i": 21,
+  "speaker": "NARR",
+  "w0": 456,
+  "w1": 487,
+  "t": 183.98,
+  "end": 195.94,
+  "text": "Ranks B and C, the soldiers, the enforcers, the hands that kept the lower tiers quiet. Ranks D and E, the laborers who still had the decency to sprout feathers of gray."
+ },
+ {
+  "i": 22,
+  "speaker": "NARR",
+  "w0": 488,
+  "w1": 501,
+  "t": 196.5,
+  "end": 201.28,
+  "text": "And beneath them all, a single red letter. F. Not a rank. A sentence."
+ },
+ {
+  "i": 23,
+  "speaker": "HERALD",
+  "w0": 502,
+  "w1": 506,
+  "t": 202.1,
+  "end": 203.66,
+  "text": "Next. Kai of Sector Nine."
+ },
+ {
+  "i": 24,
+  "speaker": "CROWD1",
+  "w0": 507,
+  "w1": 513,
+  "t": 206.45,
+  "end": 208.34,
+  "text": "Did he even bother bringing a scabbard?"
+ },
+ {
+  "i": 25,
+  "speaker": "CROWD2",
+  "w0": 514,
+  "w1": 521,
+  "t": 209.42,
+  "end": 211.24,
+  "text": "Why waste the iron? Give him a broom!"
+ },
+ {
+  "i": 26,
+  "speaker": "NARR",
+  "w0": 522,
+  "w1": 535,
+  "t": 212.32,
+  "end": 218.06,
+  "text": "Kai placed his scarred right hand against the cold obsidian. He closed his eyes."
+ },
+ {
+  "i": 27,
+  "speaker": "NARR",
+  "w0": 536,
+  "w1": 562,
+  "t": 218.06,
+  "end": 227.72,
+  "text": "He didn't pray for golden wings. He didn't pray for a radiant sword. He just prayed for something, anything, that would tell the world he was real."
+ },
+ {
+  "i": 28,
+  "speaker": "SYSTEM",
+  "w0": 563,
+  "w1": 579,
+  "t": 228.24,
+  "end": 237.74,
+  "text": "Error. Wing signature: none. Blade resonance: null. Warning: anomalous void detected. Defaulting classification. Rank: F. Designation: unworthy."
+ },
+ {
+  "i": 29,
+  "speaker": "KAI",
+  "w0": 580,
+  "w1": 584,
+  "t": 238.76,
+  "end": 239.74,
+  "text": "Tell me what it meant."
+ },
+ {
+  "i": 30,
+  "speaker": "GUARD",
+  "w0": 585,
+  "w1": 586,
+  "t": 240.36,
+  "end": 241.16,
+  "text": "Move, rat!"
+ },
+ {
+  "i": 31,
+  "speaker": "KAI",
+  "w0": 587,
+  "w1": 598,
+  "t": 242.26,
+  "end": 245.58,
+  "text": "The System said anomalous void! I heard it! You all heard it!"
+ },
+ {
+  "i": 32,
+  "speaker": "ARBITER",
+  "w0": 599,
+  "w1": 614,
+  "t": 245.58,
+  "end": 250.98,
+  "text": "There is no void in Aetheris. Only light, and the garbage that fails to reflect it."
+ },
+ {
+  "i": 33,
+  "speaker": "ARBITER",
+  "w0": 615,
+  "w1": 634,
+  "t": 253.96,
+  "end": 260.12,
+  "text": "Take him out. And mark his file. From today, Kai of Sector Nine is barred from the upper rings permanently."
+ }
+]

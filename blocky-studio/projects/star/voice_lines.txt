@@ -1,0 +1,14 @@
+# id|speaker|exaggeration|cfg|text   (speaker NARR = the narrator, SERVER = the red Star's voice, processed later)
+# a low cfg slows the pace down; the ellipses give the dramatic pauses
+L01|NARR|0.45|0.25|Everyone in this server... wants to be the Star in This World.
+L02|NARR|0.5|0.25|I just got one that predicts the future... ten seconds late.
+L03|NARR|0.45|0.25|A slight tilt... meant a dodge.
+L04|NARR|0.45|0.25|A flash of light... meant a win.
+L05|NARR|0.55|0.25|For a week, I was untouchable.
+L06|NARR|0.4|0.2|Tonight... the signal changed.
+L07|NARR|0.45|0.25|It stopped showing the match... and started showing my room.
+L08|NARR|0.5|0.25|The Star turned blood red... and one line burned across my screen.
+L09|SERVER|0.3|0.2|Tonight, the server doesn't kick you... your login dies.
+L10|NARR|0.4|0.2|My desk lamp flickered off.
+L11|NARR|0.4|0.2|My chair creaked... behind me.
+L12|NARR|0.45|0.2|And the timer hit... zero point zero one.

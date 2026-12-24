@@ -1,0 +1,20 @@
+# "I Chose the Poorest One" narration: one first-person narrator (Chatterbox), a laughing friend and the man in the patched coat (Kokoro).
+# id|speaker|exaggeration|cfg|text   (lines are split where the picture needs room)
+V01|NARR|0.55|0.4|In this world, nobody is born into a family.
+V02|NARR|0.6|0.4|When you turn ten, you choose your own parents.
+V03|NARR|0.6|0.4|On Choosing Day, every kid ran to the rich ones.
+V04|NARR|0.55|0.4|The man with the golden watch. The lady with the giant mansion.
+V05|NARR|0.5|0.4|But in the corner stood a man in a patched coat.
+V06|NARR|0.5|0.4|Every year, he came. Every year, nobody chose him.
+V07|NARR|0.6|0.4|My friends laughed.
+F01|KID|0|0|Him? He can't even buy you shoes!
+V08|NARR|0.55|0.4|I walked past the golden watches... and took his hand.
+V09|NARR|0.5|0.4|His house was tiny. One room. One lamp. One bed.
+V10|NARR|0.5|0.4|Then he opened a door.
+V11|NARR|0.65|0.4|Shelves. Thousands of tiny wooden toys.
+V12|NARR|0.55|0.4|He had made one, every single day.
+M01|MAN|0|0|Just in case... someone ever chose me.
+V13|NARR|0.55|0.4|And on the top shelf, ten pairs of little shoes. One for every year.
+V14|NARR|0.6|0.4|The last pair fit me perfectly.
+V15|NARR|0.5|0.4|In this world, the richest parent isn't the one with the most money.
+V16|NARR|0.5|0.4|It's the one who never stopped waiting for you.

@@ -1,0 +1,13 @@
+# "Everybody Falls in This World!" narration: one cheerful first-person narrator (the only one without a phone).
+# id|speaker|exaggeration|cfg|text   (lines are split where the picture needs room for a fall)
+V01|NARR|0.6|0.4|In this weird world, everyone's trapped inside their phone.
+V02|NARR|0.65|0.4|Walking into pits,
+V03|NARR|0.7|0.4|sprinting straight into poles!
+V04|NARR|0.6|0.4|Eating with a screen,
+V05|NARR|0.6|0.4|showering with a screen,
+V06|NARR|0.7|0.4|nobody gets a break from falling here!
+V07|NARR|0.6|0.4|Even while playing, everyone's down.
+V08|NARR|0.7|0.4|Me? I don't even have a phone!
+V09|NARR|0.55|0.4|Today it finally clicked. Living on a screen only brings bruises, not balance.
+V10|NARR|0.6|0.4|Now everyone gets it. No more overusing mobile.
+V11|NARR|0.65|0.4|Only use it for what actually matters!

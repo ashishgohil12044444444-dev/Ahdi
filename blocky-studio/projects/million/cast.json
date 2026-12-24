@@ -1,0 +1,249 @@
+{
+ "me": {
+  "skin": "#d6a27a",
+  "hair": {
+   "style": "animeSwept",
+   "color": "#2a1c16",
+   "accent": "#4a3024"
+  },
+  "iris": "#b0783a",
+  "outfit": {
+   "torso": {
+    "kind": "jacket",
+    "color": "#23262e",
+    "strip": "#c8323a",
+    "collar": "#15171c"
+   },
+   "sleeves": {
+    "color": "#23262e",
+    "cuff": "#c8323a"
+   },
+   "legs": {
+    "color": "#2c3c5a",
+    "shoes": "#eeeeee"
+   }
+  }
+ },
+ "jax": {
+  "skin": "#e8b896",
+  "hair": {
+   "style": "animeSpiky",
+   "color": "#e0b24a",
+   "accent": "#b8862a"
+  },
+  "iris": "#3a7ac8",
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#2a58a8",
+    "strip": "#f0f0f0",
+    "trim": "#f2c230"
+   },
+   "sleeves": {
+    "color": "#f0efe8",
+    "cuff": "#2a58a8"
+   },
+   "legs": {
+    "color": "#1c1e24",
+    "shoes": "#c8323a"
+   }
+  }
+ },
+ "milo": {
+  "skin": "#9a6440",
+  "ink": "#1a0e08",
+  "hair": {
+   "style": "curly",
+   "color": "#1a120e"
+  },
+  "iris": "#5a3a1e",
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#3a8a5a",
+    "trim": "#2a6a44",
+    "print": "GG"
+   },
+   "sleeves": {
+    "color": "#3a8a5a"
+   },
+   "legs": {
+    "color": "#5a5e66",
+    "shoes": "#f2f2f2"
+   }
+  }
+ },
+ "host": {
+  "skin": "#e4b48e",
+  "hair": {
+   "style": "silkHat",
+   "color": "#17141c",
+   "color2": "#c89a2e",
+   "accent": "#2a1a12"
+  },
+  "mustache": "#2a1a12",
+  "iris": "#7a4ab0",
+  "outfit": {
+   "torso": {
+    "kind": "suit",
+    "color": "#4a2466",
+    "shirt": "#f2eee6",
+    "tie": "#d4a52e"
+   },
+   "sleeves": {
+    "color": "#4a2466",
+    "cuff": "#d4a52e"
+   },
+   "legs": {
+    "color": "#2a1638",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "zara": {
+  "skin": "#d8a07a",
+  "hair": {
+   "style": "ponytail",
+   "color": "#6a2418",
+   "accent": "#8a3a26"
+  },
+  "iris": "#3a8a5a",
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f2f0ea",
+    "color2": "#24365e",
+    "bands": 6
+   },
+   "sleeves": {
+    "color": "#f2f0ea",
+    "length": 0.45
+   },
+   "legs": {
+    "color": "#6a8ab8",
+    "shoes": "#f2f2f2"
+   }
+  }
+ },
+ "bruno": {
+  "skin": "#b07850",
+  "hair": {
+   "style": "buzz",
+   "color": "#1e1612"
+  },
+  "stubble": "#3a2a1e",
+  "iris": "#4a2e18",
+  "outfit": {
+   "torso": {
+    "kind": "plaid",
+    "color": "#a8282a",
+    "color2": "#1a1a1e"
+   },
+   "sleeves": {
+    "color": "#a8282a",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#5a4632",
+    "shoes": "#2a201a"
+   }
+  }
+ },
+ "pip": {
+  "skin": "#f0c8a6",
+  "hair": {
+   "style": "sidePart",
+   "color": "#6a4428"
+  },
+  "glasses": "#1e1e24",
+  "headScale": 1.08,
+  "iris": "#4a6ab0",
+  "outfit": {
+   "torso": {
+    "kind": "collarShirt",
+    "color": "#f2c23a",
+    "inner": "#f6f2e6"
+   },
+   "sleeves": {
+    "color": "#f2c23a",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#24304e",
+    "length": 0.6,
+    "shoes": "#f2f2f2"
+   }
+  }
+ },
+ "nova": {
+  "skin": "#f0caa8",
+  "hair": {
+   "style": "bob",
+   "color": "#16141c",
+   "accent": "#5a3a8a"
+  },
+  "iris": "#8a5ac8",
+  "outfit": {
+   "torso": {
+    "kind": "zip",
+    "color": "#eeeef2",
+    "yoke": "#8a72c8",
+    "zip": "#3a3a44"
+   },
+   "sleeves": {
+    "color": "#eeeef2",
+    "cuff": "#8a72c8"
+   },
+   "legs": {
+    "color": "#1a1a20",
+    "shoes": "#eeeeee"
+   }
+  }
+ },
+ "rex": {
+  "skin": "#c08860",
+  "hair": {
+   "style": "beanie",
+   "color": "#d86a2a",
+   "color2": "#2a1c14"
+  },
+  "iris": "#5a3a22",
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#26262c",
+    "trim": "#d86a2a",
+    "print": "REX"
+   },
+   "sleeves": {
+    "color": "#26262c"
+   },
+   "legs": {
+    "color": "#3a4a3a",
+    "shoes": "#d8d8d8"
+   }
+  }
+ },
+ "crew": {
+  "skin": "#c89070",
+  "hair": {
+   "style": "cap",
+   "color": "#1c1c22",
+   "color2": "#2a1a12"
+  },
+  "iris": "#4a3a2a",
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#1c1c22"
+   },
+   "sleeves": {
+    "color": "#1c1c22"
+   },
+   "legs": {
+    "color": "#1c1c22",
+    "shoes": "#111111"
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "L01",
+  "speaker": "NARR",
+  "t0": 5.0,
+  "t1": 8.15,
+  "text": "Everyone in this server... wants to be the Star in This World."
+ },
+ {
+  "id": "L02",
+  "speaker": "NARR",
+  "t0": 9.05,
+  "t1": 11.92,
+  "text": "I just got one that predicts the future... ten seconds late."
+ },
+ {
+  "id": "L03",
+  "speaker": "NARR",
+  "t0": 13.52,
+  "t1": 15.35,
+  "text": "A slight tilt... meant a dodge."
+ },
+ {
+  "id": "L04",
+  "speaker": "NARR",
+  "t0": 16.55,
+  "t1": 18.62,
+  "text": "A flash of light... meant a win."
+ },
+ {
+  "id": "L05",
+  "speaker": "NARR",
+  "t0": 19.92,
+  "t1": 22.26,
+  "text": "For a week, I was untouchable."
+ },
+ {
+  "id": "L06",
+  "speaker": "NARR",
+  "t0": 26.86,
+  "t1": 28.57,
+  "text": "Tonight... the signal changed."
+ },
+ {
+  "id": "L07",
+  "speaker": "NARR",
+  "t0": 29.77,
+  "t1": 32.56,
+  "text": "It stopped showing the match... and started showing my room."
+ },
+ {
+  "id": "L08",
+  "speaker": "NARR",
+  "t0": 34.16,
+  "t1": 37.58,
+  "text": "The Star turned blood red... and one line burned across my screen."
+ },
+ {
+  "id": "L09",
+  "speaker": "SERVER",
+  "t0": 38.58,
+  "t1": 43.33,
+  "text": "Tonight, the server doesn't kick you... your login dies."
+ },
+ {
+  "id": "L10",
+  "speaker": "NARR",
+  "t0": 45.73,
+  "t1": 47.08,
+  "text": "My desk lamp flickered off."
+ },
+ {
+  "id": "L11",
+  "speaker": "NARR",
+  "t0": 48.48,
+  "t1": 50.27,
+  "text": "My chair creaked... behind me."
+ },
+ {
+  "id": "L12",
+  "speaker": "NARR",
+  "t0": 52.67,
+  "t1": 55.08,
+  "text": "And the timer hit... zero point zero one."
+ }
+]

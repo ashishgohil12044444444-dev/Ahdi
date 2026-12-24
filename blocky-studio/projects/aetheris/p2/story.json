@@ -1,0 +1,9070 @@
+{
+ "audio": "audio/aetheris_p2.wav",
+ "width": 1920,
+ "height": 1080,
+ "names": [
+  "Kai",
+  "Darius",
+  "Arbiter",
+  "Erebus",
+  "System",
+  "Rank",
+  "E",
+  "C-Rank",
+  "F-Rank",
+  "Spire",
+  "Judgment",
+  "Sector",
+  "Nine",
+  "High",
+  "Aetheris",
+  "Shadow",
+  "Blades",
+  "Episode",
+  "One"
+ ],
+ "sfx": [],
+ "endHoldFrames": 24,
+ "shots": [
+  {
+   "id": "01_throat",
+   "cue": 0,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "guard",
+     "pos": [
+      0.4,
+      -1.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bladeOut",
+       "at": -10
+      }
+     ],
+     "prop": "rapier",
+     "propRot": [
+      70,
+      0,
+      0
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "worker1",
+     "pos": [
+      0.4,
+      4.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 56,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.8,
+       4.6,
+       1.6
+      ],
+      "target": [
+       0.4,
+       4.0,
+       1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.7,
+       4.5,
+       1.6
+      ],
+      "target": [
+       0.4,
+       4.0,
+       1.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 30,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "sword_shing",
+     "at": 30,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "02_doors",
+   "cue": 10,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -0.4,
+      20.5
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      },
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ],
+     "to": [
+      0.2,
+      13.6
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       4.6,
+       6.0
+      ],
+      "target": [
+       -0.2,
+       4.0,
+       18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.5,
+       6.8
+      ],
+      "target": [
+       0.0,
+       4.0,
+       15
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      10
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "gate_slam",
+     "word": 16,
+     "gain": -20
+    },
+    {
+     "type": "gate_slam",
+     "word": 18,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "03_water",
+   "cue": 24,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      -1.2,
+      8.6
+     ],
+     "yaw": -80.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 26,
+       "v": "aShock"
+      },
+      {
+       "word": 32,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.4,
+       5.0,
+       11.8
+      ],
+      "target": [
+       -1.6,
+       4.2,
+       8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.3,
+       5.0,
+       11.5
+      ],
+      "target": [
+       -1.6,
+       4.2,
+       8.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      -1,
+      10,
+      9
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "sys_error",
+     "word": 24,
+     "gain": -6
+    },
+    {
+     "type": "metal_clank",
+     "at": 8,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "04_clinic",
+   "cue": 36,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      1.2
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aPain"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.2,
+       4.8,
+       -1.4
+      ],
+      "target": [
+       0.6,
+       4.4,
+       1.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.1,
+       4.8,
+       -1.2
+      ],
+      "target": [
+       0.6,
+       4.4,
+       1.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      1,
+      10,
+      3
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "sys_error",
+     "word": 37,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "05_queue",
+   "cue": 39,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "worker1",
+     "pos": [
+      3.0,
+      0.2
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.55
+      }
+     ]
+    },
+    {
+     "character": "worker2",
+     "pos": [
+      3.0,
+      -2.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.6
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      3.0,
+      -4.2
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.5
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      2.6,
+      3.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.4,
+       4.6,
+       8.6
+      ],
+      "target": [
+       2.8,
+       4.2,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2,
+       4.6,
+       8.0
+      ],
+      "target": [
+       2.8,
+       4.2,
+       -0.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      3
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "sys_blip",
+     "word": 42,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "06_darius",
+   "cue": 44,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -12.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      }
+     ],
+     "flap": 0.5,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -15.4
+       ]
+      },
+      {
+       "u": 0.6,
+       "pos": [
+        0.4,
+        -12.4
+       ]
+      }
+     ],
+     "talk": [
+      44,
+      52
+     ]
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.6,
+      -15.0
+     ],
+     "yaw": 17.7,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsCrossed",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.8,
+      -14.6
+     ],
+     "yaw": -17.2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsCrossed",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.2,
+       4.4,
+       -4.800000000000001
+      ],
+      "target": [
+       0.3,
+       4.4,
+       -13.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       4.3,
+       -5.4
+      ],
+      "target": [
+       0.3,
+       4.5,
+       -13.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -9
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "riser_fear",
+     "at": 0,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "07_famous",
+   "cue": 53,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -12.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      53,
+      56
+     ]
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.6,
+      -15.0
+     ],
+     "yaw": 17.7,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.8,
+      -14.6
+     ],
+     "yaw": -17.2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       4.9,
+       -6.6000000000000005
+      ],
+      "target": [
+       0.4,
+       4.6,
+       -12.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7,
+       4.9,
+       -7.0
+      ],
+      "target": [
+       0.4,
+       4.6,
+       -12.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -9.4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "crowd_laugh",
+     "at": 10,
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "08_home",
+   "cue": 57,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      -6.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "word": 64,
+       "v": "aCalm"
+      }
+     ],
+     "talk": [
+      57,
+      67
+     ]
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -12.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      }
+     ],
+     "flap": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9,
+       4.5,
+       -10.6
+      ],
+      "target": [
+       0.2,
+       4.3,
+       -6.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.85,
+       4.5,
+       -10.3
+      ],
+      "target": [
+       0.2,
+       4.3,
+       -6.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -8.2
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "09_crawl",
+   "cue": 68,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -10.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      }
+     ],
+     "flap": 0.5,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -12.4
+       ]
+      },
+      {
+       "u": 0.5,
+       "pos": [
+        0.4,
+        -10.0
+       ]
+      }
+     ],
+     "talk": [
+      68,
+      78
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      -6.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.6,
+       4.8,
+       -2.8
+      ],
+      "target": [
+       0.3,
+       4.4,
+       -8.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.5,
+       4.8,
+       -3.1
+      ],
+      "target": [
+       0.3,
+       4.4,
+       -8.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -8.2
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "10_mouth",
+   "cue": 79,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      -1.6,
+      -8.6
+     ],
+     "yaw": 36.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      }
+     ],
+     "flap": 0.5,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -10.0
+       ]
+      },
+      {
+       "u": 0.8,
+       "pos": [
+        -1.6,
+        -8.6
+       ]
+      }
+     ],
+     "talk": [
+      79,
+      89
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      -6.2
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ]
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.4,
+      -12.0
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.6,
+        -15.0
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -2.4,
+        -12.0
+       ]
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.6,
+      -11.6
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        2.8,
+        -14.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        2.6,
+        -11.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.2,
+       6.2,
+       -1.0
+      ],
+      "target": [
+       -0.6,
+       3.6,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.9,
+       6.3,
+       -1.4000000000000004
+      ],
+      "target": [
+       -0.6,
+       3.6,
+       -9.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -6
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "11_shut",
+   "cue": 90,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      -0.8,
+      -9.2
+     ],
+     "yaw": 18.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGlare"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": 33
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.75
+      },
+      {
+       "f": 33,
+       "v": 0.8
+      },
+      {
+       "f": 39,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      90,
+      98
+     ],
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.8,
+       3.4,
+       -3.6
+      ],
+      "target": [
+       -0.8,
+       5.6,
+       -9.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.75,
+       3.3,
+       -3.9
+      ],
+      "target": [
+       -0.8,
+       6.0,
+       -9.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -7
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "embers",
+     "count": 30,
+     "centre": [
+      -0.8,
+      6,
+      -9.8
+     ],
+     "box": [
+      4,
+      4,
+      1.5
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.07,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wing_burst",
+     "word": 96,
+     "gain": -6
+    },
+    {
+     "type": "sword_shing",
+     "word": 97,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "12_strike",
+   "cue": 99,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      -0.8,
+      -9.2
+     ],
+     "yaw": 18.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      },
+      {
+       "clip": "punchR",
+       "at": 40
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.2,
+      -6.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      },
+      {
+       "f": 42,
+       "v": "aHurtPain"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hitBack",
+       "at": 42
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.2,
+        0,
+        -6.2
+       ]
+      },
+      {
+       "f": 42,
+       "pos": [
+        0.2,
+        0,
+        -6.2
+       ]
+      },
+      {
+       "f": 48,
+       "pos": [
+        0.5,
+        0.6,
+        -4.4
+       ]
+      },
+      {
+       "f": 54,
+       "pos": [
+        0.6,
+        -1.95,
+        -3.0
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 42,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 48,
+       "v": [
+        -50,
+        0
+       ]
+      },
+      {
+       "f": 54,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.2,
+       4.2,
+       -1.0
+      ],
+      "target": [
+       0.3,
+       3.4,
+       -5.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.1,
+       4.0,
+       -0.9
+      ],
+      "target": [
+       0.4,
+       2.4,
+       -4.6
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 42,
+      "f1": 52,
+      "ampDeg": [
+       0.9,
+       0.9
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "auto",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -6
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "speedLines",
+     "opacity": 0.7,
+     "keys": [
+      {
+       "f": 38,
+       "v": 0
+      },
+      {
+       "f": 39,
+       "v": 1
+      },
+      {
+       "f": 46,
+       "v": 1
+      },
+      {
+       "f": 50,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      0.2,
+      4.6,
+      -6.4
+     ],
+     "start": 42,
+     "size": 2.4,
+     "color": "#ffe7a0"
+    },
+    {
+     "type": "fade",
+     "color": "#fff4d0",
+     "keys": [
+      {
+       "f": 41,
+       "v": 0
+      },
+      {
+       "f": 42,
+       "v": 0.5
+      },
+      {
+       "f": 46,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "swing",
+     "at": 37
+    },
+    {
+     "type": "punch",
+     "at": 42
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 43,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "13_fall",
+   "cue": 111,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtPain"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": -10
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "y": -1.95
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.6,
+       4.4,
+       -1.0
+      ],
+      "target": [
+       0.6,
+       0.6,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.5,
+       4.2,
+       -1.2
+      ],
+      "target": [
+       0.6,
+       0.6,
+       -3.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      8,
+      -3.0
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "dustBurst",
+     "pos": [
+      0.6,
+      0.2,
+      -3.0
+     ],
+     "start": 0,
+     "count": 10,
+     "size": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "splash",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "body_fall",
+     "at": 0,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "14_skin",
+   "cue": 118,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtPain"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": -10
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "y": -1.95
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       3.6,
+       -3.4
+      ],
+      "target": [
+       0.6,
+       1.0,
+       -1.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.15,
+       3.4,
+       -3.2
+      ],
+      "target": [
+       0.6,
+       1.0,
+       -1.3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 500,
+     "centre": [
+      0.6,
+      6,
+      -2.0
+     ],
+     "box": [
+      6,
+      12,
+      8
+     ],
+     "opacity": 0.2,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "15_up",
+   "cue": 125,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurt"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      },
+      {
+       "clip": "headUp",
+       "at": 94
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.6,
+        -1.95,
+        -3.0
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        0.6,
+        -1.95,
+        -3.0
+       ]
+      },
+      {
+       "f": 94,
+       "pos": [
+        0.6,
+        -1.25,
+        -3.0
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 20,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 60,
+       "v": [
+        -30,
+        0
+       ]
+      },
+      {
+       "f": 94,
+       "v": [
+        6,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       2.2,
+       -8.6
+      ],
+      "target": [
+       0.6,
+       2.4,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.4,
+       2.6,
+       -8.0
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      8,
+      -6.0
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "riser",
+     "word": 131,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "16_stay",
+   "cue": 135,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCold"
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      135,
+      147
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurt"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.7,
+       2.2,
+       -4.0
+      ],
+      "target": [
+       0.6,
+       5.0,
+       -6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7,
+       2.1,
+       -4.2
+      ],
+      "target": [
+       0.6,
+       5.2,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -5
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -13
+    }
+   ]
+  },
+  {
+   "id": "17_raise",
+   "cue": 148,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": 6
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurt"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       1.2,
+       -3.2
+      ],
+      "target": [
+       0.6,
+       6.4,
+       -6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.4,
+       1.0,
+       -3.4
+      ],
+      "target": [
+       0.6,
+       7.0,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -5
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -13
+    },
+    {
+     "type": "sword_shing",
+     "at": 8,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "18_flare",
+   "cue": 154,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.25
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtPain"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "guard",
+       "at": 42
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       2.0,
+       -0.6
+      ],
+      "target": [
+       0.6,
+       7.6,
+       -6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.8,
+       2.2,
+       -1.0
+      ],
+      "target": [
+       0.6,
+       7.8,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -5
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "impact",
+     "pos": [
+      1.0,
+      8.8,
+      -6.8
+     ],
+     "start": 0,
+     "size": 3.4,
+     "color": "#fff0b0"
+    },
+    {
+     "type": "fade",
+     "color": "#fff6d8",
+     "keys": [
+      {
+       "f": 41,
+       "v": 0
+      },
+      {
+       "f": 42,
+       "v": 0.75
+      },
+      {
+       "f": 52,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      1.0,
+      8.8,
+      -6.8
+     ],
+     "start": 42,
+     "size": 5.0,
+     "color": "#ffffff"
+    },
+    {
+     "type": "embers",
+     "count": 30,
+     "centre": [
+      0.6,
+      7,
+      -7.3999999999999995
+     ],
+     "box": [
+      4,
+      4,
+      2
+     ],
+     "hot": "#fff0c0",
+     "cool": "#ffb850",
+     "size": 0.07,
+     "rise": 1.2,
+     "gain": 1.4,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      8.2,
+      -6.3999999999999995
+     ],
+     "color": "#ffe0a0",
+     "intensity": 60,
+     "distance": 18
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "chime_gold",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "type": "riser_burst",
+     "word": 156,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "19_frozen",
+   "cue": 159,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtPain"
+      },
+      {
+       "word": 168,
+       "v": "aHurt"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.65,
+       3.3,
+       -6.0
+      ],
+      "target": [
+       0.6,
+       3.15,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.65,
+       3.25,
+       -5.0
+      ],
+      "target": [
+       0.6,
+       3.15,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.25
+      },
+      {
+       "f": 30,
+       "v": 0.15
+      }
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      7,
+      -5.4
+     ],
+     "color": "#ffe0a0",
+     "intensity": 30,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "boom_low",
+     "at": 0,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "20_warning",
+   "cue": 175,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.25
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.4,
+       4.4,
+       -4.8
+      ],
+      "target": [
+       0.6,
+       5.0,
+       -4.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.0,
+       4.4,
+       -4.8
+      ],
+      "target": [
+       0.6,
+       5.2,
+       -4.9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#ff1830",
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 12,
+       "v": 0.12
+      },
+      {
+       "f": 24,
+       "v": 0
+      },
+      {
+       "f": 36,
+       "v": 0.12
+      },
+      {
+       "f": 48,
+       "v": 0
+      },
+      {
+       "f": 60,
+       "v": 0.12
+      },
+      {
+       "f": 72,
+       "v": 0
+      },
+      {
+       "f": 84,
+       "v": 0.12
+      },
+      {
+       "f": 96,
+       "v": 0
+      },
+      {
+       "f": 108,
+       "v": 0.12
+      },
+      {
+       "f": 120,
+       "v": 0
+      },
+      {
+       "f": 132,
+       "v": 0.12
+      },
+      {
+       "f": 144,
+       "v": 0
+      },
+      {
+       "f": 156,
+       "v": 0.12
+      },
+      {
+       "f": 168,
+       "v": 0
+      },
+      {
+       "f": 180,
+       "v": 0.12
+      },
+      {
+       "f": 192,
+       "v": 0
+      },
+      {
+       "f": 204,
+       "v": 0.12
+      },
+      {
+       "f": 216,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      7,
+      -5.4
+     ],
+     "color": "#ffe0a0",
+     "intensity": 30,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "sys_error",
+     "word": 175,
+     "gain": -4
+    },
+    {
+     "type": "sys_glitch",
+     "word": 179,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "21_broke",
+   "cue": 182,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtPain"
+      },
+      {
+       "word": 186,
+       "v": "aHurt"
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.65,
+       3.3,
+       -6.6
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.65,
+       3.3,
+       -6.2
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 24,
+     "centre": [
+      0.6,
+      3.2,
+      -3.5
+     ],
+     "box": [
+      1.6,
+      1.2,
+      1.0
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      3.2,
+      -4.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 10,
+     "distance": 6,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 56,
+       "v": 0
+      },
+      {
+       "f": 60,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom_low",
+     "word": 186,
+     "gain": -4
+    },
+    {
+     "type": "sys_glitch",
+     "word": 186,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "22_answer",
+   "cue": 187,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurt"
+      },
+      {
+       "word": 193,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      },
+      {
+       "clip": "castForward",
+       "at": 45
+      }
+     ],
+     "y": -1.25,
+     "talk": [
+      187,
+      197
+     ]
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.25
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       2.2,
+       -6.2
+      ],
+      "target": [
+       0.6,
+       3.3,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7,
+       2.2,
+       -5.8
+      ],
+      "target": [
+       0.6,
+       3.3,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 59,
+      "f1": 79,
+      "ampDeg": [
+       0.05,
+       0.4
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      7,
+      -5.4
+     ],
+     "color": "#ffe0a0",
+     "intensity": 28,
+     "distance": 14
+    },
+    {
+     "type": "fade",
+     "color": "#2a0a4a",
+     "keys": [
+      {
+       "f": 65,
+       "v": 0
+      },
+      {
+       "f": 66,
+       "v": 0.7
+      },
+      {
+       "f": 76,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "shadow_rise",
+     "word": 194,
+     "gain": -2
+    }
+   ]
+  },
+  {
+   "id": "23_ripple",
+   "cue": 198,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "ripples": [
+     {
+      "f": 0,
+      "v": 1
+     },
+     {
+      "f": 43,
+      "v": 1
+     },
+     {
+      "f": 57,
+      "v": 0
+     }
+    ]
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.2,
+       0.9,
+       -13.0
+      ],
+      "target": [
+       -1.6,
+       0.0,
+       -10.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.25,
+       0.85,
+       -12.7
+      ],
+      "target": [
+       -1.6,
+       0.0,
+       -10.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      -1,
+      8,
+      -11
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.12,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "24_black",
+   "cue": 205,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "ripples": 0,
+    "voidPuddles": [
+     {
+      "f": 0,
+      "v": 0
+     },
+     {
+      "f": 22,
+      "v": 1,
+      "ease": "easeInCubic"
+     }
+    ]
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       3.6,
+       5.4
+      ],
+      "target": [
+       -0.2,
+       0.0,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.4,
+       3.4,
+       5.0
+      ],
+      "target": [
+       -0.2,
+       0.0,
+       -4.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 40,
+     "centre": [
+      0,
+      0.6,
+      -2
+     ],
+     "box": [
+      6,
+      1,
+      14
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "mist_hiss",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "25_not",
+   "cue": 209,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "ripples": 0,
+    "voidPuddles": 1
+   },
+   "actors": [],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       1.4,
+       7.6
+      ],
+      "target": [
+       -0.6,
+       0.0,
+       5.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.9,
+       1.3,
+       7.4
+      ],
+      "target": [
+       -0.6,
+       0.0,
+       5.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 8,
+     "centre": [
+      -0.6,
+      0.4,
+      5.2
+     ],
+     "box": [
+      3,
+      0.6,
+      2
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "26_obsidian",
+   "cue": 213,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "ripples": 0,
+    "voidPuddles": 1,
+    "lanterns": [
+     {
+      "f": 0,
+      "v": 1
+     },
+     {
+      "f": 60,
+      "v": 0.85
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "y": -1.25
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.2,
+       9.6,
+       10.0
+      ],
+      "target": [
+       0.4,
+       0.0,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       10.4,
+       8.4
+      ],
+      "target": [
+       0.4,
+       0.0,
+       -6.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      2
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.1,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "27_what",
+   "cue": 216,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bladeOut",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.2
+      },
+      {
+       "f": 50,
+       "v": 0.9
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      216,
+      221
+     ],
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.4,
+       4.6,
+       -3.6
+      ],
+      "target": [
+       0.6,
+       4.6,
+       -6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.3,
+       4.6,
+       -3.9
+      ],
+      "target": [
+       0.6,
+       4.6,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "darkMist",
+     "centre": [
+      1.0,
+      3.2,
+      -5.2
+     ],
+     "box": [
+      0.6,
+      1.4,
+      2.4
+     ],
+     "count": 26,
+     "glow": "#7a3cff",
+     "size": 0.9
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      4,
+      -3.8
+     ],
+     "color": "#7a4cff",
+     "intensity": 14,
+     "distance": 10
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "mist_hiss",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "28_aura",
+   "cue": 222,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.0
+      },
+      {
+       "f": 45,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      222,
+      226
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       4.2,
+       -2.6
+      ],
+      "target": [
+       0.6,
+       4.8,
+       -6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2,
+       4.2,
+       -3.0
+      ],
+      "target": [
+       0.6,
+       4.8,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "darkMist",
+     "centre": [
+      0.6,
+      3.0,
+      -7.3999999999999995
+     ],
+     "box": [
+      3,
+      3,
+      1.4
+     ],
+     "count": 30,
+     "glow": "#7a3cff",
+     "size": 1.4
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      4,
+      -3.8
+     ],
+     "color": "#7a4cff",
+     "intensity": 14,
+     "distance": 10
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "wing_burst",
+     "at": 6,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "29_lanterns",
+   "cue": 227,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": [
+     {
+      "f": 0,
+      "v": 1
+     },
+     {
+      "f": 44,
+      "v": 0
+     }
+    ],
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "y": -1.25
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.6,
+      -6.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.4,
+      -12.0
+     ],
+     "yaw": 18.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.6,
+      -11.6
+     ],
+     "yaw": -13.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       5.2,
+       14.0
+      ],
+      "target": [
+       0.2,
+       4.6,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       5.2,
+       13.0
+      ],
+      "target": [
+       0.2,
+       4.6,
+       -8.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.1,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "lantern_out",
+     "at": 13,
+     "gain": -6
+    },
+    {
+     "type": "lantern_out",
+     "at": 26,
+     "gain": -6
+    },
+    {
+     "type": "lantern_out",
+     "at": 34,
+     "gain": -6
+    },
+    {
+     "type": "lantern_out",
+     "at": 42,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "30_runes",
+   "cue": 234,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": [
+     {
+      "f": 0,
+      "v": 0
+     },
+     {
+      "f": 72,
+      "v": 0.2
+     },
+     {
+      "f": 87,
+      "v": 1
+     }
+    ],
+    "ripples": 0,
+    "runes": 0.8
+   },
+   "actors": [],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2,
+       3.6,
+       -3.0
+      ],
+      "target": [
+       -4.68,
+       3.2,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.4,
+       3.6,
+       -3.6
+      ],
+      "target": [
+       -4.68,
+       3.4,
+       -6.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "darkMist",
+     "centre": [
+      -4.4,
+      2.4,
+      -6.0
+     ],
+     "box": [
+      0.4,
+      5,
+      2.2
+     ],
+     "count": 46,
+     "glow": "#7a3cff",
+     "size": 1.3,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 87,
+       "v": 0
+      },
+      {
+       "f": 115,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      -2.5,
+      3.6,
+      -5.0
+     ],
+     "color": "#5fd0ff",
+     "intensity": 10,
+     "distance": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "metal_clank",
+     "word": 241,
+     "gain": -10
+    },
+    {
+     "type": "mist_hiss",
+     "word": 243,
+     "dur": 3.0,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "31_hand",
+   "cue": 246,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurt"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       2.6,
+       -7.8
+      ],
+      "target": [
+       0.9,
+       2.4,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0,
+       2.5,
+       -7.5
+      ],
+      "target": [
+       0.9,
+       2.3,
+       -4.0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 90,
+      "ampDeg": [
+       0.05,
+       0.12
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 10,
+     "centre": [
+      0.8,
+      0.4,
+      -4.6
+     ],
+     "box": [
+      2,
+      0.6,
+      1.6
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      1.6,
+      0.8,
+      -5.4
+     ],
+     "color": "#7a3cff",
+     "intensity": 6,
+     "distance": 6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "32_rose",
+   "cue": 256,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.8,
+       2.6,
+       -8.4
+      ],
+      "target": [
+       0.8,
+       2.6,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.7,
+       2.6,
+       -8.2
+      ],
+      "target": [
+       0.8,
+       3.6,
+       -4.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "erebus",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        -4.6,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        0.8,
+        -4.6,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 42,
+       "pos": [
+        0.8,
+        1.2,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        30
+       ],
+       "ease": "out"
+      }
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "darkMist",
+     "count": 60,
+     "size": 1.8,
+     "glow": "#8a4cff",
+     "burst": {
+      "start": 2,
+      "life": 40,
+      "from": [
+       0.8,
+       0.2,
+       -4.6
+      ],
+      "spread": 3.2
+     }
+    },
+    {
+     "type": "embers",
+     "count": 20,
+     "centre": [
+      0.8,
+      2,
+      -4.6
+     ],
+     "box": [
+      2,
+      4,
+      2
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      1.6,
+      1.2,
+      -6.4
+     ],
+     "color": "#9a5cff",
+     "intensity": 14,
+     "distance": 10
+    }
+   ],
+   "sfx": [
+    {
+     "type": "shadow_rise",
+     "at": 0,
+     "lead": 2.4
+    },
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "33_entity",
+   "cue": 258,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.6,
+       3.0,
+       -9.6
+      ],
+      "target": [
+       0.8,
+       3.2,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       3.1,
+       -9.0
+      ],
+      "target": [
+       0.8,
+       3.2,
+       -4.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "erebus",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        1.2,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        30
+       ]
+      },
+      {
+       "f": 220,
+       "pos": [
+        0.8,
+        1.5,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        55
+       ]
+      }
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      0.8,
+      0.0,
+      -4.6
+     ],
+     "box": [
+      1.6,
+      4,
+      1.6
+     ],
+     "count": 40,
+     "glow": "#7a3cff",
+     "size": 1.2
+    },
+    {
+     "type": "light",
+     "pos": [
+      1.6,
+      1.2,
+      -6.4
+     ],
+     "color": "#9a5cff",
+     "intensity": 14,
+     "distance": 10
+    },
+    {
+     "type": "embers",
+     "count": 20,
+     "centre": [
+      0.8,
+      2.5,
+      -4.6
+     ],
+     "box": [
+      2.4,
+      4,
+      2
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "sys_error",
+     "word": 258,
+     "gain": -4
+    },
+    {
+     "type": "sys_error",
+     "word": 259,
+     "gain": -6
+    },
+    {
+     "type": "sys_glitch",
+     "word": 262,
+     "gain": -6
+    },
+    {
+     "type": "sys_glitch",
+     "word": 267,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "34_seventeen",
+   "cue": 271,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       1.4,
+       -8.6
+      ],
+      "target": [
+       0.8,
+       3.8,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7,
+       1.5,
+       -8.2
+      ],
+      "target": [
+       0.8,
+       4.0,
+       -4.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "erebus",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        1.2,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        30
+       ]
+      },
+      {
+       "f": 300,
+       "pos": [
+        0.8,
+        1.5,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        55
+       ]
+      }
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      0.8,
+      0.0,
+      -4.3999999999999995
+     ],
+     "box": [
+      2.4,
+      3,
+      1.4
+     ],
+     "count": 20,
+     "glow": "#7a3cff",
+     "size": 1.2,
+     "glowAmt": 0.7
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.5,
+      -6.4
+     ],
+     "color": "#9a5cff",
+     "intensity": 20,
+     "distance": 14
+    },
+    {
+     "type": "embers",
+     "count": 20,
+     "centre": [
+      0.8,
+      3,
+      -4.6
+     ],
+     "box": [
+      3,
+      4,
+      2
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "35_who",
+   "cue": 284,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "y": -1.25,
+     "talk": [
+      284,
+      287
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.7,
+       3.3,
+       -5.6
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7,
+       3.3,
+       -5.3
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      1.4,
+      -5.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 10,
+     "distance": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "36_buried",
+   "cue": 288,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25
+    }
+   ],
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       0.5,
+       -7.6
+      ],
+      "target": [
+       0.8,
+       7.0,
+       -4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.35,
+       0.55,
+       -7.3
+      ],
+      "target": [
+       0.8,
+       7.6,
+       -4.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "erebus",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        1.2,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        30
+       ]
+      },
+      {
+       "f": 300,
+       "pos": [
+        0.8,
+        1.5,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        55
+       ]
+      }
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      0.8,
+      0.0,
+      -3.5999999999999996
+     ],
+     "box": [
+      3,
+      12,
+      2
+     ],
+     "count": 40,
+     "glow": "#7a3cff",
+     "size": 2.0,
+     "speed": 0.18,
+     "glowAmt": 0.7
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.0,
+      -6.6
+     ],
+     "color": "#9a5cff",
+     "intensity": 14,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "37_fear",
+   "cue": 299,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.0,
+      -12.4
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.4,
+      -12.2
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.9,
+       3.8,
+       -5.4
+      ],
+      "target": [
+       0.4,
+       4.2,
+       -9.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.9,
+       3.8,
+       -5.8
+      ],
+      "target": [
+       0.4,
+       4.2,
+       -9.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      3,
+      -6.6
+     ],
+     "color": "#9a5cff",
+     "intensity": 26,
+     "distance": 12
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      0.4,
+      0,
+      -10.2
+     ],
+     "box": [
+      6,
+      3,
+      3
+     ],
+     "count": 30,
+     "glow": "#7a3cff",
+     "size": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "38_erebus",
+   "cue": 307,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "y": -1.25,
+     "show": [
+      0,
+      7
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFierce"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "swordUp",
+       "at": -10
+      }
+     ],
+     "y": -1.25,
+     "prop": "erebus",
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "show": [
+      7,
+      9999
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.4,
+       2.8,
+       -7.6
+      ],
+      "target": [
+       0.7,
+       3.8,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2,
+       2.9,
+       -7.2
+      ],
+      "target": [
+       0.7,
+       4.4,
+       -3.4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 17,
+      "ampDeg": [
+       0.7,
+       0.7
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "erebus",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        1.5,
+        -4.6
+       ],
+       "rot": [
+        -90,
+        0,
+        55
+       ]
+      }
+     ],
+     "show": [
+      0,
+      7
+     ]
+    },
+    {
+     "type": "impact",
+     "pos": [
+      1.0,
+      6.0,
+      -3.2
+     ],
+     "start": 7,
+     "size": 4.2,
+     "color": "#b070ff"
+    },
+    {
+     "type": "fade",
+     "color": "#6a2acc",
+     "keys": [
+      {
+       "f": 6,
+       "v": 0
+      },
+      {
+       "f": 7,
+       "v": 0.55
+      },
+      {
+       "f": 15,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "darkMist",
+     "count": 70,
+     "size": 1.8,
+     "glow": "#8a4cff",
+     "burst": {
+      "start": 7,
+      "life": 40,
+      "from": [
+       0.8,
+       2.4,
+       -3.4
+      ],
+      "spread": 4.5
+     }
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.0,
+      -6.0
+     ],
+     "color": "#9a5cff",
+     "intensity": 20,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "boom_low",
+     "at": 7,
+     "gain": -2
+    },
+    {
+     "type": "riser_burst",
+     "at": 7,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "39_stood",
+   "cue": 310,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      },
+      {
+       "clip": "headUp",
+       "at": 48
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.6,
+        -1.25,
+        -3.0
+       ]
+      },
+      {
+       "f": 54,
+       "pos": [
+        0.6,
+        0,
+        -3.0
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.4,
+       -7.8
+      ],
+      "target": [
+       0.6,
+       4.0,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8,
+       4.5,
+       -7.6
+      ],
+      "target": [
+       0.6,
+       4.4,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "40_vortex",
+   "cue": 313,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       6.0,
+       3.0,
+       -6.6
+      ],
+      "target": [
+       0.6,
+       3.4,
+       -3.0
+      ]
+     },
+     {
+      "f": 150,
+      "pos": [
+       -4.2,
+       4.0,
+       -8.6
+      ],
+      "target": [
+       0.6,
+       3.8,
+       -3.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "vortex",
+     "centre": [
+      0.6,
+      0.2,
+      -3.0
+     ],
+     "radius": 2.8,
+     "height": 7,
+     "count": 200,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 20,
+       "v": 1
+      }
+     ]
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      0.6,
+      0,
+      -3.0
+     ],
+     "box": [
+      3,
+      2,
+      3
+     ],
+     "count": 30,
+     "glow": "#7a3cff",
+     "size": 1.4,
+     "swirl": 2.4
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "41_back",
+   "cue": 322,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bladeOut",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5,
+     "talk": [
+      322,
+      326
+     ],
+     "propRot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.6,
+       -5.6
+      ],
+      "target": [
+       0.4,
+       4.6,
+       -9.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1,
+       4.6,
+       -6.0
+      ],
+      "target": [
+       0.4,
+       4.6,
+       -9.6
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.05,
+       0.15
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      4,
+      -6.6
+     ],
+     "color": "#9a5cff",
+     "intensity": 20,
+     "distance": 10
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "42_still",
+   "cue": 327,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.3,
+       1.2,
+       -8.6
+      ],
+      "target": [
+       0.6,
+       4.2,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3,
+       1.2,
+       -8.3
+      ],
+      "target": [
+       0.6,
+       4.4,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "vortex",
+     "centre": [
+      0.6,
+      0.2,
+      -3.0
+     ],
+     "radius": 2.8,
+     "height": 7,
+     "count": 160
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "43_inches",
+   "cue": 332,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "liftSlight",
+       "at": 12
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.2,
+       3.0,
+       -4.2
+      ],
+      "target": [
+       1.3,
+       2.2,
+       -5.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.1,
+       3.0,
+       -4.3
+      ],
+      "target": [
+       1.3,
+       2.4,
+       -5.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      3.0,
+      2.4,
+      -6.2
+     ],
+     "color": "#9a5cff",
+     "intensity": 8,
+     "distance": 8
+    },
+    {
+     "type": "embers",
+     "count": 8,
+     "centre": [
+      1.4,
+      2.2,
+      -5.6
+     ],
+     "box": [
+      1,
+      1,
+      3
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "44_devour",
+   "cue": 338,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      },
+      {
+       "word": 349,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bladeOut",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "propLen": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 59,
+       "v": 1
+      },
+      {
+       "f": 146,
+       "v": 0.12
+      }
+     ]
+    },
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "liftSlight",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.8,
+       3.8,
+       -6.2
+      ],
+      "target": [
+       0.5,
+       3.2,
+       -6.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.6,
+       3.8,
+       -6.3
+      ],
+      "target": [
+       0.4,
+       3.2,
+       -6.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "darkMist",
+     "centre": [
+      -0.4,
+      3.0,
+      -6.6
+     ],
+     "box": [
+      0.6,
+      1.0,
+      4.0
+     ],
+     "count": 36,
+     "glow": "#7a3cff",
+     "size": 0.8,
+     "speed": 0.6,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 59,
+       "v": 0
+      },
+      {
+       "f": 65,
+       "v": 1
+      },
+      {
+       "f": 156,
+       "v": 1
+      },
+      {
+       "f": 176,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "darkMist",
+     "count": 50,
+     "size": 1.2,
+     "glow": "#8a4cff",
+     "burst": {
+      "start": 142,
+      "life": 34,
+      "from": [
+       -0.4,
+       3.4,
+       -7.0
+      ],
+      "spread": 2.6
+     }
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.6,
+      5.0,
+      -6.4
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 10
+    }
+   ],
+   "sfx": [
+    {
+     "type": "devour",
+     "word": 344,
+     "gain": -2
+    },
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "45_gone",
+   "cue": 352,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "bladeOut",
+       "at": -10
+      }
+     ],
+     "prop": "broadsword",
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5,
+     "propRot": [
+      90,
+      0,
+      0
+     ],
+     "propLen": [
+      {
+       "f": 0,
+       "v": 0.12
+      }
+     ],
+     "talk": [
+      352,
+      355
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       4.6,
+       -7.4
+      ],
+      "target": [
+       0.4,
+       4.2,
+       -9.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.9,
+       4.6,
+       -7.6
+      ],
+      "target": [
+       0.4,
+       4.2,
+       -9.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      1.6,
+      5,
+      -7.0
+     ],
+     "color": "#9a5cff",
+     "intensity": 10,
+     "distance": 8
+    },
+    {
+     "type": "darkMist",
+     "centre": [
+      -0.4,
+      3.4,
+      -8.4
+     ],
+     "box": [
+      0.8,
+      2,
+      0.8
+     ],
+     "count": 14,
+     "glow": "#7a3cff",
+     "size": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "void_drone",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "46_reeval",
+   "cue": 356,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       -3.6,
+       4.4,
+       -7.4
+      ],
+      "target": [
+       0.6,
+       4.2,
+       -3.0
+      ]
+     },
+     {
+      "f": 240,
+      "pos": [
+       3.8,
+       4.8,
+       -7.0
+      ],
+      "target": [
+       0.6,
+       4.4,
+       -3.0
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "vortex",
+     "centre": [
+      0.6,
+      0.2,
+      -3.0
+     ],
+     "radius": 2.6,
+     "height": 6,
+     "count": 120,
+     "keys": [
+      {
+       "f": 0,
+       "v": 0.8
+      },
+      {
+       "f": 200,
+       "v": 0.3
+      }
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    },
+    {
+     "type": "embers",
+     "count": 20,
+     "centre": [
+      0.6,
+      3,
+      -3.0
+     ],
+     "box": [
+      4,
+      5,
+      4
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sys_open",
+     "word": 356,
+     "gain": -4
+    },
+    {
+     "type": "sys_blip",
+     "word": 358
+    },
+    {
+     "type": "sys_blip",
+     "word": 360
+    },
+    {
+     "type": "sys_blip",
+     "word": 363
+    },
+    {
+     "type": "sys_glitch",
+     "word": 368,
+     "gain": -6
+    },
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "47_wanted",
+   "cue": 371,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ],
+     "talk": [
+      371,
+      379
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.19999999999999996,
+       4.4,
+       -6.8
+      ],
+      "target": [
+       0.6,
+       4.3,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.25,
+       4.4,
+       -6.4
+      ],
+      "target": [
+       0.6,
+       4.3,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "48_looking",
+   "cue": 380,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      },
+      {
+       "word": 382,
+       "v": "aSmirk"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ],
+     "talk": [
+      380,
+      383
+     ]
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "flap": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       3.0,
+       -11.8
+      ],
+      "target": [
+       0.6,
+       4.4,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.1,
+       3.0,
+       -11.4
+      ],
+      "target": [
+       0.6,
+       4.4,
+       -3.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "boom_low",
+     "word": 383,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "49_fled",
+   "cue": 384,
+   "set": "siltAlley",
+   "look": "SILT_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "voidPuddles": 1,
+    "lanterns": 0,
+    "runesBroken": 1,
+    "ripples": 0
+   },
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.6,
+      -3.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "liftSlight",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    },
+    {
+     "character": "darius",
+     "pos": [
+      0.4,
+      -9.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": -0.6
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -9.6
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        0.2,
+        -32
+       ]
+      }
+     ]
+    },
+    {
+     "character": "thug1",
+     "pos": [
+      -2.0,
+      -12.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.0,
+        -12.4
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        -1.0,
+        -32
+       ]
+      }
+     ]
+    },
+    {
+     "character": "thug2",
+     "pos": [
+      2.4,
+      -12.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        2.4,
+        -12.2
+       ]
+      },
+      {
+       "u": 1,
+       "pos": [
+        1.2,
+        -32
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       7.2,
+       3.4
+      ],
+      "target": [
+       0.3,
+       3.0,
+       -12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3,
+       7.2,
+       3.0
+      ],
+      "target": [
+       0.2,
+       3.0,
+       -16
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "light",
+     "pos": [
+      0.8,
+      6.6,
+      -6.8
+     ],
+     "color": "#9a5cff",
+     "intensity": 12,
+     "distance": 14
+    },
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.1,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 4,
+     "gain": -10
+    },
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "50_midnight",
+   "cue": 393,
+   "set": "skyCity",
+   "look": "EDGE_NIGHT",
+   "setParams": {
+    "platform": false,
+    "fliers": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       60,
+       120
+      ],
+      "target": [
+       0,
+       150,
+       -520
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       70,
+       60
+      ],
+      "target": [
+       0,
+       180,
+       -520
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#ff1830",
+     "keys": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 15,
+       "v": 0.1
+      },
+      {
+       "f": 30,
+       "v": 0
+      },
+      {
+       "f": 45,
+       "v": 0.1
+      },
+      {
+       "f": 60,
+       "v": 0
+      },
+      {
+       "f": 75,
+       "v": 0.1
+      },
+      {
+       "f": 90,
+       "v": 0
+      },
+      {
+       "f": 105,
+       "v": 0.1
+      },
+      {
+       "f": 120,
+       "v": 0
+      },
+      {
+       "f": 135,
+       "v": 0.1
+      },
+      {
+       "f": 150,
+       "v": 0
+      },
+      {
+       "f": 165,
+       "v": 0.1
+      },
+      {
+       "f": 180,
+       "v": 0
+      },
+      {
+       "f": 195,
+       "v": 0.1
+      },
+      {
+       "f": 210,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 12,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm_pulse",
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "51_room",
+   "cue": 407,
+   "set": "arbiterHall",
+   "look": "ARBITER_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "alarm": 1,
+    "crack": 0.25
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -6.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.3
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       9.0,
+       13.0
+      ],
+      "target": [
+       0,
+       4.6,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       8.2,
+       10.6
+      ],
+      "target": [
+       0,
+       4.8,
+       -8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "alarm_pulse",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "52_shatter",
+   "cue": 415,
+   "set": "arbiterHall",
+   "look": "ARBITER_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "alarm": 1,
+    "crack": [
+     {
+      "f": 0,
+      "v": 0.25
+     },
+     {
+      "f": 114,
+      "v": 1
+     }
+    ],
+    "shatter": 116
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -6.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cower",
+       "at": 117
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.3
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       10.5,
+       2.4
+      ],
+      "target": [
+       0,
+       5.2,
+       -11.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       10.2,
+       1.6
+      ],
+      "target": [
+       0,
+       5.2,
+       -11.0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 116,
+      "f1": 126,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.72
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#c8f0ff",
+     "keys": [
+      {
+       "f": 115,
+       "v": 0
+      },
+      {
+       "f": 116,
+       "v": 0.45
+      },
+      {
+       "f": 122,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm_pulse",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "glass_shatter",
+     "at": 116
+    }
+   ]
+  },
+  {
+   "id": "53_impossible",
+   "cue": 425,
+   "set": "arbiterHall",
+   "look": "ARBITER_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "alarm": 1,
+    "shatter": -999
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -6.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      },
+      {
+       "word": 427,
+       "v": "aFear"
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 1.05
+      }
+     ],
+     "flap": 0.3,
+     "talk": [
+      425,
+      434
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       4.9,
+       -1.6
+      ],
+      "target": [
+       0,
+       4.7,
+       -6.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4,
+       4.9,
+       -2.0
+      ],
+      "target": [
+       0,
+       4.7,
+       -6.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "alarm_pulse",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "54_shards",
+   "cueT": 192.92,
+   "set": "arbiterHall",
+   "look": "ARBITER_HALL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "alarm": [
+     {
+      "f": 0,
+      "v": 1
+     },
+     {
+      "f": 67,
+      "v": 0.3
+     }
+    ],
+    "shatter": -999
+   },
+   "actors": [
+    {
+     "character": "arbiter",
+     "pos": [
+      0,
+      -6.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aFear"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -10
+      }
+     ],
+     "wingOpen": [
+      {
+       "f": 0,
+       "v": 0.5
+      }
+     ],
+     "flap": 0.3
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       3.0,
+       2.0
+      ],
+      "target": [
+       0,
+       5.0,
+       -6.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       3.1,
+       1.4
+      ],
+      "target": [
+       0,
+       5.0,
+       -6.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 51,
+       "v": 0
+      },
+      {
+       "f": 67,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm_pulse",
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "55_below",
+   "cue": 435,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       0,
+       160,
+       -120
+      ],
+      "target": [
+       0,
+       0,
+       -3
+      ]
+     },
+     {
+      "f": 162,
+      "pos": [
+       3.4,
+       4.6,
+       8.6
+      ],
+      "target": [
+       0.2,
+       4.2,
+       -4
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 14,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      3
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind_high",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "56_rings",
+   "cue": 447,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": 6
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       3.2,
+       -6.4
+      ],
+      "target": [
+       0.4,
+       4.8,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3,
+       3.1,
+       -6.2
+      ],
+      "target": [
+       0.4,
+       5.0,
+       -3.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "57_sky",
+   "cue": 453,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       3.4,
+       1.6
+      ],
+      "target": [
+       0,
+       90,
+       -400
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1,
+       3.5,
+       1.4
+      ],
+      "target": [
+       0,
+       110,
+       -400
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -1
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "58_nowings",
+   "cue": 457,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       5.6,
+       0.6
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       5.5,
+       0.2
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -3.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -2
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "59_crest",
+   "cue": 463,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       3.6,
+       -7.6
+      ],
+      "target": [
+       0.4,
+       3.4,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       3.6,
+       -7.2
+      ],
+      "target": [
+       0.4,
+       3.5,
+       -3.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -5
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "60_hum",
+   "cue": 470,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.8,
+       1.6,
+       -3.2
+      ],
+      "target": [
+       1.0,
+       0.9,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.7,
+       1.6,
+       -3.4
+      ],
+      "target": [
+       1.0,
+       0.9,
+       -6.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      8,
+      -4
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "embers",
+     "count": 6,
+     "centre": [
+      1.2,
+      1.0,
+      -5.6
+     ],
+     "box": [
+      0.6,
+      0.6,
+      2.4
+     ],
+     "hot": "#d8b0ff",
+     "cool": "#6a2ad0",
+     "size": 0.07,
+     "rise": 0.8,
+     "gain": 1.3,
+     "wind": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "type": "light",
+     "pos": [
+      2.4,
+      1.6,
+      -6.4
+     ],
+     "color": "#9a5cff",
+     "intensity": 8,
+     "distance": 6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "blade_hum",
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "61_text",
+   "cue": 479,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.0,
+       6.0,
+       14.0
+      ],
+      "target": [
+       0.2,
+       6.0,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.4,
+       6.2,
+       12.8
+      ],
+      "target": [
+       0.2,
+       7.0,
+       -4.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      2,
+      10,
+      6
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "sys_open",
+     "word": 485,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "62_quest",
+   "cue": 490,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtCold"
+      },
+      {
+       "word": 494,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       3.6,
+       -6.6
+      ],
+      "target": [
+       0.4,
+       4.6,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1,
+       3.6,
+       -6.2
+      ],
+      "target": [
+       0.4,
+       4.8,
+       -3.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      -5
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "chime_gold",
+     "word": 490,
+     "gain": -4
+    },
+    {
+     "type": "boom_low",
+     "word": 493,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "63_end",
+   "cue": 496,
+   "set": "sectorEdge",
+   "look": "EDGE_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kai",
+     "pos": [
+      0.4,
+      -3.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headUp",
+       "at": -10
+      }
+     ],
+     "prop": "erebus",
+     "propRot": [
+      20,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       2.0,
+       24
+      ],
+      "target": [
+       0,
+       30,
+       -300
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       2.4,
+       22
+      ],
+      "target": [
+       0,
+       40,
+       -300
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 700,
+     "centre": [
+      0,
+      10,
+      16
+     ],
+     "box": [
+      12,
+      20,
+      26
+     ],
+     "opacity": 0.16,
+     "length": 3.2,
+     "width": 0.02
+    },
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 69,
+       "v": 0
+      },
+      {
+       "f": 103,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_heavy",
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "t0": 0.15,
+   "t1": 1.6,
+   "tone": "gold",
+   "title": "AETHERIS",
+   "lines": [
+    "Episode One \u00b7 Part Two"
+   ],
+   "typeEndT": 1.2,
+   "pos": "center",
+   "width": 0.4
+  },
+  {
+   "t0": 12.2,
+   "t1": 17.39,
+   "tone": "red",
+   "title": "ACCESS DENIED",
+   "lines": [
+    "Clean water reserves: restricted",
+    "Required: Rank E and above",
+    "Your rank: F"
+   ],
+   "typeEndT": 17.04,
+   "pos": "right",
+   "width": 0.4
+  },
+  {
+   "t0": 17.48,
+   "t1": 18.98,
+   "tone": "red",
+   "title": "ACCESS DENIED",
+   "lines": [
+    "Medical aid: denied"
+   ],
+   "typeEndT": 18.58,
+   "pos": "right",
+   "width": 0.34
+  },
+  {
+   "t0": 19.12,
+   "t1": 21.82,
+   "tone": "red",
+   "title": "ACCESS DENIED",
+   "lines": [
+    "Priority queue: winged citizens only"
+   ],
+   "typeEndT": 21.32,
+   "pos": "right",
+   "width": 0.4
+  },
+  {
+   "t0": 72.86,
+   "t1": 77.4,
+   "tone": "red",
+   "title": "WARNING",
+   "glitch": true,
+   "lines": [
+    "Hostile termination: imminent",
+    "Intervention: not authorized"
+   ],
+   "typeEndT": 76.8,
+   "pos": "right",
+   "width": 0.4
+  },
+  {
+   "t0": 109.94,
+   "t1": 117.68,
+   "tone": "red",
+   "title": "WARNING",
+   "glitch": true,
+   "lines": [
+    "Unrecognized entity",
+    "Code: ERROR 000",
+    "Blade signature: exceeds measurement"
+   ],
+   "typeEndT": 116.98,
+   "pos": "right",
+   "width": 0.42
+  },
+  {
+   "t0": 133.84,
+   "t1": 136.14,
+   "tone": "violet",
+   "title": "EREBUS",
+   "lines": [
+    "Primordial shadow"
+   ],
+   "typeEndT": 134.74,
+   "pos": "center",
+   "width": 0.34
+  },
+  {
+   "t0": 156.66,
+   "t1": 166.42,
+   "tone": "violet",
+   "title": "RE-EVALUATION",
+   "lines": [
+    "Host: Kai",
+    "Wing span: Zero",
+    "Blade form: EREBUS (primordial shadow)",
+    "Previous classification: DELETED"
+   ],
+   "typeEndT": 165.62,
+   "pos": "right",
+   "width": 0.44
+  },
+  {
+   "t0": 216.66,
+   "t1": 219.84,
+   "tone": "gold",
+   "title": "NEW QUEST",
+   "big": "SHATTER THE SKY",
+   "typeEndT": 218.84,
+   "pos": "center",
+   "width": 0.56
+  },
+  {
+   "t0": 219.76,
+   "t1": 223.1,
+   "tone": "gold",
+   "title": "AETHERIS",
+   "lines": [
+    "End of Episode One"
+   ],
+   "typeEndT": 221.72,
+   "pos": "center",
+   "width": 0.4
+  }
+ ],
+ "noCaptions": [
+  [
+   24,
+   43
+  ],
+  [
+   175,
+   181
+  ],
+  [
+   258,
+   270
+  ],
+  [
+   356,
+   370
+  ],
+  [
+   490,
+   499
+  ]
+ ]
+}

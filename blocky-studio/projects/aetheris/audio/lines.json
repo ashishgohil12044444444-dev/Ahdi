@@ -1,0 +1,457 @@
+[
+ {
+  "i": 0,
+  "speaker": "NARR",
+  "text": "In the world of Aetheris, they measure the worth of a soul by two things: the span of its wings, and the song of its steel.",
+  "t": 0.4,
+  "end": 8.386
+ },
+ {
+  "i": 1,
+  "speaker": "NARR",
+  "text": "From the moment a child takes their seventeenth breath beneath the Spire of Judgment, the sky claims its own.",
+  "t": 8.665,
+  "end": 15.996
+ },
+ {
+  "i": 2,
+  "speaker": "NARR",
+  "text": "Gold wings for the Sovereigns, born to command the upper clouds. Silver for the Wardens, sworn to guard the gates. Iron for the Vanguard, forged to march into storms.",
+  "t": 16.276,
+  "end": 27.595
+ },
+ {
+  "i": 3,
+  "speaker": "NARR",
+  "text": "Each feather is a promise. Each blade is a birthright.",
+  "t": 27.875,
+  "end": 31.707
+ },
+ {
+  "i": 4,
+  "speaker": "NARR",
+  "text": "And for those who step forward with bare shoulders and a silent scabbard? The world does not call them unfortunate. It calls them an error.",
+  "t": 31.987,
+  "end": 40.748
+ },
+ {
+  "i": 5,
+  "speaker": "NARR",
+  "text": "This is the story of the boy who fell through the cracks of heaven. His name is Kai. And tonight, the dark is going to learn how to bleed.",
+  "t": 41.028,
+  "end": 50.256
+ },
+ {
+  "i": 6,
+  "speaker": "NARR",
+  "text": "Below the floating districts of High Aetheris lies the Under-Silt, a graveyard of rusted gears, dripping pipes, and people the sky forgot.",
+  "t": 51.056,
+  "end": 60.962
+ },
+ {
+  "i": 7,
+  "speaker": "NARR",
+  "text": "The sun never reaches the cobblestones here. Only the gray ash drifting down from the nobles' forges, settling into every collar and every wound.",
+  "t": 61.242,
+  "end": 71.366
+ },
+ {
+  "i": 8,
+  "speaker": "KAI",
+  "text": "Easy. Just three more crates and Foreman Vance will finally sign off on the water rations.",
+  "t": 71.786,
+  "end": 76.674
+ },
+ {
+  "i": 9,
+  "speaker": "SYSTEM",
+  "text": "Notice: physical exertion threshold reached. Rank: F. Wing span: zero. Blade affinity: null. Daily labor credit adjusted by minus twelve percent due to low-output classification.",
+  "t": 77.094,
+  "end": 89.719
+ },
+ {
+  "i": 10,
+  "speaker": "KAI",
+  "text": "Twelve percent? I moved two tons of iron ore since dawn.",
+  "t": 90.139,
+  "end": 92.97
+ },
+ {
+  "i": 11,
+  "speaker": "VANCE",
+  "text": "Arguing with the System again, Wingless? You know the law. F-Rank bodies burn twice the air and produce half the spark. Be grateful they let you haul scrap instead of tossing you over the Rim.",
+  "t": 93.39,
+  "end": 105.628
+ },
+ {
+  "i": 12,
+  "speaker": "KAI",
+  "text": "The law doesn't haul crates, Vance. I do.",
+  "t": 106.048,
+  "end": 108.075
+ },
+ {
+  "i": 13,
+  "speaker": "VANCE",
+  "text": "Careful, boy. That mouth is going to get your rations cut to zero. Here, take the broken hilts down to the smelting pit. And wipe that look off your face.",
+  "t": 108.495,
+  "end": 118.733
+ },
+ {
+  "i": 14,
+  "speaker": "VANCE",
+  "text": "The Appraisal Trial is tomorrow. Your kind doesn't even belong on the terrace watching it.",
+  "t": 119.013,
+  "end": 124.42
+ },
+ {
+  "i": 15,
+  "speaker": "NARR",
+  "text": "Kai did not look down at his empty hands. He looked up past the smoke, past the rust, toward the glittering Spire piercing the clouds.",
+  "t": 124.84,
+  "end": 133.722
+ },
+ {
+  "i": 16,
+  "speaker": "NARR",
+  "text": "Seventeen years old. Every soul in the city already knew what the stone would say.",
+  "t": 134.002,
+  "end": 139.405
+ },
+ {
+  "i": 17,
+  "speaker": "NARR",
+  "text": "The next morning, the Spire of Judgment opened its iron gates. At the center of the arena stood the Monolith of Resonance, a thirty-foot pillar of white obsidian carved with runes that predated the first king.",
+  "t": 140.205,
+  "end": 154.638
+ },
+ {
+  "i": 18,
+  "speaker": "HERALD",
+  "text": "Step forward, initiates! Place your palm upon the monolith. Let the steel within your blood answer the call!",
+  "t": 155.058,
+  "end": 164.695
+ },
+ {
+  "i": 19,
+  "speaker": "SYSTEM",
+  "text": "Initiate Lyra Vale. Wing classification: ivory-crested, tier two. Blade form: sun-piercer rapier. Rank assigned: A-rank.",
+  "t": 165.115,
+  "end": 174.136
+ },
+ {
+  "i": 20,
+  "speaker": "NARR",
+  "text": "Rank S, the mythic blades, whispered to split clouds with a single breath. Rank A, the radiant, sworn protectors of the upper rings.",
+  "t": 174.556,
+  "end": 183.76
+ },
+ {
+  "i": 21,
+  "speaker": "NARR",
+  "text": "Ranks B and C, the soldiers, the enforcers, the hands that kept the lower tiers quiet. Ranks D and E, the laborers who still had the decency to sprout feathers of gray.",
+  "t": 184.04,
+  "end": 196.196
+ },
+ {
+  "i": 22,
+  "speaker": "NARR",
+  "text": "And beneath them all, a single red letter. F. Not a rank. A sentence.",
+  "t": 196.476,
+  "end": 201.675
+ },
+ {
+  "i": 23,
+  "speaker": "HERALD",
+  "text": "Next. Kai of Sector Nine.",
+  "t": 202.095,
+  "end": 206.24
+ },
+ {
+  "i": 24,
+  "speaker": "CROWD1",
+  "text": "Did he even bother bringing a scabbard?",
+  "t": 206.66,
+  "end": 209.217
+ },
+ {
+  "i": 25,
+  "speaker": "CROWD2",
+  "text": "Why waste the iron? Give him a broom!",
+  "t": 209.637,
+  "end": 212.258
+ },
+ {
+  "i": 26,
+  "speaker": "NARR",
+  "text": "Kai placed his scarred right hand against the cold obsidian. He closed his eyes.",
+  "t": 212.678,
+  "end": 218.345
+ },
+ {
+  "i": 27,
+  "speaker": "NARR",
+  "text": "He didn't pray for golden wings. He didn't pray for a radiant sword. He just prayed for something, anything, that would tell the world he was real.",
+  "t": 218.625,
+  "end": 227.955
+ },
+ {
+  "i": 28,
+  "speaker": "SYSTEM",
+  "text": "Error. Wing signature: none. Blade resonance: null. Warning: anomalous void detected. Defaulting classification. Rank: F. Designation: unworthy.",
+  "t": 228.375,
+  "end": 238.663
+ },
+ {
+  "i": 29,
+  "speaker": "KAI",
+  "text": "Tell me what it meant.",
+  "t": 239.083,
+  "end": 239.993
+ },
+ {
+  "i": 30,
+  "speaker": "GUARD",
+  "text": "Move, rat!",
+  "t": 240.413,
+  "end": 242.195
+ },
+ {
+  "i": 31,
+  "speaker": "KAI",
+  "text": "The System said anomalous void! I heard it! You all heard it!",
+  "t": 242.615,
+  "end": 245.665
+ },
+ {
+  "i": 32,
+  "speaker": "ARBITER",
+  "text": "There is no void in Aetheris. Only light, and the garbage that fails to reflect it.",
+  "t": 246.085,
+  "end": 254.053
+ },
+ {
+  "i": 33,
+  "speaker": "ARBITER",
+  "text": "Take him out. And mark his file. From today, Kai of Sector Nine is barred from the upper rings permanently.",
+  "t": 254.333,
+  "end": 263.457
+ },
+ {
+  "i": 34,
+  "speaker": "NARR",
+  "text": "People think discrimination is a sword held to your throat. It isn't. It's a thousand small doors closing silently before you even reach them.",
+  "t": 264.257,
+  "end": 274.595
+ },
+ {
+  "i": 35,
+  "speaker": "SYSTEM",
+  "text": "Access denied. Clean water reserves are restricted to Rank E and above. Medical aid denied. Priority queue requires winged citizenship.",
+  "t": 275.015,
+  "end": 284.367
+ },
+ {
+  "i": 36,
+  "speaker": "DARIUS",
+  "text": "Look who's still breathing the same air as us. The famous anomalous void.",
+  "t": 284.787,
+  "end": 288.923
+ },
+ {
+  "i": 37,
+  "speaker": "KAI",
+  "text": "I'm not looking for a fight, Darius. I'm just going home.",
+  "t": 289.343,
+  "end": 292.07
+ },
+ {
+  "i": 38,
+  "speaker": "DARIUS",
+  "text": "Home? You don't have a home, F-Rank. You have a crawlspace. Funny thing, the Arbiter mentioned you had a loud mouth today. Thought we'd teach you how to keep it shut.",
+  "t": 292.49,
+  "end": 301.274
+ },
+ {
+  "i": 39,
+  "speaker": "NARR",
+  "text": "A C-Rank broadsword moves faster than an unaugmented human eye can track. Kai had no wings to lift him. No System buff to harden his skin. Only instinct, and seventeen years of refusing to stay down.",
+  "t": 301.694,
+  "end": 316.475
+ },
+ {
+  "i": 40,
+  "speaker": "DARIUS",
+  "text": "Stay down, wingless. That's the only thing the System designed you to do.",
+  "t": 316.895,
+  "end": 320.861
+ },
+ {
+  "i": 41,
+  "speaker": "NARR",
+  "text": "Darius raised the bronze blade overhead. Light flared. Blinding, merciless, absolute. And in that frozen second, as the System's glowing red letters hovered over Kai's bleeding face,",
+  "t": 321.281,
+  "end": 334.675
+ },
+ {
+  "i": 42,
+  "speaker": "SYSTEM",
+  "text": "Warning: hostile termination imminent. No intervention authorized.",
+  "t": 335.095,
+  "end": 339.904
+ },
+ {
+  "i": 43,
+  "speaker": "NARR",
+  "text": "something inside the boy broke.",
+  "t": 340.324,
+  "end": 342.889
+ },
+ {
+  "i": 44,
+  "speaker": "KAI",
+  "text": "If the light won't claim me... then let the dark answer!",
+  "t": 343.309,
+  "end": 346.034
+ },
+ {
+  "i": 45,
+  "speaker": "NARR",
+  "text": "The puddles on the cobblestones stopped rippling. Then they turned black. Not muddy. Not shadowed. Absolute, light-drinking obsidian.",
+  "t": 346.834,
+  "end": 355.726
+ },
+ {
+  "i": 46,
+  "speaker": "DARIUS",
+  "text": "What is this? Hey, my sword! Why is my aura dying?",
+  "t": 356.146,
+  "end": 358.823
+ },
+ {
+  "i": 47,
+  "speaker": "NARR",
+  "text": "Every lantern in the alley went dark. Every glowing rune along the stone walls cracked and bled black mist. And from the shadow cast by Kai's own trembling hand, something rose.",
+  "t": 359.243,
+  "end": 371.762
+ },
+ {
+  "i": 48,
+  "speaker": "SYSTEM",
+  "text": "Warning. Warning. Unrecognized entity. Code: error zero zero zero. Blade signature exceeds measurement.",
+  "t": 372.182,
+  "end": 380.026
+ },
+ {
+  "i": 49,
+  "speaker": "EREBUS",
+  "text": "Seventeen years beneath their heels... and only now do you call my name?",
+  "t": 380.446,
+  "end": 388.122
+ },
+ {
+  "i": 50,
+  "speaker": "KAI",
+  "text": "Who... what are you?",
+  "t": 388.542,
+  "end": 389.462
+ },
+ {
+  "i": 51,
+  "speaker": "EREBUS",
+  "text": "I am what the sky buried before it learned to fly. I am the shadow they fear to cast. I am Erebus.",
+  "t": 389.882,
+  "end": 399.302
+ },
+ {
+  "i": 52,
+  "speaker": "NARR",
+  "text": "Kai stood slowly. The wind swirled around him in a silent vortex.",
+  "t": 399.722,
+  "end": 404.779
+ },
+ {
+  "i": 53,
+  "speaker": "DARIUS",
+  "text": "Stay back! I'm C-Rank! I'll...",
+  "t": 405.199,
+  "end": 406.762
+ },
+ {
+  "i": 54,
+  "speaker": "NARR",
+  "text": "Kai didn't even step forward. He raised Erebus by two inches. The shadow along the blade's edge caught the bronze broadsword and devoured it whole.",
+  "t": 407.183,
+  "end": 416.862
+ },
+ {
+  "i": 55,
+  "speaker": "DARIUS",
+  "text": "My sword... it's gone...",
+  "t": 417.282,
+  "end": 418.506
+ },
+ {
+  "i": 56,
+  "speaker": "SYSTEM",
+  "text": "Re-evaluation initiated. Host: Kai. Wing span: zero. Blade form: Erebus, primordial shadow. Previous classification deleted.",
+  "t": 418.926,
+  "end": 428.752
+ },
+ {
+  "i": 57,
+  "speaker": "KAI",
+  "text": "You wanted to know what the anomalous void was? You're looking at it.",
+  "t": 429.172,
+  "end": 432.473
+ },
+ {
+  "i": 58,
+  "speaker": "NARR",
+  "text": "Darius fled before Kai could even lower the blade. By midnight, every sensor along the Spire of Judgment was screaming in silent alarm.",
+  "t": 433.273,
+  "end": 442.897
+ },
+ {
+  "i": 59,
+  "speaker": "NARR",
+  "text": "In a room lined with gold and marble, the High Arbiter stood frozen before a shattering crystal screen.",
+  "t": 443.177,
+  "end": 450.009
+ },
+ {
+  "i": 60,
+  "speaker": "ARBITER",
+  "text": "That's impossible. The Shadow Blades were erased three centuries ago.",
+  "t": 450.429,
+  "end": 457.449
+ },
+ {
+  "i": 61,
+  "speaker": "NARR",
+  "text": "And miles below, standing alone on the rusted edge of Sector Nine, Kai looked up at the glowing rings of High Aetheris.",
+  "t": 457.869,
+  "end": 466.068
+ },
+ {
+  "i": 62,
+  "speaker": "NARR",
+  "text": "No wings spread from his shoulders. No golden crest burned on his chest. Only a black sword humming softly against the rain, and a new line of text hovering silently in the dark.",
+  "t": 466.348,
+  "end": 478.581
+ },
+ {
+  "i": 63,
+  "speaker": "SYSTEM",
+  "text": "New quest assigned: shatter the sky.",
+  "t": 479.001,
+  "end": 481.89
+ },
+ {
+  "i": 64,
+  "speaker": "NARR",
+  "text": "End of Episode One.",
+  "t": 482.31,
+  "end": 484.111
+ }
+]

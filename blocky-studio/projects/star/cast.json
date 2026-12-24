@@ -1,0 +1,238 @@
+{
+ "me": {
+  "skin": "#e8b48e",
+  "hair": {
+   "style": "animeSwept",
+   "color": "#2a1e1a",
+   "accent": "#4a3a30"
+  },
+  "iris": "#3a6ab0",
+  "headScale": 1.06,
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#2b2f3a",
+    "trim": "#1d2029"
+   },
+   "sleeves": {
+    "color": "#2b2f3a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#3d5f92",
+    "length": 1,
+    "shoes": "#f2f2f2"
+   }
+  },
+  "wear": {
+   "hood": "#2b2f3a",
+   "strings": "#eeeeee",
+   "pocket": "#2f3440",
+   "hem": "#1d2029",
+   "cuffs": "#1d2029",
+   "rolled": "#5577aa",
+   "shoes": {
+    "color": "#f4f4f4",
+    "sole": "#e6e1d6",
+    "laces": "#ffffff",
+    "stripe": "#e0383a"
+   },
+   "watch": "#2a2a30"
+  }
+ },
+ "meRoom": {
+  "skin": "#e8b48e",
+  "hair": {
+   "style": "animeSwept",
+   "color": "#2a1e1a",
+   "accent": "#4a3a30"
+  },
+  "iris": "#3a6ab0",
+  "headScale": 1.06,
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#2b2f3a",
+    "trim": "#1d2029"
+   },
+   "sleeves": {
+    "color": "#2b2f3a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#3d5f92",
+    "length": 1,
+    "shoes": "#f2f2f2"
+   }
+  },
+  "wear": {
+   "hood": "#2b2f3a",
+   "strings": "#b8bcc4",
+   "pocket": "#2f3440",
+   "hem": "#1d2029",
+   "cuffs": "#1d2029",
+   "rolled": "#5577aa",
+   "shoes": {
+    "color": "#f4f4f4",
+    "sole": "#e6e1d6",
+    "laces": "#ffffff",
+    "stripe": "#e0383a"
+   },
+   "watch": "#2a2a30",
+   "headset": {
+    "color": "#1c1c22",
+    "glow": "#38d8ff"
+   }
+  }
+ },
+ "blaze": {
+  "skin": "#c98a5e",
+  "hair": {
+   "style": "cap",
+   "color": "#1a1a1a",
+   "accent": "#e8402e"
+  },
+  "iris": "#5a3a22",
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#d8362e"
+   },
+   "sleeves": {
+    "color": "#d8362e",
+    "length": 1
+   },
+   "legs": {
+    "color": "#22232a",
+    "length": 1,
+    "shoes": "#1a1a1a"
+   }
+  },
+  "wear": {
+   "puffer": "#d8362e",
+   "hood": "#b82a24",
+   "rolled": "#2c2d36",
+   "shoes": {
+    "color": "#1c1c20",
+    "sole": "#f4f2ea",
+    "stripe": "#e8402e"
+   }
+  }
+ },
+ "volt": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#e8c84a"
+  },
+  "iris": "#4a8a3a",
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#1e3a8a",
+    "strip": "#f2c230",
+    "trim": "#f2c230"
+   },
+   "sleeves": {
+    "color": "#f2f0e8",
+    "length": 1
+   },
+   "legs": {
+    "color": "#5a6a3a",
+    "length": 1,
+    "shoes": "#f2f2f2"
+   }
+  },
+  "wear": {
+   "collar": "#f2c230",
+   "cuffs": "#f2c230",
+   "hem": "#f2c230",
+   "belt": {
+    "color": "#3a2a1e"
+   },
+   "cargo": "#56663a",
+   "shoes": {
+    "color": "#f2c230",
+    "sole": "#f8f6f0",
+    "stripe": "#1e3a8a"
+   }
+  }
+ },
+ "pixel": {
+  "skin": "#8a5a3e",
+  "hair": {
+   "style": "ponytail",
+   "color": "#1c1418",
+   "accent": "#e85a9a"
+  },
+  "iris": "#3a2a20",
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#e86aa8",
+    "trim": "#c84a88"
+   },
+   "sleeves": {
+    "color": "#e86aa8",
+    "length": 1
+   },
+   "legs": {
+    "color": "#8a8e98",
+    "length": 1,
+    "shoes": "#ffffff"
+   }
+  },
+  "wear": {
+   "hood": "#e86aa8",
+   "strings": "#ffffff",
+   "pocket": "#ec7ab2",
+   "hem": "#c84a88",
+   "cuffs": "#c84a88",
+   "rolled": "#9a9ea8",
+   "shoes": {
+    "color": "#ffffff",
+    "sole": "#f0a0c8",
+    "stripe": "#7a4ad8"
+   },
+   "backpack": "#7a4ad8"
+  }
+ },
+ "rook": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "curly",
+   "color": "#5a3a22"
+  },
+  "iris": "#3a5a7a",
+  "glasses": "#1a1a1a",
+  "outfit": {
+   "torso": {
+    "kind": "zip",
+    "color": "#1f8a8a",
+    "yoke": "#166a6a",
+    "zip": "#d8d8e0"
+   },
+   "sleeves": {
+    "color": "#1f8a8a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#2a2a30",
+    "length": 1,
+    "shoes": "#2a2a30"
+   }
+  },
+  "wear": {
+   "zip": "#d8d8e0",
+   "collar": "#166a6a",
+   "cuffs": "#166a6a",
+   "hem": "#166a6a",
+   "backpack": "#f28a2a",
+   "shoes": {
+    "color": "#2a2a30",
+    "sole": "#f28a2a",
+    "stripe": "#1f8a8a"
+   }
+  }
+ }
+}

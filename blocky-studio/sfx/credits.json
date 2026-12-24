@@ -1,0 +1,602 @@
+{
+ "pop": {
+  "title": "cartoon poppyup appearances -0003.aiff",
+  "creator": "martian",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/martian/sounds/19286",
+  "source": "freesound",
+  "query": "pop cartoon",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "check": "event stands 108 dB above the quiet parts, at 0.40 s"
+ },
+ "drip": {
+  "title": "Water_drop_9.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/166325",
+  "source": "freesound",
+  "query": "water drip single",
+  "kind": "oneshot",
+  "seconds": 0.47,
+  "check": "event stands 78 dB above the quiet parts, at 0.22 s"
+ },
+ "thunder": {
+  "title": "Thunder Clap",
+  "creator": "DaniloSFX",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DaniloSFX/sounds/672776",
+  "source": "freesound",
+  "query": "thunder clap",
+  "kind": "oneshot",
+  "seconds": 4.0,
+  "check": "event stands 47 dB above the quiet parts, at 0.15 s"
+ },
+ "splash": {
+  "title": "Water splash, emptying a bucket 1",
+  "creator": "wormer2",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/wormer2/sounds/415668",
+  "source": "freesound",
+  "query": "water splash bucket",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 57 dB above the quiet parts, at 0.55 s"
+ },
+ "rain_light": {
+  "title": "Light rain falling at night in Hawaii",
+  "creator": "Sassaby",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Sassaby/sounds/400178",
+  "source": "freesound",
+  "query": "light rain",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.2 dB"
+ },
+ "rain_heavy": {
+  "title": "Heavy rain_clear recording",
+  "creator": "dersinnsspace",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/dersinnsspace/sounds/435221",
+  "source": "freesound",
+  "query": "heavy rain downpour",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 0.7 dB"
+ },
+ "fire": {
+  "title": "fire crackles",
+  "creator": "florianreichelt",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/florianreichelt/sounds/563766",
+  "source": "freesound",
+  "query": "fire crackling",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.7 dB"
+ },
+ "crowd_panic": {
+  "title": "Crowd Screaming",
+  "creator": "DigestContent",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DigestContent/sounds/459101",
+  "source": "freesound",
+  "query": "crowd panic screaming",
+  "kind": "loop",
+  "seconds": 11.73,
+  "check": "loudness spread 1.1 dB"
+ },
+ "crowd_cheer": {
+  "title": "Short Crowd Cheer 2.flac",
+  "creator": "qubodup",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/qubodup/sounds/182572",
+  "source": "freesound",
+  "query": "crowd cheering",
+  "kind": "loop",
+  "seconds": 5.13,
+  "check": "loudness spread 1.9 dB"
+ },
+ "hiss": {
+  "title": "Steam.wav",
+  "creator": "SukritSen",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SukritSen/sounds/398077",
+  "source": "freesound",
+  "query": "steam hiss",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 48 dB above the quiet parts, at 0.53 s"
+ },
+ "wind_high": {
+  "title": "wind_high",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "wing_burst": {
+  "title": "wing_burst",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sword_shing": {
+  "title": "sword_shing",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "metal_clank": {
+  "title": "metal_clank",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gear_grind": {
+  "title": "gear_grind",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "gate_creak": {
+  "title": "gate_creak",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gate_slam": {
+  "title": "gate_slam",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "boom_low": {
+  "title": "boom_low",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chime_gold": {
+  "title": "chime_gold",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "bell_toll": {
+  "title": "bell_toll",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rune_hum": {
+  "title": "rune_hum",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "sys_open": {
+  "title": "sys_open",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_blip": {
+  "title": "sys_blip",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_error": {
+  "title": "sys_error",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "sys_glitch": {
+  "title": "sys_glitch",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "crowd_murmur": {
+  "title": "crowd_murmur",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "crowd_laugh": {
+  "title": "crowd_laugh",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "void_drone": {
+  "title": "void_drone",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "shadow_rise": {
+  "title": "shadow_rise",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "mist_hiss": {
+  "title": "mist_hiss",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "glass_shatter": {
+  "title": "glass_shatter",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "lantern_out": {
+  "title": "lantern_out",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "alarm_pulse": {
+  "title": "alarm_pulse",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "blade_hum": {
+  "title": "blade_hum",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "devour": {
+  "title": "devour",
+  "creator": "synthesised (projects/aetheris/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "city_amb": {
+  "title": "city_amb",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "kitchen_amb": {
+  "title": "kitchen_amb",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "soup_bubble": {
+  "title": "soup_bubble",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "cosmic_hum": {
+  "title": "cosmic_hum",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "ice_crackle": {
+  "title": "ice_crackle",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "cricket": {
+  "title": "cricket",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "heartbeat": {
+  "title": "heartbeat",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "wood_snap": {
+  "title": "wood_snap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "glint_ting": {
+  "title": "glint_ting",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rank_rip": {
+  "title": "rank_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rank_return": {
+  "title": "rank_return",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "cage_slam": {
+  "title": "cage_slam",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "dirt_thud": {
+  "title": "dirt_thud",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "string_zip": {
+  "title": "string_zip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "string_snap": {
+  "title": "string_snap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "collar_rip": {
+  "title": "collar_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gold_burst": {
+  "title": "gold_burst",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "mask_rip": {
+  "title": "mask_rip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "wall_crash": {
+  "title": "wall_crash",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chain_rattle": {
+  "title": "chain_rattle",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "card_flip": {
+  "title": "card_flip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "ice_freeze": {
+  "title": "ice_freeze",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "gravity_flip": {
+  "title": "gravity_flip",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "catch_slap": {
+  "title": "catch_slap",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "rod_smash": {
+  "title": "rod_smash",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "power_down": {
+  "title": "power_down",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "phone_buzz": {
+  "title": "phone_buzz",
+  "creator": "synthesised (projects/heartbeat/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "evil_laugh": {
+  "title": "evil_laugh",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "baby_giggle": {
+  "title": "baby_giggle",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "family_laugh": {
+  "title": "family_laugh",
+  "creator": "spoken by Kokoro (projects/heartbeat/make_laughs.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "station_amb": {
+  "title": "station_amb",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "wind_low": {
+  "title": "wind_low",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "layer"
+ },
+ "footsteps_wet": {
+  "title": "footsteps_wet",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "door_slam": {
+  "title": "door_slam",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "lock_click": {
+  "title": "lock_click",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "train_depart": {
+  "title": "train_depart",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chime_station": {
+  "title": "chime_station",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "tube_buzz": {
+  "title": "tube_buzz",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "heartbeat_slow": {
+  "title": "heartbeat_slow",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "dissolve": {
+  "title": "dissolve",
+  "creator": "synthesised (projects/unseen/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "notif_ding": {
+  "title": "notif_ding",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "boing": {
+  "title": "boing",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "squeak": {
+  "title": "squeak",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "chair_clatter": {
+  "title": "chair_clatter",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ },
+ "foam_flop": {
+  "title": "foam_flop",
+  "creator": "synthesised (projects/falls/make_sfx.py)",
+  "licence": "original",
+  "source": "synth",
+  "kind": "oneshot"
+ }
+}

@@ -1,0 +1,6667 @@
+{
+ "audio": "audio/falls.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [
+  "Veer"
+ ],
+ "sfx": [],
+ "endHoldFrames": 150,
+ "shots": [
+  {
+   "id": "01_street",
+   "cueT": 0.001,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      16.4,
+      0.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        16.4,
+        0.5
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        11.25,
+        0.5
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       10.86,
+       3.43,
+       8.71
+      ],
+      "target": [
+       15.6,
+       2.1,
+       0.5
+      ]
+     },
+     {
+      "f": 63,
+      "pos": [
+       5.92,
+       3.37,
+       8.35
+      ],
+      "target": [
+       10.45,
+       2.1,
+       0.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 8,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        14.16,
+        6.4,
+        0.5
+       ],
+       "at": 22,
+       "kind": 0
+      }
+     ],
+     "size": 0.8,
+     "life": 30
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "notif_ding",
+     "at": 22,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "02_walker",
+   "cue": 4,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      11.25,
+      0.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        11.25,
+        0.5
+       ]
+      },
+      {
+       "f": 35,
+       "pos": [
+        8.38,
+        0.5
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       6.01,
+       4.54,
+       5.22
+      ],
+      "target": [
+       11.25,
+       3.3,
+       0.5
+      ]
+     },
+     {
+      "f": 34,
+      "pos": [
+       3.33,
+       4.5,
+       5.05
+      ],
+      "target": [
+       8.38,
+       3.3,
+       0.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "02b_grin",
+   "cueT": 3.3,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      8.38,
+      0.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 14,
+       "v": "aSparkle"
+      },
+      {
+       "f": 24,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "phoneJolt",
+       "at": 12
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        8.38,
+        0.5
+       ]
+      },
+      {
+       "f": 41,
+       "pos": [
+        5.05,
+        0.5
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       3.89,
+       4.9,
+       2.89
+      ],
+      "target": [
+       8.38,
+       4.0,
+       0.5
+      ]
+     },
+     {
+      "f": 40,
+      "pos": [
+       0.71,
+       4.87,
+       2.81
+      ],
+      "target": [
+       5.05,
+       4.0,
+       0.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        6.8100000000000005,
+        5.9,
+        0.0
+       ],
+       "at": 12,
+       "kind": 1
+      }
+     ],
+     "size": 0.7,
+     "life": 24
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "notif_ding",
+     "at": 12,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "03_pit",
+   "cue": 9,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      5.05,
+      0.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      },
+      {
+       "f": 20,
+       "v": "aShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "flail",
+       "at": 21
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        5.05,
+        0,
+        0.5
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        3.4,
+        0,
+        0.5
+       ]
+      },
+      {
+       "f": 23,
+       "pos": [
+        2.8,
+        -0.4,
+        0.5
+       ]
+      },
+      {
+       "f": 29,
+       "pos": [
+        2.2,
+        -5.4,
+        0.5
+       ]
+      }
+     ],
+     "show": [
+      0,
+      30
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.56,
+       4.27,
+       7.35
+      ],
+      "target": [
+       3.4,
+       2.3,
+       0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.48080000000000006,
+       4.2306,
+       7.213
+      ],
+      "target": [
+       3.4,
+       2.3,
+       0.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "spray",
+     "pos": [
+      2.0,
+      -2.0,
+      0.5
+     ],
+     "start": 29,
+     "kind": "drops",
+     "count": 50,
+     "up": 1.1,
+     "spread": 1.6,
+     "life": 34,
+     "size": 0.42
+    },
+    {
+     "type": "spray",
+     "pos": [
+      2.0,
+      -2.0,
+      0.5
+     ],
+     "start": 31,
+     "kind": "drops",
+     "count": 26,
+     "up": 0.7,
+     "spread": 2.2,
+     "life": 30,
+     "size": 0.3
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "whoosh_short",
+     "at": 20,
+     "gain": -10
+    },
+    {
+     "type": "splash",
+     "at": 29,
+     "gain": 4
+    }
+   ]
+  },
+  {
+   "id": "03b_popup",
+   "cueT": 6.2,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      2.0,
+      0.5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aDeadpan"
+      },
+      {
+       "f": 37,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneJolt",
+       "at": -6
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        2.0,
+        -6.8,
+        0.5
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        2.0,
+        -6.8,
+        0.5
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        2.0,
+        -2.9,
+        0.5
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        2.0,
+        -3.35,
+        0.5
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        2.0,
+        -3.15,
+        0.5
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.38,
+       2.1,
+       5.31
+      ],
+      "target": [
+       2.0,
+       0.85,
+       0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.3386,
+       2.0625,
+       5.165699999999999
+      ],
+      "target": [
+       2.0,
+       0.85,
+       0.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "spray",
+     "pos": [
+      2.0,
+      0.2,
+      0.5
+     ],
+     "start": 22,
+     "kind": "drops",
+     "count": 16,
+     "up": 0.35,
+     "spread": 1.2,
+     "life": 24,
+     "size": 0.26
+    },
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        2.6,
+        3.2,
+        0.5
+       ],
+       "at": 37,
+       "kind": 1
+      }
+     ],
+     "size": 0.8,
+     "life": 30
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": 21,
+     "gain": -8
+    },
+    {
+     "type": "notif_ding",
+     "at": 37,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "04_run",
+   "cue": 12,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "jogger",
+     "pos": [
+      29.94,
+      2.9
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        29.94,
+        2.9
+       ]
+      },
+      {
+       "f": 25,
+       "pos": [
+        19.44,
+        2.9
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       21.98,
+       4.19,
+       7.13
+      ],
+      "target": [
+       29.94,
+       2.6,
+       2.9
+      ]
+     },
+     {
+      "f": 24,
+      "pos": [
+       11.48,
+       4.19,
+       7.13
+      ],
+      "target": [
+       19.44,
+       2.6,
+       2.9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "footsteps_wet",
+     "at": 0,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "04b_pole",
+   "cueT": 9.05,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "jogger",
+     "pos": [
+      19.86,
+      2.9
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      },
+      {
+       "f": 3,
+       "v": "aHurtShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": -20
+      },
+      {
+       "clip": "phoneLook",
+       "at": -20
+      },
+      {
+       "clip": "hitBack",
+       "at": 3
+      },
+      {
+       "clip": "sprawl",
+       "at": 15
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        19.86,
+        0,
+        2.9
+       ]
+      },
+      {
+       "f": 3,
+       "pos": [
+        18.6,
+        0,
+        2.9
+       ]
+      },
+      {
+       "f": 7,
+       "pos": [
+        19.6,
+        0.6,
+        2.9
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        20.0,
+        0,
+        2.9
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 3,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 6,
+       "v": [
+        -20,
+        0
+       ]
+      },
+      {
+       "f": 14,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 17,
+       "v": [
+        -84,
+        0
+       ]
+      },
+      {
+       "f": 20,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5,
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       16.99,
+       4.16,
+       10.33
+      ],
+      "target": [
+       19.4,
+       2.5,
+       2.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       17.0382,
+       4.1268,
+       10.1814
+      ],
+      "target": [
+       19.4,
+       2.5,
+       2.9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "dustBurst",
+     "pos": [
+      18.4,
+      4.6,
+      2.9
+     ],
+     "start": 3,
+     "count": 10,
+     "size": 1.1,
+     "life": 18,
+     "color": "#e8e4dc"
+    },
+    {
+     "type": "burst",
+     "pos": [
+      18.3,
+      4.8,
+      3.2
+     ],
+     "start": 3,
+     "size": 2.4,
+     "life": 6,
+     "kind": "radial",
+     "color": "#fff6d8"
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -20
+    },
+    {
+     "type": "metal_clank",
+     "at": 3,
+     "gain": -6
+    },
+    {
+     "type": "boing",
+     "at": 3,
+     "gain": -6
+    },
+    {
+     "type": "body_fall",
+     "at": 14,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "04c_dizzy",
+   "cueT": 10.2,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "jogger",
+     "pos": [
+      20.0,
+      2.9
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": 14,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": -30
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        20.0,
+        0,
+        2.9
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       18.17,
+       4.39,
+       4.87
+      ],
+      "target": [
+       22.6,
+       0.6,
+       2.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       18.3029,
+       4.2763,
+       4.8109
+      ],
+      "target": [
+       22.6,
+       0.6,
+       2.9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "dizzy",
+     "pos": [
+      24.1,
+      1.7,
+      2.9
+     ],
+     "start": -30,
+     "life": 70,
+     "radius": 0.85
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        22.6,
+        0.05,
+        5.6
+       ],
+       "rot": [
+        0,
+        35,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "glint_ting",
+     "at": 4,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "04d_dizzy_face",
+   "cueT": 11.2,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "jogger",
+     "pos": [
+      20.0,
+      2.9
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": -30
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        20.0,
+        0,
+        2.9
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       21.03,
+       4.27,
+       5.06
+      ],
+      "target": [
+       23.6,
+       0.8,
+       2.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       21.107100000000003,
+       4.1659,
+       4.9952
+      ],
+      "target": [
+       23.6,
+       0.8,
+       2.9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "dizzy",
+     "pos": [
+      24.1,
+      1.7,
+      2.9
+     ],
+     "start": -60,
+     "life": 72,
+     "radius": 0.85
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "glint_ting",
+     "at": 6,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "05_table",
+   "cue": 16,
+   "set": "diningRoom",
+   "look": "FL_HOME",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     1
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "lamp": false
+   },
+   "actors": [
+    {
+     "character": "eater",
+     "pos": [
+      2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "eatPhoneL",
+       "at": 0
+      }
+     ],
+     "prop": "phone",
+     "propL": "teaspoon"
+    },
+    {
+     "character": "mom",
+     "pos": [
+      -2.4,
+      -4.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": -7
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.57,
+       5.02,
+       -4.33
+      ],
+      "target": [
+       1.6,
+       2.6,
+       2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.3609,
+       4.9474,
+       -4.1281
+      ],
+      "target": [
+       1.6,
+       2.6,
+       2.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        -2.4,
+        6.4,
+        -4.1
+       ],
+       "at": 6,
+       "kind": 1
+      },
+      {
+       "pos": [
+        2.4,
+        6.4,
+        4.1
+       ],
+       "at": 18,
+       "kind": 2
+      },
+      {
+       "pos": [
+        -2.4,
+        6.4,
+        4.1
+       ],
+       "at": 26,
+       "kind": 0
+      }
+     ],
+     "size": 0.8,
+     "life": 24
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kitchen_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "notif_ding",
+     "at": 6,
+     "gain": -14
+    },
+    {
+     "type": "notif_ding",
+     "at": 18,
+     "gain": -15
+    },
+    {
+     "type": "notif_ding",
+     "at": 26,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "06_spoon",
+   "cueT": 13.5,
+   "set": "diningRoom",
+   "look": "FL_HOME",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     1
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "lamp": false
+   },
+   "actors": [
+    {
+     "character": "eater",
+     "pos": [
+      2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 12,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "eatPhoneL",
+       "at": 0
+      }
+     ],
+     "prop": "phone",
+     "propL": "teaspoon"
+    },
+    {
+     "character": "mom",
+     "pos": [
+      -2.4,
+      -4.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": -7
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.6,
+       4.33,
+       -1.44
+      ],
+      "target": [
+       2.4,
+       3.2,
+       4.1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.504,
+       4.2961,
+       -1.2738
+      ],
+      "target": [
+       2.4,
+       3.2,
+       4.1
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "kitchen_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 12,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "06b_tip",
+   "cueT": 14.75,
+   "set": "diningRoom",
+   "look": "FL_HOME",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     1
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "lamp": false,
+    "tip": [
+     {
+      "f": 2,
+      "v": 0
+     },
+     {
+      "f": 7,
+      "v": 16
+     },
+     {
+      "f": 11,
+      "v": 48
+     },
+     {
+      "f": 14,
+      "v": 88
+     },
+     {
+      "f": 17,
+      "v": 81
+     },
+     {
+      "f": 20,
+      "v": 88
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "eater",
+     "pos": [
+      2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      },
+      {
+       "f": 3,
+       "v": "aShock"
+      },
+      {
+       "f": 28,
+       "v": "aDeadpan"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "eatPhoneL",
+       "at": -40
+      },
+      {
+       "clip": "tipBack",
+       "at": 3
+      }
+     ],
+     "air": [
+      {
+       "f": 2,
+       "pos": [
+        2.4,
+        0.0,
+        4.1
+       ]
+      },
+      {
+       "f": 7,
+       "pos": [
+        2.4,
+        0.289,
+        4.141
+       ]
+      },
+      {
+       "f": 11,
+       "pos": [
+        2.4,
+        0.78,
+        4.447
+       ]
+      },
+      {
+       "f": 14,
+       "pos": [
+        2.4,
+        1.049,
+        5.113
+       ]
+      },
+      {
+       "f": 17,
+       "pos": [
+        2.4,
+        1.037,
+        4.986
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        2.4,
+        1.049,
+        5.113
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 2,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 7,
+       "v": [
+        -16,
+        0
+       ]
+      },
+      {
+       "f": 11,
+       "v": [
+        -48,
+        0
+       ]
+      },
+      {
+       "f": 14,
+       "v": [
+        -88,
+        0
+       ]
+      },
+      {
+       "f": 17,
+       "v": [
+        -81,
+        0
+       ]
+      },
+      {
+       "f": 20,
+       "v": [
+        -88,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0,
+     "prop": "phone",
+     "propL": "teaspoon"
+    },
+    {
+     "character": "mom",
+     "pos": [
+      -2.4,
+      -4.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": -7
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.5,
+       5.89,
+       0.52
+      ],
+      "target": [
+       2.4,
+       1.7,
+       5.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.438,
+       5.8062,
+       0.6276
+      ],
+      "target": [
+       2.4,
+       1.7,
+       5.9
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "dustBurst",
+     "pos": [
+      2.4,
+      0.6,
+      8.0
+     ],
+     "start": 14,
+     "count": 8,
+     "size": 1.0,
+     "life": 18,
+     "color": "#e8dccb"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kitchen_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "chair_clatter",
+     "at": 2,
+     "gain": -4
+    },
+    {
+     "type": "body_fall",
+     "at": 14,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "07_shower",
+   "cue": 20,
+   "set": "bathroom",
+   "look": "FL_BATH",
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bather",
+     "pos": [
+      -4.2,
+      -5.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneLook",
+       "at": 0
+      }
+     ],
+     "y": 0.25,
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.49,
+       4.59,
+       1.42
+      ],
+      "target": [
+       -4.2,
+       3.55,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.61985,
+       4.553599999999999,
+       1.1953
+      ],
+      "target": [
+       -4.2,
+       3.55,
+       -5.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 380,
+     "box": [
+      2.4,
+      7.6,
+      2.2
+     ],
+     "centre": [
+      -4.8,
+      4.3,
+      -5.9
+     ],
+     "length": 1.0,
+     "width": 0.022
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -4.8,
+      4.5,
+      -5.4
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 5,
+     "size": 5,
+     "period": 120,
+     "color": "#f4f6f8"
+    },
+    {
+     "type": "thing",
+     "kind": "soap",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.8,
+        0.39,
+        -3.7
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "07b_ping",
+   "cueT": 17.7,
+   "set": "bathroom",
+   "look": "FL_BATH",
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bather",
+     "pos": [
+      -4.2,
+      -5.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 6,
+       "v": "aTriumph"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneLook",
+       "at": -30
+      },
+      {
+       "clip": "phoneJolt",
+       "at": 4
+      }
+     ],
+     "y": 0.25,
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.05,
+       4.99,
+       -0.18
+      ],
+      "target": [
+       -4.2,
+       4.25,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.12525,
+       4.9641,
+       -0.3487
+      ],
+      "target": [
+       -4.2,
+       4.25,
+       -5.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 380,
+     "box": [
+      2.4,
+      7.6,
+      2.2
+     ],
+     "centre": [
+      -4.8,
+      4.3,
+      -5.9
+     ],
+     "length": 1.0,
+     "width": 0.022
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -4.8,
+      4.5,
+      -5.4
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 5,
+     "size": 5,
+     "period": 120,
+     "color": "#f4f6f8"
+    },
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        -4.6,
+        6.1,
+        -4.6
+       ],
+       "at": 2,
+       "kind": 3
+      }
+     ],
+     "size": 0.7,
+     "life": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "notif_ding",
+     "at": 2,
+     "gain": -13
+    }
+   ]
+  },
+  {
+   "id": "07c_slip",
+   "cueT": 18.9,
+   "set": "bathroom",
+   "look": "FL_BATH",
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bather",
+     "pos": [
+      -4.2,
+      -5.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aTriumph"
+      },
+      {
+       "f": 10,
+       "v": "aShock"
+      },
+      {
+       "f": 32,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "slipUp",
+       "at": 10
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        -4.2,
+        0.25,
+        -5.0
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        -4.0,
+        0.25,
+        -4.0
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        -4.0,
+        0.25,
+        -2.4
+       ]
+      },
+      {
+       "f": 28,
+       "pos": [
+        -4.0,
+        0.25,
+        -2.2
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 10,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 14,
+       "v": [
+        -24,
+        0
+       ]
+      },
+      {
+       "f": 22,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 25,
+       "v": [
+        -84,
+        0
+       ]
+      },
+      {
+       "f": 28,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.21,
+       3.92,
+       1.99
+      ],
+      "target": [
+       -4.0,
+       2.4,
+       -3.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.1258,
+       3.8895999999999997,
+       1.8742
+      ],
+      "target": [
+       -4.0,
+       2.4,
+       -3.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 380,
+     "box": [
+      2.4,
+      7.6,
+      2.2
+     ],
+     "centre": [
+      -4.8,
+      4.3,
+      -5.9
+     ],
+     "length": 1.0,
+     "width": 0.022
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -4.8,
+      4.5,
+      -5.4
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 5,
+     "size": 5,
+     "period": 120,
+     "color": "#f4f6f8"
+    },
+    {
+     "type": "thing",
+     "kind": "soap",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.8,
+        0.39,
+        -3.7
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      },
+      {
+       "f": 10,
+       "pos": [
+        -3.8,
+        0.39,
+        -3.7
+       ],
+       "rot": [
+        0,
+        20,
+        0
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -3.3,
+        0.5,
+        0.2
+       ],
+       "rot": [
+        0,
+        380,
+        0
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        -2.8,
+        0.39,
+        3.2
+       ],
+       "rot": [
+        0,
+        700,
+        0
+       ],
+       "ease": "easeOutCubic"
+      }
+     ]
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 10,
+       "pos": [
+        -3.6,
+        3.6,
+        -3.4
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -3.4,
+        8.0,
+        -2.4
+       ],
+       "rot": [
+        420,
+        60,
+        30
+       ],
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 32,
+       "pos": [
+        -3.0,
+        0.42,
+        -0.8
+       ],
+       "rot": [
+        900,
+        120,
+        0
+       ],
+       "ease": "easeInQuad"
+      }
+     ]
+    },
+    {
+     "type": "spray",
+     "pos": [
+      -4.0,
+      1.0,
+      -3.6
+     ],
+     "start": 22,
+     "kind": "bubbles",
+     "count": 34,
+     "up": 0.22,
+     "spread": 1.8,
+     "life": 44,
+     "size": 0.5
+    },
+    {
+     "type": "spray",
+     "pos": [
+      -4.0,
+      0.6,
+      -3.4
+     ],
+     "start": 22,
+     "kind": "drops",
+     "count": 26,
+     "up": 0.5,
+     "spread": 1.6,
+     "life": 24,
+     "size": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "squeak",
+     "at": 10,
+     "gain": -6
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 12,
+     "gain": -12
+    },
+    {
+     "type": "body_fall",
+     "at": 22,
+     "gain": -5
+    },
+    {
+     "type": "click",
+     "at": 32,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "07d_floor",
+   "cueT": 20.1,
+   "set": "bathroom",
+   "look": "FL_BATH",
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bather",
+     "pos": [
+      -4.0,
+      -2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": 0
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        -4.0,
+        0.25,
+        -2.2
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.81,
+       5.41,
+       1.01
+      ],
+      "target": [
+       -4.0,
+       0.6,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.8457,
+       5.2657,
+       0.8417
+      ],
+      "target": [
+       -4.0,
+       0.6,
+       -4.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "spray",
+     "pos": [
+      -4.0,
+      0.8,
+      -4.2
+     ],
+     "start": -10,
+     "kind": "bubbles",
+     "count": 40,
+     "up": 0.06,
+     "spread": 1.6,
+     "life": 60,
+     "size": 0.55
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -4.8,
+      4.5,
+      -5.4
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 5,
+     "size": 5,
+     "period": 120,
+     "color": "#f4f6f8"
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.0,
+        0.42,
+        -0.8
+       ],
+       "rot": [
+        0,
+        30,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -16
+    },
+    {
+     "type": "pop_soft",
+     "at": 12,
+     "gain": -15
+    }
+   ]
+  },
+  {
+   "id": "08a_pit",
+   "cue": 24,
+   "set": "phoneStreet",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walker",
+     "pos": [
+      2.0,
+      0.5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aDeadpan"
+      },
+      {
+       "f": 24,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneJolt",
+       "at": -20
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        2.0,
+        -3.15,
+        0.5
+       ]
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.33,
+       1.85,
+       5.21
+      ],
+      "target": [
+       2.0,
+       0.85,
+       0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.31845,
+       1.8150000000000002,
+       5.04515
+      ],
+      "target": [
+       2.0,
+       0.85,
+       0.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "spray",
+     "pos": [
+      2.0,
+      -2.1,
+      0.5
+     ],
+     "start": 0,
+     "kind": "drops",
+     "count": 10,
+     "up": 0.12,
+     "spread": 1.0,
+     "life": 40,
+     "size": 0.22
+    },
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        2.6,
+        2.4,
+        0.5
+       ],
+       "at": 22,
+       "kind": 2
+      }
+     ],
+     "size": 0.7,
+     "life": 22
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      -60,
+      -3.4,
+      -4.6,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 3
+    },
+    {
+     "palette": "city",
+     "count": 13,
+     "area": [
+      4.4,
+      -3.4,
+      60,
+      -2.3
+     ],
+     "walk": 0.8,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "phones": 0.95,
+     "mood": "screen",
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "city_amb",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "drip",
+     "at": 4,
+     "gain": -14
+    },
+    {
+     "type": "notif_ding",
+     "at": 22,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "08b_eat",
+   "cueT": 22.75,
+   "set": "diningRoom",
+   "look": "FL_HOME",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     1
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "lamp": false,
+    "tip": 88
+   },
+   "actors": [
+    {
+     "character": "eater",
+     "pos": [
+      2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aDeadpan"
+      },
+      {
+       "f": 16,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tipBack",
+       "at": -30
+      },
+      {
+       "clip": "phoneTwo",
+       "at": 0
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        2.4,
+        1.049,
+        5.113
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -88,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0,
+     "propL": "phone"
+    },
+    {
+     "character": "mom",
+     "pos": [
+      -2.4,
+      -4.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "dad",
+     "pos": [
+      -2.4,
+      4.1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      },
+      {
+       "clip": "phoneTwo",
+       "at": -7
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.08,
+       4.13,
+       6.6
+      ],
+      "target": [
+       2.4,
+       0.8,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.9096,
+       4.0301,
+       6.63
+      ],
+      "target": [
+       2.4,
+       0.8,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "kitchen_amb",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "notif_ding",
+     "at": 10,
+     "gain": -15
+    }
+   ]
+  },
+  {
+   "id": "08c_bath",
+   "cueT": 24.15,
+   "set": "bathroom",
+   "look": "FL_BATH",
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bather",
+     "pos": [
+      -4.0,
+      -2.2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sprawl",
+       "at": 0
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        -4.0,
+        0.25,
+        -2.2
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -90,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.1,
+       5.09,
+       -0.59
+      ],
+      "target": [
+       -4.0,
+       0.7,
+       -5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.066999999999999,
+       4.9582999999999995,
+       -0.7222999999999999
+      ],
+      "target": [
+       -4.0,
+       0.7,
+       -5.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "spray",
+     "pos": [
+      -4.0,
+      0.8,
+      -4.2
+     ],
+     "start": -40,
+     "kind": "bubbles",
+     "count": 40,
+     "up": 0.06,
+     "spread": 1.6,
+     "life": 60,
+     "size": 0.55
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -4.8,
+      4.5,
+      -5.4
+     ],
+     "count": 10,
+     "spread": 4,
+     "rise": 5,
+     "size": 5,
+     "period": 120,
+     "color": "#f4f6f8"
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.0,
+        0.42,
+        -0.8
+       ],
+       "rot": [
+        0,
+        30,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rain_light",
+     "dur": "shot",
+     "gain": -18
+    },
+    {
+     "type": "pop_soft",
+     "at": 8,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "09a_kid",
+   "cue": 31,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kidA",
+     "pos": [
+      -2.99,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 14,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -2.99,
+        0
+       ]
+      },
+      {
+       "f": 21,
+       "pos": [
+        -0.83,
+        0
+       ]
+      }
+     ],
+     "y": 5.0,
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "f": 0,
+      "pos": [
+       3.05,
+       9.05,
+       -3.77
+      ],
+      "target": [
+       -2.99,
+       8.3,
+       0
+      ]
+     },
+     {
+      "f": 20,
+      "pos": [
+       5.21,
+       9.05,
+       -3.77
+      ],
+      "target": [
+       -0.83,
+       8.3,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        -2.06,
+        8.2,
+        0
+       ],
+       "at": 8,
+       "kind": 0
+      }
+     ],
+     "size": 0.7,
+     "life": 20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "notif_ding",
+     "at": 8,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "09b_crash",
+   "cueT": 26.3,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kidA",
+     "pos": [
+      -0.83,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      },
+      {
+       "f": 22,
+       "v": "aShock"
+      },
+      {
+       "f": 46,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "bumpBack",
+       "at": 22
+      },
+      {
+       "clip": "flail",
+       "at": 39
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        -0.83,
+        5.0,
+        0
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        1.5,
+        5.0,
+        0
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        0.8,
+        5.5,
+        0.2
+       ]
+      },
+      {
+       "f": 39,
+       "pos": [
+        0.4,
+        -1.1,
+        2.6
+       ]
+      },
+      {
+       "f": 43,
+       "pos": [
+        0.4,
+        -0.9,
+        2.6
+       ]
+      },
+      {
+       "f": 47,
+       "pos": [
+        0.4,
+        -1.1,
+        2.6
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 22,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 26,
+       "v": [
+        -15,
+        20
+       ]
+      },
+      {
+       "f": 39,
+       "v": [
+        -20,
+        100
+       ]
+      },
+      {
+       "f": 47,
+       "v": [
+        -20,
+        95
+       ]
+      }
+     ],
+     "pivotY": 2.6
+    },
+    {
+     "character": "kidB",
+     "pos": [
+      4.83,
+      0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aEmpty"
+      },
+      {
+       "f": 22,
+       "v": "aShock"
+      },
+      {
+       "f": 46,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "bumpBack",
+       "at": 22
+      },
+      {
+       "clip": "flail",
+       "at": 39
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        4.83,
+        5.0,
+        0
+       ]
+      },
+      {
+       "f": 22,
+       "pos": [
+        2.5,
+        5.0,
+        0
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        3.2,
+        5.5,
+        -0.2
+       ]
+      },
+      {
+       "f": 39,
+       "pos": [
+        3.6,
+        -1.1,
+        -2.6
+       ]
+      },
+      {
+       "f": 43,
+       "pos": [
+        3.6,
+        -0.9,
+        -2.6
+       ]
+      },
+      {
+       "f": 47,
+       "pos": [
+        3.6,
+        -1.1,
+        -2.6
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 22,
+       "v": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 26,
+       "v": [
+        -15,
+        20
+       ]
+      },
+      {
+       "f": 39,
+       "v": [
+        -20,
+        100
+       ]
+      },
+      {
+       "f": 47,
+       "v": [
+        -20,
+        95
+       ]
+      }
+     ],
+     "pivotY": 2.6
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.91,
+       7.7,
+       9.67
+      ],
+      "target": [
+       2.0,
+       6.6,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.8318,
+       7.678,
+       9.4766
+      ],
+      "target": [
+       2.0,
+       6.6,
+       0.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        4.21,
+        8.2,
+        0
+       ],
+       "at": 4,
+       "kind": 1
+      }
+     ],
+     "size": 0.7,
+     "life": 18
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 22,
+       "pos": [
+        1.6,
+        7.3,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 32,
+       "pos": [
+        1.0,
+        10.2,
+        1.2
+       ],
+       "rot": [
+        300,
+        90,
+        40
+       ],
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 48,
+       "pos": [
+        0.2,
+        1.1,
+        3.4
+       ],
+       "rot": [
+        700,
+        180,
+        80
+       ],
+       "ease": "easeInQuad"
+      }
+     ]
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 22,
+       "pos": [
+        2.4,
+        7.3,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "f": 31,
+       "pos": [
+        3.0,
+        9.8,
+        -1.0
+       ],
+       "rot": [
+        -280,
+        60,
+        30
+       ],
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 46,
+       "pos": [
+        4.0,
+        1.1,
+        -3.2
+       ],
+       "rot": [
+        -640,
+        140,
+        60
+       ],
+       "ease": "easeInQuad"
+      }
+     ]
+    },
+    {
+     "type": "burst",
+     "pos": [
+      2.0,
+      7.4,
+      0.3
+     ],
+     "start": 22,
+     "size": 2.6,
+     "life": 6,
+     "kind": "radial",
+     "color": "#fff6d8"
+    },
+    {
+     "type": "dustBurst",
+     "pos": [
+      0.4,
+      1.4,
+      2.6
+     ],
+     "start": 39,
+     "count": 12,
+     "size": 1.3,
+     "life": 20,
+     "color": "#f4f0e8"
+    },
+    {
+     "type": "dustBurst",
+     "pos": [
+      3.6,
+      1.4,
+      -2.6
+     ],
+     "start": 39,
+     "count": 12,
+     "size": 1.3,
+     "life": 20,
+     "color": "#f4f0e8"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "notif_ding",
+     "at": 4,
+     "gain": -14
+    },
+    {
+     "type": "punch",
+     "at": 22,
+     "gain": -6
+    },
+    {
+     "type": "boing",
+     "at": 23,
+     "gain": -10
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 26,
+     "gain": -10
+    },
+    {
+     "type": "foam_flop",
+     "at": 39,
+     "gain": -4
+    },
+    {
+     "type": "foam_flop",
+     "at": 40,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "09c_foam",
+   "cueT": 28.0,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kidA",
+     "pos": [
+      0.4,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGoofy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "flail",
+       "at": -10
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -0.35,
+        2.6
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -20,
+        98
+       ]
+      }
+     ],
+     "pivotY": 2.6
+    },
+    {
+     "character": "kidB",
+     "pos": [
+      3.6,
+      0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "flail",
+       "at": -14
+      }
+     ],
+     "air": [
+      {
+       "f": 0,
+       "pos": [
+        3.6,
+        -0.35,
+        -2.6
+       ]
+      }
+     ],
+     "rot": [
+      {
+       "f": 0,
+       "v": [
+        -20,
+        98
+       ]
+      }
+     ],
+     "pivotY": 2.6
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.4,
+       5.72,
+       7.64
+      ],
+      "target": [
+       2.0,
+       2.0,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.298,
+       5.6084,
+       7.4108
+      ],
+      "target": [
+       2.0,
+       2.0,
+       0.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.2,
+        1.1,
+        3.4
+       ],
+       "rot": [
+        20,
+        180,
+        80
+       ]
+      }
+     ]
+    },
+    {
+     "type": "thing",
+     "kind": "phone",
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.0,
+        1.1,
+        -3.2
+       ],
+       "rot": [
+        -10,
+        140,
+        60
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "pop_soft",
+     "at": 20,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "09d_veer",
+   "cueT": 29.4,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      -9.0,
+      7.6
+     ],
+     "yaw": 78,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.13,
+       3.87,
+       9.48
+      ],
+      "target": [
+       -9.0,
+       2.6,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.44045,
+       3.8255500000000002,
+       9.414200000000001
+      ],
+      "target": [
+       -9.0,
+       2.6,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "10a_me",
+   "cue": 36,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      -9.0,
+      7.6
+     ],
+     "yaw": 78,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      },
+      {
+       "word": 42,
+       "v": "aGrin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      },
+      {
+       "clip": "emptyHands",
+       "word": 37
+      }
+     ],
+     "talk": [
+      [
+       0,
+       10
+      ],
+      [
+       17,
+       51
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.19,
+       4.3,
+       9.55
+      ],
+      "target": [
+       -9.0,
+       3.3,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.42835,
+       4.265,
+       9.48175
+      ],
+      "target": [
+       -9.0,
+       3.3,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "10b_me_close",
+   "cueT": 32.4,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      -9.0,
+      7.6
+     ],
+     "yaw": 78,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      },
+      {
+       "f": 20,
+       "v": "aTriumph"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      },
+      {
+       "clip": "handsHips",
+       "at": 10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.39,
+       4.54,
+       9.85
+      ],
+      "target": [
+       -9.0,
+       4.0,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.551349999999999,
+       4.5211,
+       9.77125
+      ],
+      "target": [
+       -9.0,
+       4.0,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "10c_me_full",
+   "cueT": 34.3,
+   "set": "parkObby",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      -9.0,
+      7.6
+     ],
+     "yaw": 78,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      },
+      {
+       "clip": "handsHips",
+       "at": -30
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.37,
+       3.69,
+       6.25
+      ],
+      "target": [
+       -9.0,
+       2.6,
+       7.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6370500000000001,
+       3.65185,
+       6.29725
+      ],
+      "target": [
+       -9.0,
+       2.6,
+       7.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "12_square",
+   "cue": 43,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walkerB",
+     "pos": [
+      -3.0,
+      8.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": 34,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "getUp",
+       "at": 8
+      }
+     ],
+     "rot": [
+      {
+       "f": 8,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 34,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    },
+    {
+     "character": "joggerB",
+     "pos": [
+      2.6,
+      9.6
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": 40,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "getUp",
+       "at": 14
+      }
+     ],
+     "rot": [
+      {
+       "f": 14,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 40,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    },
+    {
+     "character": "kidAB",
+     "pos": [
+      -5.0,
+      5.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": 46,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "getUp",
+       "at": 20
+      }
+     ],
+     "rot": [
+      {
+       "f": 20,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 46,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    },
+    {
+     "character": "batherB",
+     "pos": [
+      5.2,
+      4.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": 52,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "getUp",
+       "at": 26
+      }
+     ],
+     "rot": [
+      {
+       "f": 26,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": 52,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.16,
+       8.81,
+       21.37
+      ],
+      "target": [
+       0.1,
+       1.0,
+       7.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0682,
+       8.575700000000001,
+       20.9389
+      ],
+      "target": [
+       0.1,
+       1.0,
+       7.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        -8.456027288008206,
+        7.8,
+        -11.284714869358965
+       ],
+       "at": 2,
+       "kind": 0
+      },
+      {
+       "pos": [
+        7.244854705912978,
+        7.8,
+        -12.69614683998423
+       ],
+       "at": 6,
+       "kind": 1
+      },
+      {
+       "pos": [
+        -21.216051610814073,
+        7.8,
+        -4.866156802590435
+       ],
+       "at": 10,
+       "kind": 2
+      },
+      {
+       "pos": [
+        -22.200208394784724,
+        7.8,
+        -6.194377694077055
+       ],
+       "at": 14,
+       "kind": 3
+      },
+      {
+       "pos": [
+        -20.64693966841829,
+        7.8,
+        -12.36716575981043
+       ],
+       "at": 18,
+       "kind": 4
+      },
+      {
+       "pos": [
+        -18.05750586481701,
+        7.8,
+        -9.981698637073738
+       ],
+       "at": 22,
+       "kind": 5
+      },
+      {
+       "pos": [
+        22.86024506846016,
+        7.8,
+        -13.161511748880386
+       ],
+       "at": 26,
+       "kind": 6
+      },
+      {
+       "pos": [
+        17.20648603433662,
+        7.8,
+        -8.787032846029827
+       ],
+       "at": 30,
+       "kind": 7
+      },
+      {
+       "pos": [
+        -17.075755998843,
+        7.8,
+        -11.87973971458937
+       ],
+       "at": 34,
+       "kind": 8
+      },
+      {
+       "pos": [
+        -15.325133763651001,
+        7.8,
+        -3.531197054075607
+       ],
+       "at": 38,
+       "kind": 9
+      },
+      {
+       "pos": [
+        2.291734354058775,
+        7.8,
+        -12.869798450480184
+       ],
+       "at": 42,
+       "kind": 10
+      },
+      {
+       "pos": [
+        -21.139143841620832,
+        7.8,
+        -10.292743169252123
+       ],
+       "at": 46,
+       "kind": 11
+      }
+     ],
+     "size": 1.5,
+     "off": 33
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": 33,
+     "seed": 11,
+     "count": 24,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": 33,
+     "seed": 12,
+     "count": 24,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": 33,
+     "seed": 13,
+     "count": 14,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "notif_ding",
+     "at": 2,
+     "gain": -15
+    },
+    {
+     "type": "notif_ding",
+     "at": 6,
+     "gain": -16
+    },
+    {
+     "type": "notif_ding",
+     "at": 10,
+     "gain": -17
+    },
+    {
+     "type": "notif_ding",
+     "at": 14,
+     "gain": -15
+    },
+    {
+     "type": "notif_ding",
+     "at": 18,
+     "gain": -16
+    },
+    {
+     "type": "notif_ding",
+     "at": 22,
+     "gain": -17
+    },
+    {
+     "type": "notif_ding",
+     "at": 26,
+     "gain": -15
+    },
+    {
+     "type": "notif_ding",
+     "at": 30,
+     "gain": -16
+    },
+    {
+     "type": "notif_ding",
+     "at": 34,
+     "gain": -17
+    },
+    {
+     "type": "notif_ding",
+     "at": 38,
+     "gain": -15
+    },
+    {
+     "type": "notif_ding",
+     "at": 42,
+     "gain": -16
+    },
+    {
+     "type": "notif_ding",
+     "at": 46,
+     "gain": -17
+    }
+   ]
+  },
+  {
+   "id": "12b_up",
+   "cueT": 37.8,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walkerB",
+     "pos": [
+      -3.0,
+      8.6
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHurtShock"
+      },
+      {
+       "f": -16,
+       "v": "aConfused"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "getUp",
+       "at": -42
+      }
+     ],
+     "rot": [
+      {
+       "f": -42,
+       "v": [
+        -90,
+        0
+       ]
+      },
+      {
+       "f": -16,
+       "v": [
+        0,
+        0
+       ]
+      }
+     ],
+     "pivotY": 0.5
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.26,
+       4.3,
+       11.93
+      ],
+      "target": [
+       -3.0,
+       3.3,
+       8.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0408999999999997,
+       4.265,
+       11.81345
+      ],
+      "target": [
+       -3.0,
+       3.3,
+       8.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": -60,
+     "seed": 11,
+     "count": 24,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": -60,
+     "seed": 12,
+     "count": 24,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "worried",
+     "phones": 0.85,
+     "bandages": 0.6,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "phonesOffAt": -60,
+     "seed": 13,
+     "count": 14,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "13a_look",
+   "cueT": 39.0,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walkerB",
+     "pos": [
+      -0.2,
+      10.6
+     ],
+     "yaw": 317.3,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      },
+      {
+       "f": 24,
+       "v": "aWorry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "joggerB",
+     "pos": [
+      1.0,
+      7.8
+     ],
+     "yaw": 7.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      },
+      {
+       "f": 32,
+       "v": "aWorry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "at": -20
+      }
+     ]
+    },
+    {
+     "character": "eaterB",
+     "pos": [
+      2.4,
+      10.2
+     ],
+     "yaw": 57.3,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      },
+      {
+       "f": 40,
+       "v": "aWorry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "at": -40
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.49,
+       4.19,
+       19.09
+      ],
+      "target": [
+       1.1,
+       2.8,
+       9.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.4183000000000003,
+       4.148300000000001,
+       18.8023
+      ],
+      "target": [
+       1.1,
+       2.8,
+       9.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 21,
+     "count": 24,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 22,
+     "count": 24,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 23,
+     "count": 14,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "13a2_face",
+   "cueT": 40.3,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "joggerB",
+     "pos": [
+      1.0,
+      7.8
+     ],
+     "yaw": 7.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aWorry"
+      },
+      {
+       "f": 14,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "at": -40
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.89,
+       4.54,
+       12.85
+      ],
+      "target": [
+       1.0,
+       4.0,
+       7.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.85885,
+       4.5211,
+       12.67325
+      ],
+      "target": [
+       1.0,
+       4.0,
+       7.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 21,
+     "count": 24,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 22,
+     "count": 24,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.5,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 23,
+     "count": 14,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "13b_laugh",
+   "cueT": 41.4,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "kidAB",
+     "pos": [
+      -0.8,
+      9.4
+     ],
+     "yaw": 46,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      },
+      {
+       "f": 8,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": 8
+      }
+     ]
+    },
+    {
+     "character": "kidBB",
+     "pos": [
+      1.9,
+      9.9
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aConfused"
+      },
+      {
+       "f": 10,
+       "v": "aLaugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": 10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.04,
+       4.04,
+       16.85
+      ],
+      "target": [
+       0.5,
+       3.0,
+       9.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9938,
+       4.0088,
+       16.6325
+      ],
+      "target": [
+       0.5,
+       3.0,
+       9.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.4,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 31,
+     "count": 24,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.4,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 32,
+     "count": 24,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.4,
+     "walk": 0.0,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 33,
+     "count": 14,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "family_laugh",
+     "at": 8,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "14_hero",
+   "cue": 56,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      0.4,
+      9.8
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      },
+      {
+       "word": 60,
+       "v": "aGrin"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      }
+     ],
+     "talk": [
+      [
+       0,
+       36
+      ],
+      [
+       38,
+       80
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.35,
+       4.3,
+       16.61
+      ],
+      "target": [
+       0.4,
+       3.3,
+       9.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.28175,
+       4.265,
+       16.37165
+      ],
+      "target": [
+       0.4,
+       3.3,
+       9.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 41,
+     "count": 20,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 42,
+     "count": 20,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 43,
+     "count": 12,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "seed": 50,
+     "count": 7,
+     "area": [
+      -13,
+      6.9,
+      13,
+      7.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "15_pocket",
+   "cueT": 44.34,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "walkerB",
+     "pos": [
+      -0.8,
+      9.6
+     ],
+     "yaw": 26,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 35,
+       "v": "aHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "pocket",
+       "at": 28
+      }
+     ],
+     "propLen": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 35,
+       "v": 1
+      },
+      {
+       "f": 36,
+       "v": 0
+      }
+     ],
+     "prop": "phone"
+    },
+    {
+     "character": "joggerB",
+     "pos": [
+      1.7,
+      9.2
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 41,
+       "v": "aHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "pocket",
+       "at": 34
+      }
+     ],
+     "propLen": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 41,
+       "v": 1
+      },
+      {
+       "f": 42,
+       "v": 0
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.37,
+       3.99,
+       16.92
+      ],
+      "target": [
+       0.5,
+       2.9,
+       9.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3139000000000003,
+       3.9573,
+       16.6944
+      ],
+      "target": [
+       0.5,
+       2.9,
+       9.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 51,
+     "count": 20,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 52,
+     "count": 20,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 53,
+     "count": 10,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "seed": 60,
+     "count": 6,
+     "area": [
+      -13,
+      6.9,
+      13,
+      7.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "lock_click",
+     "at": 35,
+     "gain": -12
+    },
+    {
+     "type": "lock_click",
+     "at": 41,
+     "gain": -13
+    }
+   ]
+  },
+  {
+   "id": "16_map",
+   "cueT": 46.4,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "mapGirl",
+     "pos": [
+      0.8,
+      9.8
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 14,
+       "v": "aSmile"
+      },
+      {
+       "f": 36,
+       "v": "aHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "phoneLook",
+       "at": 0
+      },
+      {
+       "clip": "pocket",
+       "at": 30
+      }
+     ],
+     "propLen": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 37,
+       "v": 1
+      },
+      {
+       "f": 38,
+       "v": 0
+      }
+     ],
+     "prop": "phone"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.75,
+       4.3,
+       16.61
+      ],
+      "target": [
+       0.8,
+       3.3,
+       9.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.68175,
+       4.265,
+       16.37165
+      ],
+      "target": [
+       0.8,
+       3.3,
+       9.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "notifs",
+     "items": [
+      {
+       "pos": [
+        0.4,
+        6.9,
+        10.4
+       ],
+       "at": 6,
+       "kind": 3
+      }
+     ],
+     "size": 0.7,
+     "life": 24
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.2,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 61,
+     "count": 20,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.2,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 62,
+     "count": 20,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.2,
+     "walk": 0.7,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 63,
+     "count": 10,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.2,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "seed": 70,
+     "count": 6,
+     "area": [
+      -13,
+      6.9,
+      13,
+      7.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "notif_ding",
+     "at": 6,
+     "gain": -16
+    },
+    {
+     "type": "lock_click",
+     "at": 30,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "17_thumbs",
+   "cueT": 48.3,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      0.4,
+      9.8
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      },
+      {
+       "f": 8,
+       "v": "aTriumph"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      },
+      {
+       "clip": "thumbsUp",
+       "at": 6
+      }
+     ],
+     "prop": "thumb",
+     "propColor": "#c98f66",
+     "talk": [
+      [
+       0,
+       24
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.36,
+       4.17,
+       16.63
+      ],
+      "target": [
+       0.4,
+       3.3,
+       9.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2914,
+       4.13955,
+       16.39095
+      ],
+      "target": [
+       0.4,
+       3.3,
+       9.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 41,
+     "count": 20,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 42,
+     "count": 20,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 43,
+     "count": 12,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "seed": 50,
+     "count": 7,
+     "area": [
+      -13,
+      6.9,
+      13,
+      7.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "pop",
+     "at": 10,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "17b_square",
+   "cueT": 50.6,
+   "set": "townSquare",
+   "look": "FL_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     4
+    ],
+    "extent": 34
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "veer",
+     "pos": [
+      0.4,
+      9.8
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "rest",
+       "at": 0
+      },
+      {
+       "clip": "thumbsUp",
+       "at": -60
+      }
+     ],
+     "prop": "thumb",
+     "propColor": "#c98f66"
+    }
+   ],
+   "camera": {
+    "fov": 62,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.12,
+       4.96,
+       18.28
+      ],
+      "target": [
+       0.4,
+       3.4,
+       8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0384,
+       4.9132,
+       17.9956
+      ],
+      "target": [
+       0.4,
+       3.4,
+       8.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 87,
+       "v": 0
+      },
+      {
+       "f": 109,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 41,
+     "count": 20,
+     "area": [
+      -28,
+      -15,
+      -11,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 42,
+     "count": 20,
+     "area": [
+      11,
+      -15,
+      28,
+      5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 0,
+     "seed": 43,
+     "count": 12,
+     "area": [
+      -9,
+      -17,
+      9,
+      -8.5
+     ]
+    },
+    {
+     "palette": "city",
+     "mood": "calm",
+     "phones": 0.0,
+     "bandages": 0.3,
+     "walk": 0.75,
+     "bothWays": true,
+     "walkDir": 90,
+     "facing": 90,
+     "seed": 50,
+     "count": 7,
+     "area": [
+      -13,
+      6.9,
+      13,
+      7.9
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "t0": 49.2,
+   "t1": 54.08,
+   "kind": "banner",
+   "title": "Use what matters.",
+   "lines": [
+    "Keep it brief."
+   ],
+   "pos": "top"
+  }
+ ],
+ "captionLeadBlank": true,
+ "blankGaps": 1.0
+}

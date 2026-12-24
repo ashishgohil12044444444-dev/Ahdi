@@ -1,0 +1,332 @@
+[
+ {
+  "t": 0,
+  "type": "wind_low",
+  "dur": 5.566666666666666,
+  "gain": -16
+ },
+ {
+  "t": 0,
+  "type": "station_amb",
+  "dur": 5.566666666666666,
+  "gain": -30
+ },
+ {
+  "t": 0.06666666666666667,
+  "type": "footsteps_wet",
+  "gain": -16
+ },
+ {
+  "t": 3.7666666666666666,
+  "type": "dissolve",
+  "gain": -10
+ },
+ {
+  "t": 5.433333333333334,
+  "type": "door_slam",
+  "gain": -3
+ },
+ {
+  "t": 5.9,
+  "type": "train_depart",
+  "gain": -16
+ },
+ {
+  "t": 8.566666666666666,
+  "type": "station_amb",
+  "dur": 4.033333333333333,
+  "gain": -14
+ },
+ {
+  "t": 9.233333333333333,
+  "type": "chime_station",
+  "gain": -16
+ },
+ {
+  "t": 12.6,
+  "type": "station_amb",
+  "dur": 4.466666666666667,
+  "gain": -14
+ },
+ {
+  "t": 14.566666666666666,
+  "type": "heartbeat_slow",
+  "gain": -18
+ },
+ {
+  "t": 17.066666666666666,
+  "type": "station_amb",
+  "dur": 4,
+  "gain": -15
+ },
+ {
+  "t": 21.066666666666666,
+  "type": "station_amb",
+  "dur": 3.1,
+  "gain": -18
+ },
+ {
+  "t": 21.066666666666666,
+  "type": "footsteps_wet",
+  "gain": -14
+ },
+ {
+  "t": 24.166666666666668,
+  "type": "station_amb",
+  "dur": 4,
+  "gain": -22
+ },
+ {
+  "t": 24.366666666666667,
+  "type": "tube_buzz",
+  "gain": -22
+ },
+ {
+  "t": 28.166666666666668,
+  "type": "station_amb",
+  "dur": 3.433333333333333,
+  "gain": -24
+ },
+ {
+  "t": 28.166666666666668,
+  "type": "tube_buzz",
+  "gain": -12
+ },
+ {
+  "t": 29.733333333333334,
+  "type": "tube_buzz",
+  "gain": -14
+ },
+ {
+  "t": 31.6,
+  "type": "station_amb",
+  "dur": 3.2333333333333334,
+  "gain": -20
+ },
+ {
+  "t": 31.866666666666667,
+  "type": "heartbeat_slow",
+  "gain": -14
+ },
+ {
+  "t": 34.833333333333336,
+  "type": "station_amb",
+  "dur": 1.7666666666666666,
+  "gain": -22
+ },
+ {
+  "t": 36.166666666666664,
+  "type": "chime_station",
+  "gain": -24
+ },
+ {
+  "t": 36.6,
+  "type": "station_amb",
+  "dur": 2.2,
+  "gain": -22
+ },
+ {
+  "t": 38.8,
+  "type": "wind_low",
+  "dur": 2.1,
+  "gain": -22
+ },
+ {
+  "t": 38.8,
+  "type": "station_amb",
+  "dur": 2.1,
+  "gain": -30
+ },
+ {
+  "t": 38.8,
+  "type": "footsteps_wet",
+  "gain": -18
+ },
+ {
+  "t": 40.9,
+  "type": "wind_low",
+  "dur": 2.466666666666667,
+  "gain": -22
+ },
+ {
+  "t": 40.9,
+  "type": "station_amb",
+  "dur": 2.466666666666667,
+  "gain": -30
+ },
+ {
+  "t": 43.36666666666667,
+  "type": "wind_low",
+  "dur": 1.7,
+  "gain": -20
+ },
+ {
+  "t": 43.36666666666667,
+  "type": "station_amb",
+  "dur": 1.7,
+  "gain": -32
+ },
+ {
+  "t": 45.06666666666667,
+  "type": "wind_low",
+  "dur": 4.5,
+  "gain": -20
+ },
+ {
+  "t": 49.56666666666667,
+  "type": "wind_low",
+  "dur": 2.6333333333333333,
+  "gain": -16
+ },
+ {
+  "t": 49.9,
+  "type": "train_depart",
+  "gain": -24
+ },
+ {
+  "t": 52.2,
+  "type": "wind_low",
+  "dur": 2.566666666666667,
+  "gain": -18
+ },
+ {
+  "t": 54.766666666666666,
+  "type": "station_amb",
+  "dur": 3.2666666666666666,
+  "gain": -22
+ },
+ {
+  "t": 54.766666666666666,
+  "type": "footsteps_wet",
+  "gain": -16
+ },
+ {
+  "t": 58.03333333333333,
+  "type": "station_amb",
+  "dur": 4.5,
+  "gain": -24
+ },
+ {
+  "t": 59.833333333333336,
+  "type": "heartbeat_slow",
+  "gain": -14
+ },
+ {
+  "t": 62.53333333333333,
+  "type": "station_amb",
+  "dur": 3.8,
+  "gain": -26
+ },
+ {
+  "t": 66.33333333333333,
+  "type": "wind_low",
+  "dur": 5.433333333333334,
+  "gain": -10
+ },
+ {
+  "t": 71.76666666666667,
+  "type": "station_amb",
+  "dur": 1.0666666666666667,
+  "gain": -16
+ },
+ {
+  "t": 71.9,
+  "type": "chime_station",
+  "gain": -18
+ },
+ {
+  "t": 72.83333333333333,
+  "type": "station_amb",
+  "dur": 2.4,
+  "gain": -19
+ },
+ {
+  "t": 75.23333333333333,
+  "type": "station_amb",
+  "dur": 1.3,
+  "gain": -22
+ },
+ {
+  "t": 75.23333333333333,
+  "type": "train_depart",
+  "gain": -12
+ },
+ {
+  "t": 76.53333333333333,
+  "type": "station_amb",
+  "dur": 2.4,
+  "gain": -25
+ },
+ {
+  "t": 78.93333333333334,
+  "type": "station_amb",
+  "dur": 3.6666666666666665,
+  "gain": -30
+ },
+ {
+  "t": 79.13333333333334,
+  "type": "footsteps_wet",
+  "gain": -20
+ },
+ {
+  "t": 80.6,
+  "type": "tube_buzz",
+  "gain": -22
+ },
+ {
+  "t": 82.6,
+  "type": "station_amb",
+  "dur": 4.6,
+  "gain": -30
+ },
+ {
+  "t": 82.6,
+  "type": "wind_low",
+  "dur": 4.6,
+  "gain": -24
+ },
+ {
+  "t": 84.56666666666666,
+  "type": "dissolve",
+  "gain": -14
+ },
+ {
+  "t": 87.2,
+  "type": "wind_low",
+  "dur": 4.233333333333333,
+  "gain": -20
+ },
+ {
+  "t": 87.2,
+  "type": "station_amb",
+  "dur": 4.233333333333333,
+  "gain": -34
+ },
+ {
+  "t": 91.43333333333334,
+  "type": "wind_low",
+  "dur": 2.7,
+  "gain": -22
+ },
+ {
+  "t": 91.56666666666666,
+  "type": "heartbeat_slow",
+  "gain": -12
+ },
+ {
+  "t": 94.13333333333334,
+  "type": "wind_low",
+  "dur": 8.233333333333333,
+  "gain": -14
+ },
+ {
+  "t": 95.63333333333334,
+  "type": "dissolve",
+  "gain": -8
+ },
+ {
+  "t": 99.96666666666667,
+  "type": "lock_click",
+  "gain": 4
+ }
+]

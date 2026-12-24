@@ -1,0 +1,71 @@
+# Episode 1 voice script: SPEAKER|line. A line with only "---" is a scene break (longer pause).
+NARR|In the world of Aetheris, they measure the worth of a soul by two things: the span of its wings, and the song of its steel.
+NARR|From the moment a child takes their seventeenth breath beneath the Spire of Judgment, the sky claims its own.
+NARR|Gold wings for the Sovereigns, born to command the upper clouds. Silver for the Wardens, sworn to guard the gates. Iron for the Vanguard, forged to march into storms.
+NARR|Each feather is a promise. Each blade is a birthright.
+NARR|And for those who step forward with bare shoulders and a silent scabbard? The world does not call them unfortunate. It calls them an error.
+NARR|This is the story of the boy who fell through the cracks of heaven. His name is Kai. And tonight, the dark is going to learn how to bleed.
+---
+NARR|Below the floating districts of High Aetheris lies the Under-Silt, a graveyard of rusted gears, dripping pipes, and people the sky forgot.
+NARR|The sun never reaches the cobblestones here. Only the gray ash drifting down from the nobles' forges, settling into every collar and every wound.
+KAI|Easy. Just three more crates and Foreman Vance will finally sign off on the water rations.
+SYSTEM|Notice: physical exertion threshold reached. Rank: F. Wing span: zero. Blade affinity: null. Daily labor credit adjusted by minus twelve percent due to low-output classification.
+KAI|Twelve percent? I moved two tons of iron ore since dawn.
+VANCE|Arguing with the System again, Wingless? You know the law. F-Rank bodies burn twice the air and produce half the spark. Be grateful they let you haul scrap instead of tossing you over the Rim.
+KAI|The law doesn't haul crates, Vance. I do.
+VANCE|Careful, boy. That mouth is going to get your rations cut to zero. Here, take the broken hilts down to the smelting pit. And wipe that look off your face.
+VANCE|The Appraisal Trial is tomorrow. Your kind doesn't even belong on the terrace watching it.
+NARR|Kai did not look down at his empty hands. He looked up past the smoke, past the rust, toward the glittering Spire piercing the clouds.
+NARR|Seventeen years old. Every soul in the city already knew what the stone would say.
+---
+NARR|The next morning, the Spire of Judgment opened its iron gates. At the center of the arena stood the Monolith of Resonance, a thirty-foot pillar of white obsidian carved with runes that predated the first king.
+HERALD|Step forward, initiates! Place your palm upon the monolith. Let the steel within your blood answer the call!
+SYSTEM|Initiate Lyra Vale. Wing classification: ivory-crested, tier two. Blade form: sun-piercer rapier. Rank assigned: A-rank.
+NARR|Rank S, the mythic blades, whispered to split clouds with a single breath. Rank A, the radiant, sworn protectors of the upper rings.
+NARR|Ranks B and C, the soldiers, the enforcers, the hands that kept the lower tiers quiet. Ranks D and E, the laborers who still had the decency to sprout feathers of gray.
+NARR|And beneath them all, a single red letter. F. Not a rank. A sentence.
+HERALD|Next. Kai of Sector Nine.
+CROWD1|Did he even bother bringing a scabbard?
+CROWD2|Why waste the iron? Give him a broom!
+NARR|Kai placed his scarred right hand against the cold obsidian. He closed his eyes.
+NARR|He didn't pray for golden wings. He didn't pray for a radiant sword. He just prayed for something, anything, that would tell the world he was real.
+SYSTEM|Error. Wing signature: none. Blade resonance: null. Warning: anomalous void detected. Defaulting classification. Rank: F. Designation: unworthy.
+KAI|Tell me what it meant.
+GUARD|Move, rat!
+KAI|The System said anomalous void! I heard it! You all heard it!
+ARBITER|There is no void in Aetheris. Only light, and the garbage that fails to reflect it.
+ARBITER|Take him out. And mark his file. From today, Kai of Sector Nine is barred from the upper rings permanently.
+---
+NARR|People think discrimination is a sword held to your throat. It isn't. It's a thousand small doors closing silently before you even reach them.
+SYSTEM|Access denied. Clean water reserves are restricted to Rank E and above. Medical aid denied. Priority queue requires winged citizenship.
+DARIUS|Look who's still breathing the same air as us. The famous anomalous void.
+KAI|I'm not looking for a fight, Darius. I'm just going home.
+DARIUS|Home? You don't have a home, F-Rank. You have a crawlspace. Funny thing, the Arbiter mentioned you had a loud mouth today. Thought we'd teach you how to keep it shut.
+NARR|A C-Rank broadsword moves faster than an unaugmented human eye can track. Kai had no wings to lift him. No System buff to harden his skin. Only instinct, and seventeen years of refusing to stay down.
+DARIUS|Stay down, wingless. That's the only thing the System designed you to do.
+NARR|Darius raised the bronze blade overhead. Light flared. Blinding, merciless, absolute. And in that frozen second, as the System's glowing red letters hovered over Kai's bleeding face,
+SYSTEM|Warning: hostile termination imminent. No intervention authorized.
+NARR|something inside the boy broke.
+KAI|If the light won't claim me... then let the dark answer!
+---
+NARR|The puddles on the cobblestones stopped rippling. Then they turned black. Not muddy. Not shadowed. Absolute, light-drinking obsidian.
+DARIUS|What is this? Hey, my sword! Why is my aura dying?
+NARR|Every lantern in the alley went dark. Every glowing rune along the stone walls cracked and bled black mist. And from the shadow cast by Kai's own trembling hand, something rose.
+SYSTEM|Warning. Warning. Unrecognized entity. Code: error zero zero zero. Blade signature exceeds measurement.
+EREBUS|Seventeen years beneath their heels... and only now do you call my name?
+KAI|Who... what are you?
+EREBUS|I am what the sky buried before it learned to fly. I am the shadow they fear to cast. I am Erebus.
+NARR|Kai stood slowly. The wind swirled around him in a silent vortex.
+DARIUS|Stay back! I'm C-Rank! I'll...
+NARR|Kai didn't even step forward. He raised Erebus by two inches. The shadow along the blade's edge caught the bronze broadsword and devoured it whole.
+DARIUS|My sword... it's gone...
+SYSTEM|Re-evaluation initiated. Host: Kai. Wing span: zero. Blade form: Erebus, primordial shadow. Previous classification deleted.
+KAI|You wanted to know what the anomalous void was? You're looking at it.
+---
+NARR|Darius fled before Kai could even lower the blade. By midnight, every sensor along the Spire of Judgment was screaming in silent alarm.
+NARR|In a room lined with gold and marble, the High Arbiter stood frozen before a shattering crystal screen.
+ARBITER|That's impossible. The Shadow Blades were erased three centuries ago.
+NARR|And miles below, standing alone on the rusted edge of Sector Nine, Kai looked up at the glowing rings of High Aetheris.
+NARR|No wings spread from his shoulders. No golden crest burned on his chest. Only a black sword humming softly against the rain, and a new line of text hovering silently in the dark.
+SYSTEM|New quest assigned: shatter the sky.
+NARR|End of Episode One.

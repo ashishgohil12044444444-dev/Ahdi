@@ -1,0 +1,109 @@
+# Grandma narration: one warm second-person narrator. id|speaker|exaggeration|cfg|text  (P after a paragraph's last line)
+G001|NARR_P|0.55|0.4|What if your grandmother had been secretly training you since birth without you ever realizing it?
+G002|NARR|0.55|0.4|You have barely been born. Grandma Jeanne takes you in her arms and slips her pinky finger into your hand.
+G003|NARR|0.62|0.4|Instinctively, you squeeze it. "Oh, how cute!" Your mom pulls out her phone to capture the moment.
+G004|NARR|0.55|0.4|Meanwhile, your grandmother glances discreetly at her watch: three and a half seconds.
+G005|NARR|0.62|0.4|She pulls her finger back: "Alright, now the left hand."
+G006|NARR_P|0.55|0.4|Your very first training session has just begun, and you aren't even eight minutes old.
+G007|NARR|0.55|0.4|Six months later, while you can barely sit up, she starts playing with you in a slightly unusual way.
+G008|NARR|0.55|0.4|She tosses you a little stuffed bunny; you catch it, thrilled. She tosses a second one; you catch that too.
+G009|NARR|0.55|0.4|For the third, you look at your hands: you only have two.
+G010|NARR|0.55|0.4|On the video your mom kept, you're seen thinking, wedging the first bunny between your feet, and reaching out.
+G011|NARR|0.55|0.4|Behind the phone, Grandma shrieks with joy.
+G012|NARR|0.55|0.4|At one year old, you're catching two at a time, and when you throw them back,
+G013|NARR_P|0.55|0.4|she catches them one-handed without stopping her coffee pour.
+G014|NARR|0.55|0.4|As you grow up, you spend your mornings at her place at the top of a small mountain village.
+G015|NARR|0.55|0.4|In the back of the yard is an old well.
+G016|NARR|0.62|0.4|On your fifth birthday, she brings you to it: "Would you like to grow your own strawberries?"
+G017|NARR|0.62|0.4|You ask how many you'll be allowed to eat: "All the ones you manage to grow." You grab the rope.
+G018|NARR|0.55|0.4|At first, Jeanne pulls with you. When the bucket reaches the top, she lets you water the plants,
+G019|NARR|0.55|0.4|except you shook it so much hauling it up that there's barely enough water for one plant. So you try again the next day.
+G020|NARR_P|0.55|0.4|After a few weeks, you haul the bucket up all by yourself, filled to the brim, without spilling a drop.
+G021|NARR|0.55|0.4|Then one morning, something pulls from the other side.
+G022|NARR|0.62|0.4|Two light taps on the rope, then a yank so strong it slips through your hands. "Grandma, there's someone in the well!"
+G023|NARR|0.62|0.4|A few seconds later, Jeanne sticks her head out the kitchen window: "Oh, she did that to you too?... Who?... The carp.
+G024|NARR|0.62|0.4|She latches onto the bucket handle; you just have to pull a little harder than her.... How big is she?"
+G025|NARR|0.55|0.4|Grandma spreads her arms, tucks in an elbow, opens the second shutter of the window, and finishes spreading them.
+G026|NARR_P|0.55|0.4|From that day on, every morning before breakfast, you fight a fish.
+G027|NARR|0.62|0.4|By age six, even breakfast turns into a sport. "Grandma, can you pass me a crêpe?" You take it straight to the face.
+G028|NARR|0.55|0.4|The next Sunday, you're ready: you catch the crêpe, then the two pancakes behind it.
+G029|NARR|0.55|0.4|A plate crosses the kitchen to hold them. The Sunday after, she adds the spoon, a glass, the milk carton, by the end,
+G030|NARR|0.55|0.4|you set the table for three without lifting your hips off the chair.
+G031|NARR|0.55|0.4|The last things she throws are eggs: you squeeze the first one so hard it ends up in your hair;
+G032|NARR|0.62|0.4|on the second, you let your hand drop with the egg, and it stays intact. You sit down: "Can you pass the jam?"
+G033|NARR_P|0.62|0.4|She grabs the big glass jar and pulls her arm back: "Actually, I'll get up."
+G034|NARR|0.55|0.4|At seven, after breakfast, you sweep the courtyard. In autumn, with leaves up to your ankles, you manage fine.
+G035|NARR|0.55|0.4|Closer to spring, fewer leaves means more misery.
+G036|NARR|0.62|0.4|One morning, sweating over the last leaf, a gust blows it into the neighbor's yard: "Thanks!"
+G037|NARR|0.55|0.4|You barely have time to put the broom away before you hear the clicks of the stove.
+G038|NARR|0.55|0.4|You run for the gas cylinder in the shed, first on a little cart, then hugged to your belly,
+G039|NARR_P|0.55|0.4|and one day with one hand while finishing your toast.
+G040|NARR|0.55|0.4|At eight, you fetch bread from the bakery three kilometers down the village:
+G041|NARR|0.55|0.4|thirty minutes round trip at first, then twenty, then ten.
+G042|NARR|0.55|0.4|One morning going back up the hill, you pass the mail carrier on his scooter and match his speed.
+G043|NARR|0.55|0.4|He speeds up to test you; you stay right beside him, and he ends up handing you his parcel too.
+G044|NARR_P|0.55|0.4|From then on, every morning he waits at the bottom with his engine off.
+G045|NARR|0.55|0.4|The summer you're nine, the whole family eats in the yard.
+G046|NARR|0.55|0.4|Grandma hands you a tray with eight bowls of soup filled to the brim.
+G047|NARR|0.55|0.4|Chickens spot the croutons, you speed up, they speed up, you slam to a stop in front of the table:
+G048|NARR|0.55|0.4|all eight people lean back at once, the soup keeps sliding forward in the bowls,
+G049|NARR|0.55|0.4|and you inch the tray to catch it and slow down gently. Not a drop on the tablecloth.
+G050|NARR_P|0.62|0.4|Your dad stares, impressed: "Where'd you learn that?... Watering the strawberries, Dad."
+G051|NARR|0.55|0.4|At ten, your strawberry patch takes up half the yard and you haul the bucket up while yawning.
+G052|NARR|0.62|0.4|One evening at dinner you say, "You know, Grandma, I think your carp is getting old." She stops chewing: "Oh yeah?"
+G053|NARR_P|0.55|0.4|Next morning, two taps, you pull, and your feet lift off the ground. You go apologize to the well.
+G054|NARR|0.55|0.4|At Grandma's, you have until the second lightning bolt to bring in thirty drying clothes.
+G055|NARR|0.55|0.4|When there's glare on the TV, you slide the couch with her still on it.
+G056|NARR|0.55|0.4|Two years later at the supermarket, you come back with all twelve parking-lot carts still linked overhead,
+G057|NARR_P|0.55|0.4|asking if she has one euro to separate them.
+G058|NARR|0.55|0.4|With a grandmother like that, you assume everyone can do it, until you're thirteen.
+G059|NARR|0.55|0.4|One morning, a massive guy stops by the well and tries to lift your bucket;
+G060|NARR|0.55|0.4|his shoes trench the gravel, and it doesn't budge.
+G061|NARR_P|0.55|0.4|You lift it one-handed to show there are no screws underneath, then whistle your way off.
+G062|NARR|0.55|0.4|At fifteen, you start high school. In P. E. , your best friend Mattis picks you last for dodgeball,
+G063|NARR|0.62|0.4|but you block two balls and catch the third behind your back, "Like the spoon". Next round, he picks you first.
+G064|NARR|0.55|0.4|The next week, you finish twenty laps before the coach finds his stopwatch.
+G065|NARR|0.55|0.4|Doing push-ups, a crack runs from your palm to the basketball hoop.
+G066|NARR|0.55|0.4|In the weight room, you bring back the entire dumbbell rack.
+G067|NARR_P|0.55|0.4|At recess, a can explodes on you; walking home, a tap sends the younger kids' ball wedged onto the school roof.
+G068|NARR|0.55|0.4|Boarding the school bus, Mattis drops an earbud wedged between the rear tire and curb.
+G069|NARR|0.55|0.4|You slip one hand under the bumper and lift the back of the bus.
+G070|NARR|0.55|0.4|Mattis films, asks for a retake because he was in photo mode, and the clip passes a million views that night.
+G071|NARR|0.55|0.4|Comments hunt for a jack or ask for your gym.
+G072|NARR_P|0.55|0.4|In Mattis's video, you say you don't train, you just help your grandma in the morning.
+G073|NARR|0.55|0.4|Three pro athletes ask to try your chores.
+G074|NARR|0.55|0.4|Saturday, you open the gate with the gas cylinder under your arm, it's the well giant.
+G075|NARR|0.55|0.4|None of them can move the leaf with the broom.
+G076|NARR|0.55|0.4|On a two-ton pallet scale: the broom is two hundred and fifty kilos, iron bars inside the handle,
+G077|NARR_P|0.55|0.4|the empty bucket is five hundred kilos, metal discs in a false bottom, and the cylinder is a thousand kilos.
+G078|NARR|0.55|0.4|Grandma appears in her bathrobe and opens the cellar where she hides Christmas gifts:
+G079|NARR|0.55|0.4|each shelf is an age, stacked with old buckets, disc boxes, and the notebook she's kept since your birth.
+G080|NARR|0.62|0.4|"If I'd told you to wake up at seven to work out, would you have come?... No.... And for strawberries?"
+G081|NARR|0.62|0.4|In a display case is your bunny, "Just a little in the ears".
+G082|NARR|0.55|0.4|The giant asks if she takes students; she hands him the bunny for seven a. m. tomorrow.
+G083|NARR|0.55|0.4|Next day, he sweeps with a water-filled aquarium on his head, catches eggs on soapy tile,
+G084|NARR_P|0.55|0.4|and keeps the water level on the mark.
+G085|NARR|0.55|0.4|Mattis brings a sign-up sheet for the village strength contest,
+G086|NARR|0.55|0.4|which qualifies for the national obstacle race at the ski resort. Grandma approves.
+G087|NARR|0.55|0.4|Saturday, you pull a truck, handbrake still on,
+G088|NARR|0.55|0.4|launch the stone so far the referee takes five minutes to report back on a walkie-talkie,
+G089|NARR|0.55|0.4|drag fifteen men in tug-of-war while asking Grandma on speaker how she wants her baguette, and win arm wrestling.
+G090|NARR_P|0.55|0.4|Village champion, off to nationals.
+G091|NARR|0.55|0.4|Three weeks later on the course:
+G092|NARR|0.55|0.4|you dodge foam pendulums, climb with a two hundred kilo pack, pass on suspended logs, and run the treadmill.
+G093|NARR|0.55|0.4|Three meters from the finish, a rockslide hits the cable-car station; a cabin with thirty people swings over the drop.
+G094|NARR|0.55|0.4|You turn back, vault the barrier, and join the winch crew.
+G095|NARR_P|0.55|0.4|When the wheel surges, you use Grandma's lessons, soup, eggs, courtyard, to bring the cabin back smoothly.
+G096|NARR|0.55|0.4|Your forearms shake, a finger slips... then two taps on the rope.
+G097|NARR|0.62|0.4|Grandma is right behind you, purse on her shoulder: "Come on, kiddo, this time we're pulling from the same side."
+G098|NARR|0.55|0.4|Together you bring the cabin in; all thirty passengers step out safely.
+G099|NARR|0.55|0.4|You ask how she breathed at the bottom of the well:
+G100|NARR_P|0.55|0.4|she was in the cellar, with pulleys and a second rope tied under the bucket.
+G101|NARR|0.55|0.4|A rescuer recognizes Jeanne and shows an old photo:
+G102|NARR|0.55|0.4|at seventeen, she lived alone in the woods and pulled mountaineers from a ravine with ropes, a local legend.
+G103|NARR|0.55|0.4|Grandma admits she's losing strength and wanted to see who would take over,
+G104|NARR|0.55|0.4|especially after you turned back three meters from winning to help.
+G105|NARR_P|0.55|0.4|She slips her pinky into yours without checking her watch.
+G106|NARR|0.55|0.4|Ten minutes later in the parking lot, she lifts the front of a car one-handed to grab her glasses.
+G107|NARR|0.55|0.4|And the next morning at the well: two taps, you pull with all your might, and the bucket doesn't budge a millimeter.
+G108|NARR_P|0.62|0.4|Grandma sips her coffee on the patio: "Oh, well, your grandfather's back from vacation."

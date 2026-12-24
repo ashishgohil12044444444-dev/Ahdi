@@ -1,0 +1,121 @@
+[
+ {
+  "id": "V01",
+  "speaker": "NARR",
+  "t0": 0.8,
+  "t1": 4.32,
+  "text": "In this world, every player starts the game with one million Robux..."
+ },
+ {
+  "id": "V02",
+  "speaker": "NARR",
+  "t0": 4.44,
+  "t1": 5.61,
+  "text": "with one catch."
+ },
+ {
+  "id": "V03",
+  "speaker": "NARR",
+  "t0": 5.91,
+  "t1": 8.98,
+  "text": "To win, you have to pick someone whose Robux will drop to zero."
+ },
+ {
+  "id": "V04",
+  "speaker": "NARR",
+  "t0": 9.58,
+  "t1": 12.42,
+  "text": "For the first ten seconds, everyone stayed quiet."
+ },
+ {
+  "id": "V05",
+  "speaker": "NARR",
+  "t0": 12.62,
+  "t1": 14.12,
+  "text": "Nobody trusted anyone."
+ },
+ {
+  "id": "V06",
+  "speaker": "NARR",
+  "t0": 14.57,
+  "t1": 16.22,
+  "text": "Then the mic clicked on."
+ },
+ {
+  "id": "H01",
+  "speaker": "HOST",
+  "t0": 16.32,
+  "t1": 19.78,
+  "text": "Whoever has the lowest balance gets eliminated."
+ },
+ {
+  "id": "V07",
+  "speaker": "NARR",
+  "t0": 20.23,
+  "t1": 22.2,
+  "text": "Suddenly, two friends shook hands."
+ },
+ {
+  "id": "V08",
+  "speaker": "NARR",
+  "t0": 23.0,
+  "t1": 25.51,
+  "text": "By the third minute, the game completely flipped."
+ },
+ {
+  "id": "V09",
+  "speaker": "NARR",
+  "t0": 25.86,
+  "t1": 28.09,
+  "text": "The friends who swore they had each other's backs"
+ },
+ {
+  "id": "V10",
+  "speaker": "NARR",
+  "t0": 28.13,
+  "t1": 30.99,
+  "text": "started dropping secret codes, just to betray one another."
+ },
+ {
+  "id": "V11",
+  "speaker": "NARR",
+  "t0": 31.69,
+  "t1": 33.1,
+  "text": "Five seconds left."
+ },
+ {
+  "id": "V12",
+  "speaker": "NARR",
+  "t0": 33.55,
+  "t1": 35.58,
+  "text": "Only one name glowed on the screen..."
+ },
+ {
+  "id": "V13",
+  "speaker": "NARR",
+  "t0": 35.83,
+  "t1": 38.01,
+  "text": "and it wasn't a player's. It was the host's."
+ },
+ {
+  "id": "V14",
+  "speaker": "NARR",
+  "t0": 38.66,
+  "t1": 41.33,
+  "text": "Because the real rule of this game was never who wins..."
+ },
+ {
+  "id": "V15",
+  "speaker": "NARR",
+  "t0": 41.45,
+  "t1": 43.63,
+  "text": "it was who ends up completely alone."
+ },
+ {
+  "id": "V16",
+  "speaker": "NARR",
+  "t0": 44.48,
+  "t1": 47.56,
+  "text": "In this world, trusting anyone is the biggest loss."
+ }
+]
