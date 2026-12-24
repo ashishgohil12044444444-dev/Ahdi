@@ -1,0 +1,4982 @@
+{
+ "audio": "audio/parents.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [],
+ "sfx": [],
+ "endHoldFrames": 70,
+ "shots": [
+  {
+   "id": "01_square",
+   "cue": 0,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -6
+    ],
+    "extent": 30
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "carer",
+     "pos": [
+      0,
+      -27.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -5.6,
+      -25.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -2.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.9,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "lia",
+     "pos": [
+      0.9,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k2",
+     "pos": [
+      2.6,
+      -25.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k3",
+     "pos": [
+      4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "lady",
+     "pos": [
+      10.8,
+      -15
+     ],
+     "yaw": -122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p1",
+     "pos": [
+      -10.8,
+      -4
+     ],
+     "yaw": 149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p2",
+     "pos": [
+      10.8,
+      -4
+     ],
+     "yaw": -149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p3",
+     "pos": [
+      -10.8,
+      7
+     ],
+     "yaw": 159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p4",
+     "pos": [
+      10.8,
+      7
+     ],
+     "yaw": -159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       5.2,
+       21.0
+      ],
+      "target": [
+       0,
+       6.4,
+       -26
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       5.2,
+       18.6
+      ],
+      "target": [
+       0,
+       6.4,
+       -26
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 0,
+       "v": 1
+      },
+      {
+       "f": 12,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "chime_gold",
+     "at": 6,
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "01b_home",
+   "cue": 3,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -28
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "carer",
+     "pos": [
+      0,
+      -27.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -5.6,
+      -25.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -2.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.9,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "glanceR",
+       "at": 40
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "lia",
+     "pos": [
+      0.9,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k2",
+     "pos": [
+      2.6,
+      -25.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k3",
+     "pos": [
+      4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.3,
+       -11.0
+      ],
+      "target": [
+       0,
+       6.6,
+       -36
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       4.3,
+       -12.6
+      ],
+      "target": [
+       0,
+       6.6,
+       -36
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "02_me",
+   "cue": 9,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -26
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "carer",
+     "pos": [
+      0,
+      -27.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -5.6,
+      -25.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -2.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.9,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 14,
+       "v": "aNervous"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2,
+     "look": [
+      0.02,
+      0
+     ]
+    },
+    {
+     "character": "lia",
+     "pos": [
+      0.9,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k2",
+     "pos": [
+      2.6,
+      -25.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k3",
+     "pos": [
+      4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.15,
+       4.56,
+       -19.03
+      ],
+      "target": [
+       -0.9,
+       4.35,
+       -25.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.11,
+       4.55,
+       -19.27
+      ],
+      "target": [
+       -0.9,
+       4.35,
+       -25.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "03_arch",
+   "cue": 13,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -25
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "carer",
+     "pos": [
+      0,
+      -27.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -5.6,
+      -25.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -2.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 4
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.9,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "lia",
+     "pos": [
+      0.9,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k2",
+     "pos": [
+      2.6,
+      -25.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k3",
+     "pos": [
+      4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 0
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.6,
+       -7.5
+      ],
+      "target": [
+       0,
+       9.6,
+       -24
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       4.6,
+       -8.3
+      ],
+      "target": [
+       0,
+       9.8,
+       -24
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 2,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "04_square",
+   "cue": 18,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 26
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "carer",
+     "pos": [
+      0,
+      -27.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "y": 1.2
+    },
+    {
+     "character": "k4",
+     "pos": [
+      -5.6,
+      -25.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -2.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.9,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "lia",
+     "pos": [
+      0.9,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k2",
+     "pos": [
+      2.6,
+      -25.1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k3",
+     "pos": [
+      4.2,
+      -25.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "k5",
+     "pos": [
+      5.6,
+      -25.3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "y": 1.2
+    },
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lady",
+     "pos": [
+      10.8,
+      -15
+     ],
+     "yaw": -122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "p1",
+     "pos": [
+      -10.8,
+      -4
+     ],
+     "yaw": 149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "p2",
+     "pos": [
+      10.8,
+      -4
+     ],
+     "yaw": -149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 9
+      }
+     ]
+    },
+    {
+     "character": "p3",
+     "pos": [
+      -10.8,
+      7
+     ],
+     "yaw": 159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 12
+      }
+     ]
+    },
+    {
+     "character": "p4",
+     "pos": [
+      10.8,
+      7
+     ],
+     "yaw": -159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "at": 15
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       6.6,
+       -28.6
+      ],
+      "target": [
+       0,
+       3.4,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       6.6,
+       -27.8
+      ],
+      "target": [
+       0,
+       3.4,
+       4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "05_run",
+   "cue": 21,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -12
+    ],
+    "extent": 18
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bo",
+     "pos": [
+      -1.6,
+      -20.2
+     ],
+     "yaw": -46.2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.6,
+        -20.2
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        -8.9,
+        -13.2
+       ]
+      }
+     ]
+    },
+    {
+     "character": "lia",
+     "pos": [
+      1.2,
+      -20.2
+     ],
+     "yaw": 48.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        1.2,
+        -20.2
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        8.9,
+        -13.4
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k1",
+     "pos": [
+      -3.4,
+      -20.6
+     ],
+     "yaw": -19.3,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -3.4,
+        -20.6
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        -8.8,
+        -5.2
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k2",
+     "pos": [
+      3.4,
+      -20.6
+     ],
+     "yaw": 19.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        3.4,
+        -20.6
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        8.8,
+        -5.0
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k3",
+     "pos": [
+      -5.0,
+      -21.0
+     ],
+     "yaw": -42.3,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -5.0,
+        -21.0
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        -9.0,
+        -16.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k4",
+     "pos": [
+      5.0,
+      -21.0
+     ],
+     "yaw": 43.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        5.0,
+        -21.0
+       ]
+      },
+      {
+       "f": 64,
+       "pos": [
+        9.0,
+        -16.8
+       ]
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      0.3,
+      -20.0
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 30,
+       "v": "aNervous"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "glanceR",
+       "at": 18
+      }
+     ]
+    },
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 105.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lady",
+     "pos": [
+      10.8,
+      -15
+     ],
+     "yaw": -105.5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "p1",
+     "pos": [
+      -10.8,
+      -4
+     ],
+     "yaw": 142.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "p2",
+     "pos": [
+      10.8,
+      -4
+     ],
+     "yaw": -142.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 9
+      }
+     ]
+    },
+    {
+     "character": "p3",
+     "pos": [
+      -10.8,
+      7
+     ],
+     "yaw": 156.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 12
+      }
+     ]
+    },
+    {
+     "character": "p4",
+     "pos": [
+      10.8,
+      7
+     ],
+     "yaw": -156.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 15
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.4,
+       3.0
+      ],
+      "target": [
+       0,
+       2.8,
+       -16
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.0,
+       4.4,
+       2.0
+      ],
+      "target": [
+       0,
+       2.8,
+       -16
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -22
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "gain": -16
+    },
+    {
+     "type": "whoosh_quick",
+     "at": 2,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "06_gold",
+   "cue": 28,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     -10,
+     0,
+     -15
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 112,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmirk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "checkWatch",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -8.6,
+      -12.2
+     ],
+     "yaw": -141.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      }
+     ],
+     "scale": 0.8
+    },
+    {
+     "character": "k3",
+     "pos": [
+      -8.0,
+      -17.6
+     ],
+     "yaw": -47.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.69,
+       3.83,
+       -10.56
+      ],
+      "target": [
+       -10.8,
+       3.3,
+       -15
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.06,
+       3.81,
+       -10.74
+      ],
+      "target": [
+       -10.8,
+       3.3,
+       -15
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "glint_ting",
+     "at": 13,
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "07_lady",
+   "cue": 34,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     10,
+     0,
+     -15
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "lady",
+     "pos": [
+      10.8,
+      -15
+     ],
+     "yaw": -112,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "spreadArms",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "lia",
+     "pos": [
+      8.6,
+      -12.2
+     ],
+     "yaw": 141.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      }
+     ],
+     "scale": 0.8
+    },
+    {
+     "character": "k4",
+     "pos": [
+      8.0,
+      -17.6
+     ],
+     "yaw": 47.1,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.69,
+       3.83,
+       -10.56
+      ],
+      "target": [
+       10.8,
+       3.3,
+       -15
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.06,
+       3.81,
+       -10.74
+      ],
+      "target": [
+       10.8,
+       3.3,
+       -15
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "chime_gold",
+     "at": 8,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "08_corner",
+   "cue": 40,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     20,
+     0,
+     16
+    ],
+    "extent": 16
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -119.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    },
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "lady",
+     "pos": [
+      10.8,
+      -15
+     ],
+     "yaw": -122.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p1",
+     "pos": [
+      -10.8,
+      -4
+     ],
+     "yaw": 149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p2",
+     "pos": [
+      10.8,
+      -4
+     ],
+     "yaw": -149.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p3",
+     "pos": [
+      -10.8,
+      7
+     ],
+     "yaw": 159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "p4",
+     "pos": [
+      10.8,
+      7
+     ],
+     "yaw": -159.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "k5",
+     "pos": [
+      12.0,
+      9.5
+     ],
+     "yaw": -120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        12.0,
+        9.5
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        9.2,
+        7.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.6,
+       4.6,
+       31.5
+      ],
+      "target": [
+       22.5,
+       3.8,
+       18.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.9,
+       4.6,
+       30.6
+      ],
+      "target": [
+       22.5,
+       3.8,
+       18.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "crowds": [
+    {
+     "palette": "city",
+     "count": 26,
+     "seed": 3,
+     "area": [
+      -31,
+      -30,
+      -19,
+      12
+     ],
+     "mood": "calm"
+    },
+    {
+     "palette": "city",
+     "count": 22,
+     "seed": 4,
+     "area": [
+      19,
+      -30,
+      31,
+      10
+     ],
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "09_man",
+   "cue": 46,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     24.0,
+     0,
+     18.5
+    ],
+    "extent": 9
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -119.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 26,
+       "v": "aSad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       13.91,
+       3.83,
+       17.51
+      ],
+      "target": [
+       24.0,
+       3.3,
+       18.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       14.32,
+       3.81,
+       17.55
+      ],
+      "target": [
+       24.0,
+       3.3,
+       18.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "10_boots",
+   "cue": 51,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     24.0,
+     0,
+     18.5
+    ],
+    "extent": 6
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -119.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       20.8,
+       1.5,
+       20.6
+      ],
+      "target": [
+       24.0,
+       0.7,
+       18.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       21.0,
+       1.5,
+       20.4
+      ],
+      "target": [
+       24.0,
+       0.7,
+       18.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    },
+    {
+     "type": "wind_low",
+     "at": 0,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "11_nobody",
+   "cue": 55,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     19,
+     0,
+     19
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -119.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "f": 22,
+       "v": "aSad"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": 20
+      }
+     ]
+    },
+    {
+     "character": "p3",
+     "pos": [
+      19.5,
+      20.6
+     ],
+     "yaw": -95,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        19.5,
+        20.6
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        13.0,
+        20.0
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k3",
+     "pos": [
+      19.8,
+      22.4
+     ],
+     "yaw": -95,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        19.8,
+        22.4
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        13.3,
+        21.8
+       ]
+      }
+     ]
+    },
+    {
+     "character": "k6",
+     "pos": [
+      16.6,
+      19.4
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aGrin"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 5
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        16.6,
+        19.4
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        10.8,
+        18.6
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12.08,
+       3.6,
+       20.86
+      ],
+      "target": [
+       23.2,
+       3.0,
+       18.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12.52,
+       3.57,
+       20.77
+      ],
+      "target": [
+       23.2,
+       3.0,
+       18.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "12_laugh",
+   "cue": 60,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     13,
+     0,
+     15.4
+    ],
+    "extent": 8
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bo",
+     "pos": [
+      11.6,
+      15.0
+     ],
+     "yaw": 74.2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "pointLaugh",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lia",
+     "pos": [
+      12.9,
+      16.9
+     ],
+     "yaw": 81.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": 2
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      14.4,
+      14.0
+     ],
+     "yaw": 34.900000000000006,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 16,
+       "v": "aSad"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "glanceL",
+       "at": 12
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       20.97,
+       2.99,
+       16.82
+      ],
+      "target": [
+       12.9,
+       2.7,
+       15.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       20.65,
+       2.97,
+       16.77
+      ],
+      "target": [
+       12.9,
+       2.7,
+       15.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -28
+    }
+   ]
+  },
+  {
+   "id": "13_bo",
+   "cue": 63,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     11.6,
+     0,
+     15.0
+    ],
+    "extent": 7
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "bo",
+     "pos": [
+      11.6,
+      15.0
+     ],
+     "yaw": 74.2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aMock"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "pointAt",
+       "at": 0
+      }
+     ],
+     "talk": [
+      [
+       0,
+       44
+      ]
+     ]
+    },
+    {
+     "character": "lia",
+     "pos": [
+      12.9,
+      16.9
+     ],
+     "yaw": 81.8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aLaugh"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "laughHard",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       17.66,
+       3.26,
+       15.19
+      ],
+      "target": [
+       11.6,
+       3.15,
+       15.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       17.42,
+       3.25,
+       15.18
+      ],
+      "target": [
+       11.6,
+       3.15,
+       15.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "14_past",
+   "cue": 70,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     17,
+     0,
+     15
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      13.6,
+      14.4
+     ],
+     "yaw": 69.9,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        13.6,
+        14.4
+       ]
+      },
+      {
+       "f": 49,
+       "pos": [
+        19.6,
+        16.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "gold",
+     "pos": [
+      15.0,
+      11.4
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "lady",
+     "pos": [
+      18.2,
+      12.2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "beckon",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -119.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       15.0,
+       4.2,
+       25.5
+      ],
+      "target": [
+       16.8,
+       3.0,
+       14.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       16.4,
+       4.2,
+       25.0
+      ],
+      "target": [
+       17.8,
+       3.0,
+       14.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "glint_ting",
+     "at": 6,
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "15_hand",
+   "cue": 76,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     23,
+     0,
+     18
+    ],
+    "extent": 8
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      21.6,
+      17.2
+     ],
+     "yaw": 61.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -118.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      },
+      {
+       "f": 30,
+       "v": "aSparkle"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": 4
+      },
+      {
+       "clip": "reachForward",
+       "at": 14
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       18.45,
+       3.62,
+       25.9
+      ],
+      "target": [
+       22.8,
+       3.3,
+       17.85
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       18.62,
+       3.61,
+       25.58
+      ],
+      "target": [
+       22.8,
+       3.3,
+       17.85
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -32
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -34
+    }
+   ]
+  },
+  {
+   "id": "16_face",
+   "cueT": 26.75,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     24.0,
+     0,
+     18.5
+    ],
+    "extent": 6
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      24.0,
+      18.5
+     ],
+     "yaw": -118.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      },
+      {
+       "f": 14,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "headDown",
+       "at": -30
+      },
+      {
+       "clip": "headUp",
+       "at": 6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       18.42,
+       4.55,
+       16.86
+      ],
+      "target": [
+       24.0,
+       4.45,
+       18.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       18.64,
+       4.55,
+       16.92
+      ],
+      "target": [
+       24.0,
+       4.45,
+       18.5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -34
+    },
+    {
+     "type": "chime_gold",
+     "at": 2,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "17_lane",
+   "cue": 80,
+   "set": "toyCottage",
+   "look": "PA_DUSK",
+   "shadow": {
+    "focus": [
+     1.5,
+     0,
+     8
+    ],
+    "extent": 14
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      2.7,
+      14.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "holdHandL",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        2.7,
+        14.6
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        2.7,
+        11.8
+       ]
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      0.1,
+      14.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 6
+      },
+      {
+       "clip": "holdHandR",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.1,
+        14.6
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        0.1,
+        11.8
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       4.6,
+       27.5
+      ],
+      "target": [
+       1.4,
+       4.4,
+       2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.4,
+       4.6,
+       26.4
+      ],
+      "target": [
+       1.4,
+       4.4,
+       2.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "cricket",
+     "dur": "shot",
+     "gain": -26
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -34
+    },
+    {
+     "type": "gate_creak",
+     "at": 14,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "18_room",
+   "cue": 84,
+   "set": "toyHome",
+   "look": "PA_LAMP",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -1
+    ],
+    "extent": 9
+   },
+   "setParams": {
+    "door": 0,
+    "lamp": 1,
+    "toyLights": 0
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -0.4,
+      -1.4
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      1.9,
+      0.8
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "lookAround",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8,
+       4.5,
+       5.3
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6,
+       4.5,
+       4.9
+      ],
+      "target": [
+       0.6,
+       3.2,
+       -4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "fire",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "19_lamp",
+   "cue": 86,
+   "set": "toyHome",
+   "look": "PA_LAMP",
+   "shadow": {
+    "focus": [
+     2.4,
+     0,
+     2.6
+    ],
+    "extent": 5
+   },
+   "setParams": {
+    "door": 0,
+    "lamp": 1,
+    "toyLights": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.02,
+       4.04,
+       -2.49
+      ],
+      "target": [
+       3.0,
+       3.35,
+       2.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.98,
+       4.01,
+       -2.3
+      ],
+      "target": [
+       3.0,
+       3.35,
+       2.3
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "fire",
+     "dur": "shot",
+     "gain": -28
+    }
+   ]
+  },
+  {
+   "id": "20_bed",
+   "cue": 88,
+   "set": "toyHome",
+   "look": "PA_LAMP",
+   "shadow": {
+    "focus": [
+     -5,
+     0,
+     -3
+    ],
+    "extent": 6
+   },
+   "setParams": {
+    "door": 0,
+    "lamp": 1,
+    "toyLights": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.18,
+       4.0,
+       2.23
+      ],
+      "target": [
+       -5.0,
+       2.9,
+       -2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.93,
+       3.96,
+       2.04
+      ],
+      "target": [
+       -5.0,
+       2.9,
+       -2.6
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "fire",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "21_door",
+   "cue": 90,
+   "set": "toyHome",
+   "look": "PA_LAMP",
+   "shadow": {
+    "focus": [
+     0.5,
+     0,
+     -3
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": [
+     {
+      "f": 10,
+      "v": 0
+     },
+     {
+      "f": 46,
+      "v": 1,
+      "ease": "easeInOutSine"
+     }
+    ],
+    "lamp": 1,
+    "toyLights": 0.7
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      1.7,
+      -4.7
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -0.2,
+      -1.6
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      },
+      {
+       "f": 30,
+       "v": "aShock"
+      }
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.0,
+       4.6
+      ],
+      "target": [
+       1.5,
+       3.3,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.3,
+       4.0,
+       3.8
+      ],
+      "target": [
+       1.5,
+       3.3,
+       -6.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "fire",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "gate_creak",
+     "at": 10,
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "22_shelves",
+   "cueT": 33.3,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -14
+    ],
+    "extent": 13
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.0,
+      -9.8
+     ],
+     "yaw": 182,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aShock"
+      }
+     ],
+     "scale": 0.8
+    },
+    {
+     "character": "man",
+     "pos": [
+      -1.8,
+      -10.6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.7,
+       4.0,
+       -3.6
+      ],
+      "target": [
+       0.8,
+       5.2,
+       -22
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.7,
+       4.0,
+       -6.4
+      ],
+      "target": [
+       0.8,
+       5.4,
+       -22
+      ],
+      "ease": "easeOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "chime_gold",
+     "at": 0,
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "23_awe",
+   "cue": 96,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -13
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.2,
+      -13.2
+     ],
+     "yaw": -32,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "lookUp",
+       "at": 0
+      },
+      {
+       "clip": "lookAround",
+       "at": 10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.19,
+       3.36,
+       -8.18
+      ],
+      "target": [
+       0.2,
+       3.15,
+       -13.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.05,
+       3.35,
+       -8.38
+      ],
+      "target": [
+       0.2,
+       3.15,
+       -13.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "24_toys",
+   "cue": 99,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -13
+    ],
+    "extent": 6
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.6,
+       4.2,
+       -10.6
+      ],
+      "target": [
+       4.35,
+       3.85,
+       -11.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       4.2,
+       -14.6
+      ],
+      "target": [
+       4.35,
+       3.85,
+       -15.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "25_gift",
+   "cue": 101,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -15
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -1.0,
+      -15.4
+     ],
+     "yaw": 61.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handOver",
+       "at": 4
+      }
+     ],
+     "prop": "toyHorse"
+    },
+    {
+     "character": "me",
+     "pos": [
+      1.2,
+      -14.2
+     ],
+     "yaw": -118.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSparkle"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 22
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.16,
+       3.61,
+       -6.98
+      ],
+      "target": [
+       0.1,
+       3.3,
+       -14.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.99,
+       3.6,
+       -7.29
+      ],
+      "target": [
+       0.1,
+       3.3,
+       -14.8
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "pop_soft",
+     "at": 26,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "26_justincase",
+   "cue": 108,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     -1.0,
+     0,
+     -15.4
+    ],
+    "extent": 6
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -1.0,
+      -15.4
+     ],
+     "yaw": 61.4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSad"
+      },
+      {
+       "f": 34,
+       "v": "aSmile"
+      }
+     ],
+     "talk": [
+      [
+       0,
+       32
+      ],
+      [
+       32,
+       79
+      ]
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.42,
+       4.55,
+       -11.62
+      ],
+      "target": [
+       -1.0,
+       4.45,
+       -15.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.24,
+       4.55,
+       -11.77
+      ],
+      "target": [
+       -1.0,
+       4.45,
+       -15.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "27_me",
+   "cue": 113,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     1.2,
+     0,
+     -14.2
+    ],
+    "extent": 6
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.2,
+      -14.2
+     ],
+     "yaw": -118.6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCry"
+      },
+      {
+       "f": 26,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -20
+      }
+     ],
+     "prop": "toyHorse"
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.23,
+       3.68,
+       -15.35
+      ],
+      "target": [
+       1.2,
+       3.6,
+       -14.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.05,
+       3.68,
+       -15.31
+      ],
+      "target": [
+       1.2,
+       3.6,
+       -14.2
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "heartbeat_slow",
+     "at": 6,
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "28_shelf",
+   "cue": 115,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -20
+    ],
+    "extent": 9
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -1.2,
+      -18.8
+     ],
+     "yaw": 176,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookUp",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      1.0,
+      -18.4
+     ],
+     "yaw": 184,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aCalm"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "lookUp",
+       "at": 0
+      }
+     ],
+     "prop": "toyHorse"
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.2,
+       4.6,
+       -11.4
+      ],
+      "target": [
+       0,
+       5.6,
+       -23.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.2,
+       4.7,
+       -12.4
+      ],
+      "target": [
+       0,
+       5.7,
+       -23.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    }
+   ]
+  },
+  {
+   "id": "29_shoes",
+   "cue": 120,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -22
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.01,
+       7.5,
+       -16.6
+      ],
+      "target": [
+       -6.01,
+       6.6,
+       -23.19
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.79,
+       7.5,
+       -16.6
+      ],
+      "target": [
+       -1.79,
+       6.6,
+       -23.19
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -28
+    },
+    {
+     "type": "chime_gold",
+     "at": 4,
+     "gain": -24
+    }
+   ]
+  },
+  {
+   "id": "30_shoes",
+   "cue": 125,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -22
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.57,
+       7.5,
+       -16.6
+      ],
+      "target": [
+       -0.57,
+       6.6,
+       -23.19
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.27,
+       7.3,
+       -17.6
+      ],
+      "target": [
+       5.27,
+       6.6,
+       -23.19
+      ],
+      "ease": "easeOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -28
+    }
+   ]
+  },
+  {
+   "id": "31_feet",
+   "cueT": 49.6,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0.6,
+     0,
+     -17
+    ],
+    "extent": 5
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "meNew",
+     "pos": [
+      0.6,
+      -17.0
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "bounce",
+       "at": 8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.9,
+       1.3,
+       -12.6
+      ],
+      "target": [
+       0.6,
+       0.8,
+       -17.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.8,
+       1.3,
+       -13.0
+      ],
+      "target": [
+       0.6,
+       0.8,
+       -17.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "pop_soft",
+     "at": 10,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "32_fit",
+   "cue": 133,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     -0.5,
+     0,
+     -17.6
+    ],
+    "extent": 8
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "meNew",
+     "pos": [
+      0.6,
+      -17.0
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aHappy"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "bounce",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "man",
+     "pos": [
+      -1.8,
+      -18.2
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "proud",
+       "at": 4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.94,
+       3.54,
+       -7.12
+      ],
+      "target": [
+       -0.5,
+       3.0,
+       -17.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.89,
+       3.52,
+       -7.53
+      ],
+      "target": [
+       -0.5,
+       3.0,
+       -17.4
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "family_laugh",
+     "at": 4,
+     "gain": -26
+    }
+   ]
+  },
+  {
+   "id": "33_hug",
+   "cue": 135,
+   "set": "toyHome",
+   "look": "PA_TOYS",
+   "shadow": {
+    "focus": [
+     0.3,
+     0,
+     -19
+    ],
+    "extent": 7
+   },
+   "setParams": {
+    "door": 1,
+    "lamp": 0,
+    "toyLights": 1
+   },
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -0.3,
+      -19.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      },
+      {
+       "f": 30,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "meNew",
+     "pos": [
+      0.95,
+      -19.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "hug",
+       "at": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.3,
+       3.83,
+       -8.87
+      ],
+      "target": [
+       0.3,
+       3.3,
+       -19.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3,
+       3.81,
+       -9.27
+      ],
+      "target": [
+       0.3,
+       3.3,
+       -19.0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "dur": "shot",
+     "gain": -32
+    }
+   ]
+  },
+  {
+   "id": "34_gold",
+   "cue": 143,
+   "set": "choosingDay",
+   "look": "PA_DAY",
+   "shadow": {
+    "focus": [
+     -10,
+     0,
+     -15
+    ],
+    "extent": 10
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "gold",
+     "pos": [
+      -10.8,
+      -15
+     ],
+     "yaw": 112,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aDeadpan"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "checkWatch",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "bo",
+     "pos": [
+      -8.6,
+      -12.2
+     ],
+     "yaw": -101.80000000000001,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aDeadpan"
+      }
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.69,
+       3.83,
+       -10.56
+      ],
+      "target": [
+       -10.8,
+       3.3,
+       -15
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.06,
+       3.81,
+       -10.74
+      ],
+      "target": [
+       -10.8,
+       3.3,
+       -15
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "dur": "shot",
+     "gain": -30
+    },
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "35_bench",
+   "cue": 148,
+   "set": "toyCottage",
+   "look": "PA_DUSK",
+   "shadow": {
+    "focus": [
+     -3,
+     0,
+     2
+    ],
+    "extent": 8
+   },
+   "setParams": {},
+   "actors": [
+    {
+     "character": "man",
+     "pos": [
+      -3.7,
+      1.05
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "meNew",
+     "pos": [
+      -2.15,
+      1.05
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "aClosed"
+      },
+      {
+       "f": 60,
+       "v": "aSmile"
+      }
+     ],
+     "scale": 0.8,
+     "clips": [
+      {
+       "clip": "sit",
+       "at": 0
+      }
+     ],
+     "y": 0.32
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.4,
+       4.0,
+       9.6
+      ],
+      "target": [
+       -3.0,
+       3.6,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2,
+       4.6,
+       14.6
+      ],
+      "target": [
+       -3.0,
+       3.8,
+       0.6
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "motionBlur": "off",
+   "vfx": [
+    {
+     "type": "fade",
+     "color": "#000000",
+     "keys": [
+      {
+       "f": 104,
+       "v": 0
+      },
+      {
+       "f": 130,
+       "v": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "cricket",
+     "dur": "shot",
+     "gain": -24
+    },
+    {
+     "type": "wind_low",
+     "dur": "shot",
+     "gain": -34
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "t0": 59.12,
+   "t1": 60.43,
+   "kind": "banner",
+   "title": "He never stopped waiting.",
+   "lines": [],
+   "pos": "top"
+  }
+ ],
+ "captionLeadBlank": true,
+ "blankGaps": 1.0
+}
