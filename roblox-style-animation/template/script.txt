@@ -1,0 +1,9 @@
+# id | voice | words | pause after the line in seconds (optional)
+# Voices, English: am_puck am_michael am_fenrir (men) af_heart af_bella af_nova (women) bm_george bf_emma (British); Hindi: hm_omega hm_psi hf_alpha hf_beta. The number is the speed.
+voice N = am_puck 0.98
+voice M = af_heart 1.0
+
+a1 | N | In this town, you must never answer the door after nine.
+a2 | N | Last night, somebody knocked. | 1.0
+b1 | M | Sweetie, it's Mom. Let me in!
+b2 | N | But Mom was already standing behind me. | 3.2
