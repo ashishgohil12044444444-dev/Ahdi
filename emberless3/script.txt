@@ -1,0 +1,41 @@
+voice N = am_michael 1.03 +1.5
+voice R = am_michael 1.0 +1.5
+voice C = am_fenrir 0.9 -3
+voice H = af_bella 1.08 +1
+voice S = am_puck 0.86 -2
+voice B = am_onyx 0.85 -5
+
+a1 | H | How many are there?
+a2 | R | All of them, I think. | .3
+a3 | N | They came out of the river like smoke. A hundred. Maybe more. | .3
+a4 | H | Can you fight?
+a5 | R | I started yesterday. | .3
+a6 | H | Great. | 8.4
+b1 | N | She fought like someone with nothing left to protect. | .3
+b2 | N | And every time she burned one, her own flame got smaller. | .5
+b3 | R | Hana, stop! You're burning yourself out!
+b4 | H | That's what flames are for! | 3.4
+b5 | N | Then one of them reached for me. | .3
+b6 | N | I waited for the cold. I waited for the end. | .7
+b7 | N | But it only touched my chest. Like it was listening. | 1.8
+c1 | S | Empty. Like us. | .8
+c2 | R | What did you say? | .5
+c3 | S | We were children, too. | .5
+c4 | S | They looked for our flames for three days. | 1.0
+c5 | N | Three days. Just like me. | .8
+c6 | N | The shadows were not monsters. | .3
+c7 | N | They were every child who was ever born without a flame. | 2.0
+d1 | H | No. No, that's not true. My brother was taken by them. | .3
+d2 | S | Hana. You still tie your hair with my ribbon. | 2.4
+d3 | H | Taro? | .9
+d4 | S | Nobody took me. I was sent away. | 1.0
+d5 | H | Who? Who sent you away? | .5
+d6 | C | I did. | 2.2
+e1 | C | The first law of the Guard. No flame, no place in the city. | .4
+e2 | C | You were next, Ren. Ten years ago. But your sister hid you. | .8
+e3 | N | Yui knew. She had always known. | .5
+e4 | N | She burned so bright, so that nobody would ever look at me. | 1.8
+e5 | R | Open the crack. | .4
+e6 | C | You will not come back. | .4
+e7 | R | Then I'll be with my sister's flame. Move. | 1.0
+e8 | H | He's not going alone. | 9.0
