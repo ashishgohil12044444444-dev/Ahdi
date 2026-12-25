@@ -45,7 +45,7 @@ const street=()=>NB.forEach(([s,x,z,r])=>s.at(x,z,r)),open=k=>{W.door.rotation.y
 const flick=(t,l)=>l.some(([a,b])=>t>a&&t<b);const face=(g,a)=>g.face(a);
 const SH=[
 // a — the rule
-[0,(t,u)=>{street();me.at(...H0,.05).look(.0);me.h.rotation.y=.12*Math.sin(t*.7);shot(lerp([-2.1,1.0,8.9],[-2.25,1.35,7.75],ss(u,0,1.5)),[-2.5,mx(1.5,1.62,u/1.4),6.3],42);lampA(-3.8,1.2,8.2,4,0xcfe0ff)}],
+[0,(t,u)=>{street();me.at(...H0,.05).look(.0);me.h.rotation.y=.12*Math.sin(t*.7);shot(lerp([-2.15,1.2,7.85],[-2.3,1.4,7.35],ss(u,0,1.5)),[-2.5,mx(1.42,1.68,u/1.4),6.3],mx(66,58,u/1.4));lampA(-3.8,1.2,8.2,4,0xcfe0ff)}],
 [1.35,(t,u)=>{street();me.at(...H0,0);shot(lerp([-14.3,1.55,13.7],[-13.1,1.45,13.3],u/1.4),[-7.2,.95,10.3],54);lampA(-10.5,2.0,12.6,2.2,0xcfe0ff);lampB(-6.4,2.2,12.2,2.4)}],
 [2.62,(t,u)=>{street();me.at(...H0,0);kid.at(-1.35,0,6.7,-1.15).face('worry');kid.p.head.rotation.x=-.18;kid.arms(.05,.05,.04,.04);shot(lerp([.75,1.2,7.7],[.45,1.2,7.6],u/1.3),[-1.95,1.0,6.4],54);lampA(-.2,2,8.8,5)}],
 [3.86,(t,u)=>{street();me.at(...H0,0);shot(lerp([-1.75,1.95,3.6],[-1.95,1.85,4.1],u/1.7),[-3.05,1.3,9.5],54);md=-1}],
