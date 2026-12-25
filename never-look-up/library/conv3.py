@@ -47,6 +47,9 @@ def boy():
         v=[c.co for c in q.data.vertices]; x0,x1=min(c.x for c in v),max(c.x for c in v); z0,z1=min(c.z for c in v),max(c.z for c in v)
         if z0>=3.8 and x1<=.61 and not(3.85<z0<3.99): continue            # the head: Person brings its own, with a face that moves
         k='lL' if z1<2.3 and x0>0 and x1<.9 else 'lR' if z1<2.3 and x1<0 and x0>-.9 else 'aL' if x0>=.905 else 'aR' if x1<=-.905 else 'torso'
+        import bmesh; bm=bmesh.new(); bm.from_mesh(q.data)               # cut along the colour borders, so sleeves, belt and shoes end in a clean line
+        for h in {'a':(2.95,),'l':(.36,2.37),'t':(2.37,)}[k[0]]: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,h),plane_no=(0,0,1),dist=1e-4)
+        bm.to_mesh(q.data); bm.free()
         px,py=piv[k]; vs,fs,us,mi=grab(q,lambda c:(c.x-px,c.z-py,-c.y)); A=P[k]; n=len(A[0])
         for f in fs: z=sum(vs[i][1] for i in f)/len(f)+py; A[3].append((0 if z>2.95 else 1) if k[0]=='a' else (3 if z<.36 else 2) if k[0]=='l' else (2 if z<2.37 else 0))
         A[0].extend(vs); A[1].extend([[i+n for i in f] for f in fs]); A[2].extend(us)
