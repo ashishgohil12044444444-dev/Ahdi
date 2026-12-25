@@ -1,0 +1,32 @@
+voice N = am_puck 1.04 +3.5
+voice B = am_puck 1.06 +3.5
+voice M = af_heart 0.98
+
+a1 | N | In this world, a hug costs one day of your life. | .15
+a2 | N | Every second. | .5
+a3 | N | The number over your head is how many days you have left. | .25
+a4 | N | So nobody hugs. We wave. | .3
+a5 | N | At weddings, the bride gets a high five. | .4
+b1 | N | My number is thirty thousand. The highest in my school. | .3
+b2 | N | But my mom hides hers under a hat. She never takes it off. | .3
+b3 | N | And she has never hugged me. Not once. | .4
+b4 | B | Just one second, Mom. It's Christmas. | .3
+b5 | M | I can't, sweetheart. | .4
+b6 | B | You love your days more than me! | .7
+b7 | N | She didn't say a word. She just fixed my blanket. | .7
+c1 | N | That night, I found a tiny bracelet in her drawer. My name was on it. | .2
+c2 | N | Days left: one. | .8
+c3 | N | I was born with only one day. | .3
+c4 | N | And my mom held me. All night long. Until the sun came up. | .5
+c5 | N | Every day over my head used to be hers. | .9
+d1 | N | I ran to her room, and took off her hat. | 1.3
+d2 | N | One day. And it was almost midnight. | .3
+d3 | N | So I hugged her. | .5
+d4 | M | No! Let go! You'll lose them! | .15
+d5 | B | They were yours first! | 1.0
+d6 | N | Then she did something nobody in this world had ever dared to do. | .4
+d7 | N | She hugged me back. | 1.5
+d8 | N | And the numbers went up. Both of them. | .8
+e1 | N | If one person hugs, it costs a day. If two people hug, you both get one. | .4
+e2 | N | We were all just too scared to find out. | .5
+e3 | N | So tell me. Who are you still waiting to hug? | 3

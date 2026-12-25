@@ -11,3 +11,4 @@
 - 10,000 Blocks: everyone may walk only so many steps, then the wolf comes
 - Never Look Up: the bell, the dragon that is not the enemy
 - Goodnight, Lily: unsaid names make people vanish; mom names a daughter nobody knows; then a second name
+- Every Hug Costs a Day: number of days over the head; mom hides hers under a hat, gave her days to her baby; hugging back gives both a day
