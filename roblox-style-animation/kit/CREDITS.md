@@ -1,0 +1,9 @@
+# Where the kit comes from
+The user collected these files. Only what is known is listed; check the page of a model before earning money with a video that shows it.
+
+**Not for videos that earn money:** `car('police')` Dodge Charger police car by temich (CC BY-NC).
+**Characters and maps that belong to others:** Spider-Man (Marvel), Tung Tung Sahur, Frankie (horror rabbit), camera titan, Baller, the Brookhaven-like town, the "Steal a Brainrot" arena.
+**Credit the maker in the video text:** crate by MMandali (CC BY 4.0). Also good manners for: dragon (dodibs), German shepherd (DreamNoms), monster (bumstrum), police officer (af343454), woman (zHairezt), classroom (Mumladze28), dungeon (anandyuvraj409), Roblox characters (jordanstasak), R6 noob moves (fog_).
+**Free for everything:** town and holiday things by Kenney (CC0).
+**Unknown licence:** everything else.
+The pictures in `img/` are references to look at, not to show in a video.

@@ -1,8 +1,8 @@
 # Engine reference
 
-`film.js` exports the film; `template/film.js` is a complete working one. Units are metres, +z is towards the usual camera, `r = 0` looks at +z.
+`film.js` exports the film; `template/film.js` is a complete working one. The kit (ready people, places, cameras) is described in SKILL.md; this file is the layer under it, for things the kit does not have. Units are metres, +z is towards the usual camera, `r = 0` looks at +z.
 
-**Contents:** film and shots | camera | time, light, weather | people | the user's own models | places and props | things that move | screen effects | sound
+**Contents:** film and shots | camera | time, light, weather | people | new models | places and props | things that move | screen effects | sound
 
 ## Film and shots
 ```js
@@ -46,22 +46,18 @@ Calls chain; begin with a place:
 | `hold('R', thing, [rx,ry,rz], [dx,dy,dz], size)` | thing in the hand; with the arm forward, `[PI/2,0,0]` stands it upright |
 | `shiver(.01)` | cold, fear |
 
-## The user's own models
-Unpack a zip into its own folder and look at what is in it (names, sizes, textures) before using it. FBX, OBJ or blend files need converting to `.glb` first (Blender or `assimp`, if present). Put the `.glb` in the project folder; it is served at `/name.glb`.
+## New models (only when the user sends one that is not in the kit)
+Unpack a zip into its own folder. FBX, OBJ or blend must become `.glb` first (Blender or `assimp`, if present). Put the `.glb` in the project folder; it is served at `/name.glb`.
 ```js
-const f = await model('/hero.glb');                 // {height: 1.4} scales it, put(place, f, x, y, z) for scenery
+const f = await model('/car.glb', {height: 1.4});   // scenery: put(place, f, x, y, z); a mover: actor(f), then show(f, x, y, z, r) in a shot
 ```
-**A character in one piece** can stand, turn, hop and slide but not bend. To let it walk and wave, cut it into six parts (head, torso, two arms, two legs: separate nodes in the file, or vertices sorted by position), each with its origin at the joint, and give them to a Person; every call above then works and it keeps the drawn, changing face:
+To let a one-piece body walk and wave, cut it into six nodes (head, torso, arms, legs), each with its origin at the joint, and give them to a Person:
 ```js
 const P = n => f.getObjectByName(n), hero = new Person({size: .92});
 hero.body({head: P('head'), torso: P('torso'), aL: P('armL'), aR: P('armR'), lL: P('legL'), lR: P('legR')},
   {pivots: {aL: [1.5, 3.5, 0], aR: [-1.5, 3.5, 0]}, off: {torso: [0, -1, 0]}, hand: [.3, -1.6, .5], face: {y: .5, s: 1}});
 ```
-Part units are body units (1 = .275 m): legs 2 high hanging from y 2, torso 2 high, neck at 4, head 1.2 high with radius .6. `hand` is the grip point below the left shoulder. A part may be a list (`head: [hair, skull]`). Several people can share a file when you use `.clone()`.
-- Hair or a hat alone: `someone.wear(await model('/hair.glb'))`, origin at the neck.
-- Models often arrive metallic, half transparent or one-sided: set `metalness 0, side 2, transparent false, alphaTest .4`.
-- A map: hide what is not needed, place `use()`d groups around it, check frame time; a huge map is better cut down to the part the camera sees.
-- Repaint so it fits: `o.traverse(m => m.isMesh && (m.material = M(0x2f7d4c)))`.
+Part units are body units (1 = .275 m): legs 2 high hanging from y 2, torso 2 high, neck at 4, head 1.2 high. A part may be a list. `someone.wear(hair)`: origin at the neck. Models that look metallic, see-through or one-sided: `metalness 0, side 2, transparent false, alphaTest .4`.
 
 ## Places and props
 `const street = place()` makes a location, `use(street)` in a shot shows only that one (the first is the default). `put(street, house(), x, y, z, turn)`.

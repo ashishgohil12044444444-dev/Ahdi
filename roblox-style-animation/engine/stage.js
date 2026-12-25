@@ -27,7 +27,7 @@ export const run = film => {
   window.info = {duration: LN.duration, shots: SH.map(s => s[0]), lines: LN.lines};
   window.frame = (t, raw) => {
     Person.t = t; ACTORS.forEach(a => { a.o.visible = false; a.reset?.() }); LAMPS.forEach(l => l.intensity = 0); Object.assign(fx, FX0); time(film.time || 'day'); use(SETS[0]); cam.up.set(0, 1, 0);
-    let i = SH.length - 1; while (i && t < SH[i][0]) i--; const t1 = SH[i + 1]?.[0] ?? LN.duration; SH[i][1](t, t - SH[i][0], t1 - SH[i][0]);
+    let i = SH.length - 1; while (i && t < SH[i][0]) i--; const t1 = SH[i + 1]?.[0] ?? LN.duration; SH[i][1](t, t - SH[i][0], t1 - SH[i][0]); const far = SETS.find(s => s.visible)?.far; if (far) { S.fog.near *= far; S.fog.far *= far }   // big maps
     const s = fx.shake, hh = fx.handheld; cam.position.x += .012 * hh * Math.sin(t * 1.6) + s * Math.sin(t * 91); cam.position.y += .01 * hh * Math.sin(t * 2.2 + 1) + s * Math.sin(t * 77 + 2); cam.rotation.z += .004 * hh * Math.sin(t * 1.1) + fx.roll; cam.updateProjectionMatrix();
     const c = cam.position, d = V(); cam.getWorldDirection(d); dome.position.copy(c); moon.position.set(c.x + fx.moon[0], fx.moon[1], c.z + fx.moon[2]); moon.lookAt(c); weather(fx.weather ?? (NOW.a.startsWith('inside') ? '' : film.weather || ''), t, c);
     const f = c.clone().addScaledVector(d, 6), e = fx.shadow, sc = sun.shadow.camera; sun.target.position.set(f.x, 0, f.z); sun.position.set(f.x + fx.sun[0], fx.sun[1], f.z + fx.sun[2]); Object.assign(sc, {left: -e, right: e, top: e, bottom: -e, near: 1, far: 60}); sc.updateProjectionMatrix(); R.render(S, cam);

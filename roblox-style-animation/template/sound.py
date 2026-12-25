@@ -1,10 +1,9 @@
 from rbsound import *
 m = Mix()
-m.air(wind(m.D), 0, .10)
-m.bed('horror', 0, m.at('b2'))
-for i in range(3): m.fx(thud(), m.end('a2', .15 + .22 * i), 1.1)
-m.eerie('b1')
-t = m.end('b2', .75)                       # the cut to the grin
-m.music(rise(2.4), t - 2.4, .5); m.music(sting(), t, 1.0)
-m.fx(boom(), m.D - 1.5, .6)
+m.bed('funny', 0, m.at('b1', -.2))           # moods: horror warm sad funny hope chase
+m.bed('sad', m.at('b1', -.2), m.at('c1', -.2))
+m.bed('warm', m.at('c1', -.2), m.D)
+m.air(wind(m.D), 0, .05)
+m.steps(m.at('b1'), m.at('b1', 1.4), .42, .3)
+m.fx(ding(), m.at('c2', 1.3), .5)
 m.done()

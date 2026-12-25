@@ -1,30 +1,24 @@
-// The demo: 4 lines, 6 shots, 2 places. Replace everything with your own story.
-import {T, M, S, box, ground, light, put, show, burst, lerp, mx, ss, li, time, PI} from '/engine/core.js';
-import {Person, cloth} from '/engine/cast.js';
-import {house, pine, tree, lampPost, fence, road, room, table, chair, pendant, bowl, shadowMan} from '/engine/props.js';
-import {at, end, place, use, shot, fx, kick} from '/engine/stage.js';
+// A small complete film with the ready kit: 2 places, 7 shots. Copy the pattern, replace the story.
+import {T, put, show, actor, burst, light, time, lerp, mx, ss, PI} from '/engine/core.js';
+import {at, end, word, use, shot, fx, kick} from '/engine/stage.js';
+import * as K from '/kit/kit.js';            // people, animals, cars, things
+import * as sets from '/kit/sets.js';        // ready places
+import * as C from '/kit/cams.js';           // ready cameras: face body wide low back two over side orbit
+import {lampPost} from '/engine/props.js';
 
-// ---- people
-const kid = new Person({size: .84, top: cloth.puffer('#f0a21c', '#ffd169'), zip: 0xe08f10, cuff: 0xfff2dc, leg: cloth.denim('#34528c'), hair: ['spiky', 0x6b3f22]});
-const mom = new Person({size: .97, top: cloth.knit('#2f9c8f', '#f4f1e2'), leg: cloth.denim('#3c4f7c'), boots: 0x8a5a44, hair: ['long', 0xa8431e]});
-const it = shadowMan();
-
-// ---- places: one group each, only the one a shot use()s is drawn
-const street = place(); street.add(ground('grass'), road(12, 5));
-const home = put(street, house({wall: 0xe8c06a}), 0, 0, 0);
-put(street, house({wall: 0x86a9c9, roof: 0x3e4a6e}), -11, 0, -.5); put(street, house({wall: 0xe79a8c}), 11, 0, .5); put(street, lampPost(), 3.4, 0, 8.8); put(street, lampPost(), -7, 0, 8.8);
-street.add(fence([-5, 7.6], [-1, 7.6]), fence([1, 7.6], [5, 7.6])); for (const [x, z, s] of [[-6.2, -5, 1.2], [6, -6, 1.4], [0, -8, 1.3], [-15, -7, 1.5], [15, -6, 1.3]]) put(street, pine(s), x, 0, z); put(street, tree(1), 6.2, 0, 4.5);
-const kitchen = place(), K = room({wall: '#a8915a', wall2: '#b49d66', opening: 'door'}); kitchen.add(K); put(kitchen, table(), 2.0, 0, -.6); put(kitchen, bowl(), 1.7, .78, -.4); put(kitchen, chair(), 2.0, 0, -1.4); put(kitchen, pendant(), 2.0, 0, -.6);
+// ---- load once, at the top
+const noob = await K.noob(), bacon = await K.bacon(), pup = actor(await K.whole('puppy', .5));
+const street = await sets.street(), camp = await sets.camp(), dust = burst(50, 0xffffff, .12);
+const night = () => { time('night'); light(0, -1.2, 1.9, 1.6, 4, 0xffc890) };     // a warm lamp near the face, always, at night
 
 export default {
-  time: 'night', weather: '',                                   // defaults for every shot
-  captionColors: {N: '#ffd23a', M: '#ff5a4a'},
-  shots: [
-    // [start, (t = time in the video, u = seconds since the shot began, d = its length) => {...}]
-    [0, (t, u, d) => { use(street); shot(lerp([-7, 2.6, 15], [-4.6, 2.1, 13.4], u / d), [.6, 1.5, 0], 48) }],
-    [at('a1', 1.5), (t, u, d) => { use(kitchen); time('inside'); light(0, 2, 2.0, -.6, 6, 0xffb060); light(1, -1.5, 1.8, 1.8, 2, 0xffc890); kid.at(-.35, -.9, PI - .5).face('worry').look(.3 - .5 * ss(u, .6, 1.2)); shot(lerp([-1.9, 1.5, 1.9], [-1.5, 1.4, 1.4], u / d), [-.15, 1.0, -2.2], 50) }],
-    [at('a2', -.1), (t, u, d) => { use(kitchen); time('inside'); light(0, 0, 2, -3.8, 7, 0x7fb0ff); light(1, 1, 1.6, .2, 2.4, 0xffb060); it.at(0, -4.0, 0, .62); it.eyes(ss(u, 1.2, 1.9)); const k = t - end('a2', .15); fx.shake = kick(k % .22, .012) * (k > 0 && k < .66); shot(lerp([.1, 1.35, .2], [0, 1.3, -.9], ss(u, 0, d)), [0, 1.25, -3.2], 42) }],
-    [at('b1', -.2), (t, u, d) => { use(kitchen); time('inside'); light(0, -.2, 1.5, -2.4, 3.4, 0x9fc4ff); light(1, .8, 1.4, .4, 2.2, 0xffb060); kid.at(.1, -1.9, .15).face(u < 1.1 ? 'smile' : 'worry').arms(.1, .1, .05).look(-.5 + .3 * Math.sin(u * 1.5)); shot(lerp([.35, 1.15, .1], [.3, 1.1, -.3], u / d), [.1, 1.02, -1.9], 40) }],
-    [at('b2', -.15), (t, u, d) => { use(kitchen); time('inside'); const k = ss(u, .5, 1.6); light(0, 1.6, 1.9, -.4, 3 + 3 * k, 0xffb060); light(1, -.8, 1.3, .6, 2, 0x9fc4ff); mom.at(.62, -1.75, -.25).face('calm').look(0, 0, .28 * ss(u, 1.6, 2.6)); kid.at(-.1, -.7, .1).face(u < 1.5 ? 'worry' : 'fear').look(.75 * ss(u, 1.7, 2.1)); shot(lerp([-.3, 1.2, 1.6], [-.1, 1.2, 1.25], u / d), [.22, 1.0, -1.2], 44) }],
-    [end('b2', .75), (t, u, d) => { use(kitchen); time('inside'); light(0, .5, .9, -.7, 4, 0xff6a4a); mom.at(.3, -1.5, 0).face('creep').look(0, 0, .35).arms(1.2, 1.2, .1); fx.red = .16; fx.shake = kick(u, .04); shot(lerp([.35, 1.2, .3], [.3, 1.2, -.2], u / d), [.3, 1.14, -1.5], 38); fx.dark = u > d - 1.5 ? 1 : 0; if (u > d - 1.4) fx.text = [{s: 'WOULD YOU', y: .47}, {s: 'OPEN IT?', y: .54, color: '#ff4a3d'}] }],
+  time: 'day', captionColors: {N: '#ffd23a', B: '#7fe0ff'},
+  shots: [   // [start second, (t = film time, u = seconds in this shot, d = its length) => set everything this shot needs]
+    [0, (t, u, d) => { use(street); noob.at(-.6, 0, .25).face('sad').arms(.1, .1).look(0, .25); bacon.at(.75, 0, -.35).face('laugh').arms(1.3 + .1 * Math.sin(t * 9), .2); C.two(noob, bacon, u, d) }],
+    [at('a2', -.1), (t, u, d) => { use(street); noob.at(-.8, .2, 1.4).face('sad'); bacon.at(.8, 0, -1.3).says('B', 'smug').arms(.2, 1.5 - .1 * Math.sin(t * 8)); C.over(noob, bacon, u, d) }],
+    [at('b1', -.2), (t, u, d) => { use(street); night(); noob.go([-2.6, .4], [0, .4], u / d, .45).face('worry'); C.side(noob, u, d) }],
+    [word('b1', 3), (t, u, d) => { use(street); night(); noob.at(0, .2, .1).face('gasp').look(.5 * Math.sin(t * 2)); C.face(noob, u, d) }],
+    [at('b2', -.1), (t, u, d) => { use(street); night(); show(pup, .2, .02 * Math.abs(Math.sin(t * 7)), .4, -.3); noob.at(-1.3, -1, .9).face('worry'); C.low([.2, .4, .55, -.3], u, d) }],
+    [at('c1', -.2), (t, u, d) => { use(camp); time('night'); camp.fire.burn(t, 1); light(0, 1.1, .9, .5, 4, 0xffa050); light(1, .2, 1.8, 2.8, 3, 0xffd0a0); noob.at(-.6, -.3, .6).face('happy').arms(.5, .9); show(pup, .25, .05 * Math.abs(Math.sin(t * 6)), .3, -.7); C.wide([.1, 0], u, d, .1, 5) }],
+    [at('c2', -.1), (t, u, d) => { use(camp); time('night'); camp.fire.burn(t, 1); light(0, 1.1, .9, .5, 4, 0xffa050); light(1, .2, 1.8, 2.6, 3, 0xffd0a0); noob.at(-.35, 0, .1).face('smile').arms(2.6 + .25 * Math.sin(t * 7), .1); show(pup, .4, 0, .45, -.3); C.body([0, 0], u, d, .05); if (u > 1.3) fx.text = [{s: 'YES OR NO?', y: .2, color: '#ffd23a'}] }],
   ]};

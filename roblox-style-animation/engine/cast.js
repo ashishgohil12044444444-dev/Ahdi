@@ -11,6 +11,7 @@ const ART = (x, shut) => { const line = (w, ...p) => { x.strokeStyle = K; x.line
   const hole = (y, w, h) => { x.fillStyle = '#7c1d2a'; x.beginPath(); x.ellipse(256, y, w, h, 0, 0, 7); x.fill(); x.lineWidth = 10; x.strokeStyle = K; x.stroke() };
   const tear = (a, y, s = 1) => { x.fillStyle = '#7fd2ff'; x.beginPath(); x.moveTo(a, y - 26 * s); x.quadraticCurveTo(a + 22 * s, y + 22 * s, a, y + 30 * s); x.quadraticCurveTo(a - 22 * s, y + 22 * s, a, y - 26 * s); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(a - 5, y + 10 * s, 5 * s, 0, 7); x.fill() };
   const grin = (y, w, h, teeth) => { x.fillStyle = teeth ? '#fdfaf0' : '#7c1d2a'; x.beginPath(); x.moveTo(256 - w, y); x.quadraticCurveTo(256, y + h * .45, 256 + w, y); x.quadraticCurveTo(256, y + h * 1.9, 256 - w, y); x.fill(); x.lineWidth = 11; x.strokeStyle = K; x.stroke(); if (teeth) { x.lineWidth = 5; for (let i = 1; i < 9; i++) { const u = i / 9, a = 256 - w + 2 * w * u, c = u * (1 - u) * h; x.beginPath(); x.moveTo(a, y + c * .9); x.lineTo(a, y + c * 3.8); x.stroke() } } };
+  const mouth = (y, w, h) => { const p = () => { x.beginPath(); x.moveTo(256 - w, y); x.lineTo(256 + w, y); x.bezierCurveTo(256 + w, y + h * 1.25, 256 - w, y + h * 1.25, 256 - w, y) }; p(); x.save(); x.clip(); x.fillStyle = '#7c1d2a'; x.fillRect(0, 0, 512, 512); x.fillStyle = '#f2828c'; x.beginPath(); x.ellipse(256, y + h * 1.0, w * .62, h * .5, 0, 0, 7); x.fill(); x.restore(); p(); x.lineWidth = 11; x.strokeStyle = K; x.stroke() };
   return {
     smile() { both(a => eye(a, 215, 21, 40)); brow(3, 132); line(14, 190, 322, 256, 384, 322, 322) },
     happy() { both(a => eye(a, 212, 22, 42)); brow(5, 122); grin(312, 78, 62) },
@@ -30,6 +31,14 @@ const ART = (x, shut) => { const line = (w, ...p) => { x.strokeStyle = K; x.line
     smug() { both(a => { eye(a, 224, 21, 32); line(14, a - 32, 202, a + 32, 202) }); brow(-6, 150); line(14, 206, 340, 270, 372, 326, 322) },
     fear() { both(a => wide(a, 36, 50, 15)); brow(18, 122); line(14, 204, 368, 230, 344, 256, 366); line(14, 256, 366, 282, 344, 308, 368) },
     calm() { both(a => { if (shut) return lid(a); x.fillStyle = K; x.beginPath(); x.ellipse(a, 218, 21, 40, 0, 0, 7); x.fill() }); line(15, 176, 320, 256, 404, 336, 320) },
+    // open-mouth faces with a tongue, squints and villains
+    beam() { both(a => line(17, a - 36, 222, a, 176, a + 36, 222)); brow(5, 118); x.strokeStyle = '#f2828c'; x.lineWidth = 9; for (const a of [112, 368]) for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(a + i * 16 - 6, 268); x.lineTo(a + i * 16 + 6, 298); x.stroke() } mouth(308, 78, 84) },
+    epic() { for (const a of [184, 318]) { x.beginPath(); x.moveTo(a - 46, 250); x.lineTo(a - 46, 206); x.quadraticCurveTo(a, 130, a + 46, 206); x.lineTo(a + 46, 250); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 11; x.strokeStyle = K; x.stroke(); x.fillStyle = K; x.beginPath(); x.arc(a + 16, 200, 19, 0, 7); x.fill() } mouth(302, 98, 104) },
+    xd() { line(16, 150, 196, 212, 222, 150, 248); line(16, 362, 196, 300, 222, 362, 248); brow(-8, 136); mouth(312, 84, 84) },
+    doubt() { both(a => eye(a, 224, 22, 40)); line(14, 138, 152, 180, 132, 226, 164); line(14, 374, 152, 332, 132, 286, 164); line(8, 246, 124, 248, 150); line(8, 262, 118, 262, 150); line(16, 196, 372, 250, 326, 326, 346); line(12, 316, 330, 340, 332, 340, 356) },
+    wicked2() { this.wicked(1) },
+    wicked(open) { for (const s of [-1, 1]) { x.fillStyle = K; x.beginPath(); x.moveTo(256 + s * 118, 172); x.lineTo(256 + s * 28, 236); x.quadraticCurveTo(256 + s * 60, 276, 256 + s * 104, 242); x.closePath(); x.fill(); x.fillStyle = '#ff3b30'; x.beginPath(); x.arc(256 + s * 78, 228, 12, 0, 7); x.fill() } if (open) return grin(308, 98, 62, 1); x.lineWidth = 15; x.strokeStyle = K; x.beginPath(); x.moveTo(160, 318); x.quadraticCurveTo(256, 384, 352, 318); x.stroke(); for (let i = 0; i < 6; i++) { const u = (i + .5) / 6, a = 160 + 192 * u, y = 318 + 2 * u * (1 - u) * 66; line(9, a, y - 17, a + (u - .5) * 8, y + 17) } },
+    awe() { for (const a of [190, 322]) { x.fillStyle = K; x.beginPath(); x.ellipse(a, 214, 36, 52, 0, 0, 7); x.fill(); x.fillStyle = '#ffe27a'; x.beginPath(); for (let i = 0; i < 8; i++) { const n = i * PI / 4 - PI / 2, q = i % 2 ? 9 : 30; x.lineTo(a + Math.cos(n) * q, 212 + Math.sin(n) * q) } x.fill() } brow(5, 116); mouth(318, 60, 74) },
     creep() { both(a => wide(a, 40, 46, 9)); grin(306, 136, 77, 1) },
     sleep() { both(a => line(14, a - 30, 226, a, 250, a + 32, 226)); line(12, 228, 346, 256, 362, 284, 346) }}};
 export const FACES = Object.keys(ART(document.createElement('canvas').getContext('2d')));
@@ -102,7 +111,7 @@ export class Person {
   // stand at (x, z) on height y, turned r: r=0 looks towards +z (the usual camera side), PI away from it, PI/2 towards +x
   at(x, z, r = 0, y = 0) { this.g.visible = true; this.g.position.set(x, y, z); this.g.rotation.y = r; const t = Person.t; this.b.scale.y = U * this.k * (1 + .006 * Math.sin(t * 2.1 + this.seed)); return this }
   // expression; blinks by itself
-  face(k) { const t = Person.t || 0, q = (t + this.seed * 1.37) % 3.1; this.f.material.map = faceT(k, this.fo, q < .11 && !['laugh', 'soft', 'happytears', 'sleep', 'creep'].includes(k)); return this }
+  face(k) { const t = Person.t || 0, q = (t + this.seed * 1.37) % 3.1; this.f.material.map = faceT(k, this.fo, q < .11 && !['laugh', 'soft', 'happytears', 'sleep', 'creep', 'beam', 'epic', 'xd', 'wicked', 'wicked2', 'awe'].includes(k)); return this }
   // mouth moves while this voice is speaking (letters as in script.txt), else shows the resting face
   says(v, rest = 'smile') { const t = Person.t, w = (Person.words || []).some(q => q.v == v && t > q.s - .03 && t < q.e + .03); return this.face(w ? (Math.sin(t * 29) > -.1 ? 'talk' : 'talk2') : rest) }
   walk(w, k = .6) { const p = this.p, s = Math.sin(w); p.lL.rotation.x = -s * k; p.lR.rotation.x = s * k; p.aL.rotation.x = s * k * .9; p.aR.rotation.x = -s * k * .9; this.b.position.y = Math.abs(Math.cos(w)) * .07 * k * this.k; this.b.rotation.x = .1 * k; return this }
