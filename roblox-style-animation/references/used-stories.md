@@ -15,3 +15,4 @@
 - The Door That Pushed Back: a birthday door shows your future; the hero's is held shut by his grown-up self, a firefighter; loop ending "Not yet, kid"
 - The Last One Awake: the last person to fall asleep disappears; Mister Blink has not slept for nine years so that nobody is last; now the town takes turns
 - The Brainrot Who Sold Himself: rent is due on Christmas Eve; Tung Tung sells himself for a million to save the noob; noob gives it back; Baller, whom nobody ever came back for, pays the rent
+- There Are Four (horror): noob counts his brainrots, there are four; a copy of Tung Tung; footprints; he locks out the real one; at the end there are two of him
