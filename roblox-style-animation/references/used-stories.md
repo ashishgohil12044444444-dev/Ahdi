@@ -1,0 +1,19 @@
+# Stories already told
+
+`rbx new` prints this list and the films finished on this machine (`~/.roblox-style/stories.txt`, written by `rbx finish`). A new film shares neither the rule, nor the twist, nor the ending with any of them.
+
+- The Snow Remembers: footprints of someone unseen lead a child home; memory at Christmas
+- The Snowman Rule: rule horror with a snowman
+- Kindness Always Comes Back: last carrot given to a stranger who later saves the hero
+- The Egg Nobody Wanted: the ugly egg hatches the strongest helper
+- The Last Firework: father's last firework, used for the bully
+- The Boy Who Pulled a Stick: everybody gets a sword, the hero a stick
+- 10,000 Blocks: everyone may walk only so many steps, then the wolf comes
+- Never Look Up: the bell, the dragon that is not the enemy
+- Goodnight, Lily: unsaid names make people vanish; mom names a daughter nobody knows; then a second name
+- Every Hug Costs a Day: number of days over the head; mom hides hers under a hat, gave her days to her baby; hugging back gives both a day
+- The Door That Pushed Back: a birthday door shows your future; the hero's is held shut by his grown-up self, a firefighter; loop ending "Not yet, kid"
+- The Last One Awake: the last person to fall asleep disappears; Mister Blink has not slept for nine years so that nobody is last; now the town takes turns
+- The Brainrot Who Sold Himself: rent is due on Christmas Eve; Tung Tung sells himself for a million to save the noob; noob gives it back; Baller, whom nobody ever came back for, pays the rent
+- There Are Four (horror): noob counts his brainrots, there are four; a copy of Tung Tung; footprints; he locks out the real one; at the end there are two of him
+- Read the Whole Tag (horror): a gift-box brainrot marked FREE swallows its owners; under the ribbon the tag says FREE ME; noob frees them, the ribbon takes noob

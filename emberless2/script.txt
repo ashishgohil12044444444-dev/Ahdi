@@ -1,0 +1,39 @@
+voice N = am_michael 1.03 +1.5
+voice R = am_michael 1.0 +1.5
+voice D = bf_emma 0.95
+voice C = am_fenrir 0.9 -3
+voice H = af_bella 1.08 +1
+
+a1 | N | My sister did not wake up.
+a2 | N | She was breathing. But her hands were as cold as snow. | .4
+a3 | D | A person can live three nights without a flame. Not one more. | .4
+a4 | R | Then where is it? Where did her flame go? | .3
+a5 | D | Where they all go. Behind the crack. | .5
+a6 | N | Nobody had ever come back from there. | .3
+a7 | N | But then, nobody had ever cut a shadow in half, either. | 1.5
+b1 | C | Step away from the bed, boy. | .4
+b2 | N | The Flame Guard. And Captain Kuro.
+b3 | N | People say that no shadow ever touched that white coat. | .4
+b4 | C | Last night, a blue fire was seen on your roof. Give me the sword. | .3
+b5 | R | It killed the shadow. It can save her!
+b6 | C | Blue fire never saved anyone. | .3
+b7 | C | I have seen it before. Ten years ago. On the night the sky broke. | .7
+b8 | R | Give me three nights. Then you can have it. | .5
+b9 | C | Hana. Take it from him. | 1.0
+c1 | H | Sorry. Orders. | 7.0
+c2 | N | Yui had only ever asked me for one thing. | .3
+c3 | N | So this time, I ran. | 3.6
+c4 | H | Nobody outruns me! | .2
+c5 | R | Then keep up! | 6.0
+d1 | N | I hid under the old bridge. And for the first time, I really looked at the sword. | .3
+d1x | N | My hands would not stop shaking. | .3
+d2 | N | There were words on the blade. They only showed in the blue light. | 1.0
+d3 | R | What is given, cannot be stolen. | .7
+d4 | R | What does that mean? | .5
+d5 | H | It means you talk too loud. | 1.6
+d6 | R | Do it, then. But my sister only has two nights left. | .5
+d6a | H | Your sister? | .6
+d6b | H | They took my brother. | .8
+d7 | H | Shh. Don't move. | .4
+d8 | N | She wasn't looking at me. She was looking at the river. | 2.6
+d9 | N | And the river was looking back. | 5.2

@@ -1,0 +1,34 @@
+voice N = am_puck 0.98 +1.2
+voice M = af_heart 0.93 +0.0
+voice V = bm_george 1.0 -1.0
+
+a1 | N | In this world, you only get ten thousand blocks to walk.
+a2 | N | When you hit zero, the wolf comes. | .4
+a3 | N | Where does it take you? Nobody knows. Nobody ever came back. | .4
+b1 | N | So people do anything to save a block.
+b2 | N | They drive to the mailbox. | .4
+b3 | N | They ride a bike across the yard. | .3
+b4 | N | Some just lie down and roll. | .6
+b5 | V | Every block counts! Stay home! | .4
+c1 | N | But my mom never counted hers.
+c2 | N | When I got sick, she carried me to the doctor, all night, in the rain. | .3
+c3 | N | Her number hit zero at the door. | .7
+c4 | N | I never saw her again. | .7
+d1 | N | Years later, I had nine blocks left.
+d2 | N | Then a little girl ran into the road. | .3
+d3 | N | Everyone counted their blocks. Nobody moved. | .3
+d4 | N | So I spent all nine. | 2.9
+e1 | N | Zero. | .6
+e2 | N | Every door slammed shut. | .4
+e3 | N | And I heard it breathing. | 1.6
+f1 | N | I closed my eyes. | 1.1
+f2 | N | But it didn't bite. | .3
+f3 | N | It was wearing my mom's scarf. | 1.0
+g1 | N | It carried me past the last house, and through a gate nobody ever dared to reach. | .7
+h1 | N | And there they were. Everyone who ever hit zero. | .4
+h2 | M | I knew you'd spend them on someone. | 1.2
+i1 | N | The wolf never hunted us. It was setting us free. | .3
+i2 | N | The mayor made up the number. Because people who are scared to walk never leave. | .5
+j1 | N | So I went back. | .4
+j2 | N | And I took block ten thousand and one. | .9
+k1 | N | Now, nobody counts. | 3.6

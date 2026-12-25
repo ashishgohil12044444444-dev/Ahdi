@@ -1,0 +1,11 @@
+# id | voice | words | pause after the line in seconds (optional)
+# Voices, English: am_puck am_michael am_fenrir (men) af_heart af_bella af_nova (women) bm_george bf_emma (British); Hindi: hm_omega hm_psi hf_alpha hf_beta. Then speed, then +semitones for a child.
+voice N = am_puck 0.98
+voice B = am_michael 1.0 +2
+
+a1 | N | Everybody laughed at this noob.
+a2 | B | You have nothing, noob!
+b1 | N | But that night, somebody was crying outside.
+b2 | N | A tiny puppy, all alone. | .5
+c1 | N | So he gave it his only home.
+c2 | N | Would you do the same? | 1.8

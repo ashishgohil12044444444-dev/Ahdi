@@ -1,0 +1,30 @@
+voice N = am_puck 0.97 +1.2
+voice B = am_puck 1.0 +4.5
+voice P = am_michael 1.03 +0.6
+
+a1 | N | Everyone laughed at my egg.
+a2 | N | Until the monster came. | .5
+b1 | N | In our village, every kid gets one magic egg.
+b2 | N | Golden eggs. Diamond eggs. | .25
+b3 | N | And I got this one. | .4
+c1 | P | Dude, that's a rock! Throw it away! | .4
+c2 | N | But when I held it close, I heard a heartbeat. | .5
+d1 | N | So I kept it warm. Every single night.
+d2 | N | One week. One month. Nothing. | .3
+d3 | B | It's never going to hatch. | .35
+d4 | N | I gave it my only blanket anyway. | .6
+e1 | N | Then, on Christmas night. | .9
+e2 | N | A tiny dragon looked at me. And sneezed. | .7
+e3 | N | I named him Pebble. | .4
+f1 | N | That same night, the ground began to shake. | .3
+f2 | N | An ice giant came down from the mountain. | .5
+f3 | N | The golden pets ran. Their owners ran faster. | .4
+g1 | N | So I stood at the gate, with a wooden sword. | .3
+g2 | N | My knees were shaking. But I didn't move. | .5
+h1 | N | He raised his fist. I closed my eyes. | 1.1
+i1 | N | And I felt something warm, behind me. | .5
+i2 | N | Dragons grow when their best friend is in danger. | 1.5
+j1 | N | One breath. That's all it took. | .7
+k1 | P | Where did you get a dragon? | .35
+k2 | N | You told me to throw him away. | .8
+l1 | N | He was never a rock. He just needed a little more time. | 3.2

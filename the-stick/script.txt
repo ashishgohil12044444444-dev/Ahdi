@@ -1,0 +1,29 @@
+voice N = am_puck 0.97 +1.2
+voice P = am_puck 1.03 +4.0
+voice K = am_michael 0.88 -4.0
+voice S = am_michael 0.95 -1.0
+
+a1 | N | Every kid pulled a legendary sword.
+a2 | N | I pulled a stick. | .7
+b1 | N | In our academy, you choose one sword, and it gives you its power.
+b2 | N | Fire. Ice. Lightning. | .25
+b3 | N | But mine did nothing. | .4
+c1 | P | Nice stick! Go play fetch! | .4
+c2 | N | But I trained with it anyway. Every single day.
+c3 | N | Even when they laughed. | .6
+d1 | N | Then someone opened the forbidden book.
+d2 | N | And the Shadow King stepped out. | .4
+d3 | K | Give me your power. | .7
+e1 | N | Fire hit him. He ate it. Ice. Lightning. He ate them all. | .4
+e2 | N | One by one, their swords went dark. | .6
+f1 | P | Run! You have nothing! | .4
+f2 | N | He was right. I had nothing for him to steal. | .8
+g1 | N | So I ran straight at him. | .5
+g2 | K | A stick? | 2.0
+h1 | N | The wood cracked, and light poured out. | .5
+h2 | S | I only wake for someone who never gives up. | 1.0
+i1 | N | One swing. | 3.2
+j1 | N | Every stolen power came home.
+j2 | P | Can you train me? | .4
+j3 | N | Sure. Go grab a stick. | .6
+k1 | N | You don't need a legendary sword to be a legend. | 3.6

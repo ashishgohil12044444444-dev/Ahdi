@@ -1,0 +1,34 @@
+voice N = am_puck 1.06
+voice K = am_puck 1.04
+voice T = am_onyx 0.8 -4
+
+a1 | N | Every night, I count my brainrots. | .25
+a2 | N | One. | .3
+a2b | N | Two. | .3
+a2c | N | Three. | .6
+a3 | N | But tonight, there are four. | .7
+b1 | N | Duck. | .25
+b1b | N | Deer. | .25
+b1c | N | Tung Tung. | .35
+b1d | N | And Tung Tung? | .55
+b2 | N | Same face. Same smile. | .3
+b3 | N | They say it comes on Christmas night, and copies the one you love the most. | .45
+c1 | N | So I asked them something only he knows. | .25
+c2 | K | How much did I pay for you? | .5
+c3 | N | They both held up five dollars. | .7
+d1 | N | Then I saw it. One of them had no footprints. | .4
+d2 | N | So I pushed him out, and I locked the gate. | .35
+d3 | N | He hit the bars. He was begging. I didn't listen. | .8
+e1 | N | And then, I understood. | .5
+e2 | N | He had no footprints, because he never went outside. | .6
+e3 | N | The other one did. | 1.0
+f1 | T | You picked me. | .7
+f2 | N | The lights went out. | .5
+f3 | N | But my real friend never left. He ripped the gate open. | .4
+f4 | N | And it ran into the dark. | .6
+g1 | N | I said sorry a hundred times. He just hugged me. | .8
+h1 | N | Now, I count every night. | .3
+h1b | N | One. | .25
+h1c | N | Two. | .25
+h1d | N | Three. | .7
+h2 | N | But tonight, there are two of me. | 2.4
