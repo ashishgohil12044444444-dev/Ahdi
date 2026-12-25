@@ -13,3 +13,4 @@
 - Goodnight, Lily: unsaid names make people vanish; mom names a daughter nobody knows; then a second name
 - Every Hug Costs a Day: number of days over the head; mom hides hers under a hat, gave her days to her baby; hugging back gives both a day
 - The Door That Pushed Back: a birthday door shows your future; the hero's is held shut by his grown-up self, a firefighter; loop ending "Not yet, kid"
+- The Last One Awake: the last person to fall asleep disappears; Mister Blink has not slept for nine years so that nobody is last; now the town takes turns
