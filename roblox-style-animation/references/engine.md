@@ -80,3 +80,5 @@ Set in a shot: `fx.dark` 0..1 (black), `fx.white`, `fx.red`, `fx.shake = kick(u 
 - Sounds: thud knock click zap pop boing ding coin phone alarm crowd growl fire leaves wind rain thunder birds creak drag whoosh step boom heart rise sting bell box.
 - Voices: `m.telephone('c1')`, `m.eerie('c1')`, `m.echo('c1')`.
 - A recorded song is mixed in by hand with ffmpeg; use only music the user may use.
+
+**Making somebody fade**: copy `ghost()` from `examples/goodnight-lily/film.js`; a material that turns transparent during the film needs `needsUpdate = true`, or it stays solid and then pops away.

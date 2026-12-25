@@ -45,7 +45,7 @@ Voices: am_puck am_michael af_heart af_bella, deep am_onyx bm_george; children +
 **People that act** (a Person: every call in the table below)
 | call | who |
 |---|---|
-| `K.noob()` | classic yellow noob. `K.noob({skin, shirt, pants, hair, size})` makes anybody: skins 0xf3cba6 0xd99a6c 0x8a5a3c; hair `BaconHair2 BaconHairBoy BlondHair1 BlondHair2 BlueHair BrownHair1 RedHair SpikyHelm greenCap RobloxCap`; size .74 child, .92, 1.05 big |
+| `K.noob()` | classic yellow noob. `K.noob({skin, shirt, pants, hair, size})` makes anybody: skins 0xf3cba6 0xd99a6c 0x8a5a3c; hair `BaconHair2 BaconHairBoy BlondHair1 BlondHair2 BlueHair BrownHair1 RedHair SpikyHelm greenCap` (a hood; `RobloxCap` shows a logo: not for films); size .74 child, .92, 1.05 big |
 | `K.bacon()` | bacon hair, jacket |
 | `K.boy({shirt, pants, skin})` `K.woman({top, leg, skin})` | plain, no hair: add with `p.wear(await K.hairOf('RedHair'))` |
 | `K.baller()` | red bully with `.ball`, `K.cop()` police, `K.agent()` black suit, `K.spider()` Spider-Man. Their painted faces do not change |
