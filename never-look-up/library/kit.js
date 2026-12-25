@@ -28,7 +28,11 @@ const turn = o => { const W = {aL: 'aR', aR: 'aL', lL: 'lR', lR: 'lL'}, r = {}; 
 export const cop = async (size = 1) => { const P = await nodes('cop.glb', {side: 2}), p = new Person({size}), o = Object.fromEntries(six.map(k => [k, P('cop_' + k)])); o.head = [o.head, P('cop_hat')]; p.body(turn(o), {pivots: PV, face: {y: .54}}); p.f.visible = false; p.baton = P('cop_baton'); return p };
 export const agent = async (size = 1) => { const P = await nodes('agent.glb', {side: 2}), p = new Person({size}), o = Object.fromEntries(six.map(k => [k, P('agent_' + k)])); p.body(turn(o), {pivots: PV, face: {y: .54}}); p.f.visible = false; p.jet = P('agent_jetpack'); p.sword = P('agent_sword'); return p };
 export const woman = async ({skin = 0xf0c29a, top = 0x3f7fd0, leg = 0x34528c, ...o} = {}) => { const P = await nodes('woman.glb'), p = new Person({skin, ...o}); p.body({torso: paint(P('woman_torso'), top), aL: paint(P('woman_aL'), skin), aR: paint(P('woman_aR'), skin), lL: paint(P('woman_lL'), leg), lR: paint(P('woman_lR'), leg)}, {pivots: {aL: [1.037, 3.5, 0], aR: [-1.037, 3.5, 0]}}); return p };
+// the round-cornered boy: his own clothes colours, a face that moves
+export const boy = async ({skin = 0xf0c29a, shirt = 0xd8432f, pants = 0x34436e, shoe = 0x26262e, ...o} = {}) => { const P = await nodes('boy.glb'), p = new Person({skin, ...o}), C = {boy_skin: skin, boy_shirt: shirt, boy_pants: pants, boy_shoe: shoe}, q = k => { const g = P('boy_' + k); g.traverse(m => { if (m.isMesh) m.material.color.set(C[m.material.name]) }); return g }; p.body({torso: q('torso'), aL: q('aL'), aR: q('aR'), lL: q('lL'), lR: q('lR')}, {pivots: {aL: [1.1, 3.5, 0], aR: [-1.1, 3.5, 0]}}); return p };
 
+// ---- nature: const N = await nature(); N('island1'..6) floating islands, N('tower1'..3), N('wall1'..4), N('cliff1'..12), N('rock1'..12); all stand on y = 0
+export const nature = () => nodes('nature.glb');
 // ---- things: (await things('clutter.glb'))('barrel'), (await things('props.glb'))('crate')
 export const things = f => nodes(f);
 // town kit, 1 tile = 1 unit: const t = await town(['wall','roof-high-gable']); t('wall')
