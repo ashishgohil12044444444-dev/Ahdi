@@ -58,7 +58,7 @@ def speak(jobs):
                 from scipy.signal import resample_poly
                 s, _ = W.transcribe(np.concatenate([resample_poly(x, 2, 3), np.zeros(8000)]).astype(np.float32), word_timestamps=True, beam_size=1, language='en'); hd = [(w.word, w.start, w.end) for g in s for w in g.words]; T = align(words, hd, 0, len(x) / SR); hs = {norm(h[0]) for h in hd}; miss = ' '.join(w for w in words if norm(w) and norm(w) not in hs)
             except Exception as e: W = W or None; miss = f'(times estimated: {type(e).__name__})'
-        np.savez(f, x=x, T=np.array(T, float), miss=miss); print('  said:', text[:70], flush=True)
+        np.savez(f, x=x, T=np.array(T, float), miss=miss)
 
 def voice(P):
     from multiprocessing import Pool; from scipy.io import wavfile
@@ -132,6 +132,10 @@ def mono(f):
     from scipy.io import wavfile; from scipy.signal import resample_poly
     r, x = wavfile.read(f); return resample_poly(x.astype(np.float32).mean(1) / 32768, 16000, r).astype(np.float32)
 
+TOLD = H / 'stories.txt'
+def told(): return [x.strip()[2:] for x in (SKILL / 'references/used-stories.md').read_text().splitlines() if x.startswith('- ')] + ([x for x in TOLD.read_text().splitlines() if x] if TOLD.exists() else [])
+def remember(P, L):
+    o = [x for x in (TOLD.read_text().splitlines() if TOLD.exists() else []) if not x.startswith(P.name + ':')]; TOLD.write_text('\n'.join(o + [P.name + ': ' + ' '.join(l['text'] for l in L[:4])[:200]]) + '\n')
 def finish(P):
     N = total(P); O = P / 'frames'; miss = [f for f in range(N) if not (O / f'{f:05d}.jpg').exists()]
     if miss: sys.exit(f'{len(miss)} frames are missing: run  rbx render')
@@ -141,7 +145,7 @@ def finish(P):
     print(f"{out.name}: {p[0]['width']}x{p[0]['height']}, {p[0]['nb_frames']} frames, {float(p[0]['duration']):.2f} s, {out.stat().st_size / 1e6:.0f} MB"); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]); K = float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1]); print(f'loudness {I} LUFS (want -13 to -15), peak {K} dB (want below -1)', 'OK' if -15.2 < I < -12.8 and K < -.9 else '<-- FIX')
     for a, b in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', e): print(f'black picture {a}-{b} s (fine only if meant)')
     for a in re.findall(r'freeze_start: ([\d.]+)', e): print(f'nothing moves from {float(a):.2f} s <-- FIX unless meant')
-    V, L = script(P)
+    V, L = script(P); remember(P, L)
     if all(v[0][0] in 'ab' for v in V.values()):
         try:
             from faster_whisper import WhisperModel; s, _ = WhisperModel('small.en', compute_type='int8', cpu_threads=min(4, os.cpu_count() or 2)).transcribe(mono(P / 'mix.wav'), word_timestamps=True, language='en'); hd = [(norm(w.word), w.start) for g in s for w in g.words]; W = json.loads((P / 'data/words.json').read_text()); o = []; bad = []
@@ -156,6 +160,6 @@ if __name__ == '__main__':
     P = Path(a[1]).expanduser().resolve()
     if a[0] == 'new':
         if P.exists(): sys.exit(f'{P} exists already')
-        shutil.copytree(SKILL / 'template', P); sys.exit(print('created', P))
+        shutil.copytree(SKILL / 'template', P, ignore=shutil.ignore_patterns('data', 'frames', '*.jpg', '*.wav', '*.mp4')); print('created', P); print('already told, do not repeat:'); [print(' ', x) for x in told()]; sys.exit()
     if not (P / 'script.txt').exists(): sys.exit(f'{P} is not a project: run  rbx new')
     dict(voice=lambda: voice(P), still=lambda: still(P, a[2:]), shots=lambda: shots(P), sound=lambda: sound(P), render=lambda: render(P, a[2:]), finish=lambda: finish(P)).get(a[0], lambda: sys.exit(__doc__))()

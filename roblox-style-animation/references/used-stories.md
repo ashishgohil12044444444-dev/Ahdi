@@ -1,0 +1,13 @@
+# Stories already told
+
+`rbx new` prints this list and the films finished on this machine (`~/.roblox-style/stories.txt`, written by `rbx finish`). A new film shares neither the rule, nor the twist, nor the ending with any of them.
+
+- The Snow Remembers: footprints of someone unseen lead a child home; memory at Christmas
+- The Snowman Rule: rule horror with a snowman
+- Kindness Always Comes Back: last carrot given to a stranger who later saves the hero
+- The Egg Nobody Wanted: the ugly egg hatches the strongest helper
+- The Last Firework: father's last firework, used for the bully
+- The Boy Who Pulled a Stick: everybody gets a sword, the hero a stick
+- 10,000 Blocks: everyone may walk only so many steps, then the wolf comes
+- Never Look Up: the bell, the dragon that is not the enemy
+- Goodnight, Lily: unsaid names make people vanish; mom names a daughter nobody knows; then a second name
