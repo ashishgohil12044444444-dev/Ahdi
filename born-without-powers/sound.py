@@ -1,4 +1,9 @@
 from score import *
+_dr, _te = drive, tense
+def bed(*a, **k): pass                            # the owner's song (F sharp minor) carries the film; the fights add drums in the same key
+epic = emo = beat = bed
+def drive(a, b, g=1.0, bpm=142, mood='fight'): _dr(a, b, g, bpm, 'fight', -3)
+def tense(a, b, g=1.0): _te(a, b, g, 1, 30)
 def S(n, t, g=.4, s=0, d=None, rate=1.0, p=0): F(snd(n, s, d, rate), t, g, p)
 def boom_(t, g=.5): S('explosion', t, g); hit(t, g)
 def roar_(t, g=.6, d=2.2):                       # the beast: several growls on top of each other
@@ -34,4 +39,6 @@ S('news', A('h2', -.45), .34, d=4.2); S('news', A('h2', 3.6), .09, 4.0, 7.5); hi
 ward(I1, J1 - .2, .11); bed('sad', I1, J1 - .2, .8, 3.0); [F(tick, t, .10) for tick in [knock()] for t in np.arange(A('i2', -.3), J1 - .3, .5)]
 # 9 villain
 m.air(wind(D - J1), J1, .10); hum(J1, D - .8, .07, 46); epic(J1, A('j3', -.2), .55, 3.0, 'sad'); heartS(W('j2', 5), A('j3'), .4); shimmer(W('j2', 5), .1, 2); epic(A('j3', -.2), E('j4', .9), 1.0, 2.4); riser(A('j4', -.2), W('j4', 4), .4); boom_(W('j4', 5, -.05), .65); [S('spell', t, .22, rate=.8) for t in (A('j4', .6), A('j4', 1.5))]; hit(E('j4', 2.3), .7); hit(E('j4', 2.8), .85); bed('sad', E('j4', 1.2), D, .7, 3.0)
+x = snd('song', 1.5, D + .5, ch=2, fi=.4, fo=.1)[:, :m.M.shape[1]]; t = np.arange(x.shape[1]) / R; P = [(0, .80), (B1, .80), (A('b3', -.4), .42), (C1, .42), (C1 + .8, .85), (A('f2', -.2), .75), (A('f2', .6), .38), (A('g2', -.4), .38), (A('g2', .4), .62), (E('g4', 0), .55), (E('g4', .3), .15), (H1, .15), (H1 + 1, .75), (A('h2', -.5), .6), (A('h2', -.2), .28), (E('h2', 0), .30), (A('h3'), .6), (I1, .85), (D - 3.5, .95), (D - .1, 0)]
+m.M[:, :x.shape[1]] += x * np.interp(t, [p for p, _ in P], [g for _, g in P])
 m.done()
