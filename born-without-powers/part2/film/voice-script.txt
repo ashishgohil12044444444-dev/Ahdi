@@ -1,0 +1,43 @@
+voice N = @N
+voice A = @A
+voice B = @B
+voice H = @H
+voice U = @M
+voice Q = @Q
+voice T = @T
+voice X = @X
+voice O = @O
+voice S = @S
+
+a1 | A | My little sister just fell out of the sky. | .35
+a2 | A | And it was my fault. | 1.1
+b1 | N | Three days earlier, I stole the power of the hero Zen. | .35
+b2 | H | For one night, I was strong. For one night, I was somebody! | .5
+b3 | N | But in the morning, it was gone. And the claw was heavier. | .6
+c1 | U | Leo! I made you something! | .3
+c2 | N | It was a drawing. Me, in a cape, with yellow lines going from my chest to everyone. | .3
+c3 | N | My hero, it said. I turned it to the wall. | 1.2
+d1 | O | Victor, our number one hero for twelve years, promises to find the thief. | .4
+d2 | N | So I went to Max, and asked him for an autograph. | .3
+d3 | X | Sure, kid! What's your name? | .5
+d4 | N | He never got an answer. His fire went out like a candle. | 1.2
+d5 | N | And in the morning, it was gone again. Now the claw was bigger than my hand. | .8
+e1 | T | They take our powers, Leo. I don't know who to trust anymore. | .6
+e2 | T | Only you. You have nothing to lose. | .5
+e3 | N | It was the first time he ever hugged me. And he had no idea. | 1.4
+f1 | N | That night, I ran away. | .5
+f2 | U | Leo, wait! You forgot your drawing! | .4
+f3 | N | She flew after me. And the farther I ran, the lower she flew. | .5
+f4 | Q | Leo! I can't fly! | 2.8
+f5 | N | I dropped the claw. I ran back. I caught her. | .9
+f6 | A | And when I touched her, she began to shine again. | .9
+g1 | A | I looked at the drawing. The yellow lines. | 0.9
+g2 | N | Luna got her power early, because she slept in the room next to mine. | 0.7
+g3 | N | Dad has been number one for twelve years. I am twelve years old. | 1.1
+g4 | B | I was never born without powers. I was giving mine away. | 2.0
+h1 | A | Then I turned around. And the claw was gone. | 2.2
+h2 | S | Thank you, Leo. You brought me everything. | .8
+h3 | N | Every power I stole had gone to him. | 0.9
+h4 | T | Leo? It was you? | 1.2
+h5 | S | Come with me, boy. Or she falls again. | 1.4
+h6 | A | So I took his hand. | 7.5
