@@ -8,3 +8,4 @@ The maker of this skill collected these files. Only what is known is listed; che
 **Free for everything:** town and holiday things by Kenney (CC0).
 **Unknown licence:** everything else.
 The pictures in `img/` are references to look at, not to show in a video.
+- `hero.js` (main character): own code. `hero-rig.json`: body blocks of "roblox_rig_with_textures" by 3dMaker1292 (Sketchfab), supplied by the channel owner, licence to be checked there. `hero-tag.webp`: drawn with Yuji Boku (OFL). The last two are not in the git repository.

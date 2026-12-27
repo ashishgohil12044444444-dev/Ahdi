@@ -40,6 +40,8 @@ A film should cost about 12-16 tool calls and three pictures looked at. The mach
 Voices: am_puck am_michael af_heart af_bella, deep am_onyx bm_george; children +3 to +5 semitones; Hindi hm_omega hm_psi hf_alpha hf_beta with Devanagari words.
 
 ## What is in the kit
+**The channel's main character plays the lead in every film:** `import {hero} from '/kit/hero.js'; const me = await hero()` (white hair, round glasses, cat-ear witch hat, scarf). Same calls as `Person`, plus `me.wave(t)`; `me.says('N')` moves the mouth. Its arms keep clear of body, scarf and hat by themselves in every pose. Other people play the side roles.
+
 `kit/catalog.jpg` shows it all; open it only if you cannot decide from the names. All loaders are `await K.…` at the top of the film.
 
 **People that act** (a Person: every call in the table below)
