@@ -19,7 +19,7 @@ You are writer, director and editor. You write three small files (`script.txt`, 
 A standing wish of the user (ask before a video, always long, certain voices, no black box behind text) beats this table.
 Working in a tool that does not know skills: this file is the manual; follow it with any shell that has Node, Python and ffmpeg.
 
-**A good story**: one picture tells the rule; someone we love pays for it; the hero *does* something; the turn follows from a clue in the first 20 seconds; the last line makes people comment. The strongest films let the viewer know a secret that somebody in the film does not. Fit for children: fear without blood, the bully is stopped and not humiliated, nothing that claims to be official. Never repeat a told story and never copy someone else's script. More: `references/story.md`, when in doubt `references/brain.md`.
+**A good story**: one picture tells the rule; someone we love pays for it; the hero *does* something; the turn follows from a clue in the first 20 seconds; the last line makes people comment. The strongest films let the viewer know a secret that somebody in the film does not. Fit for children: fear without blood, the bully is stopped and not humiliated, nothing that claims to be official. Never repeat a told story and never copy someone else's script. More: `references/story.md`, when in doubt `references/brain.md`. **Before writing shots read `references/craft.md`** (every action has a cause, the twist hides in the first minute, nothing goes through anything, the camera shakes only on a hit).
 
 ## 2. Make it
 `RBX=<this skill>/scripts/rbx`; work in the user's project or a scratch folder.

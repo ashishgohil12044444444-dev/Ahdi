@@ -13,6 +13,8 @@ These all happened; each one is visible in a still.
 - Face fits the line (worry before joy) and points the right way. Slanted-in brows look evil.
 - User models: right skin, right hair, no hidden default parts showing.
 
+**Cause and touch** (`craft.md`): for every fall, hit and turn, is the cause visible in this or an earlier shot? In every shot with a touch, does the hand rest on the thing and not in it?
+
 **Light**
 - Face dark or orange: add a soft lamp from the camera side, 3-5 strong, 1.5-2.5 m away. Blown out: halve it or move it away.
 - A bright spot on a tree or wall means a lamp stands inside it.
