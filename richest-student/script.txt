@@ -1,0 +1,17 @@
+# own voices: never run rbx voice
+voice N = am_puck 1
+voice H = am_puck 1
+voice R = am_puck 1
+voice G = am_puck 1
+
+h1 | N | In this world, the richest person in the country is... me.
+h2 | N | Three hundred companies.
+h2b | N | Twelve private jets.
+h2c | N | Forty luxury cars.
+h3 | N | So why do I ride this old bicycle to school?
+c1 | R | Hey! Are you blind? Watch where you're going!
+c2 | H | Sorry, man.
+c3 | N | Behind me, three black cars stopped.
+c4 | G | Sir. Should we handle this?
+c5 | H | Absolutely not! I'm here to study, not run a business!
+c6 | N | Because at school, nobody knows who I really am.
