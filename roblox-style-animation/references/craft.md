@@ -61,3 +61,8 @@ Put new mistakes into this file with the reason, not only the fix. Copying how a
 *why* a shot works does.
 - "Born Without Powers": smoke had black squares once sprites were re-used (test frames in a row, not single ones); a
   fence stood before the lens in a fight; a blanket edge showed the mattress when it "breathed".
+- "Born Without Powers 2": a size of 0 means *full size* for `show()` and the energy balls, so grow from .03; people who
+  are carried must be in every shot of the scene; lights on faces in dark rooms, or white-haired people look blue; look at
+  the first and the last tenth of every shot, not only the middle.
+- Feelings in the voice: make a short sample per mood (whisper, crying, thrilled) with the same description of the person,
+  keep the one whose pitch is closest to the normal voice, and use it as an extra voice in `script.txt`.
