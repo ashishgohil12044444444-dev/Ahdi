@@ -1,0 +1,56 @@
+# recorded by the user: the voice is cut by vo.py, never run  rbx voice  here
+voice G = am_puck 1
+voice H = am_puck 1
+voice K = am_puck 1
+voice O = am_puck 1
+voice P = am_puck 1
+voice Q = am_puck 1
+voice T = am_puck 1
+
+a1 | Q | In this town...
+a2 | H | In this town, everyone is watching... "In This Town."
+a3 | H | The teacher, while teaching.
+a4 | H | The kids, while playing.
+a5 | H | Mom, while cooking.
+a6 | H | And because of ONE video... my grandma is on the moon.
+b1 | P | In this town, everyone has a power.
+b2 | P | Mine is farting.
+b3 | P | One fart, and I fly to the moon!
+b4 | G | I can do that.
+b5 | H | So she ate one pot of beans.
+b6 | H | Then two.
+b7 | H | Then the whole kitchen.
+b8 | G | Moon, here I come!
+b9 | H | She did not move one inch.
+b10 | H | But the dog moved out.
+c1 | P | In this town, I can stop time!
+c2 | T | FREEZE!
+c3 | H | And the whole class froze!
+c4 | H | He danced. He made silly faces.
+c5 | H | Nobody moved.
+c6 | H | But they weren't frozen.
+c7 | H | They were watching "In This Town."
+d1 | P | In this town, if you spin fast enough, you go back in time!
+d2 | H | So Timmy spun a hundred times, and fell into an old man's garden.
+d3 | K | What year is it?!
+d4 | O | Nineteen... sixty-two?
+d5 | H | Timmy cried for an hour.
+e1 | P | In this town, I move things with my mind!
+e2 | H | Mom stared at the dirty dishes all afternoon.
+e3 | H | The dishes won.
+f1 | H | Soon nobody taught.
+f1b | H | Nobody cooked. And the whole town was angry.
+f2 | T | WHO makes these videos?!
+f3 | H | Everyone looked at me.
+f4 | H | ...Hi.
+g1 | H | So I made one last video.
+g2 | P | "In this town, everyone has one real power.
+g3 | P | Put down the phone, and help somebody."
+g4 | H | And they copied it!
+g5 | H | It was the first power that ever worked.
+h1 | G | Then why didn't MINE work?
+h2 | H | Grandma... did you watch until the end?
+h3 | P | Please wait three hours.
+h4 | G | Uh-oh.
+h5 | G | In this town... on the moon...
+h6 | Q | In this town...

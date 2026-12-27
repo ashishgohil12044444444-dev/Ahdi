@@ -18,3 +18,4 @@
 - There Are Four (horror): noob counts his brainrots, there are four; a copy of Tung Tung; footprints; he locks out the real one; at the end there are two of him
 - Read the Whole Tag (horror): a gift-box brainrot marked FREE swallows its owners; under the ribbon the tag says FREE ME; noob frees them, the ribbon takes noob
 - The Invisible Brainrot (comedy): broke noob sells an empty cage as an invisible brainrot only smart people can see; the duck says there is nothing; then something bites the last cookie
+- In This Town (comedy): the whole town copies phone videos about superpowers; grandma's fart, the teacher's time stop, Timmy's spin and mom's dishes all fail; the hero made the videos; three hours later grandma lands on the moon
