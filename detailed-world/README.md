@@ -12,3 +12,7 @@ Sets, cloth and light for the Roblox-style films, all built in code (three.js 0.
 
 To use: the two patches go on the kit's `engine/stage.js` and on three's `GTAOPass.js`; the files and a `jsm/` folder
 (three's `examples/jsm`) stand in the film's folder. No models, music or pictures are kept here.
+- `brand/` – channel logo and blue SUBSCRIBE banner (still and moving) with the hoodie hero
+
+Credits for the film: Maw of the Void, Magical orb by tamminen, Anime Fire Hurricane VFX by Himiko2355 (Sketchfab, CC BY 4.0),
+ROBLOX character by sumruay.g101201 (CC BY 4.0), sounds from Pixabay (Tunetank, Yodguard, SoundReality, Universfield, RescopicSound).

@@ -42,16 +42,18 @@ r("fx.bloom = .4; city.run(t * .3)","fx.bloom = .22; city.run(t * .3)")
 r("const dusk = () => { use(yard); time('dusk');","const dusk = () => { use(yard); yard.set('dusk'); time('dusk');"); r("fx.bloom = .3; fx.sun = [-9, 6, 6];","fx.bloom = .14; fx.shadow = 12; fx.sun = [-9, 7, 7];")
 r("fx.handheld = .4; fx.vignette = .12 }","fx.handheld = .4 }")
 # the sleeper: bed on the right, blanket over him, moon outside
-i=s.index("add(A('h1', -.3)"); j=s.index("add(A('h2', -.35)"); s=s[:i]+"""add(A('h1', -.3), (t, u, d, q) => { use(flat); flat.set('night'); flat.made.visible = false; flat.sleep.visible = true; time('gloom'); fx.dark = 1 - li(u, 0, .5); fx.vignette = .45; fx.handheld = .3; fx.sun = [-4, 7, 5]; fx.shadow = 6; light(0, 1.0, 1.9, -1.6, 3.2, 0x9ab8ff); leo.fall(2.25, -.66, 0); leo.g.position.y = .575; u < 2.3 ? leo.face('tender', 0, 'flat') : leo.face('neutral', 0); leo.arm('L', .02, -.16, .02).arm('R', .02, -.16, .02).look(0, 0, .06); flat.sleep.scale.y = 1 + .02 * sin(t * 2.1); const c = V(1.36, .09, -1.05); show(claw, c.x, c.y, c.z, .6, .85); claw.rotation.z = 1.5; clawOn(.4 + .4 * sin(t * 3)); push([.35, 1.95, .55], [1.05, 1.85, -.35], [2.02, .66, -1.60], ss(q, 0, 1), 46) });
+i=s.index("add(A('h1', -.3)"); j=s.index("add(A('h2', -.35)"); s=s[:i]+"""add(A('h1', -.3), (t, u, d, q) => { use(flat); flat.set('night'); flat.made.visible = false; flat.sleep.visible = true; time('gloom'); fx.dark = 1 - li(u, 0, .5); fx.vignette = .45; fx.handheld = .3; fx.sun = [-4, 7, 5]; fx.shadow = 6; light(0, 1.0, 1.9, -1.6, 3.2, 0x9ab8ff); leo.fall(2.25, -.66, 0); leo.g.position.y = .575; u < 2.3 ? leo.face('tender', 0, 'flat') : leo.face('neutral', 0); leo.arm('L', .02, -.16, .02).arm('R', .02, -.16, .02).look(0, 0, .06); { const k = 1 + .018 * sin(t * 2.1); flat.sleep.scale.y = k; flat.sleep.position.y = .60 * (1 - k); } const c = V(1.36, .09, -1.05); show(claw, c.x, c.y, c.z, .6, .85); claw.rotation.z = 1.5; clawOn(.4 + .4 * sin(t * 3)); claw.gl.material.depthTest = false; push([.35, 1.95, .55], [1.05, 1.85, -.35], [2.02, .66, -1.60], ss(q, 0, 1), 46) });
 """+s[j:]
 s=s.replace("const bed = () => { use(flat); lit('flat'); fx.vignette = .55 };\n","")
 r("lit('ward'); ward.fanp.visible = false;","lit('ward');"); r("show(theBus, 0, 2.38","show(theBus, 0, 2.42")
 r("shot0([g[0] + (c[0] - g[0]) * o.k + o.x, g[1] + (c[1] - g[1]) * o.k + o.y,","shot0([g[0] + (c[0] - g[0]) * o.k + o.x, Math.max(.24, g[1] + (c[1] - g[1]) * o.k + o.y),")
-r("push([-1.5, .28, 2.6], [-.5, .35, 1.9], [0, 2.3, -3], q, 52)","light(0, -2.2, 3.2, .4, 9, 0xff9080); light(1, 2.6, 4.2, -1.2, 9, 0xb090ff); push([-1.5, .75, 2.9], [-.4, .95, 2.2], [0, 2.35, -3], q, 52)")
+r("push([-1.5, .28, 2.6], [-.5, .35, 1.9], [0, 2.3, -3], q, 52)","light(0, -2.2, 3.0, .6, 30, 0xffb0a0); light(1, 2.6, 4.2, -1.0, 24, 0xc0a0ff); push([-1.5, .75, 2.9], [-.4, .95, 2.2], [0, 2.35, -3], q, 52)")
 r("victor.at(.4, .5, 2.75)","victor.at(.02, .35, 2.75)")
 r("news.board[0].position.set(.02, 2.78, -2.5); news.board[1].position.set(.02, 2.78, -2.56)","news.board[0].position.set(.02, 2.98, -2.5); news.board[1].position.set(.02, 2.98, -2.56)")
 r("1 - p, {rot: i + t, addv: 1, i}) } spr('light', v.x, v.y + .15, v.z, 1.0 * k, .55, {col: 0xff8a20, addv: 1})","1 - p, {rot: i + t, addv: 0, i, col: [0xff7a18, 0xffb040, 0xff5a10][i % 3]}) } spr('light', v.x, v.y + .12, v.z, .42 * k, .9, {col: 0xffd070, addv: 1}); spr('light', v.x, v.y + .18, v.z, 1.5 * k, .75, {col: 0xff7010, addv: 1})")
 s=s.replace("{n: 34, R: 4.6, s: 4.4, op: 1, life: 1.15, addv: 1}","{n: 34, R: 4.6, s: 4.4, op: 1, life: 1.15, addv: 1, col: 0xff8a30}")
 r(".16 + .03 * sin(t * 13 + i * 5), .9, {col: 0xffb040, addv: 1})",".17 + .03 * sin(t * 13 + i * 5), .8, {col: 0xffa030, addv: 1}); spr('light', -.5 + .20 * cos(a), .955, -.35 + .20 * sin(a), .055, 1, {col: 0xfff2c0, addv: 1})")
 r("(.42 - .28 * p) * k, 1 - p,","(.64 - .40 * p) * k, Math.min(1, 1.7 * (1 - p)),")
+r("u > 1.0 && (t * 3 % 1) < .4 ? .6 : 0)","0)")
+r("add(W('f5', 7, -.1), (t, u, d, q) => { night();","add(W('f5', 7, -.1), (t, u, d, q) => { night(); wood.near.visible = false;")
 open('h/film.js','w').write(s)
