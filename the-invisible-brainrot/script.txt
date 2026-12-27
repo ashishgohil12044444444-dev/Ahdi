@@ -1,0 +1,34 @@
+voice N = am_puck 1.08
+voice K = am_puck 1.1
+voice C = am_puck 1.2 2
+voice B = am_fenrir 1.12
+voice T = am_onyx 0.92 -3
+voice F = af_heart 1.12
+voice D = af_bella 1.02 4
+voice I = af_bella 1.05 6
+
+a1 | N | This is me. Zero dollars. Zero brainrots. | .3
+a2 | N | So I put a sign on my empty cage. | .3
+a3 | K | Invisible brainrot! One billion a second! | .5
+b1 | C | Bro. That cage is empty. | .35
+b2 | K | Only smart people can see him. | .8
+b3 | C | Oh! Oh yeah! Wow. I love his little hat! | .5
+c1 | B | Move! Ten million dollars for him! | .3
+c2 | K | You can see him? | .3
+c3 | B | Of course I can see him! I'm a genius! | .3
+c4 | K | Sold! | .8
+d1 | N | By lunch, everybody was a genius. | .3
+d2 | F | He's so fluffy! | .3
+d3 | B | Careful, he bites! | .3
+d4 | B | Ow! | .6
+e1 | N | Then Titan showed up. | .7
+e2 | T | Give me the invisible one. | .7
+e3 | T | Aww. He likes me. | .6
+f1 | D | There's nothing there. | 1.6
+f2 | T | What? | .4
+f3 | B | I want my ten million back! | .3
+g1 | N | So I ran. | 1.2
+g2 | N | I sat down, and opened my last cookie. | .4
+g3 | N | And something took a bite. | 1.0
+g4 | K | Wait. You're real? | .6
+g5 | I | Do you like my hat? | 1.8
