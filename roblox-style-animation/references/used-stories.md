@@ -20,3 +20,4 @@
 - The Invisible Brainrot (comedy): broke noob sells an empty cage as an invisible brainrot only smart people can see; the duck says there is nothing; then something bites the last cookie
 - In This Town (comedy): the whole town copies phone videos about superpowers; grandma's fart, the teacher's time stop, Timmy's spin and mom's dishes all fail; the hero made the videos; three hours later grandma lands on the moon
 - Monster School (comedy): a human kid is sent to a school for monsters because mom wrote "little monster" on the form; says he is "a Monday"; "math test" scares everybody; mom turns out to be the scariest and becomes the principal
+- The Richest Student (long, 7:42): the richest boss in the country goes to school as a poor kid on an old bicycle; shared lunch, rescue robot, ten black cars, fake papers; scores 4 out of 20 and finds real friends
