@@ -1,6 +1,6 @@
 # Engine reference
 
-`film.js` exports the film; `template/film.js` is a complete working one. The kit (ready people, places, cameras) is described in SKILL.md; this file is the layer under it, for things the kit does not have. Units are metres, +z is towards the usual camera, `r = 0` looks at +z.
+`film.js` exports the film; `template/film.js` is a complete working one. The kit (ready people, places, creatures) is described in `kit.md`; this file is the layer under it, for things the kit does not have. Units are metres, +z is towards the usual camera, `r = 0` looks at +z.
 
 **Contents:** film and shots | camera | time, light, weather | people | new models | places and props | things that move | screen effects | sound
 
@@ -10,7 +10,8 @@ import {T, M, S, V, box, cyl, ball, ground, light, put, show, glow, pool, burst,
 import {Person, cloth} from '/engine/cast.js';
 import {house, pine, campfire} from '/engine/props.js';
 import {at, end, word, duration, place, use, shot, fx, kick} from '/engine/stage.js';
-export default { time: 'night', weather: 'snow', exposure: 1, size: [1080, 1920],
+export default { time: 'night', weather: 'snow', exposure: 1, size: [1920, 1080],   // [1080, 1920] for a short
+ 
   captionColors: {B: '#7fe0ff'},               // a colour per voice; the narrator is yellow
   shots: [ [startSecond, (t, u, d) => { ... }], ... ] };
 ```
@@ -81,4 +82,4 @@ Set in a shot: `fx.dark` 0..1 (black), `fx.white`, `fx.red`, `fx.shake = kick(u 
 - Voices: `m.telephone('c1')`, `m.eerie('c1')`, `m.echo('c1')`.
 - A recorded song is mixed in by hand with ffmpeg; use only music the user may use.
 
-**Making somebody fade**: copy `ghost()` from `examples/goodnight-lily/film.js`; a material that turns transparent during the film needs `needsUpdate = true`, or it stays solid and then pops away.
+**Making somebody fade**: a material that turns transparent during the film needs `needsUpdate = true`, or it stays solid and then pops away.

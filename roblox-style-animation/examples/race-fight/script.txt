@@ -1,0 +1,26 @@
+# scene 10 of "The Masked Cat"
+voice C = @C
+voice H = @N
+voice J = @J
+voice N = @N
+voice V = @V
+
+r1 | C | Lap three! King Victor hits Blaze! Blaze is out! | 0.7
+r2 | N | He pushed Blaze into the wall like it was nothing. Then he came for me. | 0.4
+r3 | V | You're next, kitty! | 0.6
+r4 | N | Bang! He hits my left side. Bang! He hits my right side. | 0.7
+r5 | J | Kai! Your back wheel is on fire! | 0.4
+r6 | H | I know, Joe! I can smell it! | 0.7
+r7 | N | So I do something that Dad taught me. I wait. I wait. And then... I brake. | 1.2
+r8 | C | What a move! Victor hits nothing but air! | 1.0
+r9 | N | The tunnel. No lights. Only sparks. | 0.5
+r10 | V | Nobody beats the king! | 0.7
+r11 | N | He pushes me against the wall. The metal screams. My mirror is gone. Half of my wing is gone. | 0.6
+r12 | H | Not today, Victor! | 1.0
+r13 | N | Then Storm spins, right in front of us. There is one gap. One car wide. And two cars want it. | 0.4
+r14 | C | They can't both fit! They can't both fit! | 0.7
+r15 | N | So I drove up the wall. | 1.0
+r16 | C | He is driving on the wall! I have never seen anything like this! | 1.2
+r17 | N | Last lap. Side by side. Smoke in my eyes. Fire behind me. I hit the nitro. | 1.3
+r18 | C | The Masked Cat takes the lead! Three hundred meters to go! | 0.7
+r19 | N | Three hundred meters. The money. The operation. Mia's whole life was right behind that line. | 0.7

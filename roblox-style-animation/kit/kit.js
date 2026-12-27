@@ -27,11 +27,7 @@ const PV = {aL: [1.5, 3.5, 0], aR: [-1.5, 3.5, 0]}, six = ['head', 'torso', 'aL'
 export const nodes = async (f, o) => { const g = matte((await file(f)).scene.clone(true), o); return n => { const q = g.children.find(o => o.name == n.replace(/[.:\/\[\]]/g, '')) ?? g.getObjectByName(n.replace(/[.:\/\[\]]/g, '')); if (!q) throw Error(`${f} has no "${n}". It has: ${g.children.map(o => o.name).join(' ')}`); const c = q.clone(true); c.position.set(0, 0, 0); c.traverse(m => { if (m.isMesh) m.material = m.material.clone?.() ?? m.material }); return c } };
 // those two files face backwards: turn every part round and swap left and right
 const turn = o => { const W = {aL: 'aR', aR: 'aL', lL: 'lR', lR: 'lL'}, r = {}; for (const k in o) { const g = new T.Group(); g.add(...[o[k]].flat()); g.rotation.y = PI; r[W[k] ?? k] = g } return r };
-export const cop = async (size = 1) => { const P = await nodes('cop.glb', {side: 2}), p = new Person({size}), o = Object.fromEntries(six.map(k => [k, P('cop_' + k)])); o.head = [o.head, P('cop_hat')]; p.body(turn(o), {pivots: PV, face: {y: .54}}); p.f.visible = false; p.baton = P('cop_baton'); return p };
-export const agent = async (size = 1) => { const P = await nodes('agent.glb', {side: 2}), p = new Person({size}), o = Object.fromEntries(six.map(k => [k, P('agent_' + k)])); p.body(turn(o), {pivots: PV, face: {y: .54}}); p.f.visible = false; p.jet = P('agent_jetpack'); p.sword = P('agent_sword'); return p };
-export const woman = async ({skin = 0xf0c29a, top = 0x3f7fd0, leg = 0x34528c, ...o} = {}) => { const P = await nodes('woman.glb'), p = new Person({skin, ...o}); p.body({torso: paint(P('woman_torso'), top), aL: paint(P('woman_aL'), skin), aR: paint(P('woman_aR'), skin), lL: paint(P('woman_lL'), leg), lR: paint(P('woman_lR'), leg)}, {pivots: {aL: [1.037, 3.5, 0], aR: [-1.037, 3.5, 0]}}); return p };
 // the round-cornered boy: his own clothes colours, a face that moves
-export const boy = async ({skin = 0xf0c29a, shirt = 0xd8432f, pants = 0x34436e, shoe = 0x26262e, ...o} = {}) => { const P = await nodes('boy.glb'), p = new Person({skin, ...o}), C = {boy_skin: skin, boy_shirt: shirt, boy_pants: pants, boy_shoe: shoe}, q = k => { const g = P('boy_' + k); g.traverse(m => { if (m.isMesh) m.material.color.set(C[m.material.name]) }); return g }; p.body({torso: q('torso'), aL: q('aL'), aR: q('aR'), lL: q('lL'), lR: q('lR')}, {pivots: {aL: [1.1, 3.5, 0], aR: [-1.1, 3.5, 0]}}); return p };
 
 // the body-builder noob, boxing: const b = await buff(2.1); b.play('Take 001', s) is a 2 s punch loop
 export const buff = (height = 2.1) => rig('buffnoob.glb', height);
@@ -46,7 +42,7 @@ export const holiday = async () => nodes('holiday.glb');
 // a whole file as scenery
 export const whole = async (f, height) => { const g = matte((await L.loadAsync(K + X(f))).scene); if (height) { const b = new T.Box3().setFromObject(g), k = height / (b.max.y - b.min.y), c = b.getCenter(V()), h = new T.Group(); g.scale.multiplyScalar(k); g.position.set(-c.x * k, -b.min.y * k, -c.z * k); h.add(g); return h } return g };
 // ---- cars with wheels that turn: const c = await car('sedan'); show(c, x, 0, z, r).roll(metres)
-// compact coupe hatchback minivan offroad pickup sedan sport suv wagon, racer, and police (Dodge Charger, CC-BY-NC: not for videos that earn money)
+// compact coupe hatchback minivan offroad pickup sedan sport suv wagon, racer
 export const car = async (n, colour) => { const src = (await file(n == 'racer' || n == 'police' ? n + '.glb' : 'cars.glb')).scene, find = src.getObjectByName(n); if (!find) throw Error(`no car "${n}"`); const g = new T.Group(), c = matte(find.clone(true)); c.position.set(0, 0, 0); g.add(c); const w = []; c.traverse(o => { if (o.name.startsWith(n + '_w')) w.push(o) }); if (colour) c.traverse(m => { if (m.isMesh && /^(Body|car body)/.test(m.material.name)) m.material.color.set(colour) }); const r = .34; g.roll = d => { w.forEach(o => o.rotation.x = d / r); return g }; return actor(g) };
 // ---- dragon with eyes: const d = await dragon({height, head, col:[body, belly, wings], eye}); d.play('Roar', s).mood('sad'|'calm'|'mad'|'glad'|'shut', lookX, lookY)
 export const dragon = async ({height = 2.6, head = 1.25, col = [0x7a1626, 0xe8b070, 0xb83a20], eye = 0xffc62e, eyeSize = 1} = {}) => { const d = await rig('dragon.glb', height), h = d.bone('Head'), jaw = d.bone('Jaw'); d.traverse(m => { if (m.isMesh) { const i = /#?25$/.test(m.material.name) ? 0 : /#?26$/.test(m.material.name) ? 1 : 2; m.material.color.set(col[i]); m.material.flatShading = true; m.material.side = 2 } });
@@ -73,13 +69,10 @@ const peach = (map, skin) => { const i = map.image, c = document.createElement('
 // their faces are painted on: face() changes nothing
 const fixed = (p, o, x) => { p.body(o, {pivots: LIMB, ...x}); p.f.visible = false; const r = p.face.bind(p); p.face = k => { r(k); return p }; return p };
 export const baller = async ({size = 1} = {}) => { const P = await nodes('cast.glb', {side: 2}), p = fixed(new Person({size}), SIX(P, 'baller'), {off: {torso: [0, -1, 0]}}); const q = new T.Group(); q.add(P('baller_ball')); q.scale.setScalar(.275 * size); p.ball = actor(q); return p };
-export const spider = async ({size = 1} = {}) => { const P = await nodes('spider.glb', {side: 2}), o = SIX(P, 'spider'); o.head = [o.head, P('spider_head2')]; return fixed(new Person({size}), o) };          // Marvel character: never in a video that earns money
 // ---- people with ready moves: const g = await soldier('officer'); show(g, x, 0, z, r).play('walk', s)
 // guy (camouflage) officer commando tactical | dance clap creepWalk bigIdle run sitCold sitTalk strut walk idle guyMove commandoMove
 const face180 = (g, a = PI) => { const k = new T.Group(); k.add(...g.children); k.rotation.y = a; g.add(k); return g };
 export const soldier = async (n = 'guy', height = 1.7) => face180(await rig(`p_${n}`, height, 'p_moves'));
-export const r6noob = (height = 1.6) => rig('noobr6', height);                             // Climb Fall Idle Idle2 Jump Run Sit Tool Walk
-export const dr = async (height = 1.8) => { const g = new T.Group(); g.add(await whole('dr', height)); return actor(face180(g)) };    // one piece, does not bend
 // ---- one-piece characters with joints: d.r({uL: [x, y, z], hd: [...]}), d.walk(steps, k). Joints: hip ch hd | uL fL uR fR arms | tL sL tR sR legs | ta tail
 const REST = {furry: {uL: [0, 0, -1.1], uR: [0, 0, 1.1], fL: [0, 0, -.12], fR: [0, 0, .12]}, frankie: {uL: [0, 0, -1.15], uR: [0, 0, 1.15]}, sahur: {}};
 export const doll = async (n, height = {sahur: 1.5, furry: 1.42, frankie: 2.2}[n]) => { const g = matte((await L.loadAsync(K + n + '.glb')).scene, {side: 2}), o = new T.Group(), B = {}; o.add(g); g.scale.setScalar(height); g.traverse(b => { if (b.name.startsWith('b_')) { B[b.name.slice(2)] = b; b.userData.p = b.position.clone() } }); o.B = B; const base = REST[n];
@@ -104,3 +97,9 @@ export const farView = (k = 4) => { S.fog.near *= k; S.fog.far *= k };
 // cartoon city 120 x 147 m with streets, park, church; the street is y 0
 export const city = async () => { const g = new T.Group(), c = await whole('city'); c.position.y = CITY; g.add(c); return g };
 const CITY = 18.45;
+
+// ---- fifty round cartoon monsters in one piece: const y = await monster('yeti', 1.4); y.hop(t, x, z, r) | y.float(t, x, z, r, height) | show(y, x, y, z, r)
+const alive = g => { const o = actor(g), i = g.children[0]; o.hop = (t, x, z, r = 0, h = .22, sp = 5) => { const a = Math.abs(Math.sin(t * sp)), q = 1 + .10 * (a - .5); show(o, x, a * h, z, r); i.scale.set(1 / Math.sqrt(q), q, 1 / Math.sqrt(q)); return o }; o.float = (t, x, z, r = 0, y = 1, sp = 2) => { show(o, x, y + .12 * Math.sin(t * sp), z, r); i.rotation.z = .06 * Math.sin(t * sp * .7); return o }; o.idle = (t, x, z, r = 0) => { const q = 1 + .025 * Math.sin(t * 3); show(o, x, 0, z, r); i.scale.set(1, q, 1); return o }; return o };
+export const monster = async (n, height = 1.2) => { const m = (await nodes('monsters50'))(n), g = new T.Group(), i = new T.Group(); m.scale.setScalar(height); i.add(m); g.add(i); return alive(g) };
+// small game pets: pet(0..5, height)
+export const pet = async (k = 0, height = .7) => { const s = matte((await file('pets')).scene.clone(true)), L = []; s.updateMatrixWorld(true); s.traverse(m => m.isMesh && L.push(m)); const m = L[k % L.length], o = new T.Mesh(m.geometry, m.material), i = new T.Group(), g = new T.Group(); m.matrixWorld.decompose(o.position, o.quaternion, o.scale); o.castShadow = true; const w = new T.Group(); w.add(o); w.updateMatrixWorld(true); const b = new T.Box3().setFromObject(w), c = b.getCenter(V()), q = height / (b.max.y - b.min.y); o.position.sub(V(c.x, b.min.y, c.z)); w.scale.setScalar(q); i.add(w); g.add(i); return alive(g) };

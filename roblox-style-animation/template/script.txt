@@ -1,11 +1,15 @@
 # id | voice | words | pause after the line in seconds (optional)
-# Voices, English: am_puck am_michael am_fenrir (men) af_heart af_bella af_nova (women) bm_george bf_emma (British); Hindi: hm_omega hm_psi hf_alpha hf_beta. Then speed, then +semitones for a child.
-voice N = am_puck 0.98
-voice B = am_michael 1.0 +2
+# Small voices (always there): am_puck am_michael am_fenrir (men) af_heart af_bella af_nova (women) bm_george bf_emma (British); Hindi: hm_omega hm_psi hf_alpha hf_beta. Then speed, then +semitones for a child.
+# Film voices (after scripts/setup-voices.sh, English): @N boy hero, @M little sister, @D dad ... all of them in references/kit.md
+voice N = am_puck 1.0 +1
+voice M = af_bella 1.0 +4
+voice D = am_michael 0.95
 
-a1 | N | Everybody laughed at this noob.
-a2 | B | You have nothing, noob!
-b1 | N | But that night, somebody was crying outside.
-b2 | N | A tiny puppy, all alone. | .5
-c1 | N | So he gave it his only home.
-c2 | N | Would you do the same? | 1.8
+a1 | N | In this world, every smile costs one dollar.
+a2 | N | Rich people laugh all day.
+b1 | M | Kai, what does laughing sound like?
+b2 | N | My sister Mia had never heard it. | .4
+c1 | N | So I cleaned floors for one hundred nights.
+c2 | N | And I bought her one hundred smiles.
+d1 | M | But Kai... where is yours? | .6
+d2 | N | I don't need one. I can see you. | 1.6

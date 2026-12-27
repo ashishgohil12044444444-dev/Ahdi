@@ -1,5 +1,7 @@
 # Story
 
+A bank of sixty ideas and five finished scripts: `stories.md`. Films of 5-12 minutes: `long-film.md`. This page is the craft for one minute.
+
 A minute holds 150-200 spoken words, 22-32 short lines, 28-36 shots.
 
 ## Shape

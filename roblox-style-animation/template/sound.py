@@ -1,9 +1,5 @@
-from rbsound import *
-m = Mix()
-m.bed('funny', 0, m.at('b1', -.2))           # moods: horror warm sad funny hope chase
-m.bed('sad', m.at('b1', -.2), m.at('c1', -.2))
-m.bed('warm', m.at('c1', -.2), m.D)
-m.air(wind(m.D), 0, .05)
-m.steps(m.at('b1'), m.at('b1', 1.4), .42, .3)
-m.fx(ding(), m.at('c2', 1.3), .5)
+from score import *                        # film score: piano, strings, engines, crashes, real recordings (references/sound.md)
+bed('warm', 0, A('b1', -.2)); city(0, A('b1', -.2)); hit(.1, .4)
+bed('sad', A('b1', -.2), A('c1', -.2)); roomt(A('b1'), A('c1'))
+bed('hope', A('c1', -.2), D); mopS(A('c1', -.2), E('c1'), .14); party(A('c2', .1), .4)
 m.done()

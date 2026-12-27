@@ -4,7 +4,9 @@ rbx still <project> 3.2 8 a1 b2+.5   pictures at these seconds / script lines ->
 rbx shots <project>          one picture from the start, middle and end of every shot -> stills.jpg
 rbx sound <project>          sound.py -> mix.wav
 rbx render <project>         every frame, resumes where it stopped (--fresh to start over, --from s --to s to redo a part)
-rbx finish <project>         frames + mix -> <project>.mp4, then all checks and sheet.jpg"""
+rbx finish <project>         frames + mix -> <project>.mp4, then all checks and sheet.jpg
+rbx join film.mp4 s1 s2 ..   finished scenes of a long film -> one video (--clean deletes the frames of the scenes afterwards)
+rbx packs .                  which add-on packs are installed"""
 import sys, os, re, json, subprocess, shutil, time, hashlib
 from pathlib import Path
 import numpy as np
@@ -17,7 +19,7 @@ def script(P):
     V, L = {}, []
     for n, r in enumerate((P / 'script.txt').read_text(encoding='utf8').splitlines(), 1):
         r = r.strip()
-        if m := re.match(r'voice\s+(\w+)\s*=\s*(\w+)\s*([\d.]*)\s*([+-][\d.]+)?', r): V[m[1]] = (m[2], float(m[3] or 1), float(m[4] or 0)); continue
+        if m := re.match(r'voice\s+(\w+)\s*=\s*(@?\w+)\s*([\d.]*)\s*([+-][\d.]+)?', r): V[m[1]] = (m[2], float(m[3] or 1), float(m[4] or 0)); continue
         if not r or r[0] == '#': continue
         a = [x.strip() for x in r.split('|')]
         if len(a) < 3: sys.exit(f'script.txt line {n}: write  id | voice | words | pause (pause is optional)')
@@ -44,14 +46,24 @@ def align(words, heard, t0, t1):
         lo = T[i - 1][1] if i else t0; hi = T[j][0] if j < len(T) else t1; T[i:j] = spread(words[i:j], lo, max(hi, lo + .06 * (j - i))); i = j
     return T
 
+# film voices (@N, @M ...): cloned from kit/voices by Qwen3-TTS in its own environment, see scripts/setup-voices.sh
+def film_voices(jobs):
+    py = H / 'voices/bin/python'; D = H / 'tmp-voices'; D.mkdir(exist_ok=True); R_ = SKILL / 'kit/voices'
+    if not py.exists(): sys.exit('film voices (@...) need  bash scripts/setup-voices.sh  once (about 9 GB). Without them use am_puck, af_heart ... in script.txt')
+    J = [dict(ref=str(R_ / f'{v[1:]}.mp3'), txt=(R_ / f'{v[1:]}.txt').read_text(), text=t, out=str(D / (Path(f).stem + '.wav'))) for f, v, s, p, t in jobs]; (D / 'jobs.json').write_text(json.dumps(J)); r = subprocess.run([str(py), str(SKILL / 'scripts/voices.py'), str(D / 'jobs.json')])
+    if r.returncode: sys.exit('the film voices stopped (out of memory? close other programs); run the same command again, finished lines are kept')
+    return {j[0]: k['out'] for j, k in zip(jobs, J)}
+
 def speak(jobs):
-    from kokoro_onnx import Kokoro
-    k = Kokoro(str(H / 'kokoro/kokoro-v1.0.onnx'), str(H / 'kokoro/voices-v1.0.bin')); W = None
+    k = W = None
     for f, voice, speed, pitch, text in jobs:
-        x = np.asarray(k.create(text.replace('"', ''), voice=voice, speed=speed / 2 ** (pitch / 12), lang=LANG.get(voice[0], 'en-us'))[0], np.float32)
+        if voice[0] != '@' and k is None: from kokoro_onnx import Kokoro; k = Kokoro(str(H / 'kokoro/kokoro-v1.0.onnx'), str(H / 'kokoro/voices-v1.0.bin'))
+        if voice[0] == '@':
+            pitch = 0; from scipy.io import wavfile; from scipy.signal import resample_poly; sr, x = wavfile.read(H / 'tmp-voices' / (Path(f).stem + '.wav')); x = resample_poly(x.astype(np.float32) / (32768 if x.dtype == np.int16 else 1), SR, sr).astype(np.float32)
+        else: x = np.asarray(k.create(text.replace('"', ''), voice=voice, speed=speed / 2 ** (pitch / 12), lang=LANG.get(voice[0], 'en-us'))[0], np.float32)
         if pitch: from scipy.signal import resample_poly; x = resample_poly(x, 200, round(200 * 2 ** (pitch / 12))).astype(np.float32)
         q = np.where(np.abs(x) > .008)[0]; x = x[max(0, q[0] - 240):q[-1] + 900]; x = x / np.abs(x).max() * .9; words = text.split(); miss = ''; T = spread(words, .02, len(x) / SR - .04)
-        if voice[0] in 'ab':
+        if voice[0] in 'ab@':
             try:
                 if W is None:
                     from faster_whisper import WhisperModel; W = WhisperModel('small.en', compute_type='int8', cpu_threads=1)
@@ -64,6 +76,7 @@ def voice(P):
     from multiprocessing import Pool; from scipy.io import wavfile
     V, L = script(P); C = P / 'data/voice'; C.mkdir(parents=True, exist_ok=True); F = [C / (hashlib.md5(f"{V[l['v']]}{l['text']}".encode()).hexdigest()[:12] + '.npz') for l in L]
     todo = {str(f): (str(f), *V[l['v']], l['text']) for f, l in zip(F, L) if not f.exists()}; todo = sorted(todo.values(), key=lambda j: -len(j[4])); n = min(4, max(1, (os.cpu_count() or 2) - 0), len(todo))
+    if todo and (Q := [j for j in todo if j[1][0] == '@']): film_voices(Q)
     if todo:
         with Pool(n) as p: p.map(speak, [todo[i::n] for i in range(n)])
     t = .25; out = [np.zeros(int(t * SR), np.float32)]; words = []; miss = []
@@ -140,13 +153,13 @@ def finish(P):
     N = total(P); O = P / 'frames'; miss = [f for f in range(N) if not (O / f'{f:05d}.jpg').exists()]
     if miss: sys.exit(f'{len(miss)} frames are missing: run  rbx render')
     if not (P / 'mix.wav').exists(): sys.exit('no sound yet: run  rbx sound')
-    out = P / f'{P.name}.mp4'; sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS, '-i', O / '%05d.jpg', '-i', P / 'mix.wav', '-frames:v', N, '-c:v', 'libx264', '-crf', 19, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', N / FPS, '-movflags', '+faststart', out)
+    out = P / f'{P.name}.mp4'; sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS, '-i', O / '%05d.jpg', '-i', P / 'mix.wav', '-frames:v', N, '-c:v', 'libx264', '-crf', 19 if N < 2700 else 25, '-preset', 'veryfast' if N < 2700 else 'faster', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', N / FPS, '-movflags', '+faststart', out)
     p = json.loads(sh('ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,nb_frames,duration', '-of', 'json', out).stdout)['streams']; e = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', 'ebur128=peak=true', '-vf', 'blackdetect=d=0.4:pix_th=0.06,freezedetect=n=-60dB:d=1', '-f', 'null', '-'], capture_output=True, text=True).stderr
     print(f"{out.name}: {p[0]['width']}x{p[0]['height']}, {p[0]['nb_frames']} frames, {float(p[0]['duration']):.2f} s, {out.stat().st_size / 1e6:.0f} MB"); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]); K = float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1]); print(f'loudness {I} LUFS (want -13 to -15), peak {K} dB (want below -1)', 'OK' if -15.2 < I < -12.8 and K < -.9 else '<-- FIX')
     for a, b in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', e): print(f'black picture {a}-{b} s (fine only if meant)')
     for a in re.findall(r'freeze_start: ([\d.]+)', e): print(f'nothing moves from {float(a):.2f} s <-- FIX unless meant')
     V, L = script(P); remember(P, L)
-    if all(v[0][0] in 'ab' for v in V.values()):
+    if all(v[0][0] in 'ab@' for v in V.values()):
         try:
             from faster_whisper import WhisperModel; s, _ = WhisperModel('small.en', compute_type='int8', cpu_threads=min(4, os.cpu_count() or 2)).transcribe(mono(P / 'mix.wav'), word_timestamps=True, language='en'); hd = [(norm(w.word), w.start) for g in s for w in g.words]; W = json.loads((P / 'data/words.json').read_text()); o = []; bad = []
             for w in W: c = [abs(t - w['s']) for h, t in hd if h == norm(w['w'])]; (o.append(min(c)) if c and min(c) < 1 else bad.append(w['w']))
@@ -154,8 +167,23 @@ def finish(P):
         except Exception as x: print('captions not checked:', type(x).__name__, x)
     st = max(6, N // 96); F = list(range(0, N, st)); land = p[0]['width'] > p[0]['height']; sheet([O / f'{f:05d}.jpg' for f in F], [f'{f / FPS:.1f}' for f in F], P / 'sheet.jpg', 260 if land else 160, 8 if land else 12); print('video:', out)
 
+def join(out, S, clean):
+    from scipy.io import wavfile; T_ = Path(str(out) + '.parts'); T_.mkdir(exist_ok=True); A = []; n = 0; t = 0
+    for q in S:
+        v = q / f'{q.name}.mp4'
+        if not v.exists(): sys.exit(f'{q} has no finished video: run  rbx finish {q}')
+        n = int(json.loads(sh('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'json', v).stdout)['streams'][0]['nb_frames']); r, x = wavfile.read(q / 'mix.wav'); L = round(n / FPS * r); x = x[:L]; x = np.concatenate([x, np.zeros((L - len(x), *x.shape[1:]), x.dtype)]); A.append(x); print(f'{q.name} starts at {int(t // 60)}:{int(t % 60):02d}'); t += n / FPS
+    wavfile.write(T_ / 'all.wav', r, np.concatenate(A)); (T_ / 'l.txt').write_text(''.join(f"file '{(q / (q.name + '.mp4')).as_posix()}'\n" for q in S)); sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', T_ / 'l.txt', '-i', T_ / 'all.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out); shutil.rmtree(T_)
+    if clean: [shutil.rmtree(q / 'frames', ignore_errors=True) for q in S]
+    d = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out).stdout); print(f'{out}: {int(d // 60)}:{int(d % 60):02d}, {out.stat().st_size / 1e6:.0f} MB', '' if abs(d - t) < .3 else '<-- length is wrong')
+
+def packs():
+    r = subprocess.run(['node', str(SKILL / 'scripts/capture.mjs'), '--packs'], capture_output=True, text=True); L = [json.loads((Path(x) / 'pack.json').read_text())['name'] for x in json.loads(r.stdout or '[]')]; A = sorted(set(json.loads((SKILL / 'kit/where.json').read_text()).values())); print('installed packs:', ', '.join(L) or 'none'); M_ = [x for x in A if x not in L]; print('not found: ' + ', '.join(M_) + '. Put these skill folders beside this one, or give their parent folder in RBX_PACKS' if M_ else 'all packs are there')
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[:1] == ['packs']: packs(); sys.exit()
+    if a[:1] == ['join']: c = '--clean' in a; a = [x for x in a[1:] if x != '--clean']; join(Path(a[0]).resolve(), [Path(x).resolve() for x in a[1:]], c); sys.exit()
     if len(a) < 2: sys.exit(__doc__)
     P = Path(a[1]).expanduser().resolve()
     if a[0] == 'new':
