@@ -85,7 +85,7 @@ Only Roblox-style people: no anime figures, no flat cube people with painted fac
 **Sound** `m.bed('horror|warm|sad|funny|hope|chase', from, to)`, `m.fx(thud(), m.at('b1', .2), .8)`, `m.air(wind(m.D), 0, .1)`, `m.steps(a, b, .42, .3)`. Sounds: thud knock click zap pop boing ding coin phone alarm crowd growl fire leaves wind rain thunder birds creak whoosh step boom heart rise sting.
 
 ## What makes it good
-Something happens in every shot (gesture, changed face, moving light). New shot every 1.5-2.5 s, never the same camera twice in a row. Set a face for everybody in the shot. Use two or three places and day / night to show the mood turn. Put things from the kit into the empty parts of a place. Captions sit at 74 % of the height: keep faces above.
+Something happens in every shot (gesture, changed face, moving light). New shot every 1.5-2.5 s, never the same camera twice in a row. Set a face for everybody in the shot. Use two or three places and day / night to show the mood turn. Put things from the kit into the empty parts of a place. Captions sit at 74 % of the height: keep faces above. Text on the picture: outlined letters only, never a black box or card behind them.
 
 ## Before you send
 Tell the user in one or two short lines, in their language, the title, the rule of this story and what the search showed. If the film shows Spider-Man, Tung Tung Sahur, the horror rabbit, the camera robot, the Baller, the game town or arena, or the police car, add once: fine for fun, risky for a video that earns money (`kit/CREDITS.md`). No Roblox logo, nothing that claims to be official; horror without blood.
