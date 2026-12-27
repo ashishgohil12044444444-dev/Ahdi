@@ -1,0 +1,50 @@
+# made by plan.py + lay.py with own voices: never run  rbx voice  here
+voice N = am_puck 1
+voice H = am_puck 1
+voice P = am_puck 1
+voice M = am_puck 1
+voice Y = am_puck 1
+voice X = am_puck 1
+
+h1 | N | In this world, monsters go to school too!
+h1b | N | And I'm the only human there.
+h2 | N | And rule number one is...
+h3 | P | NO HUMANS!
+h4 | N | It's all my mom's fault.
+m1 | N | The school form said: describe your child.
+m2 | M | He's a little monster!
+m3 | N | So they sent me here.
+g1 | P | What kind of monster are YOU?
+g2 | H | I'm... a Monday.
+g3 | X | Oh no! Not MONDAY!
+s1 | N | First class: scaring.
+s2 | N | The dragon got an eight.
+s3 | N | The demon got a nine.
+s4 | N | Then it was my turn.
+s5 | H | Surprise... math test.
+s5x | X | Run! Run for your lives!
+s6 | N | I got a hundred!
+f1 | N | In one week, I was the scariest kid in school.
+f2 | N | But little Yeti couldn't scare anybody.
+f3 | Y | Boo?
+f4 | N | So I helped him. He was my first friend.
+y1 | Y | You are my best friend!
+e1 | P | Final exam! Scare one human child!
+e2 | N | They opened the magic door. And behind it was... my own bedroom.
+e3 | N | And my mom.
+e4 | M | Where have you BEEN? And WHERE is your homework?!
+e5 | N | Forty-nine monsters hid behind me.
+e6 | P | Wh, what IS that thing?
+e7 | H | That's my mom.
+e8 | P | Then you are... a HUMAN!
+e9 | N | Uh-oh. Rule number one.
+e10 | M | Is there a PROBLEM?
+e11 | P | N, no, ma'am!
+z1 | N | On Monday, the school got a new principal.
+z2 | M | Homework. Now.
+z3 | N | And little Yeti finally scared somebody!
+z3y | Y | Boo!
+z3m | M | Aaah!
+z3g | M | Good boy.
+z4 | N | So in this world, there are now two humans in the monster school.
+z5 | N | And everyone is scared of only one.
