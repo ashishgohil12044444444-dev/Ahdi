@@ -23,3 +23,4 @@
 - The Richest Student (long, 7:42): the richest boss in the country goes to school as a poor kid on an old bicycle; shared lunch, rescue robot, ten black cars, fake papers; scores 4 out of 20 and finds real friends
 - The Masked Cat (long, 11:08): the school cleaner is secretly the masked racer his little sister adores; he races to pay for her heart operation, stops 50 meters before the line to save her, and she tells the stadium who he is
 - One Dollar Smiles (the 18 s demo in template/): every smile costs a dollar; the brother cleans floors to buy his sister a hundred
+- In This World, I Was Born Without Powers, part 1 (2:26, script by the channel owner): Leo, born to heroes, has no power; a monster claw drains hero Zen, who never wakes up; Leo becomes the villain
