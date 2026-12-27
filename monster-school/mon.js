@@ -7,8 +7,12 @@ for (const a of [...root.children]) {
   a.removeFromParent(); const nod = new Set(); a.traverse(o => nod.add(o.name)); const c = new T.AnimationClip(name, clip.duration, clip.tracks.filter(k => nod.has(k.name.replace(/\.(quaternion|position|scale)$/, ''))));
   const inn = new T.Group(), sq = new T.Group(), g = new T.Group(); a.position.set(0, 0, 0); inn.add(a); sq.add(inn); g.add(sq); inn.quaternion.copy(root.getWorldQuaternion(new T.Quaternion()));
   for (const m of mesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.material = m.material.clone(); m.material.metalness = 0; m.material.roughness = .62; if (/Ghost$/.test(name)) { m.material.transparent = false } }
-  const mix = new T.AnimationMixer(a), act = c.tracks.length ? mix.clipAction(c) : null, B = {}; a.traverse(o => { if (!o.isMesh) { const k = o.name.replace(/_?CharacterArmature\d*$/, ''); if (k && !B[k]) B[k] = o } });
-  const pose = t => { if (act) { act.reset().play(); act.time = ((t % c.duration) + c.duration) % c.duration; act.paused = true; mix.update(0) } };
+  const B = {}; a.traverse(o => { if (!o.isMesh) { const k = o.name.replace(/_?CharacterArmature\d*$/, ''); if (k && !B[k]) B[k] = o } });
+  // bones without a track of their own keep the last turn, so all go back to rest first
+  const home = []; a.traverse(o => { if (!o.isMesh) home.push([o, o.quaternion.clone(), o.position.clone(), o.scale.clone()]) });
+  // the tracks are read directly: the mixer skips values that did not change, and then the pose depends on the frame before
+  const trk = c.tracks.map(k => { const i = k.name.lastIndexOf('.'); return [a.getObjectByName(k.name.slice(0, i)), k.name.slice(i + 1), k.createInterpolant()] }).filter(q => q[0]);
+  const pose = t => { for (const [o, q, p, k] of home) { o.quaternion.copy(q); o.position.copy(p); o.scale.copy(k) } for (const [o, k, f] of trk) o[k].fromArray(f.evaluate(((t % c.duration) + c.duration) % c.duration)) };
   pose(0); g.updateMatrixWorld(true); const b = new T.Box3(); for (const m of mesh) { m.computeBoundingBox(); b.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld)) } const h = b.max.y - b.min.y;
   g.h0 = h; g.ph = (Object.keys(MON).length * .37) % 1; g.name = name; g.b = B; g.sq = sq; g.mesh = mesh; g.blob = !B.UpperArmL && !B.Neck; g.fly = !B.Hips && !!B.Neck;
   const c0 = b.getCenter(V()); inn.position.set(-c0.x, -b.min.y, -c0.z);
@@ -30,4 +34,4 @@ for (const a of [...root.children]) {
   g.squash = k => { sq.scale.set(g.k0 / Math.sqrt(k), g.k0 * k, g.k0 / Math.sqrt(k)); return g };          // 1 = normal, .7 flat, 1.3 tall
   g.lean = (x = 0, z = 0) => { sq.rotation.set(x, 0, z); return g }; g.shake = (t, k = .03) => { sq.position.x = k * Math.sin(t * 61); sq.position.z = k * Math.sin(t * 47 + 1); return g };
   g.says = (v, t) => { const k = mouth(v); g.squash(1 + .10 * k); g.look(.06 * Math.sin(t * 5), .06 - .16 * k); return g };
-  actor(g, () => { sq.position.set(0, 0, 0) }); g.size(1.2); MON[g.uid = name in MON ? name + 'B' : name] = g }
+  actor(g, () => { sq.position.set(0, 0, 0); if (g.kb) g.k0 = g.kb }); g.size(1.2); MON[g.uid = name in MON ? name + 'B' : name] = g }
