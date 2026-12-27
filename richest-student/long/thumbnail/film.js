@@ -1,0 +1,17 @@
+import {T, V, M, S, DAY, box, put, show, actor, glow, light, time, PI, C, use, shot, fx, day, boss, poor, me, sin, cos, sign} from '/fk.js'; import {place} from '/engine/stage.js'; import * as P from '/world.js';
+const {ryan, oliver, guards, kids, stand, emma, daniel, brick} = C, SC = await P.school(), ES = await P.estate(), rs = Array.from({length: 6}, () => actor(P.roller()));
+const G = place(); { const p = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshBasicMaterial({color: 0x00ff00, fog: false, toneMapped: false})); p.position.set(0, 0, -30); G.add(p) }
+const GK = G.children[0].material, cut = (h = 1.35, c = 0x00ff00) => { use(G); GK.color.set(c); time('morning'); fx.bloom = 0; fx.vignette = 0; fx.handheld = 0; fx.sun = [5, 8, 12]; fx.shadow = 6; light(0, -2, 2.6, 4, 9 * h, 0xffffff); light(1, 2.4, 2.2, 3.5, 7 * h, 0xfff0d8) };
+const bill = [0, 1].map(() => actor((() => { const g = new T.Group(); for (const r of [0, PI]) { const s = sign(.36, .17, (x, a, c) => { x.fillStyle = '#a8dc9c'; x.fillRect(0, 0, a, c); x.strokeStyle = '#1f6a34'; x.lineWidth = 12; x.strokeRect(10, 10, a - 20, c - 20); x.fillStyle = '#1f6a34'; x.font = 'bold 110px Anton'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('$1', a / 2, c * .56) }, 360); s.rotation.y = r; g.add(s) } return g })()));
+const sh = [], add = f => sh.push(f);
+add(() => { use(SC); day(); fx.bloom = .2; fx.vignette = 0; fx.handheld = 0; stand(3, [[-3.4, -1.6, .6], [2.6, -1.4, -.5]]); shot([0, 1.6, 6.5], [0, 2.1, -4], 50) });                                   // 0 school
+add(() => { use(ES); ES.show(1); day('morning', 30, [16, 26, 22]); fx.vignette = 0; fx.handheld = 0; show(rs[0], -4.8, .02, 3.6, .6); show(rs[1], 4.4, .02, 3.8, -.6); shot([-1.2, 1.7, 11.6], [0, 4.0, -4], 58) });   // 1 mansion
+add(() => { cut(1.35, 0x0000ff); poor().at(0, 0, .12).face('cry').look(0, .02, -.08).arms(.5, 1.25, .1, .02); me.hold('R', bill[0], [1.0, .15, .2], [.1, .3, .2], 1.35); shot([-.05, 1.2, 2.7], [-.12, 1.18, 0], 32) });          // 2 poor, sad
+add(() => { cut(1.5); me.wear('boss', {hat: 1, scarf: 0}); me.at(0, 0, -.05).face('smug').look(0, .04, .06).arms(.28, .15, .12, .1); shot([.02, 1.24, 2.7], [.02, 1.17, 0], 31) });
+add(() => { cut(); boss().at(0, 0, -.12).face('smug').look(0, .04, .06).arms(1.2, .3, .02, .25); shot([.0, 1.15, 2.5], [.02, 1.12, 0], 28) });                                                                   // 4 boss, no hat
+add(() => { cut(); ryan.at(0, 0, .6).face('laugh').look(.05, .1).arms(1.55, .4, .12, .45); shot([.12, 1.22, 3.0], [.2, 1.2, 0], 32) });
+add(() => { cut(); poor().at(0, 0, -.05).face('smug').look(-.12, .03, .05).arms(.32, .12, .1, .05); me.gold(1); shot([.03, 1.26, 2.6], [.02, 1.18, 0], 32) });
+add(() => { use(SC); day(); fx.vignette = 0; fx.handheld = 0; [[-5.2, 6.6, PI * .12], [0, 5.6, 0], [5.2, 6.6, -PI * .12]].forEach(([x, z, r], i) => show(rs[i], x, .02, z - 3, r)); [[-2.6, 1], [2.6, 1], [-3.9, 0], [3.9, 0]].forEach(([x, k], i) => guards[i].at(x, 4.6, 0).face('neutral').arms(.55, .55, -.42, -.42)); shot([0, 1.7, 12.6], [0, 2.1, 0], 46) });   // 7 school with cars and guards
+add(() => { cut(1.6); guards[0].at(0, 0, -.15).face('neutral').arms(.55, .55, -.42, -.42); shot([0, 1.4, 3.4], [0, 1.35, 0], 32) });
+add(() => { cut(2.2); show(rs[0], 0, 0, 0, -.62); shot([0, 1.3, 8], [0, .85, 0], 40) });   // 9 Rolls
+export default {size: [1920, 1080], shots: sh.map((f, i) => [i, f]), captions: false};
