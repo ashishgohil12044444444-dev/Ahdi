@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/918851586084/scratchpad/skill/big; mkdir -p out; : > out/l.txt; : > out/a.txt
+for i in 1 2 3 4 5 6 7 8 9 10; do n=$(ls s$i/frames/*.jpg | wc -l); [ out/s$i.mp4 -nt s$i/render.done ] 2>/dev/null || ffmpeg -v error -y -framerate 30 -i s$i/frames/%05d.jpg -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -r 30 out/s$i.mp4; ffmpeg -v error -y -i s$i/mix.wav -af "apad,atrim=end_sample=$((n*1600))" -ar 48000 out/s$i.wav; echo "file s$i.mp4" >> out/l.txt; echo "file s$i.wav" >> out/a.txt; echo "s$i $n"; done
+cd out; ffmpeg -v error -y -f concat -safe 0 -i a.txt -c copy all.wav; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i all.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart richest-student.mp4
+ffprobe -v error -show_entries format=duration,size -of csv=p=0 richest-student.mp4; ffmpeg -hide_banner -i richest-student.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | grep -E "I:|Peak:|LRA:" | tail -3
