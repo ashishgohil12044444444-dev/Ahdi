@@ -1,0 +1,4 @@
+516c516
+< 			if ( object.isPoints || object.isLine ) object.visible = false;
+---
+> 			if ( object.isPoints || object.isLine || object.isSprite || ( object.material && ( object.material.alphaTest > 0 || ( object.material.transparent && object.material.depthWrite === false ) ) ) || object.isSky ) object.visible = false;

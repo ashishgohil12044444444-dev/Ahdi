@@ -1,0 +1,4 @@
+33c33
+<     const f = c.clone().addScaledVector(d, 6), e = fx.shadow, sc = sun.shadow.camera; sun.target.position.set(f.x, 0, f.z); sun.position.set(f.x + fx.sun[0], fx.sun[1], f.z + fx.sun[2]); Object.assign(sc, {left: -e, right: e, top: e, bottom: -e, near: 1, far: 60}); sc.updateProjectionMatrix(); R.render(S, cam);
+---
+>     const f = c.clone().addScaledVector(d, 6), e = fx.shadow, sc = sun.shadow.camera; sun.target.position.set(f.x, 0, f.z); sun.position.set(f.x + fx.sun[0], fx.sun[1], f.z + fx.sun[2]); Object.assign(sc, {left: -e, right: e, top: e, bottom: -e, near: 1, far: 60}); sc.updateProjectionMatrix(); film.post ? film.post(R, S, cam, t) : R.render(S, cam);

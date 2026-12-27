@@ -1,0 +1,47 @@
+voice N = @N
+voice L = @N
+voice D = @D
+voice J = @J
+voice O = @O
+voice E = @E
+voice W = @W
+voice R = @R
+
+a1 | N | In this world, everyone unlocks a superpower at the age of twelve. | .35
+a2 | N | Some can control fire. Some can fly. Some are stronger than a train. | .5
+a3 | N | But when I turned twelve... I got nothing. | 1.2
+b1 | N | My father, Victor, was the number one hero in the world. | .3
+b2 | N | My mother, Sophia, was also a powerful hero. | 0.5
+b3 | N | Together with two other heroes, they once fought the terrifying Black Shadow. | 2.2
+b4 | N | But even with all their strength, they couldn't stop him from escaping. | 1.7
+c1 | N | My little sister, Luna, got her power early. She could fly. | .4
+c2 | W | You're doing amazing, Luna! | .5
+c3 | N | My parents were so proud of her. They barely noticed me. | 1.2
+d1 | N | At school, nobody wanted to talk to me. | .25
+d2 | R | Hey, zero! Where is your power? | .5
+d3 | N | But there was one girl who believed in me. Her name was Emma. | .4
+d4 | E | Don't worry, Leo. I believe you'll get your power someday. | 1.0
+e1 | N | Then my twelfth birthday came. I waited all day. And nothing happened. | 0.8
+e2 | N | Everyone else had a power. I was the only one left. | .5
+e3 | E | I'm sorry, Leo. You're never going to become a hero. | 0.9
+e4 | N | And even Emma walked away. | 1.2
+e5 | N | That day, something inside me changed. | 1.5
+f1 | N | One evening, I was walking home alone. | 0.9
+f2 | N | And something huge came out of the forest. | 2.0
+f3 | N | I ran. But it blocked my path. | 1.3
+f4 | N | Then, suddenly, a hero appeared. | 1.4
+f5 | N | It was Zen. My father's best friend. The third strongest hero in the world. | 2.8
+g1 | N | Zen defeated the monster. And a black claw fell right next to me. | 1.3
+g2 | J | Leo, go home. It's still dangerous here. | .6
+g3 | N | But when he turned away, I picked it up. | 1.0
+g4 | N | And I made a terrible decision. | 3.3
+h1 | N | I went home. I went to sleep. Like nothing had happened. | 1.3
+h2 | O | Breaking news! The hero Zen was found in the forest last night. He is in a coma. And all of his powers are gone. | .7
+h3 | D | I will find whoever did this! | .7
+h4 | L | Don't worry, Dad. I'll help you. | 1.3
+i1 | N | The doctors said Zen would wake up soon. | 0.9
+i2 | N | He never did. | 2.2
+j1 | N | Nobody knew the truth. | 0.7
+j2 | N | I was born without powers. But that claw was still warm in my hand. | .6
+j3 | N | I didn't need to become a hero anymore. | .5
+j4 | N | I would become their greatest enemy. | 5.5
