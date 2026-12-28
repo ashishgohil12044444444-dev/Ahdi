@@ -1,4 +1,10 @@
 #!/bin/bash
-# rbx <command> <project> ... see rbx.py
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"; H="${RBX_HOME:-$HOME/.roblox-style}"; PY="$H/venv/bin/python"; [ -x "$PY" ] || PY="$H/venv/Scripts/python.exe"; [ -x "$PY" ] || { echo "Run scripts/setup.sh first"; exit 1; }
-exec "$PY" "$(dirname "$0")/rbx.py" "$@"
+# rbx <command> <project> ... see rbx.py.  view, play and models need only Node, no setup
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"; D="$(cd "$(dirname "$0")" && pwd)"; H="${RBX_HOME:-$HOME/.roblox-style}"
+case "$1" in
+  view) exec node "$D/../viewer/bundle.mjs" view "$2" "${3:-model.html}";;
+  play) exec node "$D/../viewer/bundle.mjs" play "$2" "${3:-$2/$(basename "$2").html}";;
+  models) exec node "$D/../viewer/bundle.mjs" list;;
+esac
+PY="$H/venv/bin/python"; [ -x "$PY" ] || PY="$H/venv/Scripts/python.exe"; [ -x "$PY" ] || { echo "Run scripts/setup.sh first"; exit 1; }
+exec "$PY" "$D/rbx.py" "$@"

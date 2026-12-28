@@ -1,7 +1,7 @@
 import {T, V, M, S, box, ball, cyl, put, actor, rest, canvas, ground, glow, pool, rng, PI, mx} from '/engine/core.js';
 import {place} from '/engine/stage.js';
 import {room, table, chair, bench, lampPost, road, tree, bush, fence} from '/engine/props.js';
-import {GLTFLoader} from '/lib/GLTFLoader.js'; import {MeshoptDecoder} from '/kit/meshopt_decoder.module.js';
+import {GLTFLoader} from '/lib/addons.js'; import {MeshoptDecoder} from '/kit/meshopt_decoder.module.js';
 import * as sets from '/kit/sets.js'; import * as K from '/kit/kit.js';
 const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), TL = new T.TextureLoader(), C = {};
 export const tex = async (f, rep) => { const t = await TL.loadAsync(f); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep) } return t };

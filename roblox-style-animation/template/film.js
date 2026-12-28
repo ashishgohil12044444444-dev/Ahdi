@@ -1,28 +1,26 @@
-// A small complete film: 4 places, 9 shots, 16:9. Copy the pattern, replace the story.
-import {T, put, show, actor, burst, light, time, lerp, mx, ss, PI} from '/engine/core.js';
-import {at, end, word, use, shot, fx, kick} from '/engine/stage.js';
-import {me} from '/kit/wardrobe.js';             // the main character with other clothes: me.wear('poor')
-import {who} from '/kit/cast.js';                // everybody else
-import {go, lit} from '/kit/places.js';          // ready places and their light
-import * as C from '/kit/cams.js';               // ready cameras: face body wide low back two over side orbit
-import {mopping, confetti} from '/kit/studio.js';
-const {sin, abs} = Math;
+// A small complete film: 3 detailed places, 9 shots, 16:9. Copy the pattern, replace the story.
+import {add, A, E, W, film, push, around, close, hero, behind, small, beside, blast, warm, footAt, fly, trail, speed, shakeAt, slam, lamp, glowAt, show, fx, ss, mx, V} from '/kit/pro/direct.js';
+import {person, leo as makeLeo} from '/kit/pro/people.js';                  // detailed people in sewn clothes
+import {act, play, travel} from '/kit/pro/acts.js';                         // 92 actions, planted feet
+import {scene} from '/kit/pro/scenes.js';                                   // detailed places with their light
+import {football} from '/kit/pro/pitch.js';
 
 // ---- load once, at the top
-const mia = await who('mia'), boss = await who('boss'), queen = await who('queen');
-const home = await go('flat'), school = await go('corridor'), street = await go('highschool');
-const kai = () => { me.wear('poor', {scarf: 1}); return me };          // clothes are set again in every shot
+const leo = await makeLeo(), mia = await person({kind: 'boy', girl: 1, wear: 'knit', main: 0xe8a03a, low: 0x3a4a7c, hair: ['pigtails', '#3a2216']});
+const lane = await scene('lane'), field = await scene('stadium'), ball = football(), old = football({old: 1}); warm.ice();
+const HIT = W('a1', 4), WALL = 1.55;                                       // the kick lies on the word "ball"
 
-export default {
-  size: [1920, 1080], captionSize: 60, captionColors: {N: '#ffd23a', M: '#ff9ad2', D: '#ffb060'},
-  shots: [   // [start second, (t = film time, u = seconds in this shot, d = its length) => set everything this shot needs]
-    [0, (t, u, d) => { use(street); lit('highschool'); boss.at(-.7, 0, .35).says('X', 'laugh').arms(.5 + .2 * sin(t * 9), .3); queen.at(.65, .1, -.3).face('joy').arms(.2, 1.2 + .2 * sin(t * 8)); fx.dark = 1 - ss(u, 0, .4); C.two(boss, queen, u, d) }],
-    [at('a2', -.1), (t, u, d) => { use(street); lit('highschool'); boss.at(0, 0, .1).face('laugh').arms(2.4 + .2 * sin(t * 8), 2.4 - .2 * sin(t * 8), .3, .3); if (u > .5) fx.text = [{s: '$1', y: .2, color: '#8dff9a'}]; C.low(boss, u, d) }],
-    [at('b1', -.2), (t, u, d) => { use(home); lit('flat'); mia.at(-.55, .2, 1.1).says('M', 'worried').arms(.7, .7, .1, .1); kai().at(.6, .2, -1.0).face('soft').arms(.1, .1).look(0, -.1); C.two(mia, me, u, d) }],
-    [at('b2', -.1), (t, u, d) => { use(home); lit('flat'); mia.at(0, 0, .15).face('sad').idle(t).look(0, .12); C.face(mia, u, d) }],
-    [at('c1', -.2), (t, u, d) => { use(school); lit('corridor'); mopping(t, 0, 0, .2, 'smile'); C.wide(me, u, d, .2, 5) }],
-    [at('c2', -.1), (t, u, d) => { use(home); lit('flat'); mia.at(0, 0, .1, .1 * abs(sin(t * 7))).face('joy').arms(2.5 + .2 * sin(t * 9), 2.5 - .2 * sin(t * 9), .2, .2); confetti(t, u - .2, [0, 0, 0], 7, 5); C.body(mia, u, d) }],
-    [at('d1', -.2), (t, u, d) => { use(home); lit('flat'); mia.at(-.6, .2, 1.0).says('M', 'worried').arms(1.2, .1); kai().at(.6, .1, -1.2).face('calm').arms(.1, .1); C.over(me, mia, u, d) }],
-    [at('d2', -.3), (t, u, d) => { use(home); lit('flat'); kai().at(0, 0, .15).says('N', 'soft', 'sad').arms(.1, .1).look(0, -.05); C.face(me, u, d) }],
-    [end('d2', -.5), (t, u, d) => { use(home); lit('flat'); mia.at(-.35, 0, .3).face('tender').arms(.3, 1.0, .1, -.1); kai().at(.4, 0, -.2).face('smile').arms(.9, .1, .05, .1); fx.dark = ss(u, d - .5, d); C.body([0, 0, 1.6], u, d) }],
-  ]};
+// ---- shots: from this second on, set EVERYTHING the picture needs. t film time, u seconds in the shot, d its length, q 0 .. 1
+add(0, (t, u, d, q) => { lane.on(t, 'evening'); lane.pots(0); fx.dark = 1 - ss(u, 0, .5);
+  leo.at(-.35, -1.0, 1.35); act(leo, 'kickball', t - HIT + .52); const w = t - HIT, p = w < 0 ? [.18, .115, -.72] : fly([.18, .115, -.72], [WALL + 2.4, 3.4, -3.4], Math.min(1, w / 1.1), 1.2); show(ball, ...p, 0, .5); ball.rotation.x = -t * 9;
+  if (w > 0) trail(k => fly([.18, .115, -.72], [WALL + 2.4, 3.4, -3.4], k, 1.2), Math.min(1, w / 1.1), 0xffe0a0, 10); push([-1.5, .7, 2.2], [-1.2, .8, 1.7], [.2, 1.0, -1.2], q, 48, [.6, 1.5, -1.6]) });
+add(A('a2', -.25), (t, u, d, q) => { lane.on(t, 'evening'); leo.at(-.1, -.8, .35); play(leo, u, [[0, 'shock'], [.8, 'sad']]); close(leo, q) });
+add(A('b1', -.2), (t, u, d, q) => { lane.on(t, 'noon'); leo.at(.42, -.7, -.75); act(leo, 'listen', t).look(.1, .05); mia.at(-.42, -.75, .85); act(mia, 'talk', t).says('M', 'worried'); push([.1, 1.25, 2.5], [.0, 1.2, 2.1], [0, .92, -.8], q, 42) });
+add(A('b2', -.15), (t, u, d, q) => { lane.on(t, 'noon'); mia.at(-.62, -.9, .9); act(mia, 'armscrossed', t); leo.at(.15, -.7, -.15); act(leo, 'shrug', u).says('L', 'worried'); close(leo, q, {r: [2.2, 1.9], fov: 36}) });
+add(A('c1', -.3), (t, u, d, q) => { lane.on(t, 'night'); travel(leo, [[-.9, 1.6], [.2, -.4], [1.05, -1.6]], u, {gait: 'sneak', speed: 1.3, face: 'worried'}); behind(leo, q, {r: [2.9, 2.6], h: 1.15}) });
+add(W('c1', 4, -.15), (t, u, d, q) => { lane.on(t, 'night'); leo.at(1.12, -1.7, 1.57, .35 + .55 * q); act(leo, 'climb', u); push([-.7, .75, .6], [-.5, 1.0, .3], [1.1, 1.3, -1.7], q, 44, [1.1, 1.9, -1.7]) });
+add(A('c2', -.2), (t, u, d, q) => { field.on(t, 'night', {crowd: 0}); leo.at(0, 6.2, Math.PI); act(leo, 'idle', t, {face: 'shock'}); push([.7, 2.2, 10.6], [.4, 1.7, 9.0], [0, 2.4, -8], q, 54) });
+add(A('d1', -.2), (t, u, d, q) => { field.on(t, 'night', {crowd: 0}); show(old, 0, .115, 0, .6, .5); lamp(1, .3, .9, -.5, 1.6, 0xffe0b0); glowAt(V(0, .15, 0), 1.3, .18, 0xffe0a0); travel(leo, [[.2, 5.0], [0, .75]], u, {gait: 'walk', speed: 1.9, then: 'oneknee', face: 'worried'}); push([1.5, .35, -1.9], [1.1, .30, -1.5], [0, .75, 1.6], q, 46) });
+add(A('d2', -.1), (t, u, d, q) => { field.on(t, 'night', {crowd: 0}); show(old, 0, .115, 0, .6, .5); lamp(1, .4, 1.2, 1.2, 2.2, 0xffe0b0); leo.at(0, .75, Math.PI); act(leo, 'oneknee', 9, {face: u > 1.2 ? 'shock' : 'neutral'}).look(0, .3); fx.dark = ss(u, d - .6, d); fx.text = [{s: 'LEO', x: .80, y: .30, size: 190, color: '#ffe9c4', a: ss(u, .9, 1.3) * (1 - ss(u, d - .7, d - .2))}]; close(leo, q, {a: [-.55, -.35], h: .55, look: .55, r: [2.1, 1.7]}) });
+
+export default film();

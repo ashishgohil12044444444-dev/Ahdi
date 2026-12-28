@@ -1,6 +1,6 @@
 // The model library: everything the user sent, ready to act. Served at /kit/ in every project; nothing to copy.
 import {T, M, V, S, model, actor, show, ACTORS, box, ball, cyl, PI, mx} from '/engine/core.js';
-import {GLTFLoader} from '/lib/GLTFLoader.js';
+import {GLTFLoader} from '/lib/addons.js';
 import {Person} from '/engine/cast.js';
 import {glow, out as matt} from '/engine/core.js';
 import {MeshoptDecoder} from '/kit/meshopt_decoder.module.js';

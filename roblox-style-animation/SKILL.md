@@ -1,71 +1,75 @@
 ---
 name: roblox-style-animation
-description: Give "In this world..." stories and turn them into finished Roblox-style 3D animated videos (MP4 with voices, captions, music, sound) - 1-minute shorts or 5-12 minute films. Contains a bank of 60 story ideas and 5 ready scripts, 57 avatars plus a main character, 27 places, 50 monsters, voices, sounds and the whole film pipeline; free, no paid video tool. Use this whenever the user asks for a story or a video in this style - "mujhe story do", "kahani do", "in this world wali story", "Roblox style video bana do", "video bnado", "nayi kahani", "3D story animation", "horror / funny / emotional / racing story video", "make another one like the last video", "long video banao" - also with only a topic, a mood or a few lines, in any language, and also when they only want the story text.
+description: Roblox-style 3D characters, models, character animation and whole films, free and without any paid video tool. Shows 3D models live in the chat (turn them, press buttons for 100 actions, faces, clothes, places, build your own character), and turns "In this world..." stories, horror, sport, funny or sad ideas into finished MP4 films with voices, captions, music and sound - 1-minute shorts or 5-12 minute films. Contains 58 people in sewn, knitted clothes, 47 places, 50 monsters, 92 ready actions, voices, sounds and 60 story ideas. Use this whenever the user wants a 3D model or character shown, moved, dressed or animated, or a story or video in this style - "3D model dikhao", "character banao", "animation karo", "mujhe story do", "kahani do", "Roblox style video bana do", "video bnado", "3D story animation", "long video banao", "make another one like the last video" - also with only a topic, in any language, and also for the story text, title, description or thumbnail prompt alone.
 ---
 
-# Roblox-style 3D story films, everything built in
+# Roblox-style 3D characters, animation and films
 
-You are writer, director and editor. You write three small files (`script.txt`, `film.js`, `sound.py`); the scripts do the rest on this machine, free. People, places, voices and sounds are in `kit/`: do not ask for uploads.
+Everything is inside: 3D engine, people, places, actions, voices, sounds. You are writer, director, animator and editor. Do not ask the user for files, use no paid generator.
+
+`S=<folder of this skill>`, `RBX="bash $S/scripts/rbx"`.
 
 ## 1. Which request is it?
 | They say | You do |
 |---|---|
-| "give me a story", "kahani do" | read `references/stories.md`, leave out what is already told, tell **one** story in their language: title, rule, people, what goes wrong, turn, last line. Then start making the film, unless they asked for text only or want to be asked first |
-| "stories" / "ideas" | five from different moods, one line each with a number; film the one they pick |
-| "make a video", a mood, a topic | choose or invent the story, say it in 3-4 lines, make it |
+| "show me a 3D model / Leo / a monster", "how does it move" | section 2, a minute of work, no setup |
+| "make my own character" | `$RBX view maker out.html`; the page prints the code, use it in the film |
+| "give me a story", "kahani do" | `references/stories.md`, leave out what is in `references/used-stories.md`, tell **one**: title, rule, people, what goes wrong, turn, last line |
+| "make a video", a topic, a mood | say the story in 3-4 lines, then section 3 |
 | their own story | keep every beat, name and language; add only the hook, the clue and the last line |
-| "long", "10 minutes" | `references/long-film.md`: scene by scene, 16:9 |
+| "long", "10 minutes", true story, sport, horror | `references/long-film.md`, `references/lessons-from-films.md`, `references/horror.md` |
 | "the hand / face / sound at 0:42 is wrong" | repair only that: `still`, fix, `render --from --to`, `finish` |
-A standing wish of the user (ask before a video, always long, certain voices, no black box behind text) beats this table.
-Working in a tool that does not know skills: this file is the manual; follow it with any shell that has Node, Python and ffmpeg.
+| title, description, thumbnail prompt | write it straight into the chat as text to copy |
+| "how does this work?" | answer from `references/guide-hindi.md` (user) or `references/how-it-works.md` (technical) |
+A standing wish of the user (ask before a video, always long, certain voices) beats this table.
+**You are in a chat** (claude.ai, phone app; commands stop after a few minutes): read `references/chat.md` first.
 
-**A good story**: one picture tells the rule; someone we love pays for it; the hero *does* something; the turn follows from a clue in the first 20 seconds; the last line makes people comment. The strongest films let the viewer know a secret that somebody in the film does not. Fit for children: fear without blood, the bully is stopped and not humiliated, nothing that claims to be official. Never repeat a told story and never copy someone else's script. More: `references/story.md`, when in doubt `references/brain.md`. **Before writing shots read `references/craft.md`** (every action has a cause, the twist hides in the first minute, nothing goes through anything, the camera shakes only on a hit). **Before writing the story** answer the ten questions at the end of `references/lessons-from-videos.md` (story, camera, light, movement, sound, keeping viewers). For the shape of a longer story (opening, ladder of episodes, turn, ending, title and thumbnail) read `references/lessons-from-channels.md`. Horror for adults: `references/horror.md`. **Before any effect** (hit, fire, lightning, explosion, rain, magic) read `references/vfx.md`.
-
-## 2. Make it
-`RBX=<this skill>/scripts/rbx`; work in the user's project or a scratch folder.
-1. `bash <this skill>/scripts/setup.sh` in the background until `READY` (first time: about 0.9 GB, some minutes). It also says which add-on packs it sees. A refused download or a missing program: stop, say its line and what to switch on, and give the script meanwhile.
-2. `$RBX new story1`: copies the template (a finished 18 s film with 4 places) and prints the stories already told. Read its `film.js` once; it is the pattern.
-3. `script.txt`: `id | voice | words | pause`. One minute = 150-180 words, 20-30 short spoken lines. First line = the rule or the shock. Pause of .5-.9 before the turn. `$RBX voice story1` prints when each line is spoken; reword lines it hears wrongly.
-4. `film.js` in one go: a new shot every 1.5-3 s, never the same camera twice in a row. Times come from the voice: `at('b1', -.2)`, `end('b1')`, `word('b1', 3)`.
-5. `$RBX shots story1`, look at `stills.jpg`. Fix what a viewer would notice, `$RBX still story1 b2+.4 31.5` for single moments. Look at every changed shot again.
-6. `sound.py`, then in the background `$RBX sound story1 && $RBX render story1 && $RBX finish story1` (6-8 minutes per minute of film on four cores; it resumes after a stop).
-7. `finish` checks loudness, black and frozen pictures and audible words. Look at `sheet.jpg`. Only then send the MP4, with a title, a description and the credits.
-Do not read back files you wrote, do not test models that are listed in `references/kit.md`, open one catalogue picture at most. Costs no credits: do not use paid generators.
-
-## 3. Loading, at the top of film.js
-```js
-import {me} from '/kit/wardrobe.js';        // main character, the lead of every film: me.wear('poor' | 'boss' | null, {scarf: 1})
-import {who} from '/kit/cast.js';           // const mia = await who('mia'), mom = await who('mom')
-import {go, lit} from '/kit/places.js';     // const home = await go('flat'); in the shot: use(home); lit('flat')
-import * as C from '/kit/cams.js';          // C.face(p, u, d) body wide low back side orbit; C.two(a, b, u, d); C.over(a, b, u, d)
-import {prop} from '/kit/base.js';          // await prop('k_furniture/loungeDesignSofa', {height: .8})
-import * as K from '/kit/kit.js';           // await K.monster('yeti', 1.3), K.puppy(), K.car('sport', 0xd02030)
+## 2. Show models and animation in the chat
+```bash
+$RBX view 'leo maker nora yeti k_furniture/loungeDesignSofa' out.html     # names: $RBX models
+$RBX play film1 out.html                                                   # a whole film, live with sound, no rendering
 ```
-- **People**: mom papa dad grandma grandpa baby · mia noah poppy · teacher principal nora leo finn dan jay tess coco lily zoe maya jack amber ruby iris luna felix max toby hana ivy · raven violet skye rosie sunny angel flynn · boss secretary guard police officer firefighter doctor nurse chef scientist chief cowboy thief king queen · victor blaze viper storm. Other clothes, hair, size, or a new person: `references/kit.md`.
-- **Places**: flat street estate hall cargarage · highschool corridor klass classroom cafe lab expo · town downtown suburb skyline office · waiting ward · medieval winter camp islands clouds arena · stadium pitgarage.
-- **Voices**: am_puck am_michael am_onyx af_heart af_bella bm_george, children +3 to +5, Hindi hm_omega hf_alpha. Better acted English voices `@N @M @D @V` and eleven more after `scripts/setup-voices.sh`.
-- A message "is in the add-on skill ..." means a pack is not installed: ask the user to add it, or take something else.
+One HTML file with everything inside; needs only Node. Give it to the user as a file they can open in the chat (outputs folder, file tool or artifact). Buttons in Hindi: action, face, clothes, place, light, speed. Say in one line how to use it: one finger turns, two fingers zoom.
 
-## 4. In a shot
-Every frame starts empty, so each shot sets all it needs; movement comes from `t` (film time) and `u` (time in the shot), never from counters.
+## 3. Make a film
+1. `bash $S/scripts/setup.sh` until `READY` (first time some minutes). Work in the user's project or a scratch folder.
+2. `$RBX new film1` copies a finished 20 s film. Read its `film.js` once: it is the pattern.
+3. `script.txt`: `id | voice | words | pause`. One minute = 150-170 words in short spoken lines. First line = the rule or the shock. `$RBX voice film1 --draft` gives estimated times at once; `$RBX voice film1` the real voices.
+4. `film.js`: a new shot every 1.5-4 s. Times come from the voice: `A('b1', -.2)`, `E('b1')`, `W('b1', 3)`.
+5. `$RBX shots film1`, look at `stills.jpg`, fix what a viewer would notice (`references/checklist.md`, `references/camera.md`), look at every changed shot again; `$RBX still film1 b2+.4 31.5` for single moments.
+6. `sound.py` (`references/sound.md`), then in the background `$RBX sound film1 && $RBX render film1 && $RBX finish film1`: about 15-20 minutes per minute of detailed film on four cores; after a stop it continues.
+7. `finish` checks loudness, black and frozen pictures and audible words. Look at `sheet.jpg`. Then send the MP4 with title, description and credits.
+
+## 4. The pattern of a shot
 ```js
-[at('b1', -.2), (t, u, d) => { use(home); lit('flat'); mia.at(-.55, .2, 1.1).says('M', 'worried').arms(.7, .7, .1, .1);
-   me.wear('poor', {scarf: 1}); me.at(.6, .2, -1.0).face('soft').arms(.1, .1).look(0, -.1); C.two(mia, me, u, d) }],
+import {add, A, E, W, film, close, around, hero, behind, push, tears, blast, footAt, shakeAt, fx, ss} from '/kit/pro/direct.js';
+import {person, leo as makeLeo} from '/kit/pro/people.js'; import {act, play, travel} from '/kit/pro/acts.js'; import {scene} from '/kit/pro/scenes.js';
+const leo = await makeLeo(), mum = await person({kind: 'woman', wear: 'knit', main: 0x8a978f, hair: ['bun', '#3a2216']}), lane = await scene('lane');
+add(A('b1', -.2), (t, u, d, q) => {              // from this second. t film time, u seconds in the shot, d its length, q 0..1
+  lane.on(t, 'evening');                         // place and light, always first
+  mum.at(-.45, -.6, .8); act(mum, 'explain', t).says('M', 'worried');     // place, action, then the mouth
+  leo.at(.4, -.5, -.7); play(leo, u, [[0, 'listen'], [1.5, 'shock']]);
+  around(leo, q, {a: [.6, .3], r: [3.6, 3.1]}) });
+export default film();
 ```
-- `at(x, z, turn, y)` first (turn 0 looks at the camera, +1.57 to the right, -1.57 to the left), `go(from, to, u / d)` walks. `says(voice, mood)` moves the mouth. `arms(l, r, outL, outR)`: 0 down, 1.57 forward, 2.9 up. `look(yaw, pitch)`, `lookAt(x, y, z)`, `sit(h)`, `idle(t)`, `put('haR', thing)` / `me.hold('R', thing)`.
-- Faces: happy joy laugh smug neutral sad cry worried shock angry tender.
-- Own camera: `shot(lerp([x,y,z], [x,y,z], u / d), [target], 40)`; eyes at 1.2-1.4 m.
-- `light(0..3, x, y, z, 3-5, 0xffc890)`, `time('day'|'sunset'|'night'|'storm')`, `fx.weather = 'rain'|'snow'`, `fx.shake = kick(u - .4)`, `fx.dark`, `fx.white`, `fx.text = [{s: '$1', y: .2, color: '#8dff9a'}]`.
-- Smoke, sparks, fire, confetti, speed lines, race cars: `/kit/studio.js`, see `references/kit.md`. The layer below everything: `references/engine.md`.
-- Sound in one line each: `bed('sad', A('b1'), E('b4'))`, `hit(t)`, `roomt(a, b)`: `references/sound.md`.
+Every frame starts empty: a shot sets everything it needs, and movement comes only from `t` and `u`.
+- **Actions** (92): idle talk explain listen argue whisper nod no shrug wave point clap cheer think facepalm salute bow phone text · laugh giggle cry sob sad sigh angry stomp scared shock shiver love hug sleepy dizzy · sit kneel oneknee sleep pickup carry push pull knock opendoor type drive eat drink write sweep · jump hop dodge fly hover herolanding climb crawl swim · guard punch uppercut kickhit block hit knockout getup sword cast powerup · kickball header bicycle slide dive throw catch armswide · dance floss twist robot headbang moonwalk. Walking with `travel`: walk stroll proud sad sneak march limp jog run sprint scared. Details, moments of contact, own actions: `references/animation.md`.
+- **People**: `leo()` is the lead of the channel. `person({kind, wear, main, hair, skin, beard, glasses ...})`, wear hoodie suit shirt uniform knit kit. The 57 of the cast: `who('nora')`, `references/kit.md`.
+- **Places**: lane alley dressing hall stadium stairs kidroom porch flat kitchen bedroom lounge corridor ward news wood avenue schoolyard street oldschool, each with its moods (`references/detail.md`, picture `kit/pro/scenes.jpg`); 27 simpler ones with `go('flat')` (places pack for some).
+- **Things and creatures**: `prop('k_furniture/...')`, `K.monster('yeti')` are inside; 2,300 more things, places and animals in the four add-on packs.
+- **Voices**: am_puck am_michael am_onyx af_heart af_bella bm_george, children +3 to +5, Hindi hm_omega hf_alpha. Better acted English voices `@N @M @D @V` after `scripts/setup-voices.sh`.
 
 ## 5. What makes it good
-- Something happens in every shot: a gesture, a changed face, a step. Everybody in the picture has a face and an `idle`.
-- Nothing empty: put furniture, people, trees into bare corners and close the background.
-- Letters on the picture are outlined, never on a black box; captions small enough to leave the faces free.
-- Hands: held things sit in the hand; phones and cups have real size; nobody stands in a wall or a table.
-- Music and sound for a film, not for a cartoon: no plonks, no slide whistles.
-- Judge the stills like a stranger: is the story clear without captions?
+- **Story**: one picture tells the rule; someone we love pays for it; the hero *does* something; the turn follows from a clue in the first 20 seconds; the last line makes people comment. Never a told story, never somebody else's script. `references/story.md`, `references/craft.md`, for longer ones `references/lessons-from-channels.md`.
+- **Cause**: nobody falls, turns or cries without a visible reason. The action of a second is what the words of that second say.
+- **Alive**: everybody in the picture has an action and a face, no two in step. Sign, action, rest.
+- **Detail**: nothing flat, nothing empty, hair on every head, things in real size, three layers behind the person (`references/detail.md`).
+- **Camera**: new size and side with each cut, slow push on a decision, shake only on a hit.
+- **Letters** with a thin line, never on a black box.
+- **Effects** light the scene and have a sign, a hit and a rest: `references/vfx.md`. One big one a minute.
+- **Sound** for a film, not a cartoon; near silence before the greatest moment.
+- Judge the stills like a stranger, at the start, middle and end of each shot.
+Fit for children unless they ask otherwise: fear without blood, the bully is stopped, not humiliated. Real people only as cartoon figures without club badges, sponsors or copied voices, and nothing shameful invented about them.
 
 ## 6. When you send it
-Title (the rule or the wound, one emoji), description, chapters for long films, and always the credit line of `kit/CREDITS.md` (some models require it). You cannot hear: say that the sound was checked by program and ask the user to listen once. Some characters belong to others (`kit/CREDITS.md`): fine for fun, a risk for a video that earns money.
+Title, description, chapters for long films, and the credit line of `kit/CREDITS.md` (some models require it). You cannot hear: say that the sound was checked by program and ask the user to listen once. Files over about 400 MB are refused in some apps: send a 1080p file below that and a 720p one for the phone.

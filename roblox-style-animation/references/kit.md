@@ -2,6 +2,8 @@
 
 Pictures with names: `kit/cast.jpg`, `kit/places.jpg` (and `kit/creatures.jpg` in the creatures pack). Look at one only when names are not enough.
 
+**The newer, more detailed people, places and 92 actions are in `detail.md` and `animation.md`; take those first.** This file lists the rest of the kit, which works together with them.
+
 **Contents:** main character | cast | make a new person | calls | places | race track | creatures | things | effects | voices
 
 ## Main character (lead of every film)

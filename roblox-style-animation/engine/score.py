@@ -117,3 +117,31 @@ def _done(*a, **k):
     e = np.abs(m.v[0] if m.v.ndim > 1 else m.v); w = int(.05 * R); g = (_boxf(e, w) > .012).astype(float); L = m.X.shape[-1]; g = np.concatenate([g, np.zeros(max(0, L - len(g)))])[:L]; h = int(.22 * R); g = np.minimum(1, _boxf(g, h) * 1.6)
     m.X *= 1 - .74 * g; m.A *= 1 - .66 * g; m.M *= 1 - .44 * g; return _dn(*a, **k)
 m.done = _done
+
+# ---- from "One Too Many" and "In This Town": match, dread, places. All times in seconds of the film
+from scipy.signal import fftconvolve
+def S(n, t, g=.4, s=0, d=None, rate=1.0, p=0, fi=.01, fo=.12): F(snd(n, s, d, rate, fi=fi, fo=fo), t, g, p)
+def wide(n, t, g=.3, s=0, d=None, fi=.05, fo=.5, rate=1.0): x = snd(n, s, d, rate, ch=2, fi=fi, fo=fo); k = max(0, int(t * R)); l = min(x.shape[1], m.X.shape[1] - k); l > 0 and m.X.__setitem__((slice(None), slice(k, k + l)), m.X[:, k:k + l] + x[:, :l] * g)
+def amb(n, a, b, g, L=11, s=1.5):                                                                      # a recording as a bed, looped with soft joints
+    if b - a < .4: return
+    x = snd(n, s, L, ch=2, fi=1.2, fo=1.2); n1 = x.shape[1]; hop = n1 - int(1.2 * R); N = int((b - a) * R); y = np.zeros((2, N + n1)); [y.__setitem__((slice(None), slice(i, i + n1)), y[:, i:i + n1] + x) for i in range(0, N, hop)]; y = y[:, :N] * ends(T(N / R + .001)[:N], min(.5, (b - a) / 4), min(.6, (b - a) / 4)); k = int(a * R); l = min(N, m.A.shape[1] - k); m.A[:, k:k + l] += y[:, :l] * g
+def reson(x, L): return sum(g * fftconvolve(x, np.sin(2 * np.pi * f * T(.5)) * np.exp(-T(.5) * k))[:len(x)] for f, k, g in L)
+def whistle(t, d=.6, g=.16): x = T(d); f = 3750 + 190 * np.sin(2 * np.pi * 31 * x); F((np.sin(2 * np.pi * np.cumsum(f) / R) + .35 * np.sin(2 * np.pi * np.cumsum(f * 1.32) / R) + .25 * bp(noise(d), 3000, 5200)) * (.72 + .28 * np.sin(2 * np.pi * 31 * x)) * ends(x, .012, .05), t, g)
+def sub(t, g=.6, d=1.8): x = T(d); F(np.sin(2 * np.pi * np.cumsum(58 * np.exp(-x * 1.6) + 27) / R) * np.exp(-x * 2.0) * ends(x, .004, .3), t, g)
+def knock_door(t, g=.5): x = np.r_[noise(.008), np.zeros(int(.3 * R))]; y = reson(x, [(210, 36, 1), (460, 60, .7), (900, 90, .4)]); F(y / abs(y).max(), t, g)
+def ball_wall(t, g=.34): x = np.r_[noise(.010), np.zeros(int(.3 * R))]; y = reson(x, [(92, 26, 1.6), (190, 34, 1), (520, 80, .35)]); F(y / abs(y).max(), t, g, .3); F(bp(noise(.05), 700, 3200) * np.exp(-T(.05) * 90), t, g * .3, .3)
+def kick_ball(t, g=.62, big=0): S('kickh', t - .235, g, 0, 1.0); S('kickq', t - .150, g * .8, 0, .8); big and (sub(t, .30 + .30 * big), F(whoosh(.7, 180, 5200), t + .02, .30 * big))
+def spark(t, g=.16, d=.42, p=0): x = T(d); y = noise(d) * (np.repeat(rg.uniform(0, 1, int(d * 60) + 2), int(R / 60) + 1)[:len(x)] ** 3); F(hp(y, 1800) * np.exp(-x * 5) + .5 * np.sin(2 * np.pi * 110 * x + 5 * y) * np.exp(-x * 9), t, g, p)
+def net(t, g=.34): F(bp(noise(.7), 1200, 7000) * np.exp(-T(.7) * 7) * (.6 + .4 * np.sin(2 * np.pi * 19 * T(.7))), t, g); F(thud(), t, g * 1.1)
+def slam_hit(t, g=.6): S('punch', t - .10, g * .75, 0, 1.2); sub(t, g * .8); F(metal(1.1, 120), t, g * .16)
+def boxbell(t, g=.20): [F(metal(1.5, 620), t + .32 * i, g) for i in range(2)]
+def goal_home(t, g=.55): wide('cheer', t - .30, g, 0, 6.5, .12, 2.2); wide('joy', t + .4, g * .7, 2.2, 8.5, .8, 2.5); roar(t, g * .5, 4.0)          # their own goal: the house shakes
+def goal_away(t, g=.34): wide('joy', t, g, 3.2, 5.0, .15, 2.0, 1.06); F(lp(noise(2.2), 480) * np.sin(np.pi * T(2.2) / 2.2) ** .5, t, g * .5)                      # a goal of the guests: one corner sings, the rest sighs
+def feet(a, b, every=.30, g=.26): [(F(step(True), t, g * rg.uniform(.7, 1), .16 * (-1) ** i), F(lp(noise(.1), 150) * np.exp(-T(.1) * 40) * 2, t, g * .8)) for i, t in enumerate(np.arange(a, b, every))]
+def town(a, b, g=1.0): m.air(birds(b - a) * .7, a, .04 * g); t = T(b - a); m.air(bp(noise(b - a), 180, 900) * (.45 + .55 * np.sin(2 * np.pi * .10 * t + a) ** 2) * ends(t, .5, .5), a, .045 * g)
+def crickets(a, b, g=1.0): t = T(b - a); m.air(np.sin(2 * np.pi * 4100 * t) * (np.sin(2 * np.pi * 17 * t) > .2) * (np.sin(2 * np.pi * .8 * t) > -.2) * ends(t, .4, .4), a, .010 * g); m.air(bp(noise(b - a), 160, 700) * (.4 + .6 * np.sin(2 * np.pi * .09 * t + a) ** 2) * ends(t, .5, .5), a, .05 * g)
+def crowd_bed(a, b, g=.10): amb('joy', a, b, g * .55, 11, 1.5); stadium(a, b, g * .8)
+def dread(a, b, g=.3): m.music(drone((33, 40), b - a, 320, .6), a, g)
+def swell(a, b, g=.3): n = b - a; u = T(n) / n; m.music((lp(noise(n), 900) * 1.2 + strings((57, 60, 64), n, 1500, n * .8, .05)) * u ** 2.4, a, g)
+def notes(a, b, C, bar=2.4, g=.32, oct_=12): [(m.music(soft(piano(C[i % len(C)][0] - 12, 3.0), 1800), t, g * .9), [m.music(soft(piano(q + oct_, 2.6), 2600), t + bar * (.25 * (j + 1)), g * .75, .25 * (-1) ** j) for j, q in enumerate(C[i % len(C)][1:]) if t + bar * .25 * (j + 1) < b - .3]) for i, t in enumerate(np.arange(a, b - .8, bar))]
+SAD = [(57, 64, 60, 69), (53, 60, 57, 65), (48, 55, 64, 60), (55, 62, 59, 67)]; HOPE = [(53, 60, 65, 69), (55, 62, 67, 71), (57, 64, 69, 72), (52, 59, 64, 67)]

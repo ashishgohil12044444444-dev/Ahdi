@@ -1,11 +1,14 @@
 """rbx new <project>            copy the starter project (a finished 14 s demo) to a new folder
-rbx voice <project>          script.txt -> voice, line and word times (only changed lines are spoken again)
+rbx voice <project>          script.txt -> voice, line and word times (only changed lines are spoken again); --draft: silent, times only estimated
 rbx still <project> 3.2 8 a1 b2+.5   pictures at these seconds / script lines -> stills.jpg (look at it!)
 rbx shots <project>          one picture from the start, middle and end of every shot -> stills.jpg
 rbx sound <project>          sound.py -> mix.wav
 rbx render <project>         every frame, resumes where it stopped (--fresh to start over, --from s --to s to redo a part)
 rbx finish <project>         frames + mix -> <project>.mp4, then all checks and sheet.jpg
 rbx join film.mp4 s1 s2 ..   finished scenes of a long film -> one video (--clean deletes the frames of the scenes afterwards)
+rbx render <project> --seconds 50     only 50 s of work, then stop; run it again until all frames are there (for chats with short commands)
+rbx view 'leo nora yeti' out.html     people, creatures, things to turn round in the chat; rbx models lists the names (both need only Node)
+rbx play <project> out.html           the film live in one HTML file, before or instead of the MP4
 rbx packs .                  which add-on packs are installed"""
 import sys, os, re, json, subprocess, shutil, time, hashlib
 from pathlib import Path
@@ -47,8 +50,13 @@ def align(words, heard, t0, t1):
     return T
 
 # film voices (@N, @M ...): cloned from kit/voices by Qwen3-TTS in its own environment, see scripts/setup-voices.sh
+def voice_dir():
+    if (SKILL / 'kit/voices').exists(): return SKILL / 'kit/voices'
+    d = H / 'kit-voices'
+    if not d.exists(): import zipfile; zipfile.ZipFile(SKILL / 'kit/voices.zip').extractall(d)
+    return d
 def film_voices(jobs):
-    py = H / 'voices/bin/python'; D = H / 'tmp-voices'; D.mkdir(exist_ok=True); R_ = SKILL / 'kit/voices'
+    py = H / 'voices/bin/python'; D = H / 'tmp-voices'; D.mkdir(exist_ok=True); R_ = voice_dir()
     if not py.exists(): sys.exit('film voices (@...) need  bash scripts/setup-voices.sh  once (about 9 GB). Without them use am_puck, af_heart ... in script.txt')
     J = [dict(ref=str(R_ / f'{v[1:]}.mp3'), txt=(R_ / f'{v[1:]}.txt').read_text(), text=t, out=str(D / (Path(f).stem + '.wav'))) for f, v, s, p, t in jobs]; (D / 'jobs.json').write_text(json.dumps(J)); r = subprocess.run([str(py), str(SKILL / 'scripts/voices.py'), str(D / 'jobs.json')])
     if r.returncode: sys.exit('the film voices stopped (out of memory? close other programs); run the same command again, finished lines are kept')
@@ -71,6 +79,14 @@ def speak(jobs):
                 s, _ = W.transcribe(np.concatenate([resample_poly(x, 2, 3), np.zeros(8000)]).astype(np.float32), word_timestamps=True, beam_size=1, language='en'); hd = [(w.word, w.start, w.end) for g in s for w in g.words]; T = align(words, hd, 0, len(x) / SR); hs = {norm(h[0]) for h in hd}; miss = ' '.join(w for w in words if norm(w) and norm(w) not in hs)
             except Exception as e: W = W or None; miss = f'(times estimated: {type(e).__name__})'
         np.savez(f, x=x, T=np.array(T, float), miss=miss)
+
+def draft(P):
+    from scipy.io import wavfile
+    V, L = script(P); (P / 'data').mkdir(exist_ok=True); t = .25; W = []
+    for i, l in enumerate(L):
+        w = l['text'].split(); d = .25 + sum(.16 + .052 * len(norm(x)) + (.22 if re.search(r'[,.?!।]$', x) else 0) for x in w); l['start'], l['end'] = round(t, 3), round(t + d, 3); W += [dict(w=x, line=i, s=round(a, 3), e=round(b, 3)) for x, (a, b) in zip(w, spread(w, t + .02, t + d - .04))]; t += d + (l['pause'] if l['pause'] is not None else 2.0 if i + 1 == len(L) else .3)
+        print(f"{l['id']:4} {l['start']:6.2f} - {l['end']:6.2f}  {l['v']}  {l['text']}")
+    wavfile.write(P / 'data/voice.wav', SR, np.zeros(int(t * SR), np.int16)); (P / 'data/lines.json').write_text(json.dumps(dict(duration=round(t, 3), lines=L), ensure_ascii=False)); (P / 'data/words.json').write_text(json.dumps(W, ensure_ascii=False)); print(f'draft without voice, {t:.1f} s: pictures and cuts can be judged now; run  rbx voice  before the final film')
 
 def voice(P):
     from multiprocessing import Pool; from scipy.io import wavfile
@@ -137,7 +153,9 @@ def render(P, a):
     for f in O.glob('*.jpg'):
         if int(f.stem) >= N: f.unlink()
     if not F: return print('all', N, 'frames are there')
-    t = time.time(); print(len(F), 'frames to do', flush=True); ok = capture(P, O, F) or capture(P, O, [f for f in F if not (O / f'{f:05d}.jpg').exists()]); print(f'{len(list(O.glob("*.jpg")))} of {N} frames, {time.time() - t:.0f} s'); ok or sys.exit(1)
+    sl = g('--seconds', 0)
+    if sl: os.environ['RBX_SLICE'] = str(sl)
+    t = time.time(); print(len(F), 'frames to do', flush=True); ok = capture(P, O, F) or sl or capture(P, O, [f for f in F if not (O / f'{f:05d}.jpg').exists()]); print(f'{len(list(O.glob("*.jpg")))} of {N} frames, {time.time() - t:.0f} s' + (' - run the same command again' if sl and len(list(O.glob('*.jpg'))) < N else '')); ok or sys.exit(1)
 
 def sound(P): sys.exit(subprocess.run([sys.executable, 'sound.py'], cwd=P, env={**os.environ, 'PYTHONPATH': str(SKILL / 'engine')}).returncode)
 
@@ -190,4 +208,4 @@ if __name__ == '__main__':
         if P.exists(): sys.exit(f'{P} exists already')
         shutil.copytree(SKILL / 'template', P, ignore=shutil.ignore_patterns('data', 'frames', '*.jpg', '*.wav', '*.mp4')); print('created', P); print('already told, do not repeat:'); [print(' ', x) for x in told()]; sys.exit()
     if not (P / 'script.txt').exists(): sys.exit(f'{P} is not a project: run  rbx new')
-    dict(voice=lambda: voice(P), still=lambda: still(P, a[2:]), shots=lambda: shots(P), sound=lambda: sound(P), render=lambda: render(P, a[2:]), finish=lambda: finish(P)).get(a[0], lambda: sys.exit(__doc__))()
+    dict(voice=lambda: draft(P) if '--draft' in a else voice(P), still=lambda: still(P, a[2:]), shots=lambda: shots(P), sound=lambda: sound(P), render=lambda: render(P, a[2:]), finish=lambda: finish(P)).get(a[0], lambda: sys.exit(__doc__))()

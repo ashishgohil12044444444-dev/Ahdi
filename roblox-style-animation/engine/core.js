@@ -1,7 +1,7 @@
 // Scene, light, sky, weather and small helpers. Everything is a pure function of time: no state survives a frame.
 import * as T from 'three';
-import {RoundedBoxGeometry as RB} from '/lib/RoundedBoxGeometry.js';
-import {GLTFLoader} from '/lib/GLTFLoader.js';
+import {RoundedBoxGeometry as RB} from '/lib/addons.js';
+import {GLTFLoader} from '/lib/addons.js';
 export {T};
 export const PI = Math.PI, U = .275;                       // U: metres per character unit (an adult is about 1.45 tall)
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);

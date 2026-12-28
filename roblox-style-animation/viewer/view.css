@@ -1,0 +1,12 @@
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:#17324a;color:#1b2430;font:16px/1.4 "Noto Sans Devanagari","Hind",system-ui,sans-serif;overflow:hidden}
+main{position:relative;flex:1 1 60%;min-height:0}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#note{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border-radius:12px;background:#fff8ea;font-weight:700;max-width:86%;text-align:center}#note[hidden]{display:none}
+#who{position:absolute;left:0;right:0;top:0;padding:12px;display:flex;gap:8px;overflow-x:auto}#cam{position:absolute;right:12px;bottom:30px;display:flex;gap:8px}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:#fff8ea;color:#1b2430;cursor:pointer;flex:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc83a;outline-offset:2px}button[aria-pressed=true],button[aria-selected=true]{background:#c21f2c;color:#fff}
+#panel{flex:0 0 42%;max-height:42%;margin-top:-18px;position:relative;display:flex;flex-direction:column;background:#f3e9d6;border-radius:18px 18px 0 0}
+#tabs{display:flex;gap:6px;padding:10px 12px 6px;overflow-x:auto}#tabs button{background:transparent}#tabs button[aria-selected=true]{background:#1f4b6e}
+#body{flex:1;overflow-y:auto;padding:4px 12px 10px}#body h3{margin:10px 0 6px;font-size:15px}#body .row{display:flex;flex-wrap:wrap;gap:8px}#body button{background:#fff}#body button[aria-pressed=true]{background:#c21f2c}
+.sw button{width:44px;padding:0;border:3px solid #fff}.sw button[aria-pressed=true]{border-color:#1b2430}#body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b2430;color:#ffe9c4;padding:12px;border-radius:12px;font-size:13px;margin:10px 0}
+footer{display:flex;align-items:center;gap:10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #dccfb6}footer input{flex:1;accent-color:#c21f2c;min-height:44px}footer output{min-width:3ch;text-align:right}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:10px 12px}#bar input{flex:1;accent-color:#c21f2c;min-height:44px}#bar output{color:#fff}
+@media(min-width:860px) and (orientation:landscape){body{flex-direction:row}main{height:100%}#panel{flex:0 0 370px;max-height:none;border-radius:0;margin:0}}
