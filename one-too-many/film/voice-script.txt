@@ -1,0 +1,103 @@
+voice N = @HN
+voice P = @HP
+voice L = @HL
+voice V = @HL
+voice U = @HL
+voice X = @HX
+voice W = @HW
+voice Y = @HY
+voice Z = @HZ
+voice K = @HK
+voice O = @HO
+
+a1 | P | It is thirteen minutes past three. You are standing at the top of your own stairs, with a hammer in your hand. | .7
+a2 | N | Your wife is at the bottom. She is holding your daughter. The front door is open. | .8
+a3 | N | There is something in this house. It has been here for a year. | .9
+a4 | N | But they are not looking at the stairs. | .8
+a5 | P | They are looking at you. | 3.0
+b1 | N | One year earlier. Every night, you knock on your daughter's wall. Twice. | 1.6
+b2 | K | Who's there? | .5
+b3 | L | Still me. | .6
+b4 | N | It is the only joke you know. She laughs. | .9
+b5 | N | Then, one night, she is thirsty. You go down. You fill a glass. You come back up, and you count the stairs for her, out loud. | .8
+b6 | L | Ten. Eleven. Twelve. | .8
+b7 | N | Your house has twelve stairs. | .8
+b8 | L | Thirteen? | .9
+b9 | P | The last thing you remember is the cold. | 3.2
+c1 | N | In the morning, you are standing next to her bed. The glass is still on the stairs. It is full. | .9
+c2 | W | Leo? How long have you been standing there? | .9
+c3 | N | You don't know. | 1.2
+c4 | N | The next night, you knock on her wall. Twice. | 2.6
+c5 | N | She doesn't answer. She never answers again. | 1.8
+d1 | N | You don't sleep any more. So you walk through the house at night, and you count. Two doors. Five windows. Twelve stairs. | 1.0
+d2 | P | Thirteen. | 1.4
+d3 | P | The seventh one is warm. Not warm like wood. Warm like a hand. | .9
+d4 | P | You put your ear on it. And something under there says your daughter's name. With your voice. | .9
+d5 | U | Luna. Don't open your door. | 1.8
+e1 | N | In the morning, there is a paper on the fridge. Your wife wrote it, for Luna. | .6
+e2 | W | One. At night, lock your door. Two. Do not open it. Three. If you hear Daddy, it is not Daddy. | 1.0
+e3 | N | So she has heard it, too. | .6
+e4 | N | You ask her about it. She smiles at you. A little too fast. | .6
+e5 | W | Everything is fine. | 1.0
+e6 | N | That week, she covers all the mirrors. She says they are old. | 1.5
+f1 | N | You put a number on every step. That night, you shine your light down the stairs. | .8
+f2 | P | Six. Seven. Nothing. Eight. | 1.1
+f3 | P | The one without a number is breathing. | 1.6
+f4 | N | You put flour on the floor. In the morning, there are footprints. Bare feet. A man. | .8
+f5 | N | They stop in front of Luna's door. They stood there for hours. And then they go to your bed. | .9
+f6 | P | It was in your room. All night, it was as close to you as your own skin. | 1.8
+g1 | N | The dog knows. He sits at the end of the hall, and he growls. Not at the stairs. In your direction. | .9
+g2 | N | You turn around. There is nothing behind you. | 1.8
+g3 | N | At dinner, Luna counts the plates. One. Two. Three. | .7
+g4 | K | Mommy, that's one too many. | .9
+g5 | N | Your wife drops a glass. | 1.5
+g6 | N | You are not hungry anyway. You haven't been hungry for a long time. | 1.1
+g7 | N | Luna shows you a drawing from school. Mommy. Luna. The dog. Daddy is lying under the stairs. | .7
+g8 | N | And next to Mommy stands somebody tall, without a face. | .9
+g9 | L | Who is that, sweetheart? | 1.0
+h1 | N | She looks at her mother before she answers. | 1.3
+h2 | K | That's the one who lives with us. | 3.0
+i1 | N | One night, your wife is not in bed. You find her on the stairs. She is lying on the step without a number. She is stroking it. And she is crying. | .8
+i2 | Y | Soon. I promise. I'll get you out. Soon. | 1.1
+i3 | N | And you think, it has her. It is taking your family. | .9
+i4 | N | So you get the hammer. | 1.8
+j1 | N | It begs. With your own voice, it begs. | .5
+j2 | X | Please! Please, I'm Leo! I'm Leo! | .6
+j3 | N | You don't stop. | 6.4
+j4 | N | You don't stop until it is quiet. | 1.8
+j5 | N | You count the stairs. Twelve. | 1.0
+j6 | N | It is the best night of the whole year. | 2.0
+k1 | N | The old woman across the street was born in your house. You want to tell her that it is over. She doesn't let you in. She looks at your hands. | .9
+k2 | O | When I was six, my father got up for a glass of water. He came back. We had him for eleven years. | .7
+k3 | L | Then you were lucky. | .9
+k4 | O | It wasn't him. | 1.0
+k5 | O | It takes one. And then it lies down in his place. That's why there is always one too many. A step. A coat. A man. | .9
+k6 | O | And do you know the worst part? It doesn't know. It thinks it is the father. It even loves them. | 1.0
+k7 | L | How do you know which one is real? | 1.2
+k8 | O | The real one is warm. | 5.0
+k9 | N | She pushes a glass of water towards you. | .6
+l1 | O | Drink something. | 1.0
+l2 | P | You look at the glass. And you try to remember the last time you were thirsty. | 3.0
+m1 | N | Thirteen minutes past three. You are standing at the top of your own stairs, with a hammer in your hand. | .7
+m2 | N | They have found the nails. | .8
+m3 | Z | What did you do? What did you do to him? | .8
+m4 | L | Anna. It's me. | 1.0
+m5 | N | You take one step down. The wind comes through the open door. And the sheet slides off the mirror. | 3.6
+m6 | P | Now you know why she covered them. | 1.8
+m7 | P | And now you remember that night. The water. The counting. The cold. | 1.2
+m8 | P | But you remember it from below. | 2.2
+m9 | P | You remember lying there, in the dark. Very flat. Very quiet. For such a long time. | 1.6
+n1 | P | And then, a warm foot. | 3.4
+o1 | N | They drive away. You don't run after them. | 1.2
+o2 | N | You sit on the stairs. You put your hand on the seventh step. It isn't warm any more. | 1.4
+o3 | N | You could lie down again. You could wait. Somebody will buy this house. | 1.3
+o4 | N | But you love them. That is the terrible thing. You really do. | 2.4
+q1 | N | Nineteen days later. A small apartment. Ground floor. No stairs. | .8
+q2 | N | Every night, your wife counts. One door. Two windows. Two beds. Two toothbrushes. | .9
+q3 | N | Three coats. | 4.0
+q4 | P | You don't move. You are very good at not moving. | 1.6
+q5 | N | She turns off the light. | 2.6
+q6 | N | Luna is lying in the dark. She is almost asleep. And somebody knocks on her wall. Twice. | 2.4
+q7 | N | She has missed it so much. | 1.2
+q8 | K | Who's there? | 3.0
+r1 | V | Still me. | 8.6

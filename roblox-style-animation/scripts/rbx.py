@@ -10,7 +10,7 @@ rbx packs .                  which add-on packs are installed"""
 import sys, os, re, json, subprocess, shutil, time, hashlib
 from pathlib import Path
 import numpy as np
-SKILL = Path(__file__).resolve().parent.parent; H = Path(os.environ.get('RBX_HOME', Path.home() / '.roblox-style')); FPS, SR = 30, 24000
+SKILL = Path(__file__).resolve().parent.parent; H = Path(os.environ.get('RBX_HOME', Path.home() / '.roblox-style')); FPS, SR = int(os.environ.get("RBX_FPS", 30)), 24000
 norm = lambda w: re.sub(r'[\W_]+', '', w.lower()); LANG = dict(a='en-us', b='en-gb', h='hi', e='es', f='fr-fr', i='it', p='pt-br')
 sh = lambda *a: subprocess.run([str(x) for x in a], check=True, capture_output=True, text=True)
 

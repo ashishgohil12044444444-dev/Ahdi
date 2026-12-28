@@ -18,4 +18,18 @@ lists, no studies that prove much) and our own judgement; no film was watched.
 10. No blood needed. What the viewer imagines is worse, and the film stays allowed on YouTube. Upload as "not made for kids":
     blocky figures look like a children's film to the machine and to parents.
 
-Example: `one-too-many/script.txt` in the repository (8 minutes). A lighter one with a warm end: `thirteen-stairs/script.txt`.
+## What the first horror film taught (One Too Many, 2026-12-28)
+
+- "Dark" must still be readable on a phone: light the room about twice as bright as feels right, cool fill, one warm lamp, one lit face.
+  A picture that is only black is empty, not frightening.
+- Warm colours for the past, cold blue for the nights, grey for the mornings. The viewer always knows when it is.
+- The strongest pictures were the plainest: an empty coat with a hood, a step without a number, a blurred reflection without a face,
+  light through the gaps under the stairs, a smile held one second too long.
+- People in the picture must look at what is meant. Turn the body so that the camera sees the face, even when he stands at a wall.
+- In a close-up take the banister (or whatever stands before the lens) out of the scene.
+- Cuts on counted things sit on the word: count the words of the line, starting at 0, and check each index.
+- A sound that happens while somebody speaks is turned down with the music. Put the blow after the last word and leave a pause for it.
+- No loudness levelling in one pass over the whole film: it lifts the silences. One fixed gain and a limiter.
+- The same two knocks and the same two words, first from behind the wall, at the end from inside the room.
+
+Example: `one-too-many/script.txt` in the repository (8 minutes), the film's code beside it in `film/`. A lighter one with a warm end: `thirteen-stairs/script.txt`.
