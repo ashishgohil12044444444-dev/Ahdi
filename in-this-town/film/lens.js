@@ -16,7 +16,7 @@ const word = (X, s, x, y, px, c, k, al = 'center') => { X.font = `${px * k}px An
 export const TEAM = {blue: ['#1c3f94', '#a5173d', '#1c3f94', '#a5173d', '#1c3f94'], white: ['#fbfbf9'], red: ['#c81c28'], por: ['#b3162a'], fra: ['#1f3f9a'], chelsea: ['#1a4fc0'], spa: ['#c8202c', '#c8202c', '#f0c030']};
 export const score = (mn, a, b, A, B, {pop = 0, al = 1} = {}) => al > .01 && L((X, w, h, k) => { X.globalAlpha = al; const y = 74 * k, x = 96 * k; word(X, mn, x, y, 66, '#ffffff', k, 'left'); const x1 = x + 210 * k; shirt(X, x1, y, 1.55 * k, TEAM[A]); const s = 60 * (1 + .5 * pop); word(X, String(a), x1 + 62 * k, y, s, '#ffffff', k); word(X, ':', x1 + 98 * k, y - 4 * k, 46, '#ffffff', k); word(X, String(b), x1 + 134 * k, y, s, '#ffffff', k); shirt(X, x1 + 196 * k, y, 1.55 * k, TEAM[B]) });
 // a big minute that slams into the picture
-export const slam = (s, u, col = '#ffffff', y = .5, px = 270) => u >= 0 && u < 1.5 && L((X, w, h, k) => { const z = 1 + 2.4 * exp(-u * 14), a = min(1, u * 9) * (1 - ss(u, 1.1, 1.5)); X.globalAlpha = a; X.translate(w / 2, h * y); X.rotate(-.05); X.scale(z, z); word(X, s, 0, 0, px, col, k) });
+export const slam = (s, u, col = '#ffffff', y = .5, px = 270, x = .5) => u >= 0 && u < 1.5 && L((X, w, h, k) => { const z = 1 + 2.4 * exp(-u * 14), a = min(1, u * 9) * (1 - ss(u, 1.1, 1.5)); X.globalAlpha = a; X.translate(w * x, h * y); X.rotate(-.05); X.scale(z, z); word(X, s, 0, 0, px, col, k) });
 // ---- cameras. a = angle round the point (0 = in front, +z), r = distance, h = height
 export const orbit = (c, a, r, h, fov = 40, look = [0, 0, 0], roll = 0) => { shot([c[0] + sin(a) * r, h, c[2] + cos(a) * r], [c[0] + look[0], c[1] + look[1], c[2] + look[2]], fov); fx.roll = roll };
 export const roll = r => { fx.roll = r };
