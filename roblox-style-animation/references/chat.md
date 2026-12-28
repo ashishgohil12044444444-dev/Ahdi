@@ -6,7 +6,7 @@ A chat with code execution has a small Linux machine. Commands are cut off after
 ```bash
 S=<this skill>; bash $S/scripts/rbx view 'leo nora yeti k_furniture/loungeDesignSofa' /mnt/user-data/outputs/models.html
 ```
-One HTML file, 5-9 MB, everything inside. Hand it to the user as a file: the chat opens it, they turn it with a finger, choose action, face, clothes and place. `maker` = build your own person; the page prints the code for the film. `rbx models` lists all names. JSON for more: `rbx view '{"items": [{"type": "person", "kind": "woman", "wear": "suit", "main": 1975350, "hair": ["bun", "#3a2216"], "label": "Boss"}], "act": "talk", "place": "hall"}' out.html`.
+One HTML file, 5-13 MB, everything inside. Hand it to the user as a file: the chat opens it, they turn it with a finger, choose action, face, clothes and place. `maker` = build your own person; the page prints the code for the film. `rbx models` lists all names; `nora=Nora` sets the word on the button. Where the app can publish a page (artifact tool), publish the file privately: it then opens in the chat with one tap (limit 16 MB, about ten models). JSON for more: `rbx view '{"items": [{"type": "person", "kind": "woman", "wear": "suit", "main": 1975350, "hair": ["bun", "#3a2216"], "label": "Boss"}], "act": "talk", "place": "hall"}' out.html`.
 No code execution at all? Say so, and give story, script and shot list as text.
 
 ## 2. A film
