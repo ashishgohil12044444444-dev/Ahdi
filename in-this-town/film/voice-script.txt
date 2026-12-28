@@ -31,28 +31,28 @@ e5 | N | He scores, too. With his head. Out of all his goals, that one is still 
 e6 | N | And Ronaldo loses. | .7
 e7 | N | You know by now what he does when he loses. He cries. And then he isn't finished. | 1.1
 f1 | N | He goes to Spain. White shirt. Messi wears blue and red. For nine years, they live in the same league. And everybody has to choose. | .9
-f2 | N | Barcelona. October seventh, 2012. More than ninety thousand people. Almost all of them are against him. | 2.6
-f3 | N | Minute twenty-three. | 3.2
+f2 | N | Barcelona. October seventh, 2012. More than ninety thousand people. Almost all of them are against him. | 3.6
+f3 | N | Minute twenty-three. | 4.6
 f4 | N | Ronaldo. One to nothing. | 1.6
-f5 | N | Minute thirty-one. | 2.8
+f5 | N | Minute thirty-one. | 4.3
 f6 | N | Messi. One to one. | 1.4
-f7 | N | Minute sixty-one. A free kick. | 2.4
+f7 | N | Minute sixty-one. A free kick. | 4.0
 f8 | N | Over the wall. Messi. Two to one. | 1.4
-f9 | N | Minute sixty-six. | 3.0
+f9 | N | Minute sixty-six. | 4.45
 f10 | N | Ronaldo. Two to two. | 1.6
 f11 | N | Twenty-two men on the field. Four goals. And only two names. | 1.1
 f12 | N | Nobody wins that night. So they need another one. | 1.4
-g1 | N | The same stadium. April second, 2016. Barcelona has not lost for thirty-nine games. | 1.4
+g1 | N | The same stadium. April second, 2016. Barcelona has not lost for thirty-nine games. | 2.4
 g2 | N | Minute fifty-six. A corner. A head. One to nothing for Barcelona. | 1.0
 g3 | N | Minute sixty-two. Benzema, lying in the air. One to one. | 1.0
 g4 | N | Then Madrid scores again, and the goal doesn't count. | .9
-g5 | N | Then Ronaldo hits the bar. | 1.2
+g5 | N | Then Ronaldo hits the bar. | 2.0
 g6 | N | Minute eighty-three. A red card. Madrid has ten men now. Against eleven. In that house. | .9
 g7 | N | This is the moment when a clever man is happy with a draw. | 1.6
 g8 | N | Minute eighty-five. | 1.6
 g9 | N | A long ball comes across. He takes it on his chest. | 1.4
-g10 | N | It drops. And for one second, ninety thousand people are completely quiet. | .5
-g11 | N | Because they know him, too. | 3.0
+g10 | N | It drops. And for one second, ninety thousand people are completely quiet. | 1.0
+g11 | N | Because they know him, too. | 4.2
 g12 | N | Two to one! | 3.4
 g13 | N | Thirty-nine games. And then the crybaby. | 1.8
 h1 | N | I promised you the truth. So here it is. | .6
@@ -64,7 +64,7 @@ i1 | N | Paris, 2016. The final of Europe. Portugal has never won a big cup. | .
 i2 | N | After twenty-five minutes, his knee is gone. He sits on the grass and cries, just like here. Only now, the whole world is watching. | .9
 i3 | N | He can't play. So he stands at the line, on one good leg, and shouts like a second coach. | .6
 i4 | N | And before extra time, he goes to Eder, a man who had hardly played. And he says: You will score. | .9
-i5 | N | Minute one hundred and nine. | 2.0
+i5 | N | Minute one hundred and nine. | 3.7
 i6 | N | Eder! | 1.8
 i7 | N | The greatest night of his life. And he wasn't even on the field. | 1.1
 j0 | N | Turin, 2018. He flies. | 3.0
