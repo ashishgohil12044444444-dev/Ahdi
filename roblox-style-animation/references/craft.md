@@ -76,3 +76,7 @@ Put new mistakes into this file with the reason, not only the fix. Copying how a
   the first and the last tenth of every shot, not only the middle.
 - Feelings in the voice: make a short sample per mood (whisper, crying, thrilled) with the same description of the person,
   keep the one whose pitch is closest to the normal voice, and use it as an extra voice in `script.txt`.
+- "Born Without Powers 3": two people hand in hand: pose both, join the hands, then **move both together** to the place the
+  camera wants (`shift` in its film.js), or the smaller one walks out of the picture. Glowing eyes are placed after the head
+  is turned, otherwise the glow stays inside the head. A reverse shot needs a fourth wall. A second pair of sad eyes made the
+  villain readable without a word. A light that is right in the middle shot burns a close-up: look at every close-up again.
