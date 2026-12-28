@@ -56,7 +56,17 @@ quick ones.
 - Every part ends with a new problem, so there is no good place to leave.
 - Something from the start (the tyre) returns in the last scene.
 
-## 10. After each film
+## 10. Small rules from guides on the web (free search, mostly blogs, so a starting point and not a law)
+- **Drag**: hair, cape, bag and forearms arrive a little later than the body and swing past it. Nothing stops all at once.
+- Before a step the weight goes onto the other leg. Poses are not the same left and right.
+- **Push in** on a decision or a realisation, or on a thing that will matter. **Pull out** = left alone.
+- Seen from below = powerful, from above = small and helpless. Sad shots are long, action is cut fast.
+- **Leave a tiny silence right before a hit**: it sounds twice as strong.
+- Sound in this order: place (wind, room), movement (steps, cloth), feeling (rise, hit), details last.
+- Story steps are joined by "but" and "therefore", never by "and then".
+- First frame already shows the event. For a Short, let the last second lead back into the first.
+
+## 11. After each film
 Put new mistakes into this file with the reason, not only the fix. Copying how a video looks teaches nothing; knowing
 *why* a shot works does.
 - "Born Without Powers": smoke had black squares once sprites were re-used (test frames in a row, not single ones); a
