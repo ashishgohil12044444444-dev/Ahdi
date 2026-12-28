@@ -1,0 +1,92 @@
+voice N = @HB
+
+a1 | N | In this town, I miss Ronaldo. | 1.0
+a2 | N | The whole world knows his name now. But I knew him when he was small, and loud, and hungry. And every time he lost, he cried. | .7
+a3 | N | They say he had one great enemy. A quiet boy with a left foot, from the other side of the ocean. | .7
+a4 | N | This is the story of how they fought. And I promise you one thing. I will tell you the truth. Even where it hurts him. | 1.2
+b1 | N | Funchal, on the island of Madeira. Four children sleep in one room. | .5
+b2 | N | His father cuts the grass for the town. And in the evening, he takes care of the shirts of a very small club. | .6
+b3 | N | The boy is out in the lane until it is dark. He is so quick, they call him Little Bee. | .5
+b4 | N | But they have another name for him, too. Crybaby. | .7
+b5 | N | Because when he loses, he cries. In front of everyone. | .8
+b6 | N | They think he is weak. They have it wrong. He doesn't cry because it hurts. He cries because he isn't finished. | 1.1
+c1 | N | He is twelve when he leaves. One airplane, one bag. A football school in Lisbon, far away from his mother. | .6
+c2 | N | He cries almost every day. The other boys laugh at the way he speaks. | .8
+c3 | N | Late in the evening they are hungry, and they knock at the back door of a burger restaurant. Are there any left? | .6
+c4 | N | And a young woman, Edna, gives them what is left. | .6
+c5 | N | Remember that name. He did. | .9
+c6 | N | And at night, when everybody sleeps, he climbs out of the dormitory. Not to run away. To train. | 1.0
+d1 | N | August, 2003. He is eighteen. Manchester United comes to Lisbon for a friendly game. | .8
+d2 | N | After that game, their own players want him on their team. | .7
+d3 | N | He asks for the number twenty-eight. He is afraid of the big one. The manager says: No. You will wear seven. | 1.0
+d4 | N | England laughs at him. All tricks, they say, and nothing behind it. | .6
+d5 | N | So he comes first in the morning, and he goes home last. | .9
+d6 | N | In 2005, his father dies. He is fifty-two. The boy is twenty. | .9
+d7 | N | And almost everything he will ever win is still in front of him. | 1.3
+e1 | N | Moscow, 2008. The biggest game in Europe. It rains. He scores with his head. | .9
+e2 | N | Then come the penalties. He runs, he stops for one moment. And he misses. | 1.1
+e3 | N | His team wins anyway. He lies on the grass and cries. And at the end of that year, he is the best player in the world. | .8
+e4 | N | And one year later, in Rome, the quiet one is there. Lionel Messi. One of the smallest men on the field. | .6
+e5 | N | He scores, too. With his head. Out of all his goals, that one is still his favourite. | .7
+e6 | N | And Ronaldo loses. | .7
+e7 | N | You know by now what he does when he loses. He cries. And then he isn't finished. | 1.1
+f1 | N | He goes to Spain. White shirt. Messi wears blue and red. For nine years, they live in the same league. And everybody has to choose. | .9
+f2 | N | Barcelona. October seventh, 2012. More than ninety thousand people. Almost all of them are against him. | 2.6
+f3 | N | Minute twenty-three. | 3.2
+f4 | N | Ronaldo. One to nothing. | 1.6
+f5 | N | Minute thirty-one. | 2.8
+f6 | N | Messi. One to one. | 1.4
+f7 | N | Minute sixty-one. A free kick. | 2.4
+f8 | N | Over the wall. Messi. Two to one. | 1.4
+f9 | N | Minute sixty-six. | 3.0
+f10 | N | Ronaldo. Two to two. | 1.6
+f11 | N | Twenty-two men on the field. Four goals. And only two names. | 1.1
+f12 | N | Nobody wins that night. So they need another one. | 1.4
+g1 | N | The same stadium. April second, 2016. Barcelona has not lost for thirty-nine games. | 1.4
+g2 | N | Minute fifty-six. A corner. A head. One to nothing for Barcelona. | 1.0
+g3 | N | Minute sixty-two. Benzema, lying in the air. One to one. | 1.0
+g4 | N | Then Madrid scores again, and the goal doesn't count. | .9
+g5 | N | Then Ronaldo hits the bar. | 1.2
+g6 | N | Minute eighty-three. A red card. Madrid has ten men now. Against eleven. In that house. | .9
+g7 | N | This is the moment when a clever man is happy with a draw. | 1.6
+g8 | N | Minute eighty-five. | 1.6
+g9 | N | A long ball comes across. He takes it on his chest. | 1.4
+g10 | N | It drops. And for one second, ninety thousand people are completely quiet. | .5
+g11 | N | Because they know him, too. | 3.0
+g12 | N | Two to one! | 3.4
+g13 | N | Thirty-nine games. And then the crybaby. | 1.8
+h1 | N | I promised you the truth. So here it is. | .6
+h2 | N | One year later, in Madrid, it is two to two. The last minute. And Messi scores. | 1.0
+h3 | N | He takes off his shirt, and he holds it up in front of eighty thousand people, like somebody hanging up his washing. | 1.0
+h4 | N | They met thirty-six times. Messi won sixteen. Ronaldo won eleven. Nine times, nobody. | .8
+h5 | N | His fans don't like that number. But a crybaby is somebody who comes back the next day. | 1.1
+i1 | N | Paris, 2016. The final of Europe. Portugal has never won a big cup. | .6
+i2 | N | After twenty-five minutes, his knee is gone. He sits on the grass and cries, just like here. Only now, the whole world is watching. | .9
+i3 | N | He can't play. So he stands at the line, on one good leg, and shouts like a second coach. | .6
+i4 | N | And before extra time, he goes to Eder, a man who had hardly played. And he says: You will score. | .9
+i5 | N | Minute one hundred and nine. | 2.0
+i6 | N | Eder! | 1.8
+i7 | N | The greatest night of his life. And he wasn't even on the field. | 1.1
+j0 | N | Turin, 2018. He flies. | 3.0
+j1 | N | And the fans of the other team stand up, and clap. | 1.8
+j2 | N | One year later, in a television studio, somebody shows him an old film he has never seen. It is his father, talking about his boy. How proud he is. | 1.0
+j3 | N | Ninety thousand people could not break him. That one could. | 1.1
+j4 | N | And on the same day, he asks for Edna. He wants to find the woman from the back door, and invite her to dinner. | .8
+j5 | N | There is one more person on that list. Monaco, the same summer. They sit side by side, in their good suits. | .5
+j6 | N | And Ronaldo says: We have shared this stage for fifteen years. We have not had dinner together yet. But I hope, in the future. | 1.8
+k1 | N | Goal number nine hundred. He falls on his knees, like a boy. | 1.0
+k2 | N | Then comes the summer of 2026. His sixth World Cup. He is forty-one. Portugal against Spain. Nothing to nothing, until the last minutes. | .6
+k3 | N | Then one to nothing. The one cup he never got. | 1.2
+k4 | N | In August, Messi says goodbye to Argentina. In November, Ronaldo says goodbye to Portugal. The same year. As if one of them couldn't do it without the other. | 1.2
+k5 | N | He has nine hundred and ninety-two goals now. He wants a thousand. | .7
+k6 | N | He still isn't finished. | 1.6
+l1 | N | And me? I am still here. | 1.0
+l2 | N | I never went to Lisbon. I never saw a stadium. I am old, I am flat, and I have no colour left. | .8
+l3 | N | He kicked me against this wall every day, and I came back every time. That was all I could do for him. | 1.2
+l4 | N | I was his first one. | 1.8
+l5 | N | And this morning, somebody found me. A boy. White hair. A red sweater, with a seven on it. | .7
+l6 | N | He gave me air. He put me down in front of the wall. He shot. | 1.4
+l7 | N | And he missed. | 1.8
+l8 | N | And then he cried. | 2.2
+l9 | N | Oh, good. | 3.0
+m1 | N | In this town, I missed Ronaldo. | 9.0
