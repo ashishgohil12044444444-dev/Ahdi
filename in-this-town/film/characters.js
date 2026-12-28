@@ -1,0 +1,14 @@
+import {T, V, S, show, light, time, PI, mx} from '/engine/core.js'; import {use, shot, fx, cam} from '/engine/stage.js'; import {post, grade} from '/post.js'; import {sh, film, add} from '/kit/studio.js'; import {pitch, football} from '/pitch.js'; import {ronaldo, messi} from '/stars.js'; import {glowAt} from '/fx3.js';
+const P = pitch(), ball = football(), R = await ronaldo('white'), M = await messi('barca'), R2 = await ronaldo('red'), M2 = await messi('sky');
+const base = () => { use(P); time('match'); fx.sun = [5, 10, 8]; fx.shadow = 6; fx.handheld = 0; fx.bloom = .16; fx.vignette = .28; fx.moon = [0, -900, 0]; grade.sat = .98; grade.con = 1.04; P.floods.forEach(p => glowAt(p, 9, .55, 0xfff4dc)); light(0, -2.6, 2.6, -2.4, 6, 0xbfd4ff); light(1, 2.8, 2.4, -2.2, 6, 0xffe0b0); light(2, 0, 1.6, 3.4, 3, 0xffffff) };
+const stance = p => p.leg('L', .02, .04, .20).leg('R', .02, .04, .20).arm('L', .04, .30, .12).arm('R', .04, .30, .12);
+add(0, () => { base(); stance(R.at(0, 0, .22)).face('smug').look(-.10, .02); R.g.position.y -= .03; show(ball, .10, .115, 1.05, .4); shot([-.55, .62, 4.35], [.0, .98, 0], 32) });
+add(1, () => { base(); stance(R.at(0, 0, PI - .25)); R.g.position.y -= .03; shot([0, 1.25, 4.3], [0, 1.0, 0], 32) });
+add(2, () => { base(); R.at(0, 0, .42).face('happy').look(-.22, 0); shot([.12, 1.72, 1.85], [0, 1.64, 0], 34) });
+add(3, () => { base(); R2.at(0, 0, -.25).face('joy').arm('L', 2.75, .28, .25).arm('R', .2, .2, .3); shot([.1, .75, 4.4], [0, 1.12, 0], 32) });
+add(4, () => { base(); M.at(0, 0, .15).face('happy').arm('L', 2.85, .24, .12).arm('R', 2.85, .24, .12).look(0, -.22); show(ball, .62, .115, .55, .4); shot([-.35, .60, 4.35], [0, 1.0, 0], 32) });
+add(5, () => { base(); M.at(0, 0, PI - .25).arm('L', .08, .14, .2).arm('R', .08, .14, .2); shot([0, 1.15, 4.0], [0, .92, 0], 32) });
+add(6, () => { base(); M.at(0, 0, .42).face('happy').look(-.22, 0); shot([.12, 1.56, 1.85], [0, 1.47, 0], 34) });
+add(7, () => { base(); M2.at(0, 0, -.25).face('joy').arm('L', .9, .10, 1.3).arm('R', .9, .10, 1.3); show(ball, -.45, .115, .5, .4); shot([.1, .95, 4.2], [0, .92, 0], 32) });
+add(8, () => { base(); fx.vignette = .45; grade.con = 1.1; const X = 15, Zz = 3; R.at(X - .66, Zz, PI / 2 - .62).face('angry').arm('L', .12, .16, .35).arm('R', .12, .16, .35).look(.40, .05); M.at(X + .66, Zz, -PI / 2 + .62).face('angry').arm('L', .12, .16, .35).arm('R', .12, .16, .35).look(-.40, -.10); light(0, X - 1.9, 2.1, Zz - 1.4, 26, 0x4a90ff); light(1, X + 1.9, 1.9, Zz - 1.4, 26, 0xff3a4a); light(2, X, 1.6, Zz + 3.0, 5, 0xffffff); for (const [k, c] of [[-1, 0x4a90ff], [1, 0xff3a4a]]) { glowAt(V(X + k * 1.3, 1.3, Zz - 2.2), 4.6, .55, c); glowAt(V(X + k * .8, 2.0, Zz - 2.0), 2.2, .35, c) } shot([X - .1, .42, Zz + 3.1], [X, 1.24, Zz], 40); cam.rotateZ(.05) });
+export default film({post, exposure: 1, size: [1920, 1080]});
