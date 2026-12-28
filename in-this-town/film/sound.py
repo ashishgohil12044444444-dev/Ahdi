@@ -58,7 +58,7 @@ crowdB(A('f11', -.3), G1, .07); bed('cool', A('f11', -.2), G1, .8, 2.4); [slamS(
 DR = G85 - 32.62; x = snd('drama', max(0, -(DR - (G1 - .3)) if DR < G1 - .3 else 0), None, ch=2, fi=1.2, fo=3.0); t0 = max(DR, G1 - .3); k = int(t0 * R); n = min(x.shape[1], int((A('g13', 2.2) - t0) * R)); y = x[:, :n] * np.interp(np.arange(n) / R + t0, [t0, A('g8', -.6), A('g9'), W('g10', 3), G85 - .06, G85, G85 + .01, A('g13', .6), A('g13', 2.2)], [.62, .62, .40, .10, .02, .02, 1.05, .80, 0]); m.M[:, k:k + n] += y * .92
 if DR > G1 + .6: tense(G1, DR + .5, .8)
 crowdB(G1, A('g9', -.3), .12); swell_(W('g1', 6), R2 + .1, .34); slamS(R2 + .13, .9); bell_(R2 + .15, .20); [slamS(t, .5) for t in (A('g2', -.05), A('g3', -.10), A('g6', -.20), A('g8', .25))]
-boot(A('g2', .22), .45); HP = W('g2', 4, -.25) + (.56 * 1.25 - .18) / 1.12; boot(HP, .40); net(HP + .40, .5); goalH(HP + .5, .62); BZ = A('g3', -.35) + .52 * 2.1; boot(BZ, .75, .7); net(BZ + .55, .45); goalA(BZ + .6, .44)
+boot(A('g2', .22), .45); HP = W('g2', 4, -.25) + (.56 * 1.25 - .18) / 1.12; boot(HP, .40); net(HP + .40, .5); goalH(HP + .5, .62); BZ = W('g3', 6, .06); boot(BZ, .75, .7); net(BZ + .55, .45); goalA(BZ + .6, .44)
 HB = A('g4', -.3) + (.56 * 1.25 - .15) / 1.1; boot(HB, .4); net(HB + .4, .4); goalA(HB + .45, .30); whistle(W('g4', 4), .9, .22); wide('cheer', W('g4', 5), .20, 0, 3.6, .3, 2.0)
 SB = A('g5', -.4) + .95; boot(SB, .7, .6); F(metal(2.2, 330), SB + .42, .60); F(metal(1.6, 870), SB + .42, .25); sub(SB + .42, .5); wide('joy', SB + .5, .24, 5, 4.5, .3, 2)
 whistle(W('g6', 1, .2), .5, .20); whistle(W('g6', 1, .85), .9, .22); slamS(W('g6', 4), .5); wide('cheer', W('g6', 3), .32, 0, 6.0, .4, 2.8); heartS(E('g7', -.6), A('g8', .2), .5, .95); swell_(E('g7', .2), A('g8', .2), .36)
