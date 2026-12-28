@@ -13,6 +13,8 @@ These all happened; each one is visible in a still.
 - Face fits the line (worry before joy) and points the right way. Slanted-in brows look evil.
 - User models: right skin, right hair, no hidden default parts showing.
 
+**Clear at a glance** (`lessons-from-videos.md`): does the hero stand out from the background (rim light, darker place)? Is the action clear as a black outline? Does the last picture answer the first?
+
 **Cause and touch** (`craft.md`): for every fall, hit and turn, is the cause visible in this or an earlier shot? In every shot with a touch, does the hand rest on the thing and not in it?
 
 **Light**
