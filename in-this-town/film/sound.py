@@ -11,6 +11,7 @@ def sub(t, g=.6, d=1.8): x = T(d); F(np.sin(2 * np.pi * np.cumsum(58 * np.exp(-x
 def knockd(t, g=.5): x = np.r_[noise(.008), np.zeros(int(.3 * R))]; y = reson(x, [(210, 36, 1), (460, 60, .7), (900, 90, .4)]); F(y / abs(y).max(), t, g)
 def wallhit(t, g=.34): x = np.r_[noise(.010), np.zeros(int(.3 * R))]; y = reson(x, [(92, 26, 1.6), (190, 34, 1), (520, 80, .35)]); F(y / abs(y).max(), t, g, .3); F(bp(noise(.05), 700, 3200) * np.exp(-T(.05) * 90), t, g * .3, .3)
 def boot(t, g=.62, big=0): S('kickh', t - .235, g, 0, 1.0); S('kickq', t - .150, g * .8, 0, .8); big and (sub(t, .30 + .30 * big), F(whoosh(.7, 180, 5200), t + .02, .30 * big))
+def spark(t, g=.16, d=.42, p=0): x = T(d); y = noise(d) * (np.repeat(rg.uniform(0, 1, int(d * 60) + 2), int(R / 60) + 1)[:len(x)] ** 3); F(hp(y, 1800) * np.exp(-x * 5) + .5 * np.sin(2 * np.pi * 110 * x + 5 * y) * np.exp(-x * 9), t, g, p)
 def net(t, g=.34): F(bp(noise(.7), 1200, 7000) * np.exp(-T(.7) * 7) * (.6 + .4 * np.sin(2 * np.pi * 19 * T(.7))), t, g); F(thud(), t, g * 1.1)
 def slamS(t, g=.6): S('punch', t - .10, g * .75, 0, 1.2); sub(t, g * .8); F(metal(1.1, 120), t, g * .16)
 def bell_(t, g=.20): [F(metal(1.5, 620), t + .32 * i, g) for i in range(2)]
@@ -28,6 +29,9 @@ def notes(a, b, C, bar=2.4, g=.32, oct_=12): [(m.music(soft(piano(C[i % len(C)][
 SAD = [(57, 64, 60, 69), (53, 60, 57, 65), (48, 55, 64, 60), (55, 62, 59, 67)]; HOPE = [(53, 60, 65, 69), (55, 62, 67, 71), (57, 64, 69, 72), (52, 59, 64, 67)]
 B1, C1, D1, E1, F1, F2, G1, H1, I1, J0, K1, L1 = (A(k, -.4) for k in ('b1', 'c1', 'd1', 'e1', 'f1', 'f2', 'g1', 'h1', 'i1', 'j0', 'k1', 'l1'))
 G23, G31, G61, G66, G85, G109 = E('f3', 2.55), E('f5', 2.25), E('f7', 1.75), E('f9', 2.45), E('g11', 1.35), E('i5', 1.35); R1, R2 = E('f2', 1.35), E('g1', .15); JK = E('j0', 1.5); KK = A('m1', .35)
+# lightning at the big strikes and between their eyes
+for q_, g_ in ((G23, .20), (G31, .20), (G61, .18), (G66, .22), (G85, .30), (G109, .20)): spark(q_ + .02, g_); spark(q_ + .16, g_ * .6, .3, .4)
+for a_, b_ in ((A('a4', .3), W('a4', 8, -.3)), (R1 + .4, A('f3', -.4)), (R2 + .35, A('g2', -.4))): [spark(t_, .055, .25, rg.uniform(-.5, .5)) for t_ in np.arange(a_, b_, .27)]
 # 1 the town, a glimpse of the fight
 eveningS(0, A('a2', 1.4)); notes(.3, A('a3', -.2), HOPE, 2.6, .34); town(W('a2', 7, -.1), A('a3', -.2)); wallgame(W('a2', 7), W('a2', 17)); crowdB(A('a3', -.3), W('a4', 8, -.1), .10); swell_(A('a3'), A('a4', -.3), .30); slamS(A('a4', -.33), .55); heartS(A('a4'), W('a4', 8), .25); eveningS(W('a4', 8, -.1), B1); notes(W('a4', 8), B1 + .4, SAD, 2.4, .30)
 # 2 crybaby
