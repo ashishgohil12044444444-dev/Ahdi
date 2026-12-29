@@ -33,10 +33,12 @@ for p in sorted(glob.glob(B + 'build/roblox-things-pack-*/kit/packs/*.pak') + gl
         lab = ' '.join(dict.fromkeys([*adj[:2], *[m[0] for m in main[:2]]])) if main else ''
         L.append([n, lab, s or G[g][2]])
     if not chars: T[g] = {'hi': G[g][0], 'cat': G[g][1], 'list': L}
+for p in glob.glob(B + 'build/*/kit/packs/furniture2.pak'):      # only for the older rooms, not offered as things
+    write('k-furniture2', {f'/kit/packs/furniture2/{k}': v for k, v in pak(p).items()}); break
 json.dump({'things': T, 'where': None, 'av': names}, open(B + 'sk/app/things.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-S = '/tmp/claude-0/s/918851586084/scratchpad/sk/app/snd/out/'; write('snd', {f'/snd/{f}': rd(S + f) for f in sorted(os.listdir(S)) if not f.startswith('mus_')})
+S = '/tmp/claude-0/s/918851586084/scratchpad/sk/app/snd/out/'; CORE = set(re.findall(r'(\w+)=\(', open(B + 'sk/app/snd/make.py').read().split('Y = dict(')[1].split('for n, (f, d)')[0])); FX = [f for f in sorted(os.listdir(S)) if not f.startswith('mus_')]; write('snd', {f'/snd/{f}': rd(S + f) for f in FX if f[:-4] in CORE}); write('snd2', {f'/snd/{f}': rd(S + f) for f in FX if f[:-4] not in CORE})
 for f in sorted(os.listdir(S)):
     if f.startswith('mus_'): write(f[:-4], {f'/snd/{f}': rd(S + f)})
-WHERE = {k: v for k, v in WHERE.items() if not k.startswith(('/kit/av/', '/kit/packs/', '/snd/', '/kit/vfx/', '/kit/img/'))}
+WHERE = {k: v for k, v in WHERE.items() if v == 'snd2' or not k.startswith(('/kit/av/', '/kit/packs/', '/snd/', '/kit/vfx/', '/kit/img/'))}
 json.dump(WHERE, open(B + 'sk/app/where.json', 'w'), separators=(',', ':'))
 print(len(SZ), 'packs', sum(SZ.values()) // 10**6, 'MB'); print(sorted(((v // 1000, k) for k, v in SZ.items()), reverse=True)[:24]); print(sum(len(t['list']) for t in T.values()), sum(1 for t in T.values() for x in t['list'] if x[1]))

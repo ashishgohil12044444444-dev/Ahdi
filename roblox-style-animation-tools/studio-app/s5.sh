@@ -1,0 +1,2 @@
+export DPR=1.5 INIT="localStorage.setItem('stu_seen','1')"
+timeout 57 node at.mjs site d_ 360x737 'click=खुद बनाओ' calm 'click=जगह' wait=700 shot=50 'click=चीज़ें' wait=700 shot=50 'click=जानवर' wait=600 shot=50 'click=डायलॉग' wait=200 'click=नया डायलॉग' wait=300 shot=50 'fill=#sheet textarea|वाह! यह ऐप तो कमाल है।' 'click=ठीक है' wait=600 shot=50 'click=साउंड' wait=300 shot=50 'click=कैमरा' wait=400 shot=50 'eval=(APP.A.sel="leo",APP.A.panel="item",APP.A.tab.item="wear",APP.ui(),1)' wait=400 shot=50

@@ -1,0 +1,2 @@
+export DPR=1.5 INIT="localStorage.setItem('stu_seen','1');localStorage.setItem('stu_level','1')"
+timeout 58 node at.mjs site g_ 360x737 'click=तैयार फ़िल्में' wait=300 'click=हवेली का भूत' 'until=window.APP.A.playing==2' time=playing wait=2500 shot=50 'eval=JSON.stringify([APP.A.si,APP.A.t,APP.Q.level])' 'tap=180,360' wait=300 'click=बंद करो' wait=300 'eval=(APP.goScene(9),1)' wait=1500 shot=300 'eval=JSON.stringify(APP.A.film.scenes[9].says)'

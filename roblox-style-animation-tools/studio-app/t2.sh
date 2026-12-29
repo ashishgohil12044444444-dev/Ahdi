@@ -1,0 +1,4 @@
+# export through the screen: start, stop, half, go on
+export DPR=1 INIT="localStorage.setItem('stu_seen','1');localStorage.setItem('stu_level','2');localStorage.setItem('stu_fps','24');localStorage.setItem('stu_vq','240')"
+timeout 59 node at.mjs site i_ 360x737 'eval=(async()=>{const {film}=APP.tale("Leo पार्क में नाचता है।");film.scenes[0].d=5;await APP.open(film);const O=await __i("/studio/out.js");APP.videoPage()})()' wait=500 'eval=[...document.querySelectorAll("#sheet button")].filter(b=>/वीडियो बनाओ/.test(b.textContent)).pop().click()' 'until=/(6[2-9]|[789][0-9])%/.test(document.getElementById("sheet").textContent)' 'click=रोको' wait=1500 'eval=document.getElementById("sheet").textContent' shot=50 'eval=[...document.querySelectorAll("#sheet button")].find(b=>/उतना ही/.test(b.textContent))?.click()' 'until=window.LASTVIDEO' save=half.mp4 wait=300 shot=100
+ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames -of csv=p=0 half.mp4
