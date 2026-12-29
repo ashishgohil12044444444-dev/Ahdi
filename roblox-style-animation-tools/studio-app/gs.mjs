@@ -1,0 +1,2 @@
+// node gs.mjs "idea" out style [minutes] : pictures of every scene of the grown film
+import fs from 'fs'; const {grow} = await import('./tt/grow.mjs'), {tale} = await import('./tt/tale.mjs'); const [, , idea, out, st = 'mine', min = 0, sd = 0] = process.argv; const g = grow(idea, {tale, minutes: +min, seed: +sd}), {film} = tale(g.text); film.style = st; film.fade = 0; fs.writeFileSync(out + '.json', JSON.stringify(film.scenes.map((s, i) => ({label: String(i + 1), film, i, u: 1.5}))));
