@@ -46,11 +46,11 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        root = new FrameLayout(this); root.setBackgroundColor(Color.rgb(38, 43, 94)); setContentView(root); show();
+        root = new FrameLayout(this); root.setBackgroundColor(Color.rgb(4, 8, 33)); setContentView(root); show();
     }
 
     void show() {
-        web = new WebView(this); web.setBackgroundColor(Color.rgb(38, 43, 94)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        web = new WebView(this); web.setBackgroundColor(Color.rgb(4, 8, 33)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setTextZoom(100); s.setSupportZoom(false); s.setSupportMultipleWindows(false);
         web.addJavascriptInterface(new Bridge(), "AndroidApp"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         root.removeAllViews(); root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); web.loadUrl(START);
@@ -129,6 +129,8 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void turn(final String how) { runOnUiThread(new Runnable() { public void run() { setRequestedOrientation("land".equals(how) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); } }); }
         @JavascriptInterface public void speak(final String text, final String lang, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { say(text, lang, pitch, rate); } }); }
+        // the line as a sound for the film: VOICED(id, wav in base64) or VOICED(id, null)
+        @JavascriptInterface public void voice(final String id, final String text, final String lang, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { record(new String[]{id, text, lang, "" + pitch, "" + rate}); } }); }
         @JavascriptInterface public void hush() { runOnUiThread(new Runnable() { public void run() { waiting = null; try { if (tts != null) tts.stop(); } catch (Exception e) { } } }); }
     }
 
@@ -140,10 +142,34 @@ public class MainActivity extends Activity {
         } catch (Exception e) { }
     }
 
+    final java.util.LinkedHashMap<String, File> takes = new java.util.LinkedHashMap<String, File>(); final java.util.ArrayList<String[]> queue = new java.util.ArrayList<String[]>(); TextToSpeech maker; int makerState = 0;
+    void record(String[] j) {
+        try {
+            if (makerState == 0) {
+                makerState = 1; queue.add(j);
+                maker = new TextToSpeech(this, new TextToSpeech.OnInitListener() { public void onInit(final int st) { runOnUiThread(new Runnable() { public void run() {
+                    makerState = st == TextToSpeech.SUCCESS ? 2 : 3; if (makerState == 2) maker.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() { public void onStart(String u) { } public void onDone(String u) { voiced(u, true); } @SuppressWarnings("deprecation") public void onError(String u) { voiced(u, false); } });
+                    java.util.ArrayList<String[]> all = new java.util.ArrayList<String[]>(queue); queue.clear(); for (String[] q : all) record(q);
+                } }); } });
+                return;
+            }
+            if (makerState == 1) { queue.add(j); return; }
+            if (makerState == 3) { voiced(j[0], false); return; }
+            maker.setLanguage(j[2].startsWith("hi") ? new Locale("hi", "IN") : Locale.US); maker.setPitch(Float.parseFloat(j[3])); maker.setSpeechRate(Float.parseFloat(j[4]));
+            File f = File.createTempFile("say", ".wav", getCacheDir()); synchronized (takes) { takes.put(j[0], f); }
+            if (maker.synthesizeToFile(j[1], new Bundle(), f, j[0]) != TextToSpeech.SUCCESS) voiced(j[0], false);
+        } catch (Exception e) { voiced(j[0], false); }
+    }
+    void voiced(final String id, boolean ok) {
+        File f; synchronized (takes) { f = takes.remove(id); } String b = null;
+        if (f != null) { if (ok && f.length() > 100 && f.length() < 12000000) try { byte[] d = new byte[(int) f.length()]; InputStream in = new java.io.FileInputStream(f); int n = 0, k; while (n < d.length && (k = in.read(d, n, d.length - n)) > 0) n += k; in.close(); b = Base64.encodeToString(d, Base64.NO_WRAP); } catch (IOException e) { } f.delete(); }
+        final String js = "window.VOICED&&VOICED('" + id.replaceAll("[^A-Za-z0-9_-]", "") + "'," + (b == null ? "null" : "'" + b + "'") + ")"; runOnUiThread(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(js, null); } });
+    }
+
     @Override public void onBackPressed() {
         web.evaluateJavascript("(function(){try{return !!(window.BACK&&BACK())}catch(e){return false}})()", new ValueCallback<String>() { public void onReceiveValue(String v) { if (!"true".equals(v)) moveTaskToBack(true); } });
     }
     @Override protected void onPause() { super.onPause(); try { if (tts != null) tts.stop(); } catch (Exception e) { } if (web != null) web.onPause(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
-    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (web != null) { root.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
+    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (maker != null) maker.shutdown(); if (web != null) { root.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
 }
