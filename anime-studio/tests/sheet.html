@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#cfd6e6}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import * as H from '/engine/heroes.js';import * as R from '/engine/rig.js';import * as M from '/engine/moves.js';
+const q=new URLSearchParams(location.search),mode=q.get('m')||'cast',c=document.getElementById('c'),x=c.getContext('2d');
+const G=R.painter();const fc=H.canvas(H.FACE,H.FACE),fx=fc.getContext('2d');
+const views={};const view=(id,t)=>views[id+t]??=(()=>{const v=R.makeView(H.drawHero(H.PEOPLE.find(p=>p.id==id).spec,t));v.faceAfter=v.turn?3:2;return v})();
+const put=(id,act,t,X,Y,h,emo='calm',st={})=>{const p=M.pose(act,t),V=view(id,p.side?1:0),m=R.solve(V,p);R.skin(V,m,1,t);fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,460,460);fx.translate(230,230);H.drawFace(fx,V.spec,{emo,t,...st},V.turn);G.begin(500,500*1);const s=h/V.tall;G.draw(V,{s,x:250,y:470},{face:{c:fc,m:m.head,x:V.face.x,y:V.face.y,r:230}});x.drawImage(G.cv,X-250,Y-470)};
+if(mode=='cast'){c.width=1860;c.height=1000;H.PEOPLE.forEach((p,i)=>put(p.id,i<6?'stand':'talk',0.3,160+(i%6)*305,480+(i/6|0)*500,420,Object.keys(H.EMO)[i]))}
+if(mode=='moves'){c.width=1860;c.height=2000;x.font='20px sans-serif';M.moveNames.forEach((n,i)=>{const X=100+(i%8)*230,Y=360+(i/8|0)*390;put(q.get('id')||'leo',n,M.MOVES[n].d*(+q.get('k')||.42),X,Y,280,'calm');x.fillStyle='#223';x.fillText(n,X-30,Y+24)})}
+if(mode=='face'){c.width=1840;c.height=1400;Object.keys(H.EMO).forEach((e,i)=>{const id=['leo','yuki','dada','pari'][+q.get('w')||i%4];const V=view(id,0),m=R.solve(V,M.pose('stand',0));R.skin(V,m);fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,460,460);fx.translate(230,230);H.drawFace(fx,V.spec,{emo:e,t:.3,v:q.get('v')||'',open:.7},0);G.begin(460,460);const s=.95;G.draw(V,{s,x:230,y:V.foot*s-70},{face:{c:fc,m:m.head,x:V.face.x,y:V.face.y,r:230}});x.drawImage(G.cv,(i%4)*460,(i/4|0)*350);x.fillStyle='#223';x.font='24px sans-serif';x.fillText(e,(i%4)*460+10,(i/4|0)*350+30)})}
+document.title='ok'</script>
