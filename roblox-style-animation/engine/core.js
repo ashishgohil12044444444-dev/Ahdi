@@ -48,11 +48,12 @@ export const DAY = {
   storm:  {top: 0x10141f, mid: 0x273145, low: 0x414d63, stars: 0, hemi: [0xb4c4dc, 0x6a748c, 1.05], sun: [0xb9cbe6, .8], fog: [0x323d52, 7, 48]},
   inside: {top: 0x03060f, mid: 0x0c1a36, low: 0x1f3358, stars: 1, hemi: [0x9db4e0, 0x4a4058, .17], sun: [0xffffff, 0], fog: [0x1d2f50, 30, 90]},
   insideday: {top: 0x3f8fe8, mid: 0x8cc4f7, low: 0xd9efff, stars: 0, hemi: [0xfff4e6, 0xc4b09a, 2.1], sun: [0xffffff, 0], fog: [0xcfe6f8, 40, 130]}};
-const sky = new T.ShaderMaterial({side: T.BackSide, depthWrite: false, fog: false, uniforms: {a: {value: new T.Color()}, b: {value: new T.Color()}, c: {value: new T.Color()}, s: {value: 0}},
+export const SKYT = {value: null}, SKYC = {value: 0}; const sky = new T.ShaderMaterial({side: T.BackSide, depthWrite: false, fog: false, uniforms: {n: SKYT, tt: SKYC, cl: {value: 0}, sd: {value: new T.Vector3(.4, .6, .4)}, sc: {value: new T.Color(1, 1, 1)}, a: {value: new T.Color()}, b: {value: new T.Color()}, c: {value: new T.Color()}, s: {value: 0}},
   vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `uniform vec3 a,b,c;uniform float s;varying vec3 p;float h(vec3 q){return fract(sin(dot(q,vec3(12.9,78.2,37.7)))*43758.5);}
+  fragmentShader: `uniform vec3 a,b,c,sd,sc;uniform float s,cl,tt;uniform sampler2D n;varying vec3 p;float fb(vec2 q){return texture2D(n,q).r*.55+texture2D(n,q*2.3+.37).g*.28+texture2D(n,q*5.1+.71).r*.17;}float h(vec3 q){return fract(sin(dot(q,vec3(12.9,78.2,37.7)))*43758.5);}
 void main(){vec3 d=normalize(p);float y=clamp(d.y,0.,1.);vec3 k=mix(c,b,smoothstep(0.,.3,y));k=mix(k,a,smoothstep(.25,.9,y));
 vec3 q=d*46.,i=floor(q),f=fract(q)-.5;float r=h(i);vec3 o=vec3(h(i+1.),h(i+2.),h(i+3.))-.5;float st=step(.84,r)*smoothstep(.12+1.3*(r-.84),0.,length(f-o*.6));k+=s*st*vec3(.9,.95,1.)*smoothstep(.02,.2,y);
+if(cl>.01&&d.y>.01){vec2 w=d.xz/(d.y+.16)*.105+vec2(tt*.0011,tt*.0004);float e=fb(w),g=fb(w+normalize(sd.xz+.001)*.022),m=smoothstep(.50,.66,e)*smoothstep(.02,.16,d.y);vec2 z=vec2(w.x*.55+w.y*.25,w.y*2.6-w.x*.7);float ci=smoothstep(.46,.80,texture2D(n,z*.55+.2).r*.6+texture2D(n,z*1.7).g*.4)*.55*smoothstep(.04,.34,d.y);float lit=clamp(.62+(e-g)*5.5,0.,1.);vec3 wh=mix(mix(c,vec3(1.),.55),vec3(1.),.35)*mix(vec3(1.),sc,.35);vec3 cc=mix(mix(b,wh,.42)*.93,wh*1.04,lit);k=mix(k,mix(k,wh,.85),ci*cl);k=mix(k,cc,m*cl*.94);float sg=max(0.,dot(d,normalize(sd)));k+=sc*(pow(sg,220.)*.9+pow(sg,14.)*.10)*cl*(1.-s);}
 k+=(h(vec3(gl_FragCoord.xy,1.))-.5)/160.;gl_FragColor=vec4(k,1.);
 #include <colorspace_fragment>
 }`});
@@ -60,7 +61,7 @@ export const dome = new T.Mesh(new T.SphereGeometry(180, 40, 24), sky); dome.ren
 export const moon = new T.Group(); moon.add(new T.Mesh(new T.CircleGeometry(5.5, 40), new T.MeshBasicMaterial({color: 0xfff6dc, fog: false}))); { const g = glow(0xbfd2ff, 34, .6); g.position.z = -.5; moon.add(g) } S.add(moon);
 const mc = (c, a, b, k) => c.set(a).lerp(new T.Color(b), k);
 export const NOW = {a: 'night', b: 'night', k: 0};
-export const time = (a, b = a, k = 0) => { const A = DAY[a], B = DAY[b], u = sky.uniforms; Object.assign(NOW, {a, b, k}); mc(u.a.value, A.top, B.top, k); mc(u.b.value, A.mid, B.mid, k); mc(u.c.value, A.low, B.low, k); u.s.value = mx(A.stars, B.stars, k);
+export const time = (a, b = a, k = 0) => { const A = DAY[a], B = DAY[b], u = sky.uniforms; Object.assign(NOW, {a, b, k}); mc(u.a.value, A.top, B.top, k); mc(u.b.value, A.mid, B.mid, k); mc(u.c.value, A.low, B.low, k); u.s.value = mx(A.stars, B.stars, k); { const q = X => X.cl ?? (X.stars ? .10 : 1); u.cl.value = SKYT.value ? mx(q(A), q(B), k) : 0; mc(u.sc.value, A.sun[0], B.sun[0], k) }
   mc(hemi.color, A.hemi[0], B.hemi[0], k); mc(hemi.groundColor, A.hemi[1], B.hemi[1], k); hemi.intensity = mx(A.hemi[2], B.hemi[2], k); mc(sun.color, A.sun[0], B.sun[0], k); sun.intensity = mx(A.sun[1], B.sun[1], k); mc(S.fog.color, A.fog[0], B.fog[0], k); S.fog.near = mx(A.fog[1], B.fog[1], k); S.fog.far = mx(A.fog[2], B.fog[2], k); moon.visible = u.s.value > .4 };
 
 // ---- outdoor material: out(colour). Set COVER.value = 1 once and snow lies on every upward face
