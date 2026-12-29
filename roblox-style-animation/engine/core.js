@@ -10,7 +10,8 @@ export const ss = (t, a, b) => { const x = li(t, a, b); return x * x * (3 - 2 * 
 export const mx = (a, b, k) => a + (b - a) * k;
 export const lerp = (a, b, k) => a.map((v, i) => mx(v, b[i], k));
 export const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-export const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t };
+const half = c => { const h = document.createElement('canvas'); h.width = c.width >> 1; h.height = c.height >> 1; h.getContext('2d').drawImage(c, 0, 0, h.width, h.height); c.width = c.height = 1; return h };
+export const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(globalThis.LITE && w * h >= 262144 ? half(c) : c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t };
 export const S = new T.Scene();
 export const M = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .75, ...o});
 const mat = m => m && (m.isMaterial || Array.isArray(m)) ? m : M(m);

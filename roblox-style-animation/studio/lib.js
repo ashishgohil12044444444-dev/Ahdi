@@ -1,0 +1,147 @@
+// Everything the app can put into a film, with names in Hindi and English and the words a story uses for it.
+// id: [type, what, hindi, english, other names (regular expression, whole words)]
+const P = (kind, wear, main, hair, o = {}) => ({kind, wear, main, hair, ...o});
+export const PEOPLE = {
+  leo: ['leo', {}, 'लियो', 'Leo', 'leo|लियो|लिओ|hero|हीरो|मेन कैरेक्टर'],
+  mia2: ['person', P('teen', 'knit', 0xe8a03a, ['pigtails', '#3a2216'], {girl: 1, low: 0x3a4a7c}), 'मिया', 'Mia', 'mia|मिया|miya'],
+  maa: ['person', P('woman', 'knit', 0xb04a6a, ['bun', '#2a1812'], {low: 0x39404e, skin: '#d9a074'}), 'माँ', 'Mom', 'माँ|मां|मम्मी|मम्मा|अम्मी|अम्मा|maa|mummy|mommy|mumma|mom|mother|ammi'],
+  papa2: ['person', P('man', 'shirt', 0x4a7a8a, ['short', '#1c1410'], {low: 0x4a4438, beard: 'moustache', skin: '#d9a074'}), 'पापा', 'Dad', 'पापा|पिता|पिताजी|अब्बू|बाप|बाबूजी|papa|dad|daddy|father|abbu|pita'],
+  dada: ['person', P('old', 'knit', 0x8a7a5a, ['short', '#e6e4ea'], {glasses: 1, beard: 'moustache', brow: '#c8c4cc'}), 'दादाजी', 'Grandpa', 'दादा|दादाजी|नाना|नानाजी|बूढ़ा|बुढ़ा|बूढ़े|बुज़ुर्ग|बुजुर्ग|dada|dadaji|nana|grandpa|grandfather|old man|budha|buddha'],
+  dadi: ['person', P('woman', 'knit', 0x8a5aa8, ['bun', '#e4e2e8'], {glasses: 1, size: 1.56, brow: '#a8a4ae'}), 'दादी', 'Grandma', 'दादी|नानी|बुढ़िया|बूढ़ी|dadi|nani|grandma|grandmother|old woman|budhiya'],
+  chotu: ['person', P('kid', 'hoodie', 0x2f8f5a, ['short', '#2a1c14'], {num: 1}), 'छोटू', 'Chotu', 'छोटू|बच्चा|बच्चे|बेटा|छोटा भाई|chotu|bachcha|baccha|bacha|kid|child|son|beta|little boy'],
+  gudiya: ['person', P('kid', 'hoodie', 0xe070a0, ['pigtails', '#2a1812'], {girl: 1, num: 3}), 'गुड़िया', 'Gudiya', 'गुड़िया|बच्ची|बेटी|छोटी बहन|gudiya|bachchi|bachi|daughter|beti|little girl'],
+  ladka: ['person', P('boy', 'hoodie', 0x2f6fd0, ['mop', '#2a1c14'], {num: 10}), 'लड़का', 'Boy', 'लड़का|लड़के|भाई|ladka|ladke|boy|brother|bhai'],
+  ladki: ['person', P('teen', 'knit', 0x38a0a8, ['straight', '#1c1410'], {girl: 1, low: 0x3a4a7c}), 'लड़की', 'Girl', 'लड़की|बहन|दीदी|ladki|girl|sister|behen|didi'],
+  dost: ['person', P('teen', 'shirt', 0xe0902a, ['crop', '#1c1410'], {low: 0x38425e, skin: '#a87450'}), 'दोस्त', 'Friend', 'दोस्त|यार|मित्र|dost|friend|yaar|mitra'],
+  aadmi: ['person', P('man', 'shirt', 0x7a8a6a, ['swept', '#2a1c14']), 'आदमी', 'Man', 'आदमी|इंसान|aadmi|man|insaan|uncle|अंकल|चाचा|chacha'],
+  aurat: ['person', P('woman', 'shirt', 0xc86a4a, ['wavy', '#2a1812']), 'औरत', 'Woman', 'औरत|महिला|आंटी|aurat|woman|lady|aunty|auntie|चाची'],
+  villain: ['person', P('bigman', 'suit', 0x17181f, ['slick', '#0c0c10'], {beard: 'stubble', tie: 0xa01020, skin: '#d8b090'}), 'विलेन', 'Villain', 'विलेन|खलनायक|गुंडा|गुंडे|दुश्मन|villain|gunda|goon|enemy|dushman|bad guy'],
+  bully: ['person', P('teen', 'hoodie', 0x22242c, ['slick', '#17110e'], {num: 13, size: 1.74, skin: '#d8b090'}), 'बदमाश लड़का', 'Bully', 'बदमाश|badmash|bully|bullies'],
+  boss2: ['person', P('man', 'suit', 0x2a3350, ['quiff', '#1c1410'], {tie: 0xd8a828}), 'अमीर आदमी', 'Rich man', 'अमीर|सेठ|मालिक|बॉस|ameer|rich|seth|boss|malik'],
+  policewala: ['cast', 'police', 'पुलिसवाला', 'Policeman', 'पुलिस|पुलिसवाला|सिपाही|इंस्पेक्टर|police|policeman|inspector|cop'],
+  teacher2: ['person', P('woman', 'suit', 0x5a3a6a, ['bun', '#1c1410'], {glasses: 1}), 'टीचर', 'Teacher', 'टीचर|मैडम|शिक्षक|अध्यापक|teacher|madam|miss|sir|सर'],
+  khiladi: ['person', P('man', 'kit', 0xffffff, ['quiff', '#1c1410'], {team: 'white', num: 7, name: 'STAR'}), 'खिलाड़ी', 'Footballer', 'खिलाड़ी|फुटबॉलर|फ़ुटबॉलर|khiladi|player|footballer|striker'],
+  khiladi2: ['person', P('teen', 'kit', 0xffffff, ['mop', '#5a3a1c'], {team: 'por', num: 10, name: 'TEN'}), 'लाल खिलाड़ी', 'Red player', 'दूसरा खिलाड़ी|लाल खिलाड़ी|red player|opponent'],
+  goalie: ['person', P('man', 'kit', 0xffffff, ['short', '#1c1410'], {team: 'keepY', num: 1, name: 'KEEPER'}), 'गोलकीपर', 'Goalkeeper', 'गोलकीपर|कीपर|goalkeeper|keeper|goalie'],
+  gareeb: ['person', P('boy', 'shirt', 0x7a6a50, ['mop', '#1c1410'], {low: 0x4a4438, skin: '#a87450'}), 'ग़रीब लड़का', 'Poor boy', 'ग़रीब|गरीब|भिखारी|gareeb|garib|poor|beggar'],
+  noobb: ['game', {n: 'noob'}, 'नूब', 'Noob', 'noob|नूब'],
+  bacon: ['game', {n: 'bacon'}, 'बेकन', 'Bacon', 'bacon|बेकन'],
+  baller: ['game', {n: 'baller'}, 'बॉलर', 'Baller', 'baller|बॉलर'],
+  cat: ['me', {s: 'cat'}, 'मास्क्ड कैट', 'Masked Cat', 'masked cat|मास्क्ड कैट|मास्क कैट|racer|रेसर'],
+  kai: ['me', {s: null}, 'काई (पहला हीरो)', 'Kai (first hero)', 'kai|काई'],
+  kaib: ['me', {s: 'boss'}, 'काई सूट में', 'Kai in a suit', 'kai boss|काई बॉस'],
+  kaip: ['me', {s: 'poor'}, 'काई ग़रीब', 'Poor Kai', 'kai poor|काई गरीब'],
+  kaic: ['me', {s: 'clean'}, 'काई सफ़ाईवाला', 'Kai the cleaner', 'cleaner|सफ़ाईवाला|सफाईवाला'],
+  ...Object.fromEntries(`mia:मिया (छोटी):sis mia zoe:ज़ोई:zoe|ज़ोई lily:लिली:lily|लिली victor:विक्टर:victor|विक्टर doctor:डॉक्टर:doctor|डॉक्टर|डॉ|dr dad:डैड (पहलवान):strong dad chief:मैकेनिक:mechanic|मैकेनिक|chief blaze:ब्लेज़:blaze|ब्लेज़ viper:वाइपर:viper|वाइपर storm:स्टॉर्म:storm|स्टॉर्म felix:फ़ेलिक्स:felix|फेलिक्स ivy:आइवी:ivy|आइवी nora:नोरा:nora|नोरा sunny:सनी:sunny|सनी skye:स्काई:skye|स्काई rosie:रोज़ी:rosie|रोज़ी|रोजी violet:वायलेट:violet|वायलेट max:मैक्स:max|मैक्स finn:फ़िन:finn|फिन ruby:रूबी:ruby|रूबी amber:एम्बर:amber|एम्बर maya:माया:maya|माया jack:जैक:jack|जैक hana:हाना:hana|हाना angel:एंजल:angel|परी|फ़रिश्ता|एंजल toby:टोबी:toby|टोबी flynn:फ़्लिन (नीली आग):flynn|फ्लिन luna:लूना:luna|लूना raven:रेवन:raven|रेवन iris:आइरिस:iris|आइरिस poppy:पॉपी:poppy|पॉपी dan:डैन:dan|डैन coco:कोको:coco|कोको jay:जय:jay|जय tess:टेस:tess|टेस noah:नोआ:noah|नोआ mom:मॉम:mom2 papa:पापा (हरी शर्ट):papa green grandma:ग्रैंडमा:grandma2 grandpa:ग्रैंडपा:grandpa2 baby:नन्हा बच्चा:baby|शिशु|नन्हा teacher:टीचर 2:teacher two principal:प्रिंसिपल:principal|प्रिंसिपल|हेडमास्टर|headmaster boss:बॉस:big boss secretary:सेक्रेटरी:secretary|सेक्रेटरी nurse:नर्स:nurse|नर्स officer:लेडी पुलिस:lady police|लेडी पुलिस firefighter:फ़ायरमैन:firefighter|fireman|फायरमैन|फ़ायरमैन|दमकलकर्मी chef:शेफ़:chef|cook|शेफ़|शेफ|बावर्ची|रसोइया king:राजा:king|raja|राजा|महाराज|बादशाह queen:रानी:queen|rani|रानी|महारानी thief:चोर:thief|chor|चोर|डाकू|लुटेरा|robber guard_:गार्ड:guard|गार्ड|चौकीदार|watchman cowboy:काउबॉय:cowboy|काउबॉय scientist:वैज्ञानिक:scientist|वैज्ञानिक|साइंटिस्ट`.split(/ (?=[a-z_]+:)/).map(q => { const [id, hi, re] = q.split(':'); if (id == 'guard_') return ['guard', ['cast', ['guard', {hair: ['handle22', [0], '#17110e']}], hi, 'Guard', re]]; return [id, ['cast', id, hi, id[0].toUpperCase() + id.slice(1), re]] }))};
+// ---- creatures. mon = round monster in one piece, rig = with its own moves, doll = with joints
+const MON = `yeti:यति:yeti|यति|येति|हिममानव dragon:ड्रैगन:- dragon_fly:उड़ता ड्रैगन:- ghost:भूत:ghost|bhoot|bhut|भूत|प्रेत|आत्मा|चुड़ैल|chudail ghost_skull:खोपड़ी भूत:skull ghost demon:शैतान:demon|devil|shaitan|शैतान|दानव demon_flying:उड़ता शैतान:- bluedemon:नीला शैतान:- alien:एलियन:alien|एलियन alien2:एलियन 2:- orc:ऑर्क:orc|ऑर्क orc2:ऑर्क 2:- orc_skull:हड्डी वाला ऑर्क:- green:हरा राक्षस:monster|rakshas|राक्षस|दैत्य|दैत्याकार|मॉन्स्टर greenspiky:काँटेदार राक्षस:- pink:गुलाबी राक्षस:- wizard:जादूगर राक्षस:- ninja:निंजा:ninja|निंजा ninja2:निंजा 2:- dino:डायनासोर:dinosaur|dino|डायनासोर|डायनोसोर cat:बिल्ली:- dog:कुत्ता (गोल):- bunny:ख़रगोश:rabbit|bunny|khargosh|खरगोश|ख़रगोश chicken:मुर्गी:- frog:मेंढक:frog|mendak|मेंढक fish:मछली:- fish2:मछली 2:- birb:चिड़िया (गोल):- birb2:चिड़िया 2:- pigeon:कबूतर:pigeon|kabootar|कबूतर pigeon_blob:मोटा कबूतर:- mushroom:मशरूम राक्षस:- mushnub:मशरूम 2:- mushnub_evolved:बड़ा मशरूम:- cactoro:कैक्टस राक्षस:- cactoro2:कैक्टस 2:- monkroose:बंदर राक्षस:monkey|bandar|बंदर squidle:ऑक्टोपस:octopus|ऑक्टोपस hywirl:हवा का राक्षस:- glub:पानी का राक्षस:- glub_evolved:बड़ा पानी राक्षस:- goleling:पत्थर का राक्षस:golem|पत्थर का राक्षस goleling_evolved:बड़ा पत्थर राक्षस:- armabee:मधुमक्खी राक्षस:bee|मधुमक्खी armabee_evolved:बड़ी मधुमक्खी:- alpaking:अल्पाका:- alpaking_evolved:बड़ा अल्पाका:- tribal:कबीले का राक्षस:- tribal_flying:उड़ता कबीला:- yeti2:यति 2:-`.split(/ (?=[a-z][a-z_0-9]*:)/).map(q => { const [id, hi, re] = q.split(':'); return ['m_' + id, ['mon', id, hi, id.replace(/_/g, ' '), re == '-' ? '' : re]] });
+export const CREATURES = {
+  puppy: ['rig', {f: 'dog.glb', h: .62, k: 'puppy'}, 'कुत्ता', 'Dog', 'dog|kutta|कुत्ता|कुत्ते|puppy|पपी'],
+  bigdragon: ['rig', {k: 'dragon', h: 2.8}, 'बड़ा ड्रैगन', 'Dragon', 'dragon|ड्रैगन|अजगर'],
+  horror: ['rig', {k: 'rig', f: 'monster', h: 2.4}, 'डरावना लंबा राक्षस', 'Tall horror monster', 'horror|डरावना राक्षस|पिशाच|परछाई|साया|shadow'],
+  soldier: ['rig', {k: 'soldier', n: 'guy', h: 1.75}, 'फ़ौजी', 'Soldier', 'soldier|army|fauji|फ़ौजी|फौजी|सैनिक|जवान'],
+  officer2: ['rig', {k: 'soldier', n: 'officer', h: 1.78}, 'फ़ौजी अफ़सर', 'Army officer', 'army officer|अफ़सर|अफसर|कर्नल|मेजर|major'],
+  commando: ['rig', {k: 'soldier', n: 'commando', h: 1.8}, 'कमांडो', 'Commando', 'commando|कमांडो'],
+  tactical: ['rig', {k: 'soldier', n: 'tactical', h: 1.8}, 'टैक्टिकल फ़ौजी', 'Tactical soldier', 'tactical'],
+  buff: ['rig', {k: 'buff', h: 2.1}, 'पहलवान नूब', 'Buff noob', 'buff|पहलवान|bodybuilder|बॉडीबिल्डर'],
+  sahur: ['doll', {n: 'sahur', h: 1.6}, 'साहुर', 'Sahur', 'sahur|साहुर|tung tung'],
+  titan: ['titan', {h: 4.6}, 'टाइटन रोबोट', 'Titan robot', 'titan|टाइटन|giant robot|बड़ा रोबोट'],
+  robot2: ['robot', {}, 'रोबोट', 'Robot', 'robot|रोबोट'],
+  wolf: ['wolf', {}, 'भेड़िया', 'Wolf', 'wolf|bhediya|भेड़िया'],
+  icegiant: ['giant', {}, 'बर्फ़ का दानव', 'Ice giant', 'ice giant|giant|बर्फ़ का दानव|दानव'],
+  babydragon: ['cdragon', {baby: 1}, 'बच्चा ड्रैगन', 'Baby dragon', 'baby dragon|बच्चा ड्रैगन|छोटा ड्रैगन'],
+  reddragon: ['cdragon', {baby: 0}, 'लाल ड्रैगन', 'Red dragon', 'red dragon|लाल ड्रैगन'],
+  wizardb: ['one', {f: 'wizard', h: 1.7}, 'जादूगर', 'Wizard', 'wizard|magician|jadugar|जादूगर'],
+  samurai: ['one', {f: 'samurai', h: 1.8}, 'समुराई', 'Samurai', 'samurai|समुराई'],
+  sharkb: ['one', {f: 'shark', h: 1.5}, 'शार्क', 'Shark', 'shark|शार्क'],
+  pigb: ['one', {f: 'pig', h: .8}, 'सुअर', 'Pig', ''], wooden: ['one', {f: 'wooden', h: 1.7}, 'लकड़ी का पुतला', 'Wooden man', 'wooden man|पुतला|कठपुतली'], carrot: ['one', {f: 'carrot', h: 1.1}, 'गाजर आदमी', 'Carrot man', 'carrot man|गाजर आदमी'],
+  ...Object.fromEntries([0, 1, 2, 3, 4, 5].map(i => ['pet' + i, ['pet', i, 'पालतू ' + (i + 1), 'Pet ' + (i + 1), i ? '' : 'pet|पालतू']])), ...Object.fromEntries(MON),
+  ...Object.fromEntries(`horse|farm/horse|2.1||घोड़ा|Horse|horse|ghoda|घोड़ा|घोड़े
+cow|farm/cow|1.6||गाय|Cow|cow|gaay|gai|गाय
+sheep|farm/sheep|.95||भेड़|Sheep|sheep|भेड़|बकरी|goat|bakri
+pig|farm/pig|.8||सूअर|Pig|pig|सूअर|सुअर
+llama|farm/llama|1.7||लामा|Llama|llama
+zebra|farm/zebra|1.8||ज़ेब्रा|Zebra|zebra|ज़ेब्रा
+pug|farm/pug|.5||पग|Pug|pug
+catt|animals2/cat|.5|f4efe6 e08a3a 2a1a14|बिल्ली|Cat|cat|billi|बिल्ली
+dog2|animals2/dog|.75|8a5a34|देसी कुत्ता|Street dog|street dog
+wolf2|animals2/wolf|1.05|5a6070|जंगली भेड़िया|Wild wolf|wild wolf
+eagle|animals2/eagle|1.0|5a3a20 f6f2e8 f0b020 2a2018|बाज़|Eagle|eagle|baaz|बाज़|बाज|चील
+piranha|animals2/piranha|.5|e8b848 3a6a7a ffffff c03a2a|पिरान्हा|Piranha|piranha
+bird|animals/bird|.32|3a8ad8 f4e8d0|चिड़िया|Bird|bird|chidiya|चिड़िया|पक्षी
+chick|animals/chick|.3|ffd84a f08a20|चूज़ा|Chick|chick|hen|chicken|चूज़ा|मुर्गी|murgi
+fox|animals/red_fox|.75|e0702a fff4e6|लोमड़ी|Fox|fox|lomdi|लोमड़ी
+whale|animals/whale|2.4|2a5a9a dfe9f2|व्हेल|Whale|whale|व्हेल
+fishh|animals/fish|.4|f08030|मछली|Fish|fish|machhli|मछली
+zombie|k_graveyard/character-zombie|1.7||ज़ॉम्बी|Zombie|zombie|ज़ॉम्बी|जॉम्बी|जोम्बी
+skeleton|k_graveyard/character-skeleton|1.7||कंकाल|Skeleton|skeleton|kankal|कंकाल
+vampire|k_graveyard/character-vampire|1.75||वैम्पायर|Vampire|vampire|वैम्पायर|ड्रैकुला|dracula
+ghost2|k_graveyard/character-ghost|1.6||सफ़ेद भूत|White ghost|white ghost|सफ़ेद भूत
+keeper|k_graveyard/character-keeper|1.7||क़ब्र का चौकीदार|Grave keeper|keeper`.split('\n').map(q => { const [id, f, h, col, hi, en, ...re] = q.split('|'); return [id, ['rig', {k: 'rig', f: 'packs/' + f, h: +h, col: col ? col.split(' ').map(c => parseInt(c, 16)) : null, turn: {catt: -1, dog2: -1, wolf2: -1, chick: -1, fox: 2}[id], fly: /^(eagle|bird)$/.test(id) ? 1 : 0}, hi, en, re.join('|')]] })),
+  astro: ['parts', {n: 'k_space/astronautA', h: 1.7}, 'अंतरिक्ष यात्री', 'Astronaut', 'astronaut|अंतरिक्ष यात्री|एस्ट्रोनॉट'], astro2: ['parts', {n: 'k_space/astronautB', h: 1.7}, 'अंतरिक्ष यात्री 2', 'Astronaut 2', ''], alien3: ['parts', {n: 'k_space/alien', h: 1.5}, 'अंतरिक्ष का एलियन', 'Space alien', '']};
+// ---- cars whose wheels turn
+export const CARS = Object.fromEntries(`sedan:कार:car|gaadi|gadi|गाड़ी|कार|sedan sport:स्पोर्ट्स कार:sports car|स्पोर्ट्स कार|ferrari|फरारी|lamborghini suv:बड़ी गाड़ी:suv|scorpio|thar|थार pickup:पिकअप:pickup compact:छोटी कार:small car coupe:कूपे:coupe hatchback:हैचबैक:hatchback minivan:मिनी वैन:minivan|van|वैन offroad:जीप:jeep|जीप|offroad wagon:वैगन:wagon racer:रेस कार:race car|racing car|रेस कार`.split(/ (?=[a-z]+:)/).map(q => { const [id, hi, re] = q.split(':'); return ['car_' + id, ['car', id, hi, id[0].toUpperCase() + id.slice(1), re]] }));
+export const CAST = {...PEOPLE, ...CREATURES, ...CARS};
+// ---- places. pro = detailed, old = the first kit, new = light ones made for small phones. moods | words of a story
+export const PLACES = Object.fromEntries(`studio:new:स्टूडियो:Studio:day night:studio|स्टूडियो
+park:new:पार्क:Park:day evening night:park|garden|bagicha|पार्क|बगीचा|बाग़|बाग|गार्डन
+beach:new:समुद्र किनारा:Beach:day evening night:beach|sea|ocean|samundar|समुद्र|समंदर|बीच|किनारा|किनारे
+desert:new:रेगिस्तान:Desert:day evening night:desert|registan|रेगिस्तान|रेत
+snowy:new:बर्फ़ का मैदान:Snow:day night:snow field|बर्फ़ का मैदान|बर्फीला|बर्फ़ीला|हिमालय|himalaya
+space:new:अंतरिक्ष:Space:night:space|antariksh|अंतरिक्ष|चाँद पर|चांद पर|moon|ग्रह|planet
+graveyard:new:क़ब्रिस्तान:Graveyard:night evening:graveyard|cemetery|kabristan|कब्रिस्तान|क़ब्रिस्तान|श्मशान
+farm:new:खेत:Farm:day evening:farm|field|khet|खेत|गाँव|गांव|village|gaon
+lane:pro:गली:Lane:evening noon night:lane|gali|गली|मोहल्ला|मुहल्ला
+stadium:pro:स्टेडियम:Stadium:night noon gold:stadium|ground|maidan|match|स्टेडियम|मैदान|मैच|फ़ुटबॉल|फुटबॉल
+avenue:pro:शहर:City:day night red:city|shahar|shehar|शहर|सिटी|मुंबई|mumbai|दिल्ली|delhi|new york
+street:pro:सड़क:Street:day night:street|road|sadak|सड़क|रास्ता|रास्ते
+bedroom:pro:बेडरूम:Bedroom:day night:bedroom|kamra|room|बेडरूम|कमरा|कमरे
+kitchen:pro:रसोई:Kitchen:day night:kitchen|rasoi|रसोई|किचन|होटल|restaurant|रेस्टोरेंट|ढाबा
+lounge:pro:घर (बैठक):Home:day night:home|house|ghar|घर|बैठक|हॉल
+corridor:pro:स्कूल के अंदर:School corridor:day:school|स्कूल|विद्यालय|कॉलेज|college
+schoolyard:pro:स्कूल के बाहर:School yard:day:school gate|outside school|स्कूल के बाहर|स्कूल का मैदान
+wood:pro:जंगल:Forest:night:forest|jungle|woods|जंगल|वन
+stairs:pro:डरावना घर:Haunted house:dread warm:haunted|haveli|हवेली|डरावना घर|भूतिया|भूत बंगला
+hall:pro:मंच:Stage:stars dark:stage|show|मंच|स्टेज|अवार्ड|award
+ward:pro:अस्पताल:Hospital:day:hospital|aspatal|अस्पताल|हॉस्पिटल
+news:pro:न्यूज़ रूम:News room:day:news|न्यूज़|समाचार|खबर|ख़बर
+kidroom:pro:बच्चे का कमरा:Kid's room:warm dread:kid room|बच्चे का कमरा|बच्चों का कमरा
+porch:pro:घर का बरामदा:Porch:evening night:porch|बरामदा|दरवाज़े के बाहर|आँगन|आंगन
+flat:pro:छोटा फ़्लैट:Small flat:warm dread:flat|apartment|फ़्लैट|फ्लैट
+dressing:pro:ड्रेसिंग रूम:Dressing room:day:dressing room|locker room|ड्रेसिंग रूम
+alley:pro:रात की गली:Back alley:open closed:alley|पिछली गली|अँधेरी गली|अंधेरी गली
+oldschool:pro:पुराना स्कूल:Old school:night:old school|पुराना स्कूल
+klass:old:क्लासरूम:Classroom:day:class|classroom|क्लास|कक्षा|क्लासरूम
+office:old:ऑफ़िस:Office:day:office|ऑफ़िस|ऑफिस|दफ़्तर|दफ्तर
+cafe:old:कैंटीन:Canteen:day:cafe|canteen|कैंटीन|कैफ़े|कैफे
+lab:old:लैब:Lab:day:lab|laboratory|लैब|प्रयोगशाला
+expo:old:प्रदर्शनी हॉल:Expo hall:day:expo|exhibition|प्रदर्शनी
+hallo:old:महल का हॉल:Palace hall:day:palace|mahal|महल|दरबार
+estate:old:बंगला:Mansion:day:mansion|bungalow|bangla|बंगला|कोठी|हवेली के बाहर
+skyline:old:ऊँची बिल्डिंगें:Skyline:day:skyline|downtown|ऊँची बिल्डिंग
+clouds:old:बादलों पर:Clouds:day:clouds|sky|badal|बादल|बादलों|आसमान|आकाश|swarg|स्वर्ग
+islands:old:हवा में टापू:Sky islands:day:island|tapu|टापू|द्वीप
+cargarage:old:कार गैराज:Car garage:day:garage|गैराज|गेराज
+pitgarage:old:रेस गैराज:Pit garage:night:pit|रेस गैराज
+stadium2:old:रेस ट्रैक:Race track:night:race|track|रेस|ट्रैक|racing
+town:old:कार्टून शहर:Toon town:day:toon town|कार्टून शहर
+downtown:old:बाज़ार:Downtown:day:market|bazaar|bazar|बाज़ार|बाजार|दुकान|shop
+street2:old:मोहल्ला:Old street:day:mohalla
+winter:old:बर्फ़ीला गाँव:Winter village:day:winter|christmas|क्रिसमस|बर्फ़ीला गाँव
+medieval:old:पुराना राज्य:Kingdom:day:kingdom|castle|kila|राज्य|किला|क़िला|साम्राज्य
+arena:old:अखाड़ा:Arena:day:arena|akhada|अखाड़ा|brainrot
+camp:old:जंगल कैंप:Camp:night:camp|कैंप|टेंट|तंबू
+waiting:old:इंतज़ार कक्ष:Waiting room:day:waiting room
+highschool:old:हाई स्कूल:High school:day:high school|हाई स्कूल
+ward2:old:अस्पताल 2:Hospital 2:day:ward`.split('\n').map(q => { const [id, src, hi, en, m, re] = q.split(':'); return [id, {src, hi, en, moods: m.split(' '), re}] }));
+export const MOODS = {day: ['दिन', 'Day'], noon: ['दोपहर', 'Noon'], evening: ['शाम', 'Evening'], night: ['रात', 'Night'], gold: ['सूर्यास्त', 'Sunset'], dread: ['डरावनी रात', 'Scary night'], warm: ['गर्म रोशनी', 'Warm light'], open: ['दरवाज़ा खुला', 'Door open'], closed: ['दरवाज़ा बंद', 'Door closed'], dark: ['अँधेरा मंच', 'Dark stage'], stars: ['सितारे', 'Stars'], red: ['लाल रात', 'Red night']};
+// ---- actions by group, Hindi names
+export const ACT_HI = {idle: 'खड़ा रहना', proudstand: 'कमर पर हाथ', armscrossed: 'हाथ बाँधना', listen: 'सुनना', talk: 'बात करना', explain: 'समझाना', argue: 'बहस', whisper: 'कान में कहना', nod: 'हाँ कहना', no: 'ना कहना', shrug: 'पता नहीं', wave: 'हाथ हिलाना', bigwave: 'दोनों हाथ हिलाना', point: 'इशारा', callover: 'बुलाना', clap: 'ताली', cheer: 'जश्न', think: 'सोचना', facepalm: 'माथा पकड़ना', salute: 'सलामी', bow: 'झुकना', phone: 'फ़ोन पर', text: 'मैसेज लिखना', laugh: 'हँसना', giggle: 'खिलखिलाना', cry: 'रोना', sob: 'घुटनों पर रोना', sad: 'उदास', sigh: 'आह भरना', angry: 'ग़ुस्सा', stomp: 'पैर पटकना', scared: 'डरना', shock: 'चौंकना', shiver: 'काँपना', love: 'प्यार', hug: 'गले लगाना', sleepy: 'नींद आना', dizzy: 'चक्कर', sit: 'बैठना', sitdown: 'बैठ जाना', sitfloor: 'ज़मीन पर बैठना', kneel: 'घुटनों पर', oneknee: 'एक घुटने पर', sleep: 'सोना', pickup: 'उठाना', carry: 'लेकर खड़ा', push: 'धक्का देना', pull: 'खींचना', knock: 'दरवाज़ा खटखटाना', opendoor: 'दरवाज़ा खोलना', type: 'टाइप करना', drive: 'गाड़ी चलाना', eat: 'खाना', drink: 'पीना', write: 'लिखना', sweep: 'झाड़ू', jump: 'कूदना', hop: 'उछलना', dodge: 'बचना', fly: 'उड़ना', hover: 'हवा में रुकना', herolanding: 'हीरो लैंडिंग', climb: 'चढ़ना', crawl: 'रेंगना', swim: 'तैरना', guard: 'लड़ने को तैयार', punch: 'मुक्का', uppercut: 'अपरकट', kickhit: 'लात', block: 'रोकना', hit: 'चोट लगना', knockout: 'गिर जाना', getup: 'उठ खड़ा होना', sword: 'तलवार चलाना', cast: 'जादू', powerup: 'पावर अप', throw: 'फेंकना', catch: 'पकड़ना', kickball: 'फ़ुटबॉल शॉट', header: 'हेडर', bicycle: 'बाइसिकल किक', slide: 'स्लाइड', dive: 'गोलकीपर डाइव', armswide: 'बाँहें फैलाना', kneeslide: 'घुटनों पर जश्न', fistpump: 'मुट्ठी', dance: 'नाच', floss: 'फ़्लॉस', twist: 'ट्विस्ट', robot: 'रोबोट नाच', headbang: 'सिर हिलाना', moonwalk: 'मूनवॉक',
+  hop2: 'उछलते रहना', float: 'हवा में तैरना', spin: 'घूमना', shake: 'काँपना', attack: 'हमला', roar: 'दहाड़ना', bounce: 'उछलना', swing: 'झूलना', pop: 'अचानक आना', explode: 'फट जाना', walk: 'चलना', run: 'दौड़ना', sleep2: 'सोना', grow: 'बड़ा होना'};
+export const ACT_GROUPS = [['बात', 'Talk', 'idle talk explain listen argue whisper nod no shrug wave bigwave point callover clap cheer think facepalm salute bow phone text proudstand armscrossed'], ['भाव', 'Feelings', 'laugh giggle cry sob sad sigh angry stomp scared shock shiver love hug sleepy dizzy'], ['काम', 'Work', 'sit sitdown sitfloor kneel oneknee sleep pickup carry push pull knock opendoor type drive eat drink write sweep'], ['कूद-फाँद', 'Moves', 'jump hop dodge fly hover herolanding climb crawl swim'], ['लड़ाई', 'Fight', 'guard punch uppercut kickhit block hit knockout getup sword cast powerup'], ['फ़ुटबॉल', 'Football', 'kickball header bicycle slide dive throw catch armswide kneeslide fistpump'], ['नाच', 'Dance', 'dance floss twist robot headbang moonwalk']].map(([a, b, c]) => [a, b, c.split(' ')]);
+export const GAIT_HI = {auto: 'अपने आप', walk: 'चलना', stroll: 'टहलना', proud: 'अकड़कर', sad: 'उदास चाल', sneak: 'छिपकर', march: 'परेड', limp: 'लँगड़ाकर', jog: 'जॉगिंग', run: 'दौड़ना', sprint: 'तेज़ दौड़', scared: 'डरकर भागना'};
+export const FACE_HI = {'': ['अपने आप', 'Auto'], happy: ['ख़ुश', 'Happy'], joy: ['बहुत ख़ुश', 'Joy'], laugh: ['हँसी', 'Laugh'], smug: ['घमंड', 'Smug'], neutral: ['सादा', 'Neutral'], sad: ['उदास', 'Sad'], cry: ['रोना', 'Cry'], worried: ['चिंता', 'Worried'], shock: ['चौंकना', 'Shock'], angry: ['ग़ुस्सा', 'Angry'], tender: ['प्यार', 'Tender']};
+// what bodies without fifteen joints can do
+export const SIMPLE = {game: 'idle talk wave cheer dance jump sit laugh cry scared angry punch hit knockout fly float spin'.split(' '), me: 'idle talk wave cheer dance jump sit laugh cry scared angry punch hit knockout fly float spin'.split(' '), mon: 'idle hop2 float attack roar dance shake spin sad sleep2 knockout grow'.split(' '), pet: 'idle hop2 float attack dance shake spin sleep2'.split(' '), one: 'idle hop2 float attack talk dance shake spin knockout'.split(' '), parts: 'idle walk wave talk dance cheer float spin knockout'.split(' '), prop: 'idle bounce float spin shake swing pop explode grow'.split(' '), car: 'idle shake spin explode pop'.split(' '), titan: 'idle float attack talk shake'.split(' '), robot: 'idle talk wave float spin'.split(' '), wolf: 'idle run roar'.split(' '), giant: 'idle attack roar'.split(' '), cdragon: 'idle float roar'.split(' '), doll: 'idle walk wave talk dance attack'.split(' '), rig: null, glb: null};
+export const FX = {aura: ['पावर की चमक', 'Power aura'], redaura: ['लाल पावर', 'Red power'], goldaura: ['सुनहरी पावर', 'Gold power'], blast: ['धमाका', 'Blast'], redblast: ['आग का धमाका', 'Fire blast'], lightning: ['बिजली', 'Lightning'], eyes: ['चमकती आँखें', 'Glowing eyes'], tears: ['आँसू', 'Tears'], fire: ['आग', 'Fire'], smoke: ['धुआँ', 'Smoke'], hearts: ['दिल', 'Hearts'], stars: ['सितारे', 'Stars'], confetti: ['रंगीन काग़ज़', 'Confetti'], sparkle: ['जादुई चमक', 'Sparkle'], speed: ['तेज़ी की लकीरें', 'Speed lines'], shake: ['कैमरा हिले', 'Camera shake'], flash: ['सफ़ेद चमक', 'Flash'], dark: ['अँधेरा', 'Blackout'], motes: ['उड़ती धूल', 'Dust in light']};
+export const SOUNDS = {}; // filled by sound.js
