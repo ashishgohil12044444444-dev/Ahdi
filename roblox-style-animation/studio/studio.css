@@ -35,3 +35,4 @@ input[type=range]{accent-color:var(--hot);width:100%;min-height:34px}
 a.btn{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#fff;color:#1a1c3b;font-weight:700;text-decoration:none}@media (max-width:345px) and (orientation:portrait),(max-height:345px) and (orientation:landscape){#tools button{min-height:27px!important;font-size:10px}#tools svg{width:16px;height:16px}}
 
 .film i.ph{display:block;width:100%;aspect-ratio:16/9;border-radius:12px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}.chips.scroll button{flex:none;min-height:40px}.story{display:grid;gap:6px;background:#fff;border-radius:14px;padding:12px}.story b{font-size:17px;line-height:1.25}.story p{margin:0;color:#5b5e86;font-size:14px}.story .two{margin-top:4px}

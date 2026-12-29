@@ -76,3 +76,4 @@ export const av = async (n, o = {}) => { const d = await data(n), im = await img
   const own = Array.isArray(o.hair) || o.hair === 0 ? [] : d.a.map((_, i) => i).filter(i => !o.only || o.only.includes(i)), big = own.reduce((p, i) => d.a[i].b == 'head' && (p < 0 || d.a[i].P.length > d.a[p].P.length) ? i : p, -1);
   for (const i of own) a.wear(d, i, await hairTex(n, d.a[i].t, typeof o.hair == 'string' && i == big ? o.hair : null, o.hairLo), 0, 1, 1);
   for (const [src, list, col, dy, sc] of [Array.isArray(o.hair) ? o.hair : null, ...(o.more ?? [])].filter(Boolean)) { const e = await data(src); for (const i of [list].flat()) a.wear(e, i, await hairTex(src, e.a[i].t, col, o.hairLo), dy, sc) } return a };
+export {MOUTH, BROW, ALIAS, dot, line, data, img};
