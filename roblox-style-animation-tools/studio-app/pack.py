@@ -35,6 +35,7 @@ for p in sorted(glob.glob(B + 'build/roblox-things-pack-*/kit/packs/*.pak') + gl
     if not chars: T[g] = {'hi': G[g][0], 'cat': G[g][1], 'list': L}
 for p in glob.glob(B + 'build/*/kit/packs/furniture2.pak'):      # only for the older rooms, not offered as things
     write('k-furniture2', {f'/kit/packs/furniture2/{k}': v for k, v in pak(p).items()}); break
+for p in glob.glob(B + 'build/*/kit/packs/transport.pak'): write('k-transport', {f'/kit/packs/transport/{k}': v for k, v in pak(p).items() if k.startswith('trafficlight') or not k.endswith('.glb')}); break
 json.dump({'things': T, 'where': None, 'av': names}, open(B + 'sk/app/things.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 S = '/tmp/claude-0/s/918851586084/scratchpad/sk/app/snd/out/'; CORE = set(re.findall(r'(\w+)=\(', open(B + 'sk/app/snd/make.py').read().split('Y = dict(')[1].split('for n, (f, d)')[0])); FX = [f for f in sorted(os.listdir(S)) if not f.startswith('mus_')]; write('snd', {f'/snd/{f}': rd(S + f) for f in FX if f[:-4] in CORE}); write('snd2', {f'/snd/{f}': rd(S + f) for f in FX if f[:-4] not in CORE})
 for f in sorted(os.listdir(S)):

@@ -1,0 +1,2 @@
+export DPR=1 INIT="window.PKLOG=new Set();localStorage.setItem('stu_seen','1');localStorage.setItem('stu_lite','1')"
+timeout 59 node at.mjs site uu 320x640 "eval=(async()=>{const o={p:{},c:{}},film=(p,c)=>({v:1,cast:{a:{c}},scenes:[{id:'x',place:p,mood:'day',auto:1,it:{a:{k:[{t:0,x:0,z:0,r:0}]}},says:[],cam:[]}]});for(const c of Object.keys(APP.CAST).filter((k,i)=>i%2==$1)){const l=new Set();APP.M.drop('a');await APP.M.need(film('studio',c),()=>{});}return JSON.stringify(o)})()" > uses$1c.txt

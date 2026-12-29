@@ -1,0 +1,3 @@
+# which packets every place / character needs: part of 3
+export DPR=1 INIT="window.PKLOG=new Set();localStorage.setItem('stu_seen','1');localStorage.setItem('stu_lite','1')"
+timeout 59 node at.mjs site uu 320x640 "eval=(async()=>{const o={p:{},c:{}},film=(p,c)=>({v:1,cast:{a:{c}},scenes:[{id:'x',place:p,mood:'day',auto:1,it:{a:{k:[{t:0,x:0,z:0,r:0}]}},says:[],cam:[]}]});await APP.M.need(film('studio','noobb'),()=>{});const P=Object.keys(APP.PLACES).filter((k,i)=>i%3==$1);for(const p of P){PKLOG.clear();const f=film(p,'noobb');f.scenes[0].mood=APP.PLACES[p].moods[0];await APP.M.need(f,()=>{});o.p[p]=[...PKLOG];APP.M.forgetPlaces([])}return JSON.stringify(o)})()" > uses$1.txt
