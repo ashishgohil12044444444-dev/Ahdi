@@ -1,0 +1,149 @@
+package com.leo.studio3d;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.speech.tts.TextToSpeech;
+import android.util.Base64;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/** One window that shows the studio. Everything it needs lies inside the app; nothing is loaded from the internet. */
+public class MainActivity extends Activity {
+    static final String HOST = "appassets.androidplatform.net", START = "https://" + HOST + "/index.html";
+    WebView web; FrameLayout root; ValueCallback<Uri[]> picking;
+    OutputStream out; Uri saving, last; File savingFile; TextToSpeech tts; boolean ttsReady; String[] waiting;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        root = new FrameLayout(this); root.setBackgroundColor(Color.rgb(38, 43, 94)); setContentView(root); show();
+    }
+
+    void show() {
+        web = new WebView(this); web.setBackgroundColor(Color.rgb(38, 43, 94)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setTextZoom(100); s.setSupportZoom(false); s.setSupportMultipleWindows(false);
+        web.addJavascriptInterface(new Bridge(), "AndroidApp"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
+        root.removeAllViews(); root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); web.loadUrl(START);
+    }
+
+    static String mime(String p) {
+        if (p.endsWith(".html")) return "text/html"; if (p.endsWith(".json")) return "application/json"; if (p.endsWith(".webp")) return "image/webp"; return "application/octet-stream";
+    }
+
+    class Client extends WebViewClient {
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl(); if (u == null || !HOST.equals(u.getHost())) return null;
+            String p = u.getPath(); if (p == null || p.length() < 2) p = "/index.html"; p = p.substring(1); Map<String, String> h = new HashMap<String, String>(); h.put("Cache-Control", "no-store");
+            try { InputStream in = getAssets().open("www/" + p); return new WebResourceResponse(mime(p), "utf-8", 200, "OK", h, in); }
+            catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0])); }
+        }
+        @Override @SuppressWarnings("deprecation") public boolean shouldOverrideUrlLoading(WebView v, String url) {
+            Uri u = Uri.parse(url); if (HOST.equals(u.getHost())) return false;
+            if ("https".equals(u.getScheme())) try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException e) { }
+            return true;
+        }
+        // the picture part ran out of memory: films are saved, so the page simply starts again
+        public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { if (v == web) { root.removeAllViews(); v.destroy(); if (!isFinishing()) show(); } return true; }
+    }
+
+    class Chrome extends WebChromeClient {
+        @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+            if (picking != null) picking.onReceiveValue(null); picking = cb; String type = "*/*"; String[] a = p.getAcceptTypes(); if (a != null && a.length == 1 && a[0] != null && a[0].endsWith("/*")) type = a[0];
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType(type);
+            try { startActivityForResult(Intent.createChooser(i, null), 7); } catch (ActivityNotFoundException e) { picking = null; return false; }
+            return true;
+        }
+    }
+
+    @Override protected void onActivityResult(int q, int res, Intent d) {
+        super.onActivityResult(q, res, d);
+        if (q == 7 && picking != null) { Uri u = res == RESULT_OK && d != null ? d.getData() : null; picking.onReceiveValue(u == null ? null : new Uri[]{u}); picking = null; }
+    }
+
+    void toast(final String s) { runOnUiThread(new Runnable() { public void run() { android.widget.Toast.makeText(MainActivity.this, s, android.widget.Toast.LENGTH_LONG).show(); } }); }
+
+    /** What the page may ask the phone for. */
+    class Bridge {
+        // "" = go on, "ask" = the person was asked for permission, anything else = a fault
+        @JavascriptInterface public String begin(String name, String type) {
+            cancel();
+            try {
+                boolean video = type.startsWith("video/");
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues c = new ContentValues(); c.put("_display_name", name); c.put("mime_type", type); c.put("relative_path", (video ? "Movies" : "Download") + "/3D Studio"); c.put("is_pending", 1);
+                    saving = getContentResolver().insert(video ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : Uri.parse("content://media/external/downloads"), c); if (saving == null) return "no place"; out = getContentResolver().openOutputStream(saving);
+                } else {
+                    if (checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != PackageManager.PERMISSION_GRANTED) { runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 8); } }); return "ask"; }
+                    File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "3D Studio"); dir.mkdirs(); int dot = name.lastIndexOf('.'); String a = dot < 0 ? name : name.substring(0, dot), z = dot < 0 ? "" : name.substring(dot); File f = new File(dir, name); for (int i = 2; f.exists(); i++) f = new File(dir, a + "-" + i + z); savingFile = f; out = new FileOutputStream(f);
+                }
+                return out == null ? "no place" : "";
+            } catch (Exception e) { cancel(); return String.valueOf(e.getMessage()); }
+        }
+        @JavascriptInterface public boolean chunk(String s) { try { out.write(Base64.decode(s, Base64.DEFAULT)); return true; } catch (Exception e) { return false; } }
+        @JavascriptInterface public boolean end() {
+            try {
+                out.close(); out = null;
+                if (saving != null) { ContentValues c = new ContentValues(); c.put("is_pending", 0); getContentResolver().update(saving, c, null, null); last = saving; saving = null; }
+                else if (savingFile != null) { last = null; final Object lock = new Object(); synchronized (lock) { MediaScannerConnection.scanFile(MainActivity.this, new String[]{savingFile.getPath()}, null, new MediaScannerConnection.OnScanCompletedListener() { public void onScanCompleted(String p, Uri u) { synchronized (lock) { last = u; lock.notifyAll(); } } }); lock.wait(4000); } savingFile = null; }
+                return true;
+            } catch (Exception e) { cancel(); return false; }
+        }
+        @JavascriptInterface public void cancel() {
+            try { if (out != null) out.close(); } catch (Exception e) { } out = null;
+            try { if (saving != null) getContentResolver().delete(saving, null, null); } catch (Exception e) { } saving = null;
+            if (savingFile != null) savingFile.delete(); savingFile = null;
+        }
+        @JavascriptInterface public void share(final String type) {
+            final Uri u = last; if (u == null) return;
+            runOnUiThread(new Runnable() { public void run() { Intent i = new Intent(Intent.ACTION_SEND); i.setType(type); i.putExtra(Intent.EXTRA_STREAM, u); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); i.setClipData(android.content.ClipData.newRawUri("", u)); try { startActivity(Intent.createChooser(i, null)); } catch (ActivityNotFoundException e) { } } });
+        }
+        @JavascriptInterface public void turn(final String how) { runOnUiThread(new Runnable() { public void run() { setRequestedOrientation("land".equals(how) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); } }); }
+        @JavascriptInterface public void speak(final String text, final String lang, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { say(text, lang, pitch, rate); } }); }
+        @JavascriptInterface public void hush() { runOnUiThread(new Runnable() { public void run() { waiting = null; try { if (tts != null) tts.stop(); } catch (Exception e) { } } }); }
+    }
+
+    void say(final String text, final String lang, final float pitch, final float rate) {
+        try {
+            if (tts == null) { waiting = new String[]{text, lang, "" + pitch, "" + rate}; tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { public void onInit(final int st) { runOnUiThread(new Runnable() { public void run() { ttsReady = st == TextToSpeech.SUCCESS; String[] w = waiting; waiting = null; if (ttsReady && w != null) say(w[0], w[1], Float.parseFloat(w[2]), Float.parseFloat(w[3])); } }); } }); return; }
+            if (!ttsReady) { waiting = new String[]{text, lang, "" + pitch, "" + rate}; return; }
+            tts.setLanguage(lang.startsWith("hi") ? new Locale("hi", "IN") : Locale.US); tts.setPitch(pitch); tts.setSpeechRate(rate); tts.speak(text, TextToSpeech.QUEUE_ADD, null, "s");
+        } catch (Exception e) { }
+    }
+
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("(function(){try{return !!(window.BACK&&BACK())}catch(e){return false}})()", new ValueCallback<String>() { public void onReceiveValue(String v) { if (!"true".equals(v)) moveTaskToBack(true); } });
+    }
+    @Override protected void onPause() { super.onPause(); try { if (tts != null) tts.stop(); } catch (Exception e) { } if (web != null) web.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (web != null) { root.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
+}
