@@ -36,6 +36,8 @@ export const pool = (c, s, o = .45) => { const m = new T.Mesh(new T.PlaneGeometr
 // ---- lights: one sky light, one sun/moon with shadows, four lamps a shot may place with light(i,...)
 export const hemi = new T.HemisphereLight(0xffffff, 0x888888, 1), sun = new T.DirectionalLight(0xffffff, 1);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 4; S.add(hemi, sun, sun.target);
+// a light from behind that draws the edge of people; off unless a shot sets it
+export const rim = new T.DirectionalLight(0xffffff, 0); S.add(rim, rim.target);
 export const LAMPS = [0, 1, 2, 3].map(() => { const l = new T.PointLight(0xffb868, 0, 14, 1.5); S.add(l); return l });
 export const light = (i, x, y, z, k, c = 0xffb868) => { const l = LAMPS[i]; l.position.set(x, y, z); l.intensity = k; l.color.set(c) };
 

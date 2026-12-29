@@ -1,0 +1,1 @@
+. ./drv.sh; DPR=.6 INIT="$V" timeout 90 node at.mjs site n1_ 390x844 wait=1500 "b=शुरू करो" wait=900 "b=नई फ़िल्म" wait=600 "b=कहानी लिखो" wait=500 "fill=#sheet textarea|लियो को जादुई तलवार मिलती है" wait=6000 shot "b=वीडियो बनाओ" wait=1500 shot "b=पहले फ़िल्म चलाकर देखो" wait=11000 "$(prog 22)" shot > n1.log 2>&1
