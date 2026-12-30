@@ -380,6 +380,7 @@ kidsroom:deep:बच्चे का नया कमरा:Child's room:day eve
 parentsroom:deep:मम्मी-पापा का कमरा:Parents' room:day evening night:parents room|मम्मी का कमरा|पापा का कमरा
 grandmaroom:deep:दादी का कमरा:Grandma's room:day evening night:grandma room|दादी का कमरा|दादा का कमरा|नानी का कमरा
 mayorroom:deep:मेयर का कमरा:Mayor's office:day evening night:mayor|मेयर|मुखिया
+obbyworld:land:ऑबी टावर (गेम):Obby tower:day evening night:obby tower|ऑबी टावर|टावर
 homes:land:घरों वाली गली:Street of homes:day evening night:घरों की गली|neighbourhood
 shoprow:land:दुकानों वाली सड़क:Shop street:day evening night:दुकानें|shop street
 cityroad:land:चौराहा:Town crossing:day evening night:town crossing|चौराहे
