@@ -4,7 +4,7 @@
 //   far: hills|mountains|snow|desert|sea|town|'' , town: street|square|'' , path: 1, flowers: 0..1, items: [[thing, x, z, turn, '#colour', text or number]], at: {spot: [x, z, turn, seat height, y]}, crowd}
 const {sin, cos, abs, min, max, hypot} = Math;
 // how far inside the water a point is (metres, below 0 = on land)
-export const wetOf = q => { const z0 = q.wz ?? -3.2, w = q.ww ?? {river: 6, stream: 2.0, waterfall: 5}[q.water] ?? 5; if (!q.water) return () => -9; if (q.water == 'sea') return (x, z) => z0 - z + .5 * sin(x * .35) + .22 * sin(x * .9 + 1); if (q.water == 'lake') return (x, z) => { const a = x / (q.ww ?? 17), b = (z - z0 + (q.ld ?? 10)) / (q.ld ?? 10); return (1 - hypot(a, b)) * min(q.ww ?? 17, q.ld ?? 10) + .35 * sin(x * .8) + .2 * sin(x * 1.9 + z) }; return (x, z) => { const c = z0 - w / 2 + mid(x); return w / 2 - abs(z - c) + .16 * sin(x * 1.7) + .10 * sin(x * 3.9 + z) } };
+export const wetOf = q => { const z0 = q.wz ?? -3.2, w = q.ww ?? {river: 6, stream: 2.0, waterfall: 5}[q.water] ?? 5; if (!q.water) return () => -9; const ox = q.ox ?? 0; if (q.water == 'sea') return (x0, z, x = x0 + ox) => z0 - z + .5 * sin(x * .35) + .22 * sin(x * .9 + 1); if (q.water == 'lake') return (x, z) => { const a = x / (q.ww ?? 17), b = (z - z0 + (q.ld ?? 10)) / (q.ld ?? 10); return (1 - hypot(a, b)) * min(q.ww ?? 17, q.ld ?? 10) + .35 * sin(x * .8) + .2 * sin(x * 1.9 + z) }; return (x0, z) => { const x = x0 + ox, c = z0 - w / 2 + mid(x); return w / 2 - abs(z - c) + .16 * sin(x * 1.7) + .10 * sin(x * 3.9 + z) } };
 export const mid = x => -.9 * (1 - cos(x * .16)) + .35 * sin(x * .31);
 const P = (o) => ({land: 1, size: [16, 9], ...o});
 export const LANDS = {
