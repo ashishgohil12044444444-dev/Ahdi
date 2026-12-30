@@ -1,5 +1,5 @@
 // Film -> MP4, picture by picture on the phone itself. Finished pieces are kept in the browser: after a crash it goes on where it stopped.
-import {T, S, cam, fx, stage, times, letters, vignette, LOOKS, gradeOf, lens, shock, opt, relight, need, touch, forgetPlaces} from '/studio/maker.js'; import {mix, audio, cues} from '/studio/sound.js'; import {Muxer, StreamTarget} from '/lib/mp4-muxer.js';
+import {T, S, cam, fx, stage, times, letters, vignette, LOOKS, gradeOf, lens, shock, opt, relight, need, touch, forgetPlaces} from '/studio/maker.js'; import {sun} from '/engine/core.js'; import {mix, audio, cues} from '/studio/sound.js'; import {Muxer, StreamTarget} from '/lib/mp4-muxer.js';
 export const SIZE = {720: ['मीडियम', 'Medium', 6e6], 1080: ['हाई', 'High', 12e6], 2160: ['4K', '4K', 26e6]}; const nap = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r() }; c.port2.postMessage(0) });
 export const rate = (q, len, fps = 30) => Math.round((SIZE[q]?.[2] ?? 8e6) * (len > 1500 ? .42 : len > 600 ? .55 : len > 240 ? .75 : 1) * (fps > 30 ? 1.4 : fps < 30 ? .9 : 1)), bytes = (q, len, fps) => (rate(q, len, fps) + 128e3) / 8 * len;
 // where the finished video goes: writes come in order, only the first kilobytes are written again at the end

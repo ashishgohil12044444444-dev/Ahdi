@@ -380,6 +380,16 @@ kidsroom:deep:बच्चे का नया कमरा:Child's room:day eve
 parentsroom:deep:मम्मी-पापा का कमरा:Parents' room:day evening night:parents room|मम्मी का कमरा|पापा का कमरा
 grandmaroom:deep:दादी का कमरा:Grandma's room:day evening night:grandma room|दादी का कमरा|दादा का कमरा|नानी का कमरा
 mayorroom:deep:मेयर का कमरा:Mayor's office:day evening night:mayor|मेयर|मुखिया
+homes:land:घरों वाली गली:Street of homes:day evening night:घरों की गली|neighbourhood
+shoprow:land:दुकानों वाली सड़क:Shop street:day evening night:दुकानें|shop street
+cityroad:land:चौराहा:Town crossing:day evening night:town crossing|चौराहे
+hospitalfront:land:अस्पताल (बाहर):Hospital (outside):day evening night:अस्पताल के बाहर|outside the hospital
+policefront:land:थाना (बाहर):Police (outside):day evening night:थाने के बाहर|outside the police
+market:land:बाज़ार:Open market:day evening night:बाज़ार|market|bazaar
+graveyardx:land:बड़ा क़ब्रिस्तान:Old graveyard:day evening night:old graveyard
+flowerfield:land:फूलों का मैदान:Flower field:day evening night:flower field|फूलों के मैदान
+meadow:land:हरा मैदान:Meadow:day evening night:meadow|मैदान
+riverwild:land:नदी का मोड़:Wild river:day evening night:wild river|नदी के मोड़
 riverbank:land:नदी का नया किनारा:River bank:day evening night:river bank|नदी के किनारे|नदी किनारे
 riverbridge:land:नदी पर पुल:River bridge:day evening night:river bridge|नदी का पुल|पुल पर
 waterfallpool:land:बड़ा झरना:Big waterfall:day evening night:big waterfall|बड़ा झरना

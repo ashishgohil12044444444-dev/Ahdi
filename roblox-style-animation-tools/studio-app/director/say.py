@@ -14,11 +14,14 @@ def who(k):
     if 'girl' in w: return 'hf_beta',1.02,1.14
     if re.search('boy|kid|baby|teen|child',w): return 'hf_alpha',1.04,1.10
     return 'hm_psi',1.0,.97
+EN={'hf_beta':('af_bella',1.0),'hm_omega':('bm_george',.9),'hf_alpha':('af_heart',1.0),'hm_psi':('am_michael',1.0),'boy':('am_puck',1.10)}
 n=0
 for i,s in enumerate(F['scenes']):
     for j,q in enumerate(s['says']):
         v,sp,p=who(q.get('off') or q['who']) if (q.get('off') or q['who'])!='N' else ('hf_alpha',1.0,1.10)
-        x,r=K.create(q.get('hi') or q['x'],voice=v,speed=sp/p,lang='hi'); a=np.abs(x)>.01; x=x[max(0,a.argmax()-600):len(x)-max(0,a[::-1].argmax()-1800)]; m=int(len(x)/p); x=np.interp(np.linspace(0,len(x)-1,m),np.arange(len(x)),x); x=x/np.abs(x).max()*.86
+        w_=(q.get('off') or q['who']); L_='hi' if any('\u0900'<=c<='\u097f' for c in q['x']) else 'en-us'
+        if L_!='hi': v,p=EN['boy'] if w_!='N' and (F['cast'].get(w_,{}).get('c')=='leo') else ('af_heart',.97) if w_=='N' else (EN[v][0],p)
+        x,r=K.create(q['x'],voice=v,speed=sp/p,lang=L_); a=np.abs(x)>.01; x=x[max(0,a.argmax()-600):len(x)-max(0,a[::-1].argmax()-1800)]; m=int(len(x)/p); x=np.interp(np.linspace(0,len(x)-1,m),np.arange(len(x)),x); x=x/np.abs(x).max()*.86
         id=f'v{i}_{j}'; sf.write(f'{out}/{id}.wav',x.astype('float32'),r); q['file']=id; q['d']=round(len(x)/r,2); n+=1
     t=.22
     for q in s['says']: q['t']=round(t,2); t+=q['d']+.14

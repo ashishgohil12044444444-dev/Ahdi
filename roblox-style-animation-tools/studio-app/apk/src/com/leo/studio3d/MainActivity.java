@@ -40,6 +40,10 @@ import java.util.Map;
 /** One window that shows the studio. Everything it needs lies inside the app; nothing is loaded from the internet. */
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", START = "https://" + HOST + "/index.html";
+    static volatile boolean rendering, auto; static MainActivity me;
+    /** A page that goes on drawing while the window is not seen, but only while a video is being made. */
+    static class Page extends WebView { Page(android.content.Context c) { super(c); } @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(rendering ? android.view.View.VISIBLE : v); } }
+    void keep(boolean on, String text) { try { Intent i = new Intent(this, RenderService.class); if (on) { i.putExtra("t", text); if (android.os.Build.VERSION.SDK_INT >= 26) android.content.Context.class.getMethod("startForegroundService", Intent.class).invoke(this, i); else startService(i); } else stopService(i); } catch (Exception e) { android.util.Log.w("studio", e); } }
     WebView web; FrameLayout root; ValueCallback<Uri[]> picking;
     OutputStream out; Uri saving, last; File savingFile; TextToSpeech tts; boolean ttsReady; String[] waiting;
 
@@ -50,7 +54,7 @@ public class MainActivity extends Activity {
     }
 
     void show() {
-        web = new WebView(this); web.setBackgroundColor(Color.rgb(4, 8, 33)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        me = this; web = new Page(this); web.setBackgroundColor(Color.rgb(4, 8, 33)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setTextZoom(100); s.setSupportZoom(false); s.setSupportMultipleWindows(false);
         web.addJavascriptInterface(new Bridge(), "AndroidApp"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         root.removeAllViews(); root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); web.loadUrl(START);
@@ -118,6 +122,10 @@ public class MainActivity extends Activity {
                 return true;
             } catch (Exception e) { cancel(); return false; }
         }
+        @JavascriptInterface public void render(final boolean on, final String text) { final boolean was = rendering; rendering = on; runOnUiThread(new Runnable() { public void run() { if (on || was) keep(on, text); } }); }
+        @JavascriptInterface public void autoRender(boolean on) { auto = on; }
+        @JavascriptInterface public void ready(final String text) { RenderService.done(MainActivity.this, text); }
+        @JavascriptInterface public void askNotify() { if (android.os.Build.VERSION.SDK_INT >= 33) runOnUiThread(new Runnable() { public void run() { try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77); } catch (Exception e) { } } }); }
         @JavascriptInterface public void cancel() {
             try { if (out != null) out.close(); } catch (Exception e) { } out = null;
             try { if (saving != null) getContentResolver().delete(saving, null, null); } catch (Exception e) { } saving = null;
@@ -172,7 +180,7 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed() {
         web.evaluateJavascript("(function(){try{return !!(window.BACK&&BACK())}catch(e){return false}})()", new ValueCallback<String>() { public void onReceiveValue(String v) { if (!"true".equals(v)) moveTaskToBack(true); } });
     }
-    @Override protected void onPause() { super.onPause(); try { if (tts != null) tts.stop(); } catch (Exception e) { } if (web != null) web.onPause(); }
+    @Override protected void onPause() { super.onPause(); try { if (tts != null) tts.stop(); } catch (Exception e) { } if (web == null) return; if (auto && !rendering) { rendering = true; keep(true, "\u0935\u0940\u0921\u093f\u092f\u094b \u092c\u0928 \u0930\u0939\u093e \u0939\u0948"); web.evaluateJavascript("window.LEAVE&&LEAVE()", null); } if (!rendering) web.onPause(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (maker != null) maker.shutdown(); if (web != null) { root.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
 }
