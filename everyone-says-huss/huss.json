@@ -1,0 +1,130 @@
+{
+"m1": {
+"who": "cop",
+"t": 3.324,
+"n": 3,
+"gap": 0.19,
+"tr": "How are you?",
+"end": 4.044
+},
+"m2": {
+"who": "gran",
+"t": 4.144,
+"n": 3,
+"gap": 0.19,
+"tr": "My knee hurts.",
+"end": 4.864
+},
+"m3": {
+"who": "all",
+"t": 4.964,
+"n": 3,
+"gap": 0.19,
+"tr": "Nice weather!",
+"end": 5.784
+},
+"b": {
+"who": "doc",
+"t": 16.142,
+"n": 1,
+"gap": 0.19,
+"tr": "Can't he talk?",
+"end": 17.282
+},
+"c": {
+"who": "mom",
+"t": 19.033,
+"n": 6,
+"gap": 0.19,
+"tr": "Eat your cabbage!",
+"end": 20.393
+},
+"d": {
+"who": "class",
+"t": 26.361,
+"n": 1,
+"gap": 0.19,
+"tr": "Can't he talk?",
+"end": 27.271
+},
+"dog": {
+"who": "dog",
+"t": 28.478,
+"n": 1,
+"gap": 0.19,
+"tr": "Can't he talk?",
+"end": 29.188
+},
+"e": {
+"who": "leo",
+"t": 33.018,
+"n": 2,
+"gap": 0.24,
+"tr": "Your face looks like a potato!",
+"end": 34.448
+},
+"f": {
+"who": "mom",
+"t": 41.918,
+"n": 4,
+"gap": 0.46,
+"tr": "? ? ?",
+"end": 44.228
+},
+"h1": {
+"who": "mom",
+"t": 74.095,
+"n": 4,
+"gap": 0.44,
+"tr": "We love you so much.",
+"end": 76.395
+},
+"h2": {
+"who": "leo",
+"t": 76.495,
+"n": 4,
+"gap": 0.4,
+"tr": "I love you too.",
+"end": 79.045
+},
+"i": {
+"who": "leo",
+"t": 81.73,
+"n": 1,
+"gap": 0.19,
+"tr": "...",
+"end": 82.87
+},
+"j1": {
+"who": "leo",
+"t": 89.539,
+"n": 3,
+"gap": 0.22,
+"tr": "One burger, please!",
+"end": 91.139
+},
+"j2": {
+"who": "all",
+"t": 91.239,
+"n": 3,
+"gap": 0.22,
+"tr": "Me too!",
+"end": 92.849
+},
+"z1": {
+"who": "leo",
+"t": 97.475,
+"n": 3,
+"gap": 0.19,
+"tr": "",
+"end": 98.225
+},
+"z2": {
+"who": "all",
+"t": 98.325,
+"n": 3,
+"gap": 0.19,
+"tr": "",
+"end": 99.845
+}
+}
