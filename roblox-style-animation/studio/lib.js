@@ -371,7 +371,29 @@ snowy:new:बर्फ़ का मैदान:Snow:day night:snow field|ब�
 space:new:अंतरिक्ष:Space:night:space|antariksh|अंतरिक्ष|चाँद पर|चांद पर|moon
 graveyard:new:क़ब्रिस्तान:Graveyard:night evening:graveyard|cemetery|kabristan|कब्रिस्तान|क़ब्रिस्तान|श्मशान
 farm:new:खेत:Farm:day evening:farm|field|khet|खेत
-lane:pro:गली:Lane:evening noon night:lane|gali|गली|मोहल्ला|मुहल्ला
+townstreet:land:टाउन की गली:Town street:day evening night:town|टाउन|कस्बा|क़स्बा|lane|gali|गली|मोहल्ला|मुहल्ला|alley|पिछली गली|अँधेरी गली|अंधेरी गली
+townsquare:land:टाउन का चौक:Town square:day evening night:town square|चौक|fountain|फव्वारा|फ़व्वारा
+myhome:land:मेरा घर (बाहर):My home (outside):day evening night:घर के बाहर|outside the house|outside my home|front yard
+homehall:deep:हमारे घर का हॉल:Home hall:day evening night:drawing room|घर का हॉल|हॉल
+homekitchen:deep:हमारे घर की रसोई:Home kitchen:day evening night:home kitchen|घर की रसोई
+kidsroom:deep:बच्चे का नया कमरा:Child's room:day evening night:my room|मेरा कमरा|मेरे कमरे
+parentsroom:deep:मम्मी-पापा का कमरा:Parents' room:day evening night:parents room|मम्मी का कमरा|पापा का कमरा
+grandmaroom:deep:दादी का कमरा:Grandma's room:day evening night:grandma room|दादी का कमरा|दादा का कमरा|नानी का कमरा
+mayorroom:deep:मेयर का कमरा:Mayor's office:day evening night:mayor|मेयर|मुखिया
+riverbank:land:नदी का नया किनारा:River bank:day evening night:river bank|नदी के किनारे|नदी किनारे
+riverbridge:land:नदी पर पुल:River bridge:day evening night:river bridge|नदी का पुल|पुल पर
+waterfallpool:land:बड़ा झरना:Big waterfall:day evening night:big waterfall|बड़ा झरना
+lakeside:land:झील का किनारा:Lake side:day evening night:lakeside|झील के किनारे
+seabeach:land:समुद्र का नया किनारा:Sea beach:day evening night:sea beach|sandy beach
+forestcamp:land:घना जंगल:Deep forest:day evening night:deep forest|घने जंगल|घना जंगल
+mountainpath:land:पहाड़ का रास्ता:Mountain path:day evening night:mountain path|पहाड़ी रास्ता
+desertland:land:बड़ा रेगिस्तान:Great desert:day evening night:great desert
+snowland:land:बर्फ़ वाला जंगल:Snow forest:day evening night:snow forest|बर्फ़ीला जंगल
+farmland:land:फ़ार्म:Farm (barn):day evening night:barn|फ़ार्म
+poorhut:land:ग़रीब का घर (बाहर):Poor hut:day evening night:hut|झोपड़ी|झोंपड़ी
+playpark:land:बच्चों का पार्क:Play park:day evening night:play park|झूला|झूले
+schoolgate:land:स्कूल के बाहर:School gate:day evening night:school gate|स्कूल के बाहर|स्कूल का गेट
+hilltop:land:पहाड़ी की चोटी:Hill top:day evening night:hill top|पहाड़ी पर|टीले पर
 stadium:pro:स्टेडियम:Stadium:night noon gold:stadium|स्टेडियम
 avenue:pro:शहर:City:day night red:city|shahar|shehar|शहर|सिटी|मुंबई|mumbai|दिल्ली|delhi|new york
 street:pro:सड़क:Street:day night:street|road|sadak|सड़क|रास्ता|रास्ते|मोड़|footpath|फुटपाथ|bus|बस|ट्रैफिक
@@ -382,14 +404,11 @@ corridor:pro:स्कूल के अंदर:School corridor:day:school|स�
 schoolyard:pro:स्कूल के बाहर:School yard:day:school gate|outside school|स्कूल के बाहर|स्कूल का मैदान
 wood:pro:जंगल:Forest:night:forest|jungle|woods|जंगल|वन
 stairs:pro:डरावना घर:Haunted house:dread warm:haunted|haveli|हवेली|डरावना घर|भूतिया|भूत बंगला
-hall:pro:मंच:Stage:stars dark:stage|show|मंच|स्टेज|अवार्ड|award
 ward:pro:अस्पताल:Hospital:day:hospital|aspatal|अस्पताल|हॉस्पिटल
 news:pro:न्यूज़ रूम:News room:day:news|न्यूज़|समाचार|खबर|ख़बर
 kidroom:pro:बच्चे का कमरा:Kid's room:warm dread:kid room|बच्चे का कमरा|बच्चों का कमरा
 porch:pro:घर का बरामदा:Porch:evening night:porch|बरामदा|दरवाज़े के बाहर|आँगन|आंगन
 flat:pro:छोटा फ़्लैट:Small flat:warm dread:flat|apartment|फ़्लैट|फ्लैट
-dressing:pro:ड्रेसिंग रूम:Dressing room:day:dressing room|locker room|ड्रेसिंग रूम
-alley:pro:रात की गली:Back alley:open closed:alley|पिछली गली|अँधेरी गली|अंधेरी गली
 oldschool:pro:पुराना स्कूल:Old school:night:old school|पुराना स्कूल
 klass:old:क्लासरूम:Classroom:day:class|classroom|क्लास|कक्षा|क्लासरूम
 office:old:ऑफ़िस:Office:day:office|ऑफ़िस|ऑफिस|दफ़्तर|दफ्तर
@@ -565,4 +584,4 @@ export const SOUNDS = {}; // filled by sound.js
 // order of the small pictures; a file for friends holds only a part of everything: HAVE says which
 export const ORDER = Object.keys(CAST); export const KINDS = Object.fromEntries(ORDER.map(k => [k, CAST[k][0]])); if (globalThis.HAVE) { const C = new Set(HAVE.cast), P = new Set(HAVE.places); for (const o of [CAST, PEOPLE, CREATURES, CARS]) for (const k in o) if (!C.has(k)) delete o[k]; for (const k in PLACES) if (!P.has(k)) delete PLACES[k] }
 // places where the sky can be seen
-export const hasSky = id => id?.startsWith('map:') || !!PLACES[id] && PLACES[id].src != 'room' && !/^(bedroom|kitchen|lounge|corridor|stairs|hall|ward|news|kidroom|flat|dressing|oldschool|klass|office|cafe|lab|expo|hallo|cargarage|pitgarage|waiting|highschool|ward2|studio|icecave|undersea|cave|crystalcave|cavelake|shelter|metrost|sunkencity|airport)$/.test(id);
+export const hasSky = id => id?.startsWith('map:') || !!PLACES[id] && !/^(room|deep)$/.test(PLACES[id].src) && !/^(bedroom|kitchen|lounge|corridor|stairs|hall|ward|news|kidroom|flat|dressing|oldschool|klass|office|cafe|lab|expo|hallo|cargarage|pitgarage|waiting|highschool|ward2|studio|icecave|undersea|cave|crystalcave|cavelake|shelter|metrost|sunkencity|airport)$/.test(id);

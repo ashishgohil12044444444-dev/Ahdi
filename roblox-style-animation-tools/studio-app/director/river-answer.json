@@ -1,0 +1,748 @@
+{
+  "title": "The Returning Boats",
+  "title_en": "The Returning Boats",
+  "music": "emotional",
+  "people": [
+    {
+      "id": "leo",
+      "name": "Leo",
+      "who": "boy",
+      "skin": "light",
+      "hair": "messy white",
+      "top": "hoodie red",
+      "bottom": "jeans blue",
+      "wear": []
+    },
+    {
+      "id": "mom",
+      "name": "Mom",
+      "who": "woman",
+      "skin": "wheat",
+      "hair": "bun brown",
+      "top": "sweater green",
+      "bottom": "pants darkgrey",
+      "wear": [
+        "apron"
+      ]
+    },
+    {
+      "id": "man1",
+      "name": "Townsman",
+      "who": "man",
+      "skin": "tan",
+      "hair": "short black",
+      "top": "shirt blue",
+      "bottom": "pants beige",
+      "wear": []
+    },
+    {
+      "id": "woman1",
+      "name": "Townswoman",
+      "who": "woman",
+      "skin": "light",
+      "hair": "ponytail blonde",
+      "top": "dress yellow",
+      "bottom": "pants white",
+      "wear": []
+    }
+  ],
+  "designs": [
+    {
+      "id": "mom_boat",
+      "parts": [
+        [
+          "box",
+          [
+            0.35,
+            0.1,
+            0.2
+          ],
+          [
+            0,
+            0.05,
+            0
+          ],
+          "#ffffff",
+          {}
+        ],
+        [
+          "cone",
+          [
+            0.3,
+            0.15,
+            0.2
+          ],
+          [
+            0,
+            0.12,
+            0
+          ],
+          "#f0f0f0",
+          {
+            "r": [
+              0,
+              0,
+              180
+            ]
+          }
+        ],
+        [
+          "text",
+          [
+            0.3,
+            0.06,
+            0.02
+          ],
+          [
+            0,
+            0.08,
+            0.11
+          ],
+          "#d32f2f",
+          {
+            "text": "MY DINNER FOR LEO"
+          }
+        ]
+      ]
+    }
+  ],
+  "lands": [],
+  "rooms": [],
+  "shots": [
+    {
+      "place": "riverbank",
+      "time": "evening",
+      "weather": "",
+      "who": [
+        {
+          "id": "mom",
+          "at": "dock",
+          "face_to": "water",
+          "do": "kneel",
+          "then": "sad",
+          "face": "sad",
+          "hold": "mom_boat"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "medium",
+        "on": "mom",
+        "angle": "side",
+        "move": "in"
+      },
+      "say": [],
+      "sound": [
+        "wind",
+        "splash"
+      ],
+      "crowd": 0,
+      "sec": 2.4
+    },
+    {
+      "place": "riverbank",
+      "time": "evening",
+      "weather": "",
+      "who": [
+        {
+          "id": "mom",
+          "at": "dock",
+          "face_to": "water",
+          "do": "watch",
+          "face": "sad"
+        }
+      ],
+      "things": [
+        {
+          "id": "mom_boat",
+          "at": "water"
+        }
+      ],
+      "camera": {
+        "size": "thing",
+        "on": "mom_boat",
+        "angle": "high",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "mom",
+          "text": "Float away, my secret sadness...",
+          "en": "Float away, my secret sadness...",
+          "feel": "whisper"
+        }
+      ],
+      "sound": [
+        "water"
+      ],
+      "crowd": 0,
+      "sec": 2.8
+    },
+    {
+      "place": "homekitchen",
+      "time": "evening",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "table",
+          "face_to": "mom",
+          "do": "bellyache",
+          "face": "sad"
+        },
+        {
+          "id": "mom",
+          "at": "counter",
+          "face_to": "leo",
+          "do": "handover",
+          "face": "tender",
+          "hold": "cake"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "wide",
+        "on": "leo+mom",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [],
+      "sound": [
+        "canteen"
+      ],
+      "crowd": 0,
+      "sec": 2.2
+    },
+    {
+      "place": "homekitchen",
+      "time": "evening",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "table",
+          "face_to": "camera",
+          "do": "eat",
+          "face": "happy",
+          "hold": "cake"
+        },
+        {
+          "id": "mom",
+          "at": "stove",
+          "face_to": "leo",
+          "do": "armscrossed",
+          "face": "sad",
+          "face2": "neutral"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "medium",
+        "on": "leo",
+        "angle": "side",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "leo",
+          "text": "Mom, aren't you eating dinner?",
+          "en": "Mom, aren't you eating dinner?",
+          "feel": "happy"
+        }
+      ],
+      "sound": [],
+      "crowd": 0,
+      "sec": 2.6
+    },
+    {
+      "place": "homekitchen",
+      "time": "evening",
+      "weather": "",
+      "who": [
+        {
+          "id": "mom",
+          "at": "stove",
+          "face_to": "leo",
+          "do": "wave",
+          "face": "happy",
+          "face2": "sad"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "face",
+        "on": "mom",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "mom",
+          "text": "I ate earlier, sweetie! Enjoy!",
+          "en": "I ate earlier, sweetie! Enjoy!",
+          "feel": "happy"
+        }
+      ],
+      "sound": [],
+      "crowd": 0,
+      "sec": 2.5
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [],
+      "things": [
+        {
+          "id": "mom_boat",
+          "at": "water"
+        }
+      ],
+      "camera": {
+        "size": "wide",
+        "on": "mom_boat",
+        "angle": "low",
+        "move": "in"
+      },
+      "say": [],
+      "narrator": "At midnight, the river turned back.",
+      "narrator_en": "At midnight, the river turned back.",
+      "sound": [
+        "magic",
+        "splash"
+      ],
+      "effect": "blueflame",
+      "crowd": 0,
+      "sec": 3.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "bank",
+          "face_to": "water",
+          "do": "shock",
+          "face": "shock"
+        }
+      ],
+      "things": [
+        {
+          "id": "mom_boat",
+          "at": "dock"
+        }
+      ],
+      "camera": {
+        "size": "medium",
+        "on": "leo",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "leo",
+          "text": "The paper boats are floating back!",
+          "en": "The paper boats are floating back!",
+          "feel": "scared"
+        }
+      ],
+      "sound": [
+        "sting"
+      ],
+      "crowd": 0,
+      "sec": 2.3
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "dock",
+          "face_to": "mom_boat",
+          "do": "pickup",
+          "take": "mom_boat",
+          "face": "worried"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "full",
+        "on": "leo",
+        "angle": "low",
+        "move": "down"
+      },
+      "say": [],
+      "sound": [
+        "step"
+      ],
+      "crowd": 0,
+      "sec": 2.2
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "dock",
+          "face_to": "mom_boat",
+          "do": "reading",
+          "face": "shock",
+          "hold": "mom_boat"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "thing",
+        "on": "mom_boat",
+        "angle": "front",
+        "move": "in"
+      },
+      "say": [],
+      "sound": [],
+      "crowd": 0,
+      "sec": 2.5
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "dock",
+          "face_to": "away",
+          "do": "cry",
+          "face": "cry",
+          "hold": "mom_boat"
+        }
+      ],
+      "camera": {
+        "size": "face",
+        "on": "leo",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "leo",
+          "text": "She gave me her meal every day...",
+          "en": "She gave me her meal every day...",
+          "feel": "whisper"
+        }
+      ],
+      "sound": [
+        "heart"
+      ],
+      "crowd": 0,
+      "sec": 2.8
+    },
+    {
+      "place": "townstreet",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "left",
+          "go": "right",
+          "how": "run",
+          "do": "run",
+          "face": "sad",
+          "hold": "mom_boat"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "wide",
+        "on": "leo",
+        "angle": "side",
+        "move": "follow"
+      },
+      "say": [],
+      "sound": [
+        "step",
+        "wind"
+      ],
+      "crowd": 0,
+      "sec": 2.4
+    },
+    {
+      "place": "homehall",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "mom",
+          "at": "sofa",
+          "face_to": "camera",
+          "do": "sitcry",
+          "face": "sad"
+        },
+        {
+          "id": "leo",
+          "at": "door",
+          "face_to": "mom",
+          "enter": "door",
+          "do": "watch",
+          "face": "sad",
+          "hold": "mom_boat"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "full",
+        "on": "leo+mom",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [],
+      "sound": [
+        "door"
+      ],
+      "crowd": 0,
+      "sec": 2.6
+    },
+    {
+      "place": "homehall",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "sofa",
+          "face_to": "mom",
+          "do": "hug",
+          "face": "cry",
+          "hold": "mom_boat"
+        },
+        {
+          "id": "mom",
+          "at": "sofa",
+          "face_to": "leo",
+          "do": "hug",
+          "face": "shock",
+          "face2": "cry"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "medium",
+        "on": "leo+mom",
+        "angle": "side",
+        "move": "in"
+      },
+      "say": [
+        {
+          "who": "leo",
+          "text": "Mom! We eat together from now on!",
+          "en": "Mom! We eat together from now on!",
+          "feel": "excited"
+        }
+      ],
+      "sound": [],
+      "crowd": 0,
+      "sec": 3.0
+    },
+    {
+      "place": "homehall",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {
+          "id": "mom",
+          "at": "sofa",
+          "face_to": "leo",
+          "do": "hug",
+          "face": "joy"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "face",
+        "on": "mom",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "mom",
+          "text": "Oh, my sweet Leo...",
+          "en": "Oh, my sweet Leo...",
+          "feel": "whisper"
+        }
+      ],
+      "sound": [],
+      "crowd": 0,
+      "sec": 2.2
+    },
+    {
+      "place": "riverbank",
+      "time": "day",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "bankright",
+          "face_to": "mom",
+          "do": "laugh",
+          "face": "happy"
+        },
+        {
+          "id": "mom",
+          "at": "bankright",
+          "face_to": "leo",
+          "do": "talk",
+          "face": "joy"
+        },
+        {
+          "id": "man1",
+          "at": "bankleft",
+          "face_to": "woman1",
+          "do": "talk",
+          "face": "happy"
+        },
+        {
+          "id": "woman1",
+          "at": "bankleft",
+          "face_to": "man1",
+          "do": "laugh",
+          "face": "joy"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "wide",
+        "on": "leo+mom",
+        "angle": "high",
+        "move": "orbit"
+      },
+      "say": [],
+      "sound": [
+        "crowd",
+        "laugh"
+      ],
+      "crowd": 1,
+      "sec": 3.2
+    },
+    {
+      "place": "riverbank",
+      "time": "day",
+      "weather": "",
+      "who": [
+        {
+          "id": "man1",
+          "at": "bankleft",
+          "face_to": "woman1",
+          "do": "handshake",
+          "face": "happy"
+        },
+        {
+          "id": "woman1",
+          "at": "bankleft",
+          "face_to": "man1",
+          "do": "nod",
+          "face": "joy"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "medium",
+        "on": "man1",
+        "angle": "front",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "man1",
+          "text": "No more hiding our feelings!",
+          "en": "No more hiding our feelings!",
+          "feel": "happy"
+        }
+      ],
+      "sound": [],
+      "crowd": 1,
+      "sec": 2.5
+    },
+    {
+      "place": "riverbank",
+      "time": "day",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "dock",
+          "face_to": "mom",
+          "do": "hug",
+          "face": "joy"
+        },
+        {
+          "id": "mom",
+          "at": "dock",
+          "face_to": "leo",
+          "do": "hug",
+          "face": "joy"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "face",
+        "on": "leo+mom",
+        "angle": "side",
+        "move": "still"
+      },
+      "say": [
+        {
+          "who": "mom",
+          "text": "We talk to each other now.",
+          "en": "We talk to each other now.",
+          "feel": "happy"
+        }
+      ],
+      "sound": [],
+      "crowd": 1,
+      "sec": 2.4
+    },
+    {
+      "place": "riverbank",
+      "time": "day",
+      "weather": "",
+      "who": [
+        {
+          "id": "leo",
+          "at": "dock",
+          "face_to": "camera",
+          "do": "partyjump",
+          "face": "joy"
+        },
+        {
+          "id": "mom",
+          "at": "dock",
+          "face_to": "camera",
+          "do": "wave",
+          "face": "happy"
+        }
+      ],
+      "things": [],
+      "camera": {
+        "size": "full",
+        "on": "leo+mom",
+        "angle": "low",
+        "move": "out"
+      },
+      "say": [],
+      "sound": [
+        "cheer",
+        "water"
+      ],
+      "effect": "confetti",
+      "crowd": 1,
+      "sec": 3.0
+    }
+  ]
+}
