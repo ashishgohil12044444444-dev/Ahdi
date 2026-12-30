@@ -25,4 +25,6 @@ Build: `rbx voice four-rivers`, `rbx sound four-rivers`, `rbx render four-rivers
 - Two hands that hold each other: give both the same point, the second a few centimetres further, and keep the point nearer than the length of the arm.
 - Three shots in a row from behind feel empty. Turn the camera round, so that faces come towards it.
 - A place that is dry must still be bright: brown and dark together looks like a mistake.
+- A cave that trembles: one strong jolt at the start, then almost nothing. A strong shake for ten seconds looks like a broken video.
+- Somebody who pulls a cart walks between its shafts, the bar in front. Arms that reach far behind the body open the shoulders.
 - Every tenth frame of the film goes into `frames/` first (`step.py 10`). The full render keeps them, so this look at the whole film costs nothing.
