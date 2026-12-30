@@ -189,7 +189,7 @@ export const ACTS = {
   moonwalk: loop(1.3, 'smug', (p, q, t) => { const f = q * 2 % 1, L = q < .5, e = ss(f, .05, .95), a = [mx(.24, -.24, e), 0, .04, 0], b = [mx(-.24, .24, e), 0, .04, .75 * (1 - ss(f, .8, 1))]; feet(p, .955, L ? a : b, L ? b : a); C(p, .10, L ? .10 : -.10); Hd(p, 0, .14); A(p, 'L', .10 + .2 * (L ? e : 1 - e), .10, .4); A(p, 'R', .10 + .2 * (L ? 1 - e : e), .10, .4) }),
 };
 // height of the hip joint above the ground, in body units
-export const seated = (p, seat) => { for (const s of 'LR') { const k = s == 'L' ? 1 : -1; p.b['ul' + s].rotation.set(-1.50, 0, .07 * k); p.b['ll' + s].rotation.set(1.46, 0, 0); p.b['fo' + s].rotation.set(.04, 0, 0) } joint(p, (seat + .10) / p.k) };
+export const seated = (p, seat) => { for (const s of 'LR') { const k = s == 'L' ? 1 : -1; p.b['ul' + s].rotation.set(-1.50, 0, .07 * k); p.b['ll' + s].rotation.set(1.46, 0, 0); p.b['fo' + s].rotation.set(.04, 0, 0) } joint(p, seat / p.k + (p.r6 ? .52 : .10 / p.k)) };
 const joint = (p, y) => { p.b.hips.position.y = y - p.b.ulL.home.y };
 const kneel = (p, k) => { const {a, h} = lens(p), u = p.b.ulL.home.y; joint(p, mx(h + u, a + .17, k)); for (const s of 'LR') { const m = s == 'L' ? 1 : -1; p.b['ul' + s].rotation.set(-.04 * k, 0, .07 * m); p.b['ll' + s].rotation.x = 1.60 * k; p.b['fo' + s].rotation.x = .95 * k } return p };
 // lying on the back, k 0 .. 1 from standing
