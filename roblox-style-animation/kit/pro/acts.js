@@ -150,6 +150,7 @@ export const ACTS = {
   spinkick: once(1.05, 'angry', (p, q, t) => { const a = ss(q, .22, .74), w = hump(q, .30, .72), c = hump(q, 0, .26); p.R.rotation.y = -TAU * a; feet(p, .95 - .1 * c, [0, 0, .08], [0, .02, .08]); if (w > .02) p.leg('R', 1.5 * w, .5 * (1 - w)); C(p, -.12 * w, -.45 * c + .3 * w); A(p, 'L', .9, .5 * w + .1, 1.3 * (1 - w) + .3); A(p, 'R', .7, .5 * w + .1, 1.3 * (1 - w) + .3) }),
   slapact: once(.7, 'angry', (p, q, t) => { const b = hump(q, 0, .42), f = ss(q, .30, .46) * (1 - ss(q, .66, 1)); feet(p, .97, [.12, 0, .08], [-.12, 0, .08]); C(p, .04, -.5 * b + .7 * f); Hd(p, .2 * b - .2 * f); A(p, 'R', 1.25 * max(b, f), .75 * b * (1 - f) - .25 * f, .35); A(p, 'L', .2, .12, .4) }),
   highfive: once(1.1, 'joy', (p, q, t) => { const k = ss(q, .05, .32) * (1 - ss(q, .72, 1)), h = hump(q, .34, .48); weight(p, t, .4); C(p, -.05 * k, .22 * k); Hd(p, 0, -.12 * k); A(p, 'R', 2.15 * k + .25 * h, .12, .45 * k - .3 * h); A(p, 'L', .1, .1, .3) }),
+  handover: once(1.1, 'happy', (p, q, t) => { const k = ss(q, 0, .40); weight(p, t, .3); C(p, .10 * k); Hd(p, 0, .05); for (const s of 'LR') A(p, s, .55 + .72 * k, -.02, .62 - .42 * k); breathe(p, t) }),
   handshake: loop(1.0, 'happy', (p, q, t) => { weight(p, t, .3); C(p, .08, .16); Hd(p, 0, .03); A(p, 'R', .92 + .10 * sin(q * TAU * 2), -.04, .70 + .12 * sin(q * TAU * 2)); A(p, 'L', .06, .1, .24); breathe(p, t) }),
   namaste: loop(3.2, 'tender', (p, q, t) => { const k = .5 - .5 * cos(TAU * cl(q * 1.4)); weight(p, t, .2); onB(p, 'L', -.72, .72, 2.3, 1, [1, -.6, -.2]); onB(p, 'R', -.72, .72, 2.3, 1, [1, -.6, -.2]); C(p, .16 * k); Hd(p, 0, .10 + .22 * k) }),
   surrender: loop(1.6, 'shock', (p, q, t) => { weight(p, t, .3); const s = .03 * sin(q * TAU * 3); C(p, -.05); Hd(p, .10 * sin(q * TAU)); A(p, 'L', 2.35 + s, .42, .75); A(p, 'R', 2.35 - s, .42, .75) }),
@@ -188,6 +189,7 @@ export const ACTS = {
   moonwalk: loop(1.3, 'smug', (p, q, t) => { const f = q * 2 % 1, L = q < .5, e = ss(f, .05, .95), a = [mx(.24, -.24, e), 0, .04, 0], b = [mx(-.24, .24, e), 0, .04, .75 * (1 - ss(f, .8, 1))]; feet(p, .955, L ? a : b, L ? b : a); C(p, .10, L ? .10 : -.10); Hd(p, 0, .14); A(p, 'L', .10 + .2 * (L ? e : 1 - e), .10, .4); A(p, 'R', .10 + .2 * (L ? 1 - e : e), .10, .4) }),
 };
 // height of the hip joint above the ground, in body units
+export const seated = (p, seat) => { for (const s of 'LR') { const k = s == 'L' ? 1 : -1; p.b['ul' + s].rotation.set(-1.50, 0, .07 * k); p.b['ll' + s].rotation.set(1.46, 0, 0); p.b['fo' + s].rotation.set(.04, 0, 0) } joint(p, (seat + .10) / p.k) };
 const joint = (p, y) => { p.b.hips.position.y = y - p.b.ulL.home.y };
 const kneel = (p, k) => { const {a, h} = lens(p), u = p.b.ulL.home.y; joint(p, mx(h + u, a + .17, k)); for (const s of 'LR') { const m = s == 'L' ? 1 : -1; p.b['ul' + s].rotation.set(-.04 * k, 0, .07 * m); p.b['ll' + s].rotation.x = 1.60 * k; p.b['fo' + s].rotation.x = .95 * k } return p };
 // lying on the back, k 0 .. 1 from standing

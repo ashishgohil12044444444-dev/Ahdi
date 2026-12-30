@@ -1,0 +1,2 @@
+import json,sys; J=json.load(open(sys.argv[1])); print(J['title'],J.get('music')); [print(p) for p in J['people']]; print(json.dumps(J.get('designs'),ensure_ascii=False)[:1300]); print('rooms',len(J.get('rooms') or []))
+for i,s in enumerate(J['shots']): print(i+1,s.get('place'),s.get('time'),[' '.join(f'{k}={v}' for k,v in w.items() if v not in('',None,[])) for w in s.get('who',[])],[(t.get('id'),t.get('at')) for t in s.get('things') or []],' '.join(map(str,s['camera'].values())),[l['text'] for l in s.get('say') or []],'N:',s.get('narrator'),s.get('sound'),s.get('sec'))
