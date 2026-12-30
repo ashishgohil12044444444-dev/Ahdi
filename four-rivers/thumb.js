@@ -1,0 +1,7 @@
+import {add, film, push, V, show, glowAt, fx, PI, tint} from '/kit/pro/direct.js'; import {act, reach} from '/kit/pro/acts.js'; import {cliff} from '/cliff.js'; import {square} from '/square.js'; import {leo, jake, lily} from '/people.js'; import {crystal, map5, gbox} from '/props.js'; import {lamp} from '/base.js'; import {pebbles} from '/props2.js';
+const CL = await cliff(), SQ = await square(), to = (p, s, v) => { p.g.updateMatrixWorld(true); reach(p, s, p.b.chest.worldToLocal(V(...v))) };
+// 1: the golden door open behind, the crystal between the two
+add(0, t => { CL.on(t, {lit: 1, front: 1, signs: 4, door: .62, face: [.1, 1.5, 6.6, 3.0, 0xfff0e0]}); leo.at(-.52, 4.3, .22); act(leo, 'idle', 1); leo.face('shock'); leo.look(.10, -.05); jake.at(.62, 4.15, -.30); act(jake, 'shock', 1); jake.face('shock'); const c = [.02, .52, 4.86]; crystal.at(1, 1, c[0], c[1], c[2], .62); to(leo, 'L', [-.10, .60, 4.80]); to(leo, 'R', [-.22, .56, 4.95]); fx.handheld = 0; push([.05, .82, 6.35], [.05, .82, 6.35], [.05, .93, 4.2], 0, 44) });
+// 2: the map with the burning fifth river, the ground breaks open
+add(1, t => { SQ.on(t, 'night', {k: 1, front: 1, life: 1, five: 1, sh: 7}); crystal.at(1, 1, 0, 3.1, 0, .95); leo.at(-.62, 5.3, .15); act(leo, 'shock', 1); jake.at(.75, 5.2, -.25); act(jake, 'scared', 1); jake.face('shock'); lamp(1, 0, 1.5, 7.4, 2.8, 0xffe4d0); fx.handheld = 0; push([.05, .55, 7.7], [.05, .55, 7.7], [.05, .98, 4.9], 0, 46) });
+export default film({captionSize: 1, captionY: 2});
