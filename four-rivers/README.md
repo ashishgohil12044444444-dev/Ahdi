@@ -15,7 +15,7 @@ A 2:30 landscape film (1920x1080, 30 fps) from the owner's own story, made with 
 | `people.js` | Leo, Jake, Lily and the people of the town |
 | `sound.py` | music and effects |
 | `thumb.js` | pictures for the thumbnail |
-| `look.py`, `pick.py`, `step.py`, `strips.py` | sheets of pictures for checking before the long render |
+| `look.py`, `pick.py`, `step.py`, `strips.py`, `edges.py` | sheets of pictures for checking before the long render |
 | `title.txt` | title, description, tags |
 
 Build: `rbx voice four-rivers`, `rbx sound four-rivers`, `rbx render four-rivers`, `rbx finish four-rivers` (the voices are not in the repository).
@@ -27,4 +27,5 @@ Build: `rbx voice four-rivers`, `rbx sound four-rivers`, `rbx render four-rivers
 - A place that is dry must still be bright: brown and dark together looks like a mistake.
 - A cave that trembles: one strong jolt at the start, then almost nothing. A strong shake for ten seconds looks like a broken video.
 - Somebody who pulls a cart walks between its shafts, the bar in front. Arms that reach far behind the body open the shoulders.
+- Look at the first and the last frame of every shot (`edges.py`): the camera ended inside a door for five frames, and no other sheet showed it.
 - Every tenth frame of the film goes into `frames/` first (`step.py 10`). The full render keeps them, so this look at the whole film costs nothing.
