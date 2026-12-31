@@ -1,0 +1,31 @@
+a1|In this town, every house has one snowman.
+a2|And there's one rule.
+b1|It must always face the street.
+b2|Never the house.
+c1|Nobody ever told me why.
+d1|Three nights ago, ours turned around.
+d2|I turned it back.
+e1|The next night, it was closer.
+e2|And staring at my window.
+f1|I told Mom. She just smiled and said,
+f3|F|Then melt it.
+g1|But that night, I heard something on the porch.
+g2|It was right outside our door.
+h1|I ran to Mom's room.
+h2|She was standing in the dark.
+h3|Still smiling.
+i1|Then my phone rang.
+i2|It was Mom.
+j1|M|Sweetie, I'm still at Grandma's.
+j2|M|The roads have been closed for three days.
+k1|Three days.
+k2|So who's been making me dinner?
+l1|That's when I understood the rule.
+l2|The snowman faces the street to keep them out.
+l3|It only turns around
+l4|when one is already inside.
+m1|So I ran.
+m2|And I opened the door.
+n1|In the morning, my real mom came home.
+n2|And now there are two snowmen in our yard.
+o1|One of them is wearing Mom's sweater.

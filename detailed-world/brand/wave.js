@@ -1,0 +1,7 @@
+import {T, V, light, time, PI, DAY} from '/engine/core.js'; import {place, use, shot, fx} from '/engine/stage.js'; import {who} from '/kit/cast.js'; import {hoodie} from '/cloth.js'; import {post, grade} from '/post.js';
+Object.assign(DAY, {stud: {top: 0xffffff, mid: 0xffffff, low: 0xffffff, stars: 0, hemi: [0xffffff, 0xd8d0cc, 2.0], sun: [0xfff4e4, 2.4], fog: [0xffffff, 200, 400]}});
+const {sin} = Math, G = place(), m = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshBasicMaterial({color: 0x00ff00, fog: false})); m.position.set(0, 0, -20); G.add(m); grade.sat = 1.12; grade.warm = .2; grade.cool = .1;
+const a = hoodie(await who('dad', {size: 1.76, hair: ['boy', [0], '#eceef6'], hairLo: .42})); for (const w of a.worn) w.traverse(m => { if (m.isMesh) { m.material.emissive = new T.Color(0xffffff); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = .66; m.material.side = 2 } });
+const L = () => { use(G); time('stud'); fx.vignette = 0; fx.handheld = 0; fx.bloom = 0; fx.sun = [-3, 7, 9]; fx.shadow = 4; light(0, -1.6, 2.2, 4, 3, 0xffffff) };
+const N = 32;
+export default {size: [1200, 1200], post, exposure: 1.0, captions: false, shots: [[0, t => { const p = t / N * 30 * 2 * PI, w = sin(p * 2); L(); a.at(0, 0, .06, .02 * sin(p * 2 + 1)).face('laugh').arm('R', 2.72 + .05 * w, .42 + .20 * w, .35 - .15 * w).arm('L', .06, .11 + .03 * sin(p), .22).look(-.03, .02 + .02 * sin(p * 2), .06 + .05 * sin(p)); shot([0, 1.25, 3.4], [0, 1.16, 0], 34) }]]};

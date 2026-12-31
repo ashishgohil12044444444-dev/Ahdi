@@ -1,0 +1,26 @@
+voice N = am_puck 1.14
+voice K = am_puck 1.1
+voice B = am_fenrir 1.1
+voice T = am_onyx 0.92 -3
+
+a1 | N | On Christmas Eve, the rent is due. | .2
+a2 | T | One million dollars. By morning. | .35
+b1 | N | For everyone else, that's easy. Their brainrots make millions. | .2
+b2 | N | Mine makes one dollar. | .3
+b3 | B | You're losing your home, noob! | .4
+c1 | N | That night, I packed my things. But Tung Tung was gone. | .3
+c2 | N | Even he left me. | .5
+c3 | N | Then I found a bag at my door. With a million dollars inside. | .5
+d1 | N | I looked up. And he was in Baller's cage. | .4
+d2 | N | He sold himself. To save my home. | .7
+e1 | N | So I ran over, and gave all the money back. | .25
+e2 | B | Are you crazy? Now you have no home! | .4
+e3 | K | He is my home. | .8
+f1 | N | So we walked out into the snow, with nothing. | .4
+f2 | N | And then, the giant came back. | .5
+f3 | T | Your rent is paid. | .4
+f4 | K | Paid? By who? | .5
+g1 | N | And there was Baller. All alone. | .3
+g2 | B | Nobody ever came back for me. | 1.35
+h1 | N | So now, three of us live here. | .4
+h2 | N | Merry Christmas! | 2.4

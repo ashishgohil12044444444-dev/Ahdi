@@ -1,0 +1,2 @@
+// long film: how many scenes, how big, does it open and play
+import fs from 'fs'; const {fromTitle} = await import('./tt/stories.mjs'), {tale} = await import('./tt/tale.mjs'); for (const m of [10, 60]) { const t0 = Date.now(), r = fromTitle('100 दिन सुनसान टापू पर', m), {film} = tale(r.text); film.style = 'block'; console.log(m, 'min', film.scenes.length, 'scenes', Object.keys(film.cast).length, 'people', (JSON.stringify(film).length / 1e6).toFixed(2), 'MB', Date.now() - t0, 'ms'); fs.writeFileSync(`lg${m}.json`, JSON.stringify(film)) }

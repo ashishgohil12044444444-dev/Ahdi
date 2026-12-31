@@ -1,0 +1,2 @@
+# shoot.sh frames...  -> pic/N.jpg at full size
+cd /tmp/claude-0/s/918851586084/scratchpad/skill/cat/t3; O=stl/s$(date +%s%N); mkdir -p $O ../pic; for i in 0 1 2; do l=""; k=0; for n in "$@"; do [ $((k%3)) = $i ] && l+="$((n*30+15)),"; k=$((k+1)); done; [ -n "$l" ] && node ../../roblox-style-animation/scripts/capture.mjs . $O "$l" raw 2>&1 | cut -c1-400 | head -3 & done; wait; for f in $O/*.jpg; do n=$((10#$(basename $f .jpg)/30)); mv $f ../pic/$n.jpg; done; rm -rf $O

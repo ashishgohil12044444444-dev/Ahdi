@@ -1,0 +1,4 @@
+// the cover of "Huss": everybody says it, Leo in the middle
+import {add, film, push, fx} from '/kit/pro/direct.js'; import {act} from '/kit/pro/acts.js'; import {leo, mom, dad, chef, cop, gran, lumber, lady, kidA, kidB} from '/cast.js'; import {street as ST, dog} from '/sets.js';
+add(0, t => { fx.text = []; fx.handheld = 0; ST.on(t, 'day', {lx: 0, lz: 2.2}); const P = [[mom, -.92, -.55, .25], [cop, .92, -.60, -.25], [gran, -1.75, -1.7, .3], [chef, 0, -1.9, 0], [lumber, 1.80, -1.8, -.3], [dad, -.95, -3.2, .15], [lady, .95, -3.3, -.15]]; P.forEach(([p, x, z, r], i) => { p.at(x, z, r); act(p, 'idle', t + i); p.face('joy', 0, 'huss'); p.look(0, .10) }); leo.at(0, .95, 0); act(leo, 'idle', 0); leo.face('shock'); leo.look(0, .10); push([0, 2.45, 4.25], [0, 2.45, 4.25], [0, 1.52, 0], 0, 48) });
+export default film({size: [1080, 1920], captionSize: 1, captionY: 2});

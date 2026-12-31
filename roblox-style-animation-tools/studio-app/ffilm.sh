@@ -1,0 +1,3 @@
+. ./drv.sh; ROOT=../../u_v DPR=.4 INIT="$V$B" timeout 40 node at.mjs site n8$2_ 390x844 wait=1200 "eval=(()=>{const q=APP.makeFilm($(node -e "console.log(JSON.stringify(process.argv[1]))" "$1"),{});q.film.style='block';return JSON.stringify({f:q.film,d:APP.M.times(q.film).map(x=>x.d)})})()" 2>&1 | grep "^= " | cut -c3- > ff$2.json
+node -e "
+const fs=require('fs');const {f,d}=JSON.parse(fs.readFileSync('ff$2.json'));console.log('$2',d.reduce((a,b)=>a+b).toFixed(1)+' s',d.length,Object.keys(f.maps??{}).map(k=>f.maps[k].w.id).join(),[...new Set(f.scenes.map(s=>s.place))].join());const J=f.scenes.map((s,i)=>({label:String(i+1),film:f,i,u:d[i]*(i%2?.3:.75)}));fs.writeFileSync('fj$2.json',JSON.stringify(J.filter((_,i)=>+'$3'?i%+'$3'==0:1)))"

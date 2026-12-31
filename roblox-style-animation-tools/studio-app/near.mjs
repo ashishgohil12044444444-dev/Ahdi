@@ -1,0 +1,2 @@
+// node near.mjs out id,id,... [act]   close pictures, two moments each
+import fs from 'fs'; const [, , out, L, act = 'idle'] = process.argv; fs.writeFileSync(out, JSON.stringify(L.split(',').flatMap(c => [.8, 2.2].map(u => ({label: c + ' ' + u, film: {cast: {a: {c}}, fade: 0, scenes: [{place: 'studio', mood: 'day', it: {a: {k: [{t: 0, x: 0, z: 0, r: .3}], a: [{t: 0, n: act}]}}, d: 5}]}, u, view: {p: [0, 1.5, 6], q: [0, 1.0, 0], f: 24}})))))

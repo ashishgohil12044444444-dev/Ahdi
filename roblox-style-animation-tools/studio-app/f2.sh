@@ -1,0 +1,2 @@
+export DPR=1.5 INIT="localStorage.setItem('stu_seen','1');localStorage.setItem('stu_level','1');localStorage.setItem('stu_mode','pro')"
+timeout 58 node at.mjs site w_ 1180x640 'click=तैयार फ़िल्में' wait=400 shot=50 'click=आख़िरी गोल' 'until=window.APP.A.playing==2' wait=700 'eval=(APP.pause(),APP.goScene(5),1)' wait=2500 'eval=(APP.A.sel="leo",APP.A.t=.7,APP.A.panel="item",APP.A.tab.item="act",APP.ui(),APP.dirty(),1)' wait=700 shot=300

@@ -1,0 +1,34 @@
+voice N = am_puck 1.04 +3.5
+voice K = am_puck 1.06 +3.5
+voice L = af_heart 1.06 +3
+voice M = am_michael 0.92 -1.5
+
+a1 | N | In this world, the last person to fall asleep disappears. | .7
+a2 | N | Grandma says it used to happen every single night. | .35
+a3 | N | So at nine o'clock, the whole town races to bed. | .3
+a4 | N | My teacher sleeps in her shoes. | .3
+a5 | N | My neighbor sleeps in his soup. | .6
+b1 | N | But outside my window, there's a man who never goes to bed. | .3
+b2 | N | He just stands under the streetlight, and stares at our houses. | .3
+b3 | N | We call him Mister Blink. Because he never does. | .5
+b4 | L | He's the one who takes people! | .3
+b5 | N | So we threw tomatoes at him. He didn't even move. | .3
+b6 | M | Go to sleep, kids. Please. | .7
+c1 | N | Then one night, I couldn't sleep. | .4
+c2 | N | And I watched every light in town go out. One. By one. | .7
+c3 | N | I was the last one. | .9
+c4 | N | That's when I saw it. | 1.2
+c5 | N | It walked right up to my window. | .8
+c6 | N | And then, it turned around, and stood next to him. | .5
+d1 | N | It was waiting. It can only take the last one to fall asleep. | .3
+d2 | N | And he never falls asleep. | .7
+d3 | K | How long have you been awake? | .5
+d4 | M | Nine years. | .8
+d5 | N | Nobody had disappeared in nine years. And nobody had ever asked why. | .6
+e1 | N | But that night, his eyes were closing. | 1.0
+e2 | K | Hey! Mister Blink! It's my turn. | .7
+e3 | N | He slept for the first time in nine years. | .5
+e4 | N | Then my teacher came out, with coffee. And my neighbor. With soup. | .4
+e5 | N | Now we all take turns. And nobody disappears. | .6
+e6 | N | Tonight is my turn. So close your eyes. | .5
+e7 | N | I'm awake. | 2.2

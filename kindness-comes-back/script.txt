@@ -1,0 +1,33 @@
+voice N = am_puck 0.95 +1.2
+voice B = am_puck 1.0 +4.5
+voice R = am_onyx 0.98
+
+a1 | N | I gave my last carrot to a stranger.
+a2 | N | And it saved my life. | .6
+b1 | N | Nine days, lost in this forest.
+b2 | N | No fire. No friends. Just one carrot. | .5
+c1 | N | Then I heard something shaking in the bushes. | .4
+c2 | N | It was a kid. Cold, scared, and even hungrier than me. | .5
+d1 | N | My stomach said, keep it. | .35
+d2 | N | My heart said, give it. | .5
+d3 | B | For me? But it's your last one! | .3
+d4 | N | I'm full, I lied. | .7
+e1 | N | He hugged me so tight. | .25
+e2 | N | And then, he was gone. | .7
+f1 | N | That night, the rain came. | .3
+f2 | N | And so did a man in a red cap. | .35
+f3 | R | You gave it away? Kindness won't feed you, kid. | .4
+f4 | N | He had a whole bag of food. And he walked away. | .6
+g1 | N | My legs gave up. | .3
+g2 | N | I fell, and I couldn't get up. | 1.0
+h1 | N | Maybe he was right. | 1.0
+i1 | N | Then I saw a light. | .4
+i2 | B | He's here! I found him! | .4
+i3 | N | He had walked all night, to bring me hot soup. | .3
+i4 | N | And his best friend, a giant teddy bear. | .5
+j1 | B | You gave me your last carrot. So I came back. | .8
+k1 | N | They built a fire, and we roasted marshmallows under the stars. | .6
+l1 | N | Then I saw the red cap, all alone in the dark. | .3
+l2 | N | His bag was empty. | .5
+m1 | N | So I gave him my marshmallow. | .9
+m2 | N | Because kindness always comes back. | 3.0

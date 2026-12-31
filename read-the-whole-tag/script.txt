@@ -1,0 +1,29 @@
+voice N = am_puck 1.06
+voice C = am_puck 1.22 2
+voice B = am_fenrir 1.1
+voice G = am_onyx 0.78 -4
+
+a1 | N | On Christmas Eve, one brainrot had no price. | .25
+a2 | N | It just said, free. | .6
+b1 | N | Bacon took it home. | .2
+b2 | C | Free? Easy! | .5
+b3 | N | In the morning, Bacon was gone. | .35
+b4 | N | And the box was back. Wearing his hat. | .7
+c1 | N | Then Baller took it. | .2
+c2 | B | I'm not scared of a box! | .75
+c3 | N | Now it had two hats. | .7
+d1 | N | After that, nobody would touch it. | .35
+d2 | N | So that night, it came to me. | .7
+d3 | G | Take me home. | .7
+e1 | N | I wanted to run. But something was wrong with the tag. | .35
+e2 | N | There was one more word, hidden under the ribbon. | .4
+e3 | N | It never said, free. | .4
+e4 | N | It said, free me. | .9
+f1 | N | So I pulled the ribbon. | .9
+f2 | N | Bacon fell out. Then Baller. | .3
+f3 | N | And at the bottom, one little duck. | .4
+f4 | N | It had been asking for help the whole time. | .7
+g1 | N | On Christmas morning, everyone was safe. | .5
+g2 | N | But that ribbon always needs somebody. | .8
+g3 | N | So if you see me in the line tomorrow, | .3
+g4 | N | please, read the whole tag. | 2.0

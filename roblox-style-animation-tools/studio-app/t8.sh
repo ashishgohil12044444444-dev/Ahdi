@@ -1,0 +1,2 @@
+export DPR=1.5 INIT="localStorage.setItem('stu_seen','1');localStorage.setItem('stu_level','2')"
+timeout 57 node at.mjs site o_ 360x737 'click=तैयार फ़िल्में' wait=500 shot=100 'click=चाँद पर दोस्त' 'until=window.APP.A.playing==2' time=play wait=1500 'eval=(APP.pause(),1)' wait=300 'click=जगह' wait=500 'eval=(document.querySelector("#side .body").scrollTop=330,1)' wait=700 shot=200 'eval=(APP.home(),1)' wait=700 shot=200

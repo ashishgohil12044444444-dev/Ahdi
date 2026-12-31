@@ -1,0 +1,15 @@
+# id | voice | words | pause after the line in seconds (optional)
+# Small voices (always there): am_puck am_michael am_fenrir (men) af_heart af_bella af_nova (women) bm_george bf_emma (British); Hindi: hm_omega hm_psi hf_alpha hf_beta. Then speed, then +semitones for a child.
+# Film voices (after scripts/setup-voices.sh, English): @N boy hero, @M little sister, @D dad ... all of them in references/kit.md
+voice N = bm_george 0.96
+voice L = am_puck 1.0 +3
+voice M = af_bella 1.0 +3
+
+a1 | N | In this lane, a ball that flies over the wall never comes back.
+a2 | N | Leo has lost three. | .4
+b1 | M | Did you ask who lives there?
+b2 | L | Nobody. Nobody lives there. | .4
+c1 | N | So at night, he climbed up and looked.
+c2 | N | There was a whole stadium. | .5
+d1 | N | And in the middle lay his ball. | .3
+d2 | N | Somebody had written his name on it. | 1.6

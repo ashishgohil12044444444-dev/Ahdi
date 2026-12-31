@@ -1,0 +1,10 @@
+// makes "/kit/..." and "/lib/..." work without a server: files come from window.ASSETS
+{ const A = window.ASSETS, C = {}, MIME = {png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', json: 'application/json', glb: 'model/gltf-binary', woff2: 'font/woff2', mp3: 'audio/mpeg'}, type = u => MIME[u.split('.').pop()] ?? 'application/octet-stream', key = u => { u = String(u?.url ?? u); const m = /^(?:[a-z-]+:\/\/[^/]*)?(\/(?:kit|lib|engine|data)\/[^?#]*|\/[\w.-]+\.(?:json|png|jpg|webp|glb|woff2))/.exec(u); return m ? decodeURIComponent(m[1]) : null }, data = u => `data:${type(u)};base64,${A[u]}`;
+  const bytes = u => C[u] ??= (s => { const n = s.length, b = new Uint8Array(n); for (let i = 0; i < n; i++) b[i] = s.charCodeAt(i); return b })(atob(A[u]));
+  const F = window.fetch?.bind(window), B = new Map(), cu = URL.createObjectURL.bind(URL); URL.createObjectURL = o => { const u = cu(o); if (o instanceof Blob) B.set(u, o); return u };
+  window.fetch = async (r, o) => { const s = String(r?.url ?? r); if (B.has(s)) return new Response(B.get(s)); const k = key(s); if (k) return A[k] ? new Response(bytes(k), {status: 200, headers: {'content-type': type(k), 'content-length': String(bytes(k).length)}}) : new Response('', {status: 404}); return F(r, o) };
+  window.Request = new Proxy(window.Request, {construct: (R, [u, o]) => typeof u == 'string' && (key(u) || u.startsWith('blob:')) ? {url: u, signal: o?.signal} : new R(u, o)});
+  const D = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(HTMLImageElement.prototype, 'src', {...D, set(v) { const k = key(v); D.set.call(this, k && A[k] ? data(k) : v) }});
+  const FF = window.FontFace; window.FontFace = function (n, s, d) { return new FF(n, typeof s == 'string' ? s.replace(/url\(['"]?(\/[^)'"]+)['"]?\)/, (m, u) => A[u] ? `url(${data(u)})` : m) : s, d) };
+  window.FAIL = e => { console.error(e); const n = document.getElementById('note'); if (n) { n.hidden = false; n.textContent = 'यह मॉडल यहाँ नहीं चल पाया: ' + (e?.message ?? e) } };
+  addEventListener('unhandledrejection', e => window.FAIL(e.reason)) }

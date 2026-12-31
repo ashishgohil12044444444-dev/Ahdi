@@ -1,0 +1,40 @@
+voice N = am_puck 1.03 +2.5
+voice K = am_puck 1.03 +2.5
+voice L = af_bella 0.98 +4
+voice M = af_heart 1.0
+voice B = am_michael 1.05 +2
+voice D = am_onyx 0.85 -1
+
+a1 | N | In this world, if nobody says your name, you disappear.
+a2 | N | So every morning, the whole street is screaming.
+a3 | B | Morning, Leo!
+a4 | K | Morning, Bacon!
+a5 | N | Miss one day, and you're gone. | .3
+b1 | N | Every night, my mom says my name.
+b2 | M | Goodnight, Leo.
+b3 | N | And then, she says one more.
+b4 | M | Goodnight, Lily. | .4
+b5 | N | We don't have a Lily.
+b6 | K | Mom, who is Lily?
+b7 | M | I don't know. I just can't stop saying it. | .3
+c1 | N | Then it got weird. My cookies kept vanishing.
+c2 | N | My dog kept playing with nobody.
+c3 | N | I got so scared, I yelled at her.
+c4 | K | Stop it, Mom! There is no Lily! | .3
+c5 | N | That night, she only said one name. | .7
+d1 | N | And in the dark, somebody was crying.
+d2 | L | Please. Say it. | .6
+d3 | K | Lily? | 1.3
+d4 | L | You can see me?
+d5 | K | Who are you?
+d6 | L | I'm your sister. | .8
+e1 | N | Years ago, Mom got so sick, she couldn't talk for one day.
+e2 | N | One day was enough.
+e3 | N | We forgot her face. We forgot everything.
+e4 | N | But Mom's heart never forgot the name. | .3
+e5 | M | Lily! | 1.5
+f1 | N | Now Mom says goodnight to both of us.
+f2 | M | Goodnight, Leo. Goodnight, Lily. | .5
+f3 | M | Goodnight, Daniel. | .7
+f4 | N | We don't have a Daniel. | .9
+f5 | D | Say it again. | 2.6

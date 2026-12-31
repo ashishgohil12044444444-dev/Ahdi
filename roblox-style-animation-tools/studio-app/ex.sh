@@ -1,0 +1,3 @@
+I="localStorage.setItem('stu_been','1');localStorage.setItem('stu_seen','1')"
+F="(async()=>{const {film}=APP.tale('इस शहर में सब लोग निंजा हैं।\nलियो तलवार चलाता है।\nछोटू: वाह भैया!\nरात को पूर्णिमा का चाँद चमकता है।');film.style='block';film.look='$1';for(const s of film.scenes)s.d=.75;await APP.open(film);})()"
+DPR=1 INIT="$I" timeout 100 node at.mjs site $2 390x844 wait=900 "eval=$F" wait=2500 "eval=(async()=>{const O=await __i('/studio/out.js'),t0=performance.now();const b=await O.video(APP.A.film,{q:$3,fps:8,R:APP.R,store:(m=>({get:async k=>m.get(k),set:async(k,v)=>{m.set(k,v)},del:async k=>{m.delete(k)}}))(new Map()),on:()=>{},stop:()=>false,post:$4});return [b?.size,Math.round((performance.now()-t0)/1000),(window.LASTVIDEO=b,1)]})()" save=$2.mp4

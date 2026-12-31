@@ -1,0 +1,21 @@
+# scene 2 of "The Masked Cat"
+voice H = @N
+voice M = @M
+voice N = @N
+
+b1 | N | This is Mia. She's eleven. And she is the Masked Cat's biggest fan. | 0.6
+b2 | M | Kai! Did you see the race last night? He was amazing! | 0.4
+b3 | H | Who was? | 0.35
+b4 | M | The Masked Cat! Obviously! | 0.35
+b5 | M | He's fast. He's brave. He's the coolest person in the whole world! | 0.5
+b6 | H | Cooler than me? | 0.7
+b7 | M | Kai. Yesterday you fell asleep in your soup. | 0.6
+b8 | N | She wasn't wrong. I had won a race at midnight. I was tired. | 0.6
+b9 | N | She has three posters of me on her wall. And not a single picture of her brother. | 0.6
+b10 | M | One day, I'm going to meet him. For real. | 0.6
+b11 | N | She says that every night. And every night, I'm standing two meters away. | 0.6
+b12 | H | Okay, superstar. Bed time. | 0.7
+b13 | M | Good night, Masked Cat! | 0.45
+b14 | H | Good night! | 0.6
+b15 | M | Not you, silly. Him. | 0.6
+b16 | H | Right. Him. | 1.0

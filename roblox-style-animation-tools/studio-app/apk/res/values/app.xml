@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="app">3D Scene Creator</string><color name="chrome">#ff040821</color><style name="App" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/chrome</item><item name="android:colorPrimary">@color/chrome</item><item name="android:colorPrimaryDark">@color/chrome</item><item name="android:statusBarColor">@color/chrome</item><item name="android:navigationBarColor">@color/chrome</item></style></resources>

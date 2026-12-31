@@ -1,0 +1,48 @@
+voice N = @N
+voice A = @A
+voice H = @H
+voice L = @A
+voice U = @M
+voice T = @T
+voice D = @D
+voice W = @W
+voice E = @E
+voice S = @S
+voice K = @R
+
+a1 | A | The villain is holding my hand. | .45
+a2 | A | And every second, he gets stronger. Because of me. | .9
+b1 | N | He lived in an old, empty school. | .4
+b2 | N | He was so big, he broke every chair. | 1.3
+b3 | S | Another one. | .5
+b4 | S | Stay close, Leo. With you beside me, nobody can stop me. | .5
+b5 | N | And on a table stood a tiny cake. Twelve candles. Nobody had ever lit them. | 2.3
+c1 | D | Let go of my son! | 1.2
+c2 | N | Nobody had beaten my dad in twelve years. | .35
+c3 | N | But whoever I stood next to, won. And I was standing next to him. | 1.4
+c4 | W | Leo, let go of his hand! | 1.0
+c5 | T | Leo, run! | .8
+d1 | N | I didn't run. I did the only thing I knew. I stole. | 1.5
+d2 | H | Zen's power. Max's power. Dad's power. All of it was mine! | .5
+d3 | H | And I didn't want to give it back. | .8
+d4 | U | Leo? You look like him. | 3.2
+e1 | S | Give me the rest! | 1.7
+e2 | L | How long did you wait? | 1.4
+e3 | S | All day. | 2.6
+f1 | N | He wanted to take everything from me. | .4
+f2 | N | So I took his hand, and gave it. | .9
+f3 | A | First my light went. Then my legs. I kept giving. | .5
+f4 | S | Stop! It's too much! | .4
+f5 | N | Nobody had ever given him anything before. | 5.2
+g1 | A | When the smoke was gone, there was no monster. | .5
+g2 | N | Just a boy. And a cake. | 2.4
+g3 | K | Is that for me? | 1.2
+g4 | T | I was looking for a thief. I should have been looking at my son. | 2.2
+h1 | N | Zen's light went home, too. But he didn't open his eyes. I sit with him every day. | .8
+h2 | N | And me? I have no powers now. This time, it's true. | .7
+h3 | N | So I walked away from Luna. One step. Ten steps. A mile. | 1.3
+h4 | U | Leo! I made you something! | 2.4
+h5 | N | And at school, somebody sat down next to me. | .3
+h6 | E | Is this seat free? | 1.6
+i1 | N | In this world, everyone unlocks a superpower at the age of twelve. | .6
+i2 | N | And mine? I gave it away. | 5.5

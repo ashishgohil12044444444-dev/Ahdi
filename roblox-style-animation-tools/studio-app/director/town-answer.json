@@ -1,0 +1,378 @@
+{
+  "title": "यादों का चिराग",
+  "title_en": "The Lantern of Memories",
+  "world": "w1",
+  "music": "emotional",
+  "people": [
+    {
+      "id": "grandpa",
+      "name": "Grandpa Silas",
+      "who": "old man",
+      "skin": "wheat",
+      "hair": "short grey",
+      "top": "sweater brown",
+      "bottom": "pants dark",
+      "wear": ["glasses", "beard"]
+    },
+    {
+      "id": "woman1",
+      "name": "Nora",
+      "who": "woman",
+      "skin": "light",
+      "hair": "bun brown",
+      "top": "dress yellow",
+      "bottom": "pants white",
+      "wear": []
+    },
+    {
+      "id": "man1",
+      "name": "Tom",
+      "who": "man",
+      "skin": "tan",
+      "hair": "short black",
+      "top": "shirt green",
+      "bottom": "jeans blue",
+      "wear": []
+    }
+  ],
+  "designs": [
+    {
+      "id": "g_lantern",
+      "parts": [
+        ["box", [0.2, 0.3, 0.2], [0, 0.15, 0], "#4a2e16", {}],
+        ["box", [0.16, 0.22, 0.16], [0, 0.15, 0], "#ffe484", {"glow": 1}],
+        ["ring", [0.1, 0.02, 0.1], [0, 0.32, 0], "#222222", {}]
+      ]
+    }
+  ],
+  "lands": [],
+  "rooms": [],
+  "shots": [
+    {
+      "place": "townsquare",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "woman1", "at": "stall1", "face_to": "camera", "do": "idle", "hold": "bottle", "face": "happy"},
+        {"id": "man1", "at": "bench1", "face_to": "woman1", "do": "listen", "face": "neutral"}
+      ],
+      "things": [{"id": "g_lantern", "at": "fountain"}],
+      "camera": {"size": "wide", "on": "woman1+man1", "angle": "high", "move": "still"},
+      "say": [],
+      "narrator": "In this town, if your lantern dies, you are forgotten forever.",
+      "narrator_en": "In this town, if your lantern dies, you are forgotten forever.",
+      "crowd": 1,
+      "sound": ["crickets", "city"],
+      "effect": "",
+      "sec": 3.0
+    },
+    {
+      "place": "townstreet",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "woman1", "at": "door1", "face_to": "camera", "do": "laugh", "face": "joy"}
+      ],
+      "things": [],
+      "camera": {"size": "medium", "on": "woman1", "angle": "front", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["laugh"],
+      "effect": "sparkle",
+      "sec": 2.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "camera", "do": "sad", "face": "sad", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "full", "on": "grandpa", "angle": "side", "move": "in"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["wind"],
+      "effect": "",
+      "sec": 3.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "camera", "do": "sigh", "face": "sad", "face2": "worried", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "face", "on": "grandpa", "angle": "front", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["sigh"],
+      "effect": "",
+      "sec": 2.2
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "tree", "face_to": "grandpa", "do": "watch", "face": "worried"}
+      ],
+      "things": [],
+      "camera": {"size": "close", "on": "leo", "angle": "over", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": [],
+      "effect": "",
+      "sec": 2.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "bank", "go": "log", "how": "walk", "do": "opendoor", "face": "worried", "hold": "bottle"},
+        {"id": "grandpa", "at": "log", "face_to": "leo", "do": "idle", "face": "sad"}
+      ],
+      "things": [],
+      "camera": {"size": "medium", "on": "leo+grandpa", "angle": "front", "move": "still"},
+      "say": [
+        {"who": "leo", "text": "दादाजी! यह तेल डालकर देखो!", "en": "Grandpa! Try putting this oil!", "feel": "scared"}
+      ],
+      "crowd": 0,
+      "sound": ["step"],
+      "effect": "",
+      "sec": 2.6
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "camera", "do": "idle", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "thing", "on": "grandpa", "angle": "low", "move": "in"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["fail"],
+      "effect": "",
+      "sec": 2.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "leo", "do": "no", "face": "sad"},
+        {"id": "leo", "at": "bank", "face_to": "grandpa", "do": "listen", "face": "sad"}
+      ],
+      "things": [],
+      "camera": {"size": "face", "on": "grandpa", "angle": "front", "move": "still"},
+      "say": [
+        {"who": "grandpa", "text": "तेल से यह रोशनी नहीं बढ़ेगी बेटा।", "en": "Oil will not increase this light, child.", "feel": "sad"}
+      ],
+      "crowd": 0,
+      "sound": [],
+      "effect": "",
+      "sec": 2.6
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "log", "face_to": "grandpa", "do": "hug", "face": "tender", "face2": "happy"},
+        {"id": "grandpa", "at": "log", "face_to": "leo", "do": "hug", "face": "sad", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "medium", "on": "leo+grandpa", "angle": "side", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["heart"],
+      "effect": "",
+      "sec": 2.8
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "g_lantern", "do": "idle", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "thing", "on": "grandpa", "angle": "front", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["magic"],
+      "effect": "sparks",
+      "sec": 2.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "log", "face_to": "grandpa", "do": "shock", "face": "shock", "face2": "joy"}
+      ],
+      "things": [],
+      "camera": {"size": "face", "on": "leo", "angle": "front", "move": "still"},
+      "say": [
+        {"who": "leo", "text": "चिराग यादों से जलता है, तेल से नहीं!", "en": "The lantern burns on memories, not oil!", "feel": "excited"}
+      ],
+      "crowd": 0,
+      "sound": ["ding"],
+      "effect": "",
+      "sec": 2.6
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "path", "go": "bankright", "how": "run", "do": "run", "face": "joy"}
+      ],
+      "things": [],
+      "camera": {"size": "full", "on": "leo", "angle": "back", "move": "follow"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["step"],
+      "effect": "",
+      "sec": 2.2
+    },
+    {
+      "place": "townstreet",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "middle", "face_to": "woman1", "do": "callover", "face": "excited"},
+        {"id": "woman1", "at": "door1", "face_to": "leo", "do": "listen", "face": "neutral"}
+      ],
+      "things": [],
+      "camera": {"size": "wide", "on": "leo+woman1", "angle": "side", "move": "still"},
+      "say": [
+        {"who": "leo", "text": "दादाजी को याद करो! उन्होंने ही पुल बनाया था!", "en": "Remember Grandpa! He built the bridge!", "feel": "excited"}
+      ],
+      "crowd": 1,
+      "sound": ["whoosh"],
+      "effect": "",
+      "sec": 2.8
+    },
+    {
+      "place": "townstreet",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "woman1", "at": "door1", "face_to": "camera", "do": "nod", "face": "neutral", "face2": "happy"}
+      ],
+      "things": [],
+      "camera": {"size": "face", "on": "woman1", "angle": "front", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": [],
+      "effect": "hearts",
+      "sec": 2.2
+    },
+    {
+      "place": "townsquare",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "front", "face_to": "man1", "do": "armswide", "face": "excited"},
+        {"id": "man1", "at": "bench1", "face_to": "leo", "do": "getup", "face": "worried"}
+      ],
+      "things": [],
+      "camera": {"size": "medium", "on": "leo+man1", "angle": "front", "move": "still"},
+      "say": [
+        {"who": "leo", "text": "सब नदी किनारे चलो! उनका चिराग जलना चाहिए!", "en": "Everyone go to the river! His lantern must burn!", "feel": "excited"}
+      ],
+      "crowd": 1,
+      "sound": ["crowd"],
+      "effect": "",
+      "sec": 2.6
+    },
+    {
+      "place": "townsquare",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "man1", "at": "bench1", "face_to": "camera", "do": "wave", "face": "happy", "hold": "bottle"}
+      ],
+      "things": [],
+      "camera": {"size": "close", "on": "man1", "angle": "low", "move": "still"},
+      "say": [],
+      "crowd": 1,
+      "sound": ["cheer"],
+      "effect": "",
+      "sec": 2.0
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "camera", "do": "sitcry", "face": "sad", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "full", "on": "grandpa", "angle": "side", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["wind"],
+      "effect": "",
+      "sec": 2.5
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "leo", "at": "bankleft", "face_to": "grandpa", "do": "wave", "face": "joy"},
+        {"id": "woman1", "at": "bankright", "face_to": "grandpa", "do": "cheer", "face": "happy"},
+        {"id": "man1", "at": "path", "face_to": "grandpa", "do": "bigwave", "face": "happy"},
+        {"id": "grandpa", "at": "log", "face_to": "leo", "do": "shock", "face": "shock"}
+      ],
+      "things": [],
+      "camera": {"size": "wide", "on": "leo+grandpa", "angle": "high", "move": "in"},
+      "say": [
+        {"who": "leo", "text": "दादाजी! पूरा शहर आपके साथ है!", "en": "Grandpa! The whole town is with you!", "feel": "excited"}
+      ],
+      "crowd": 1,
+      "sound": ["cheer", "step"],
+      "effect": "",
+      "sec": 2.8
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "camera", "do": "idle", "hold": "g_lantern"}
+      ],
+      "things": [],
+      "camera": {"size": "thing", "on": "grandpa", "angle": "low", "move": "still"},
+      "say": [],
+      "crowd": 0,
+      "sound": ["magic", "tada"],
+      "effect": "godrays",
+      "sec": 2.4
+    },
+    {
+      "place": "riverbank",
+      "time": "night",
+      "weather": "",
+      "who": [
+        {"id": "grandpa", "at": "log", "face_to": "leo", "do": "hug", "face": "joy"},
+        {"id": "leo", "at": "log", "face_to": "grandpa", "do": "hug", "face": "laugh"}
+      ],
+      "things": [],
+      "camera": {"size": "medium", "on": "leo+grandpa", "angle": "front", "move": "orbit"},
+      "say": [],
+      "narrator": "When somebody thinks of you, your light never goes out.",
+      "narrator_en": "When somebody thinks of you, your light never goes out.",
+      "crowd": 1,
+      "sound": ["cheer"],
+      "effect": "confetti",
+      "sec": 3.5
+    }
+  ]
+}

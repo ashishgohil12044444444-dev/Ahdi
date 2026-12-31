@@ -1,0 +1,33 @@
+voice N = am_puck 1.04 +3.5
+voice K = am_puck 1.06 +3.5
+voice L = af_heart 1.06 +3
+voice M = am_michael 0.98 -1
+
+a1 | N | In this world, every kid gets a door on their tenth birthday. | .15
+a2 | N | Open it, and you see your future. | .35
+a3 | N | Mia opened hers. She was a superstar. | .35
+a4 | N | My brother opened his. He was still playing video games. | .45
+a5 | N | Then it was my turn. I pushed. | .5
+a6 | N | And the door pushed back. | .7
+b1 | N | Someone was on the other side, holding it shut. | .3
+b2 | L | Ha! Even your future doesn't want you! | .4
+b3 | N | Everybody laughed. Then everybody went home. | .4
+b4 | N | But I came back that night. The handle was warm. | .3
+b5 | K | Hello? Who's in there? | .7
+b6 | M | Not yet, kid. Go home. | .6
+c1 | N | I came back every night. And every night, he held the door. | .4
+c2 | N | Until one night, I saw smoke. | .4
+c3 | N | So I ran at it, with everything I had. | .9
+c4 | N | Fire. Everywhere. | .4
+c5 | N | And a man, with his back against my door. He was wearing my birthday badge. | .6
+c6 | N | He wasn't hiding my future from me. He was keeping the fire away from me. | .5
+c7 | M | There's a girl back there! But if I let go, the fire gets out! | .2
+d1 | K | Then go! I'll hold it! | .4
+d2 | N | It was the heaviest thing I ever held. Ten seconds. Twenty. Thirty. | .7
+d3 | N | And then he came back. With a little girl in his arms. | .4
+d4 | K | Who is she? | .4
+d5 | M | Mia's daughter. | 1.0
+e1 | N | My future wasn't empty. It was just the one nobody else would walk into. | .7
+e2 | N | Twenty years later, I'm standing in that fire. My back is against a door. | .5
+e3 | N | And I feel a small hand, pushing. | .8
+e4 | M | Not yet, kid. | 1.8

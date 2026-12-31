@@ -1,0 +1,45 @@
+voice N = am_michael 1.03 +1.5
+voice R = am_michael 1.0 +1.5
+voice Y = af_heart 1.0 +1
+voice K = am_puck 1.05 +4
+voice B = am_onyx 0.85 -5
+voice G = bm_george 0.8 -5
+
+a1 | N | Ten years ago, the sky cracked open. | .4
+a2 | N | And the shadows came down. | .6
+a3 | N | They have no name. They only want one thing.
+a4 | N | Our flame. | .5
+a5 | N | In this city, everyone is born with one. A small fire, right here, in the chest.
+a6 | N | It keeps you warm. It keeps the shadows away. | .3
+a7 | N | The doctors looked for mine for three days. | .4
+a8 | N | They never found it. | .7
+b1 | K | Emberless! Emberless! | .2
+b2 | N | That is what they called me. | .2
+b2x | N | They used to listen to my chest, and laugh.
+b3 | Y | Hey! Leave my brother alone! | .3
+b4 | N | My sister, Yui. The brightest flame in the whole city.
+b5 | Y | Listen, Ren. You're not empty. You're just not lit yet. | .4
+b6 | R | And if I never am? | .3
+b7 | Y | Then I'll burn for both of us. | .6
+b8 | N | She made it sound so easy. I believed her. | .9
+c1 | N | Last night, the bells rang.
+c2 | N | One shadow had climbed the wall. And it was not like the others. | .3
+c2x | N | It was looking for her. | .5
+c3 | Y | Ren, stay behind me! | 5.2
+c4 | B | So bright. So warm. Mine. | 1.7
+c5 | R | Yui! | .7
+c6 | N | Her flame went out. | .4
+c7 | Y | Ren. Run. | 1.3
+d1 | B | No flame. No fear. You are not even food. | .6
+d2 | N | It was right. I had nothing.
+d3 | N | Nothing to lose. Nothing to steal. | .5
+d4 | N | Nothing it could ever take from me. | .6
+d5 | R | You're wrong about me. | .5
+d6 | R | I was never empty. | .6
+d7 | R | I was waiting. | 12.8
+e1 | B | That fire. It is blue. | .4
+e2 | B | Only the King burned blue. | 1.9
+f1 | N | My name is Ren. I was born without a flame.
+f2 | N | But tonight, something answered me. | .4
+f3 | N | And somewhere behind that crack, it opened its eyes. | 1.1
+f4 | G | Found you. | 5.6

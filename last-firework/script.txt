@@ -1,0 +1,29 @@
+voice N = am_puck 0.97 +1.2
+voice D = am_michael 0.92 -1.5
+voice P = am_puck 1.03 +4.0
+voice G = af_heart 1.03 +2.5
+
+a1 | N | This is the last firework my dad ever gave me.
+a2 | N | And tonight, I used it on my bully. | .5
+b1 | N | Every New Year, Dad and I lit one together.
+b2 | N | Then he left to find work, far past the forest.
+b3 | D | Light it when you need me. I'll see it. | .4
+b4 | N | That was three years ago. | .5
+c1 | P | One firework? I have a hundred! | .2
+c2 | P | Your dad forgot you. | .5
+c3 | N | But a promise is a promise. So I waited. | .5
+d1 | N | Then the storm hit. Every light went out.
+d2 | N | His hundred fireworks? Soaked.
+d3 | G | My brother! He's still in the forest! | .4
+e1 | N | The same boy who laughed at me was lost in the dark.
+e2 | N | If I lit mine, he could find the way home. | .3
+e3 | N | But then I'd have nothing left of Dad. | .6
+f1 | N | I climbed the hill. My hands were freezing.
+f2 | N | I'm sorry, Dad. | 1.9
+g1 | N | The whole sky turned gold. | .9
+h1 | N | And out of the trees, he came running.
+h2 | P | I followed your light! | .4
+i1 | N | But he wasn't alone. | .8
+i2 | D | I told you I'd see it. | .9
+j1 | N | Dad was lost in that storm too. One light brought them both home. | .5
+k1 | N | Be kind, even when it costs you. You never know who is watching the sky. | 3.4

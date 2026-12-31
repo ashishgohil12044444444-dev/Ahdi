@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"; node -e '
+const fs=require("fs");const L=fs.readdirSync("thumbs").filter(f=>f.startsWith("pl_")).map(f=>f.slice(3,-5)).sort();fs.writeFileSync("thumbs-places.json",JSON.stringify(Object.fromEntries(L.map((n,i)=>[n,i]))));console.log(L.map(n=>"thumbs/pl_"+n+".webp").join("\n"))' > pl.lst; montage $(cat pl.lst) -tile 10x -geometry 160x90+0+0 -quality 80 thumbs/places.webp; identify thumbs/places.webp

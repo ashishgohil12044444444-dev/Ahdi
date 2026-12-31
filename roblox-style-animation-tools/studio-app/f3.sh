@@ -1,0 +1,2 @@
+export DPR=1 INIT="localStorage.setItem('stu_seen','1');localStorage.setItem('stu_level','2');localStorage.setItem('stu_mode','pro')"
+timeout 40 node at.mjs site y_ 1180x640 'click=खुद बनाओ' calm wait=500 'eval=document.getElementById("app").className' shot=100 'click=किरदार' wait=500 'eval=document.getElementById("app").className+" "+getComputedStyle(document.getElementById("app")).gridTemplateColumns' shot=100 'click=एडिट' wait=300

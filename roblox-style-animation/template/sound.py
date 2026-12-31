@@ -1,0 +1,6 @@
+from score import *                        # film score: piano, strings, engines, crashes, real recordings (references/sound.md)
+bed('warm', 0, A('a2', -.2)); hit(W('a1', 4), .5)
+bed('sad', A('a2', -.2), A('c1', -.3))
+tense(A('c1', -.3), A('c2', -.2), .7); hit(A('c2', -.2), .35)
+bed('hope', A('c2', .1), D)
+m.done()

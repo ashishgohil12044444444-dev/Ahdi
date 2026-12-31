@@ -1,0 +1,1 @@
+import fs from 'fs'; const {tale} = await import('./tt/tale.mjs'); const x = fs.readFileSync('long.txt', 'utf8'); for (const n of [2000, 8000, 40000]) { const t0 = performance.now(), {film} = tale(x.slice(0, n)); console.log(n, 'signs', film.scenes.length, 'scenes', Math.round(performance.now() - t0), 'ms') }

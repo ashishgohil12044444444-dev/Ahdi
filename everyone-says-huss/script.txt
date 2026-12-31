@@ -1,0 +1,34 @@
+# IN THIS TOWN, EVERYONE ONLY SAYS HUSS. The owner's idea and sound. HUSS is played in the pauses: 1 can't he talk, 2 potato face, 3 one burger, 4 we love you, 5 my feet stink
+voice L = @N 1.03
+voice S = @M 1.0
+voice M = @K 0.86
+voice G = @E 1.0
+voice D = @D 0.95
+
+a1 | L | In this town, nobody talks. Everybody just says... | 2.7
+a2 | L | And I'm the only one who can't do it. | .5
+b1 | L | My first word was... | .15
+b2 | S | Mama! | 1.2
+b3 | L | Mom dropped her spoon. Dad called the doctor. The doctor looked at me, and he said... | 1.6
+c1 | L | Mama? What are you saying? | 1.75
+c2 | L | She gave me a cabbage. | .8
+d1 | L | At school, the teacher asked us, what is two plus two? | .2
+d2 | L | Four! | 1.5
+d3 | L | Even the dog. | 1.15
+e1 | L | So one day, I tried it too. I went to the burger shop, and I said... | 3.1
+e2 | L | I was one huss short. | 0.9
+f1 | L | And every night, Mom sat down next to my bed, and she said four. | 2.8
+f2 | L | I never knew what it meant. And then, from the kitchen, I heard strange sounds. | 1.3
+g1 | L | Then one day, a girl got off the bus. | .3
+g2 | G | Hello? Can somebody help me? | 0.8
+g3 | L | Hello. Nobody had ever said that to me. In her town, everybody talked like me. | .4
+g4 | G | Come with me! | 0.6
+h1 | L | So I packed my bag. | 0.8
+h2 | M | Leo... | .7
+h3 | M | Please... don't... go. | .9
+h4 | L | She was holding an old notebook. Every word I ever said was in it. | .4
+h5 | L | Those were the sounds from the kitchen. Every night, they were learning my language. | 6.0
+i1 | L | I was so happy, I said one more. | 2.0
+i2 | D | Son... five means, my feet stink. | 1.7
+j1 | L | But now, I know how to order. | 4.3
+j2 | L | In this town, everybody just says huss. And now, so do I. | 2.9
